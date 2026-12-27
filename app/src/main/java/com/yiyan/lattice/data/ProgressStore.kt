@@ -1,11 +1,13 @@
 package com.yiyan.lattice.data
 
 import android.content.Context
+import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 
 /** 诊断三档：黑域（没印象）/ 微光（有印象）/ 亮星（会做） */
 enum class DiagLevel(val key: String, val label: String) {
@@ -28,11 +30,13 @@ data class NodeRecord(
     val dueAt: Long = 0L,
     val intervalDays: Int = 0,
     val reviews: Int = 0,
+    /** 存在 filesDir/node_images 下的原图文件名，空串表示没配图 */
+    val imageFile: String = "",
 )
 
-/** 间隔重复：1 → 3 → 7 → 15 → 30 → 60 → 120 天 */
+/** 艾宾浩斯遗忘曲线复习间隔：1 → 2 → 4 → 7 → 15 → 30 → 60 → 120 天 */
 object Review {
-    val STEPS = listOf(1, 3, 7, 15, 30, 60, 120)
+    val STEPS = listOf(1, 2, 4, 7, 15, 30, 60, 120)
     const val DAY_MS = 24L * 60 * 60 * 1000
 
     fun nextIntervalDays(currentDays: Int): Int {
@@ -45,6 +49,7 @@ object Review {
  * 所有状态都是 Compose state，写入后界面自动重组。
  */
 class ProgressStore(context: Context) {
+    private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("lattice_progress", Context.MODE_PRIVATE)
 
     var groupDiag by mutableStateOf<Map<String, DiagLevel>>(emptyMap())
@@ -83,6 +88,7 @@ class ProgressStore(context: Context) {
                         dueAt = o.optLong("dueAt"),
                         intervalDays = o.optInt("intervalDays"),
                         reviews = o.optInt("reviews"),
+                        imageFile = o.optString("imageFile"),
                     )
                 }
             }
@@ -113,6 +119,7 @@ class ProgressStore(context: Context) {
                     put("dueAt", r.dueAt)
                     put("intervalDays", r.intervalDays)
                     put("reviews", r.reviews)
+                    put("imageFile", r.imageFile)
                 },
             )
         }
@@ -144,13 +151,19 @@ class ProgressStore(context: Context) {
     }
 
     /** 用一句话点亮一颗星；1 天后会变暗，等主人回来复习 */
-    fun lightUp(node: KnowledgeNode, note: String, now: Long) {
+    fun lightUp(node: KnowledgeNode, note: String, now: Long, imageFile: String = "") {
+        val old = records[node.id]
+        val newImage = imageFile.ifBlank { old?.imageFile ?: "" }
+        if (!old?.imageFile.isNullOrBlank() && old.imageFile != newImage) {
+            deleteImage(old.imageFile)
+        }
         val rec = NodeRecord(
             note = note.trim(),
             litAt = now,
             dueAt = now + Review.STEPS.first() * Review.DAY_MS,
             intervalDays = Review.STEPS.first(),
             reviews = 0,
+            imageFile = newImage,
         )
         records = records + (node.id to rec)
         fogged = fogged - node.id
@@ -173,8 +186,63 @@ class ProgressStore(context: Context) {
 
     /** 复习失败：回到雾区，需要重新学 */
     fun reviewForget(nodeId: String) {
+        records[nodeId]?.imageFile?.takeIf { it.isNotBlank() }?.let { deleteImage(it) }
         records = records - nodeId
         fogged = fogged + nodeId
+        persist()
+    }
+
+    /** 配图目录与读写：原图直接拷贝字节，不压缩 */
+    fun imagesDir(): File = File(appContext.filesDir, "node_images").apply {
+        if (!exists()) mkdirs()
+    }
+
+    fun imageFile(name: String): File = File(imagesDir(), name)
+
+    fun imageFileOf(nodeId: String): String? = records[nodeId]?.imageFile?.takeIf { it.isNotBlank() }
+
+    fun deleteImage(name: String) {
+        runCatching { File(imagesDir(), name).delete() }
+    }
+
+    /** 把相册选中的原图拷贝到应用私有目录，返回文件名；失败返回 null */
+    fun importImage(nodeId: String, uri: Uri): String? {
+        val dir = imagesDir()
+        val tmp = File(dir, "$nodeId.tmp")
+        return try {
+            val resolver = appContext.contentResolver
+            val mime = resolver.getType(uri) ?: "image/jpeg"
+            val ext = when {
+                mime.contains("png") -> "png"
+                mime.contains("webp") -> "webp"
+                mime.contains("gif") -> "gif"
+                mime.contains("heic") || mime.contains("heif") -> "heic"
+                else -> "jpg"
+            }
+            val target = File(dir, "$nodeId.$ext")
+            resolver.openInputStream(uri)?.use { input ->
+                tmp.outputStream().use { out -> input.copyTo(out) }
+            } ?: return null
+            // 清掉同节点的旧图，再原子改名为正式文件
+            dir.listFiles()?.filter { it.name.startsWith("$nodeId.") && it.name != tmp.name }?.forEach { it.delete() }
+            if (target.exists()) target.delete()
+            if (!tmp.renameTo(target)) {
+                tmp.copyTo(target, overwrite = true)
+                tmp.delete()
+            }
+            target.name
+        } catch (_: Exception) {
+            runCatching { tmp.delete() }
+            null
+        }
+    }
+
+    /** 更新已点亮节点的配图文件名（null 表示移除） */
+    fun updateImage(nodeId: String, filename: String?) {
+        val rec = records[nodeId] ?: return
+        val name = filename ?: ""
+        if (rec.imageFile == name) return
+        records = records + (nodeId to rec.copy(imageFile = name))
         persist()
     }
 
@@ -192,6 +260,7 @@ class ProgressStore(context: Context) {
         groupDiag = emptyMap()
         records = emptyMap()
         fogged = emptySet()
+        runCatching { File(appContext.filesDir, "node_images").deleteRecursively() }
         prefs.edit().remove("data").apply()
     }
 }

@@ -2,17 +2,25 @@ package com.yiyan.lattice.ui
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.BitmapFactory
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
@@ -25,22 +33,35 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yiyan.lattice.data.KnowledgeNode
+import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.Review
 import com.yiyan.lattice.data.StarState
+import com.yiyan.lattice.data.formatDurationShort
+import com.yiyan.lattice.data.formatDurationZh
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QRadius
 import com.yiyan.lattice.theme.QType
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 
@@ -84,7 +105,7 @@ fun stateColor(state: StarState): Color {
         StarState.Unknown -> c.inkFaint
         StarState.Black -> c.inkSoft
         StarState.Fog -> c.warning
-        StarState.Lit -> c.primary
+        StarState.Lit -> c.success
         StarState.Dim -> c.warning
     }
 }
@@ -96,13 +117,76 @@ fun NodeSheet(
     store: ProgressStore,
     now: Long,
     onDismiss: () -> Unit,
+    prereqGraph: PrerequisiteGraph,
+    onOpenNode: (KnowledgeNode) -> Unit,
+    onFocus: (() -> Unit)? = null,
+    isFocused: Boolean = false,
 ) {
     val c = LocalQ.current
     val ctx = LocalContext.current
+    val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val state = store.stateOf(node, now)
     val record = store.recordOf(node.id)
     var note by remember(node.id) { mutableStateOf(record?.note ?: "") }
+    var pickedUri by remember(node.id) { mutableStateOf<Uri?>(null) }
+    var imageBusy by remember(node.id) { mutableStateOf(false) }
+    var imageError by remember(node.id) { mutableStateOf<String?>(null) }
+    val existingImage = record?.imageFile?.takeIf { it.isNotBlank() }
+    val hasRecord = record != null && record.litAt > 0L
+    val readiness = prereqGraph.readiness(node.id, store, now)
+    val timeCost = prereqGraph.timeCost(node.id, store, now)
+    val prereqNodes = prereqGraph.prereqsOf(node.id).mapNotNull { prereqGraph.node(it) }
+    val dependentNodes = prereqGraph.dependentsOf(node.id).mapNotNull { prereqGraph.node(it) }
+
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        imageError = null
+        val rec = store.recordOf(node.id)
+        if (rec != null && rec.litAt > 0L) {
+            // 已经点亮的星：换图立即替换原图
+            scope.launch {
+                imageBusy = true
+                val newName = withContext(Dispatchers.IO) { store.importImage(node.id, uri) }
+                if (newName != null) {
+                    val old = store.imageFileOf(node.id)
+                    store.updateImage(node.id, newName)
+                    if (old != null && old != newName) {
+                        withContext(Dispatchers.IO) { store.deleteImage(old) }
+                    }
+                    pickedUri = null
+                } else {
+                    imageError = "图片读取失败，请重试"
+                }
+                imageBusy = false
+            }
+        } else {
+            // 还没点亮：先记住选择，点「点亮」时再拷贝原图
+            pickedUri = uri
+        }
+    }
+
+    fun lightUpWithImage() {
+        if (imageBusy) return
+        scope.launch {
+            imageBusy = true
+            imageError = null
+            val uri = pickedUri
+            val imported = if (uri != null) {
+                withContext(Dispatchers.IO) { store.importImage(node.id, uri) }
+            } else {
+                null
+            }
+            if (uri != null && imported == null) {
+                imageError = "图片读取失败，请重试"
+                imageBusy = false
+                return@launch
+            }
+            store.lightUp(node, note, System.currentTimeMillis(), imported ?: "")
+            pickedUri = null
+            imageBusy = false
+        }
+    }
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -138,6 +222,7 @@ fun NodeSheet(
             WrapRow(h = 6.dp, v = 6.dp) {
                 QTag(state.label(), color = stateColor(state))
                 if (node.difficulty.isNotBlank()) QTag(node.difficulty, color = c.inkSoft)
+                if (node.duration.isNotBlank()) QTag("时长 ${node.duration}", color = c.inkSoft)
                 if (node.book.isNotBlank()) QTag(node.book, color = c.inkSoft)
             }
             Spacer(Modifier.height(14.dp))
@@ -145,15 +230,187 @@ fun NodeSheet(
             Spacer(Modifier.height(3.dp))
             Text(node.part.ifBlank { node.name }, style = QType.small, color = c.inkSoft)
             Spacer(Modifier.height(14.dp))
-            QButton(
-                text = "去 B 站看原视频",
-                onClick = { openVideo(ctx, node) },
-                variant = BtnVariant.Tonal,
-                size = BtnSize.Md,
-                icon = QIcons.play,
-                modifier = Modifier.fillMaxWidth(),
-            )
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                QButton(
+                    text = if (isFocused) "正在只看ta" else "只看ta",
+                    onClick = { onFocus?.invoke() },
+                    variant = BtnVariant.Tonal,
+                    size = BtnSize.Md,
+                    icon = QIcons.eye,
+                    enabled = onFocus != null && !isFocused,
+                    modifier = Modifier.weight(1f),
+                )
+                QButton(
+                    text = "看原视频",
+                    onClick = { openVideo(ctx, node) },
+                    variant = BtnVariant.Filled,
+                    size = BtnSize.Md,
+                    icon = QIcons.play,
+                    modifier = Modifier.weight(1f),
+                )
+            }
             Spacer(Modifier.height(18.dp))
+            DividerLine()
+            Spacer(Modifier.height(16.dp))
+
+            Text("前置条件", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(4.dp))
+            if (readiness.total == 0) {
+                Text("没有前置，随时可以学。", style = QType.small, color = c.inkSoft)
+            } else {
+                Text(
+                    if (readiness.isReady) {
+                        "前置 ${readiness.ready}/${readiness.total} · 现在适合学"
+                    } else {
+                        "前置 ${readiness.ready}/${readiness.total} · 还差 ${readiness.missing} 个"
+                    },
+                    style = QType.small,
+                    color = if (readiness.isReady) c.warning else c.inkSoft,
+                )
+            }
+            Spacer(Modifier.height(8.dp))
+            Panel(padding = 10.dp, color = c.surfaceLow, radius = QRadius.md) {
+                Column {
+                    Text("时间成本", style = QType.label, color = c.inkFaint)
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        when {
+                            state == StarState.Lit || state == StarState.Dim -> "本节约 ${formatDurationZh(timeCost.ownSec)}"
+                            timeCost.remainingPrereqCount == 0 -> "本节约 ${formatDurationZh(timeCost.ownSec)}（前置已齐）"
+                            else -> "学完剩余前置 + 本节预计约 ${formatDurationZh(timeCost.totalSec)}"
+                        },
+                        style = QType.small,
+                        color = c.ink,
+                    )
+                    if (state != StarState.Lit && state != StarState.Dim && timeCost.remainingPrereqCount > 0) {
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "剩余前置 ${timeCost.remainingPrereqCount} 节约 ${formatDurationZh(timeCost.remainingPrereqSec)}，本节约 ${formatDurationZh(timeCost.ownSec)}",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
+                }
+            }
+            if (readiness.total > 0) {
+                Spacer(Modifier.height(6.dp))
+                prereqNodes.forEach { p ->
+                    val pst = store.stateOf(p, now)
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(QRadius.sm))
+                            .clickable { onOpenNode(p) }
+                            .padding(horizontal = 4.dp, vertical = 7.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(8.dp)
+                                .clip(CircleShape)
+                                .background(stateColor(pst)),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            p.name,
+                            style = QType.small,
+                            color = c.ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            listOfNotNull(
+                                pst.label(),
+                                formatDurationShort(p.durationSec).takeIf { it.isNotEmpty() },
+                            ).joinToString(" · "),
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
+                }
+                if (!readiness.isReady && state != StarState.Lit && state != StarState.Dim) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "前置没齐只是推荐提醒，想学也可以直接点亮。",
+                        style = QType.small,
+                        color = c.inkFaint,
+                    )
+                }
+            }
+            if (dependentNodes.isNotEmpty()) {
+                Spacer(Modifier.height(10.dp))
+                Text("后续会用到它的节点", style = QType.over, color = c.inkFaint)
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    dependentNodes.take(8).joinToString("、") { it.name } +
+                        if (dependentNodes.size > 8) " 等 ${dependentNodes.size} 个" else "",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            }
+
+            Spacer(Modifier.height(14.dp))
+            Text("配图（可选）", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(6.dp))
+            val previewUri = pickedUri
+            val previewFile = if (previewUri == null) existingImage?.let { store.imageFile(it) } else null
+            if (previewUri != null || previewFile != null) {
+                ImageAttachmentPreview(
+                    uri = previewUri,
+                    file = previewFile,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(160.dp),
+                )
+                Spacer(Modifier.height(8.dp))
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                QButton(
+                    text = if (previewUri != null || previewFile != null) "换一张" else "从相册选一张",
+                    onClick = {
+                        imagePicker.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                        )
+                    },
+                    variant = BtnVariant.Tonal,
+                    size = BtnSize.Sm,
+                    icon = QIcons.camera,
+                    enabled = !imageBusy,
+                    modifier = Modifier.weight(1f),
+                )
+                if (previewUri != null || previewFile != null) {
+                    QButton(
+                        text = if (hasRecord) "移除" else "取消选择",
+                        onClick = {
+                            if (hasRecord) {
+                                val old = store.imageFileOf(node.id)
+                                scope.launch {
+                                    imageBusy = true
+                                    if (old != null) withContext(Dispatchers.IO) { store.deleteImage(old) }
+                                    store.updateImage(node.id, null)
+                                    imageBusy = false
+                                }
+                            } else {
+                                pickedUri = null
+                            }
+                        },
+                        variant = BtnVariant.Outlined,
+                        size = BtnSize.Sm,
+                        enabled = !imageBusy,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+            }
+            if (imageError != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(imageError ?: "", style = QType.small, color = c.error)
+            }
+            Spacer(Modifier.height(4.dp))
+            Text("原图保存，不压缩", style = QType.monoSmall, color = c.inkFaint)
+
+            Spacer(Modifier.height(16.dp))
             DividerLine()
             Spacer(Modifier.height(16.dp))
 
@@ -195,11 +452,12 @@ fun NodeSheet(
                     Spacer(Modifier.height(12.dp))
                     QButton(
                         text = "亲手点亮它",
-                        onClick = { store.lightUp(node, note, System.currentTimeMillis()) },
+                        onClick = { lightUpWithImage() },
                         variant = BtnVariant.Filled,
                         size = BtnSize.Md,
                         icon = QIcons.sparkle,
                         enabled = note.trim().isNotEmpty(),
+                        loading = imageBusy,
                         modifier = Modifier.fillMaxWidth(),
                     )
                 }
@@ -249,11 +507,12 @@ fun NodeSheet(
                 Spacer(Modifier.height(12.dp))
                 QButton(
                     text = "点亮这颗星",
-                    onClick = { store.lightUp(node, note, System.currentTimeMillis()) },
+                    onClick = { lightUpWithImage() },
                     variant = BtnVariant.Filled,
                     size = BtnSize.Lg,
                     icon = QIcons.sparkle,
                     enabled = note.trim().isNotEmpty(),
+                    loading = imageBusy,
                     modifier = Modifier.fillMaxWidth(),
                 )
                 if (note.trim().isEmpty()) {
@@ -261,6 +520,65 @@ fun NodeSheet(
                     Text("先写一句话，按钮就会亮起来", style = QType.small, color = c.inkFaint)
                 }
             }
+        }
+    }
+}
+
+/** 配图预览：显示时按需降采样，原图文件保持原样不压缩 */
+@Composable
+private fun ImageAttachmentPreview(
+    uri: Uri?,
+    file: File?,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalQ.current
+    val ctx = LocalContext.current
+    val bitmap by produceState<ImageBitmap?>(initialValue = null, uri, file?.absolutePath) {
+        value = withContext(Dispatchers.IO) {
+            runCatching {
+                val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                if (uri != null) {
+                    ctx.contentResolver.openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it, null, bounds)
+                    }
+                } else if (file != null) {
+                    BitmapFactory.decodeFile(file.absolutePath, bounds)
+                }
+                var sample = 1
+                val maxDim = 1280
+                while (bounds.outWidth / sample > maxDim || bounds.outHeight / sample > maxDim) {
+                    sample *= 2
+                }
+                val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+                val bmp = if (uri != null) {
+                    ctx.contentResolver.openInputStream(uri)?.use {
+                        BitmapFactory.decodeStream(it, null, opts)
+                    }
+                } else if (file != null) {
+                    BitmapFactory.decodeFile(file.absolutePath, opts)
+                } else {
+                    null
+                }
+                bmp?.asImageBitmap()
+            }.getOrNull()
+        }
+    }
+    Box(
+        modifier = modifier
+            .clip(RoundedCornerShape(QRadius.md))
+            .background(c.surfaceLow),
+        contentAlignment = Alignment.Center,
+    ) {
+        val bmp = bitmap
+        if (bmp != null) {
+            Image(
+                bitmap = bmp,
+                contentDescription = "已选配图",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize(),
+            )
+        } else {
+            Text("图片预览", style = QType.small, color = c.inkFaint)
         }
     }
 }

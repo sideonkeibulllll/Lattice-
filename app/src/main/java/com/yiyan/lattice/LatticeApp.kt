@@ -25,9 +25,14 @@ import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.NodeRepository
+import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
+import com.yiyan.lattice.data.ReviewNotifier
+import com.yiyan.lattice.data.TeachingPlanStore
+import com.yiyan.lattice.data.ViewportStore
 import com.yiyan.lattice.theme.ACCENTS
 import com.yiyan.lattice.theme.DEFAULT_ACCENT
+import com.yiyan.lattice.theme.GraphPalette
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.ModeSetting
 import com.yiyan.lattice.theme.QIcons
@@ -76,16 +81,32 @@ fun LatticeApp() {
 
     val nodes = remember { NodeRepository.load(ctx) }
     val store = remember { ProgressStore(ctx) }
+    val prereqGraph = remember { PrerequisiteGraph.load(ctx, nodes) }
+    val categoryIndex = remember(nodes) { GraphPalette.buildCategoryIndex(nodes) }
+    val viewStore = remember { ViewportStore(ctx) }
+    val planStore = remember { TeachingPlanStore(ctx) }
     var tab by remember { mutableStateOf(0) }
-    var subject by remember { mutableStateOf("数学") }
+    var subject by remember {
+        mutableStateOf(viewStore.lastSubject?.takeIf { it in NodeRepository.SUBJECTS } ?: "数学")
+    }
+    var focusNodeId by remember {
+        mutableStateOf(viewStore.focusNodeId?.takeIf { id -> nodes.any { it.id == id } })
+    }
     var sheetNode by remember { mutableStateOf<KnowledgeNode?>(null) }
     var showDiagnose by remember { mutableStateOf(false) }
     var showSearch by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
 
     // 切换页面或关闭弹层时刷新“现在”，让复习到期状态及时更新
-    LaunchedEffect(tab, showDiagnose, sheetNode) {
+    LaunchedEffect(tab, showDiagnose, sheetNode, focusNodeId) {
         now = System.currentTimeMillis()
+    }
+    LaunchedEffect(subject) {
+        viewStore.rememberSubject(subject)
+    }
+    LaunchedEffect(Unit) {
+        ReviewNotifier.ensureChannel(ctx)
+        ReviewNotifier.reschedule(ctx)
     }
 
     QinglanTheme(accent = accent, dark = dark) {
@@ -119,7 +140,13 @@ fun LatticeApp() {
                         0 -> StarMapScreen(
                             nodes = nodes,
                             subject = subject,
-                            onSubject = { subject = it },
+                            onSubject = { s ->
+                                subject = s
+                                if (focusNodeId != null) {
+                                    focusNodeId = null
+                                    viewStore.rememberFocusNode(null)
+                                }
+                            },
                             store = store,
                             now = now,
                             dark = dark,
@@ -129,6 +156,17 @@ fun LatticeApp() {
                             onOpenNode = { sheetNode = it },
                             onOpenDiagnose = { showDiagnose = true },
                             onOpenSearch = { showSearch = true },
+                            prereqGraph = prereqGraph,
+                            categoryIndex = categoryIndex,
+                            viewStore = viewStore,
+                            planStore = planStore,
+                            focusNodeId = focusNodeId,
+                            onExitFocus = {
+                                focusNodeId = null
+                                viewStore.rememberFocusNode(null)
+                            },
+                            eyeHidden = viewStore.eyeHidden,
+                            onToggleEye = { viewStore.rememberEyeHidden(!viewStore.eyeHidden) },
                         )
                         1 -> ReviewScreen(
                             nodes = nodes,
@@ -148,6 +186,8 @@ fun LatticeApp() {
                             onMode = { modeSetting = it },
                             onOpenDiagnose = { showDiagnose = true },
                             bottomPadding = 0.dp,
+                            planStore = planStore,
+                            viewStore = viewStore,
                         )
                     }
                 }
@@ -171,6 +211,14 @@ fun LatticeApp() {
                     store = store,
                     now = now,
                     onDismiss = { sheetNode = null },
+                    prereqGraph = prereqGraph,
+                    onOpenNode = { sheetNode = it },
+                    onFocus = {
+                        focusNodeId = node.id
+                        viewStore.rememberFocusNode(node.id)
+                        sheetNode = null
+                    },
+                    isFocused = focusNodeId == node.id,
                 )
             }
 

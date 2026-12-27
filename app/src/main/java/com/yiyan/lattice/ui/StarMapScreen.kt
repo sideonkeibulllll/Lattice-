@@ -1,6 +1,8 @@
 package com.yiyan.lattice.ui
 
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -8,7 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -19,45 +20,66 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.yiyan.lattice.data.KnowledgeNode
+import com.yiyan.lattice.data.LearningTimeCost
 import com.yiyan.lattice.data.NodeGroup
 import com.yiyan.lattice.data.NodeRepository
+import com.yiyan.lattice.data.PrereqReadiness
+import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.StarState
+import com.yiyan.lattice.data.TeachingPlanStore
+import com.yiyan.lattice.data.ViewportStore
 import com.yiyan.lattice.data.buildGroups
+import com.yiyan.lattice.data.formatDurationShort
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QType
+import kotlin.math.roundToInt
 
-/** 推荐下一颗该点的星：黑域 → 雾区 → 变暗 → 未探索；没诊断过则返回 null */
+/**
+ * 推荐下一颗该学的星：未点亮里前置就绪度最高的那颗。
+ * 只是推荐信号，不做硬锁；没诊断过当前学科则返回 null。
+ */
 fun recommendNode(
     nodes: List<KnowledgeNode>,
     subject: String,
     store: ProgressStore,
     now: Long,
+    prereqGraph: PrerequisiteGraph,
 ): KnowledgeNode? {
     val subNodes = nodes.filter { it.subject == subject }
     if (subNodes.isEmpty()) return null
     if (subNodes.none { store.groupDiag.containsKey(it.groupKey) }) return null
-    val states = subNodes.map { it to store.stateOf(it, now) }
-    val black = states.firstOrNull { it.second == StarState.Black }
-    if (black != null) return black.first
-    val fog = states.firstOrNull { it.second == StarState.Fog }
-    if (fog != null) return fog.first
-    val dim = states.firstOrNull { it.second == StarState.Dim }
-    if (dim != null) return dim.first
-    val unknown = states.firstOrNull { it.second == StarState.Unknown }
-    if (unknown != null) return unknown.first
-    return null
+    var best: KnowledgeNode? = null
+    var bestScore = -1f
+    for (n in subNodes) {
+        val st = store.stateOf(n, now)
+        if (st == StarState.Lit || st == StarState.Dim) continue
+        val readiness = prereqGraph.readiness(n.id, store, now).ratio
+        // 同样就绪时，优先“有印象”的节点
+        val score = readiness + if (st == StarState.Fog) 0.01f else 0f
+        if (score > bestScore + 1e-4f) {
+            bestScore = score
+            best = n
+        }
+    }
+    return best
 }
 
 @Composable
@@ -72,11 +94,30 @@ fun StarMapScreen(
     onOpenNode: (KnowledgeNode) -> Unit,
     onOpenDiagnose: () -> Unit,
     onOpenSearch: () -> Unit,
+    prereqGraph: PrerequisiteGraph,
+    categoryIndex: Map<String, Int>,
+    viewStore: ViewportStore,
+    planStore: TeachingPlanStore,
+    focusNodeId: String?,
+    onExitFocus: () -> Unit,
+    eyeHidden: Boolean,
+    onToggleEye: () -> Unit,
 ) {
     val c = LocalQ.current
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     val density = LocalDensity.current.density
-    val graph = remember(nodes, subject, density) { buildSubjectGraph(nodes, subject, density) }
+    val fullGraph = remember(nodes, subject, prereqGraph, density) {
+        buildSubjectGraph(nodes, subject, prereqGraph, density)
+    }
+    val focusNode = remember(nodes, focusNodeId) {
+        focusNodeId?.let { id -> nodes.firstOrNull { it.id == id } }
+    }
+    val focusGraph = remember(focusNode?.id, nodes, prereqGraph, density) {
+        focusNode?.let { buildFocusGraph(it.id, nodes, prereqGraph, density) }
+    }
+    val graph = focusGraph ?: fullGraph
+    val viewKey = if (focusNode != null) "focus:${focusNode.id}" else "full:$subject"
+
     val totalAll = nodes.size
     val litTotal = nodes.count {
         val s = store.stateOf(it, now)
@@ -85,95 +126,134 @@ fun StarMapScreen(
     val diagAny = store.isDiagnosedAny()
     val groups = remember(nodes, subject) { buildGroups(nodes, subject) }
     val subjectDiag = groups.any { store.groupDiag.containsKey(it.key) }
-    val recommend = recommendNode(nodes, subject, store, now)
-    val recommendState = recommend?.let { store.stateOf(it, now) }
+    val recommend = recommendNode(nodes, subject, store, now, prereqGraph)
+    val recommendReadiness = recommend?.let { prereqGraph.readiness(it.id, store, now) }
+    val recommendTimeCost = recommend?.let { prereqGraph.timeCost(it.id, store, now) }
+    val moduleBaseNodes = remember(nodes, subject, focusNode?.id, prereqGraph) {
+        if (focusNode != null) {
+            val ids = prereqGraph.focusNodeIds(focusNode.id)
+            nodes.filter { it.id in ids }
+        } else {
+            nodes.filter { it.subject == subject }
+        }
+    }
+    val moduleGraph = remember(moduleBaseNodes, density) { buildModuleGraph(moduleBaseNodes, density) }
 
     Column(Modifier.fillMaxSize()) {
-        Column(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 20.dp, end = 20.dp, top = statusTop + 12.dp),
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(Modifier.weight(1f)) {
-                    Text("知识星图", style = QType.h2, color = c.ink)
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        "六科 · $totalAll 颗星 · 已点亮 $litTotal",
-                        style = QType.small,
-                        color = c.inkSoft,
+        if (!eyeHidden) {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .padding(start = 20.dp, end = 20.dp, top = statusTop + 12.dp),
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("知识星图", style = QType.h2, color = c.ink)
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "六科 · $totalAll 颗星 · 已点亮 $litTotal",
+                            style = QType.small,
+                            color = c.inkSoft,
+                        )
+                    }
+                    QIconButton(
+                        icon = QIcons.search,
+                        onClick = onOpenSearch,
+                        filled = true,
+                        contentDescription = "搜索知识点",
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    QIconButton(
+                        icon = if (dark) QIcons.sun else QIcons.moon,
+                        onClick = onToggleDark,
+                        filled = true,
+                        tint = c.primary,
+                        contentDescription = "切换明暗",
                     )
                 }
-                QIconButton(
-                    icon = QIcons.search,
-                    onClick = onOpenSearch,
-                    filled = true,
-                    contentDescription = "搜索知识点",
-                )
-                Spacer(Modifier.width(8.dp))
-                QIconButton(
-                    icon = if (dark) QIcons.sun else QIcons.moon,
-                    onClick = onToggleDark,
-                    filled = true,
-                    tint = c.primary,
-                    contentDescription = "切换明暗",
-                )
-            }
-            Spacer(Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(NodeRepository.SUBJECTS) { s ->
-                    QChip(
-                        text = s,
-                        selected = s == subject,
-                        onClick = { onSubject(s) },
-                    )
+                Spacer(Modifier.height(8.dp))
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    items(NodeRepository.SUBJECTS) { s ->
+                        QChip(
+                            text = s,
+                            selected = s == subject,
+                            onClick = { onSubject(s) },
+                        )
+                    }
                 }
+                Spacer(Modifier.height(8.dp))
+                ProgressPanel(
+                    nodes = nodes,
+                    subject = subject,
+                    groups = groups,
+                    store = store,
+                    now = now,
+                    recommend = recommend,
+                    planStore = planStore,
+                    mode = viewStore.progressMode,
+                    onCycle = { viewStore.rememberProgressMode((viewStore.progressMode + 1) % 3) },
+                )
+                Spacer(Modifier.height(8.dp))
+                RecommendBar(
+                    subject = subject,
+                    diagAny = diagAny,
+                    subjectDiag = subjectDiag,
+                    recommend = recommend,
+                    readiness = recommendReadiness,
+                    timeCost = recommendTimeCost,
+                    onOpenDiagnose = onOpenDiagnose,
+                    onOpenNode = onOpenNode,
+                )
             }
-            Spacer(Modifier.height(8.dp))
-            SubjectProgressTrack(groups = groups, store = store, now = now, recommend = recommend)
-            Spacer(Modifier.height(8.dp))
-            RecommendBar(
-                subject = subject,
-                diagAny = diagAny,
-                subjectDiag = subjectDiag,
-                recommend = recommend,
-                recommendState = recommendState,
-                onOpenDiagnose = onOpenDiagnose,
-                onOpenNode = onOpenNode,
-            )
+            Spacer(Modifier.height(6.dp))
         }
-        Spacer(Modifier.height(6.dp))
         StarGraphCanvas(
             graph = graph,
+            moduleGraph = moduleGraph,
+            viewKey = viewKey,
+            focusTarget = focusNode,
+            prereqGraph = prereqGraph,
+            categoryIndex = categoryIndex,
             store = store,
             now = now,
-            recommendId = recommend?.id,
+            recommendId = if (focusNode == null) recommend?.id else null,
+            viewStore = viewStore,
             onOpenNode = onOpenNode,
+            onExitFocus = onExitFocus,
+            eyeHidden = eyeHidden,
+            onToggleEye = onToggleEye,
             modifier = Modifier
                 .weight(1f)
-                .fillMaxWidth(),
+                .fillMaxWidth()
+                .then(if (eyeHidden) Modifier.padding(top = statusTop) else Modifier),
         )
     }
 }
 
-/** 当前学科的进度轨道：每段是一个分组（宽度按节点数），填充是点亮比例；下方显示「正在学」的分组 */
+/**
+ * 进度面板：点击切换 全局 → 本学期 → 本模块。
+ * 琥珀色竖线是当前教学阶段的预期位置，实心条是实际点亮比例。
+ */
 @Composable
-private fun SubjectProgressTrack(
+private fun ProgressPanel(
+    nodes: List<KnowledgeNode>,
+    subject: String,
     groups: List<NodeGroup>,
     store: ProgressStore,
     now: Long,
     recommend: KnowledgeNode?,
+    planStore: TeachingPlanStore,
+    mode: Int,
+    onCycle: () -> Unit,
 ) {
     val c = LocalQ.current
     if (groups.isEmpty()) return
-    val litByGroup = groups.map { g ->
-        g.nodes.count {
-            val s = store.stateOf(it, now)
-            s == StarState.Lit || s == StarState.Dim
-        }
-    }
-    val totalLit = litByGroup.sum()
-    val total = groups.sumOf { it.nodes.size }
+    val expected = planStore.expectedFraction(subject)
+    val phase = planStore.phase(subject)
+    val panelModifier = Modifier
+        .clip(RoundedCornerShape(20.dp))
+        .clickable { onCycle() }
+
     val latestId = store.records.entries
         .filter { it.value.litAt > 0L }
         .maxByOrNull { it.value.litAt }?.key
@@ -182,65 +262,273 @@ private fun SubjectProgressTrack(
         .let { if (it < 0) 0 else it }
     val cur = groups[currentIdx]
 
-    Panel(padding = 12.dp) {
-        Column {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Text("进度", style = QType.over, color = c.inkFaint)
-                Spacer(Modifier.weight(1f))
-                Text(
-                    "$totalLit / $total",
-                    style = QType.mono,
-                    color = if (totalLit > 0) c.primary else c.inkFaint,
-                )
+    when (mode) {
+        0 -> {
+            val totalLit = nodes.count {
+                val s = store.stateOf(it, now)
+                s == StarState.Lit || s == StarState.Dim
             }
-            Spacer(Modifier.height(8.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                groups.forEachIndexed { i, g ->
-                    val ratio = if (g.nodes.isEmpty()) 0f else litByGroup[i].toFloat() / g.nodes.size
-                    Box(
-                        Modifier
-                            .weight(g.nodes.size.toFloat().coerceAtLeast(1f))
-                            .height(6.dp)
-                            .clip(CircleShape)
-                            .background(c.surfaceHigh),
-                    ) {
-                        if (ratio > 0f) {
-                            Box(
-                                Modifier
-                                    .fillMaxWidth(ratio)
-                                    .fillMaxHeight()
-                                    .clip(CircleShape)
-                                    .background(c.primary),
+            Panel(modifier = panelModifier, padding = 12.dp) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("进度 · 全局", style = QType.over, color = c.inkFaint)
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "$totalLit / ${nodes.size}",
+                            style = QType.mono,
+                            color = if (totalLit > 0) c.primary else c.inkFaint,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    NodeRepository.SUBJECTS.forEach { s ->
+                        val subNodes = nodes.filter { it.subject == s }
+                        val lit = subNodes.count {
+                            val st = store.stateOf(it, now)
+                            st == StarState.Lit || st == StarState.Dim
+                        }
+                        val actual = if (subNodes.isEmpty()) 0f else lit.toFloat() / subNodes.size
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Text(
+                                s,
+                                style = QType.monoSmall,
+                                color = c.inkSoft,
+                                modifier = Modifier.width(28.dp),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            ExpectedBar(
+                                actual = actual,
+                                expected = planStore.expectedFraction(s),
+                                modifier = Modifier.weight(1f),
+                            )
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "$lit/${subNodes.size}",
+                                style = QType.monoSmall,
+                                color = c.inkFaint,
+                                textAlign = TextAlign.End,
+                                modifier = Modifier.width(58.dp),
                             )
                         }
+                        Spacer(Modifier.height(6.dp))
+                    }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(8.dp).clip(CircleShape).background(c.primary))
+                        Spacer(Modifier.width(5.dp))
+                        Text("已点亮", style = QType.monoSmall, color = c.inkFaint)
+                        Spacer(Modifier.width(10.dp))
+                        Box(Modifier.size(2.dp).height(10.dp).background(c.warning))
+                        Spacer(Modifier.width(5.dp))
+                        Text("预期位置 · 点击切换本学期", style = QType.monoSmall, color = c.inkFaint)
                     }
                 }
             }
-            Spacer(Modifier.height(8.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Box(
-                    Modifier
-                        .size(6.dp)
-                        .clip(CircleShape)
-                        .background(c.primary),
-                )
-                Spacer(Modifier.width(6.dp))
-                Text(
-                    "正在学 · ${cur.category}",
-                    style = QType.small,
-                    color = c.inkSoft,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f),
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    "${litByGroup[currentIdx]}/${cur.nodes.size}",
-                    style = QType.monoSmall,
-                    color = c.inkFaint,
-                )
+        }
+        1 -> {
+            val litByGroup = groups.map { g ->
+                g.nodes.count {
+                    val s = store.stateOf(it, now)
+                    s == StarState.Lit || s == StarState.Dim
+                }
+            }
+            val totalLit = litByGroup.sum()
+            val total = groups.sumOf { it.nodes.size }
+            Panel(modifier = panelModifier, padding = 12.dp) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("进度 · 本学期", style = QType.over, color = c.inkFaint)
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "$totalLit / $total",
+                            style = QType.mono,
+                            color = if (totalLit > 0) c.primary else c.inkFaint,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    SegmentTrack(groups = groups, litByGroup = litByGroup, expected = expected)
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "预期 ${(expected * 100).roundToInt()}% · ${phase.title}（${phase.approxText}）",
+                        style = QType.monoSmall,
+                        color = c.warning,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Box(Modifier.size(6.dp).clip(CircleShape).background(c.primary))
+                        Spacer(Modifier.width(6.dp))
+                        Text(
+                            "正在学 · ${cur.category}",
+                            style = QType.small,
+                            color = c.inkSoft,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f),
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text(
+                            "${litByGroup[currentIdx]}/${cur.nodes.size} · 点击看本模块",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
+                }
             }
         }
+        else -> {
+            val litInModule = cur.nodes.count {
+                val s = store.stateOf(it, now)
+                s == StarState.Lit || s == StarState.Dim
+            }
+            val total = groups.sumOf { it.nodes.size }.coerceAtLeast(1)
+            val before = groups.take(currentIdx).sumOf { it.nodes.size }
+            val moduleStart = before.toFloat() / total
+            val moduleEnd = (before + cur.nodes.size).toFloat() / total
+            val moduleExpected = if (moduleEnd <= moduleStart) {
+                1f
+            } else {
+                ((expected - moduleStart) / (moduleEnd - moduleStart)).coerceIn(0f, 1f)
+            }
+            Panel(modifier = panelModifier, padding = 12.dp) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("进度 · 本模块", style = QType.over, color = c.inkFaint)
+                        Spacer(Modifier.weight(1f))
+                        Text(
+                            "$litInModule / ${cur.nodes.size}",
+                            style = QType.mono,
+                            color = if (litInModule > 0) c.primary else c.inkFaint,
+                        )
+                    }
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        cur.category,
+                        style = QType.sub,
+                        color = c.ink,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        cur.nodes.forEach { n ->
+                            val st = store.stateOf(n, now)
+                            val color = when (st) {
+                                StarState.Lit -> c.success
+                                StarState.Dim -> c.warning
+                                else -> c.surfaceHigh
+                            }
+                            Box(
+                                Modifier
+                                    .weight(1f)
+                                    .height(8.dp)
+                                    .clip(CircleShape)
+                                    .background(color),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    ExpectedBar(
+                        actual = if (cur.nodes.isEmpty()) 0f else litInModule.toFloat() / cur.nodes.size,
+                        expected = moduleExpected,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "本模块预期 ${(moduleExpected * 100).roundToInt()}% · ${phase.title} · 点击回到全局",
+                        style = QType.monoSmall,
+                        color = c.warning,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+        }
+    }
+}
+
+/** 一条带预期位置标记的进度条 */
+@Composable
+private fun ExpectedBar(
+    actual: Float,
+    expected: Float,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalQ.current
+    Canvas(modifier.height(12.dp)) {
+        val barH = 6.dp.toPx()
+        val top = (size.height - barH) / 2f
+        val radius = CornerRadius(barH / 2f, barH / 2f)
+        drawRoundRect(
+            color = c.surfaceHigh,
+            topLeft = Offset(0f, top),
+            size = Size(size.width, barH),
+            cornerRadius = radius,
+        )
+        val a = actual.coerceIn(0f, 1f)
+        if (a > 0f) {
+            drawRoundRect(
+                color = c.primary,
+                topLeft = Offset(0f, top),
+                size = Size(size.width * a, barH),
+                cornerRadius = radius,
+            )
+        }
+        val ex = size.width * expected.coerceIn(0f, 1f)
+        drawLine(
+            color = c.warning,
+            start = Offset(ex, 1f),
+            end = Offset(ex, size.height - 1f),
+            strokeWidth = 2.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+        drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
+    }
+}
+
+/** 本学期分段进度条：每段是一个分组，宽度按节点数，带预期位置标记 */
+@Composable
+private fun SegmentTrack(
+    groups: List<NodeGroup>,
+    litByGroup: List<Int>,
+    expected: Float,
+) {
+    val c = LocalQ.current
+    Canvas(Modifier.fillMaxWidth().height(14.dp)) {
+        val gap = 3.dp.toPx()
+        val barH = 6.dp.toPx()
+        val top = (size.height - barH) / 2f
+        val totalWeight = groups.sumOf { it.nodes.size }.coerceAtLeast(1)
+        val usable = (size.width - gap * (groups.size - 1).coerceAtLeast(0)).coerceAtLeast(1f)
+        var x = 0f
+        groups.forEachIndexed { i, g ->
+            val w = usable * g.nodes.size / totalWeight
+            val radius = CornerRadius(barH / 2f, barH / 2f)
+            drawRoundRect(
+                color = c.surfaceHigh,
+                topLeft = Offset(x, top),
+                size = Size(w, barH),
+                cornerRadius = radius,
+            )
+            val ratio = if (g.nodes.isEmpty()) 0f else litByGroup[i].toFloat() / g.nodes.size
+            if (ratio > 0f) {
+                drawRoundRect(
+                    color = c.primary,
+                    topLeft = Offset(x, top),
+                    size = Size(w * ratio, barH),
+                    cornerRadius = radius,
+                )
+            }
+            x += w + gap
+        }
+        val ex = size.width * expected.coerceIn(0f, 1f)
+        drawLine(
+            color = c.warning,
+            start = Offset(ex, 1f),
+            end = Offset(ex, size.height - 1f),
+            strokeWidth = 2.dp.toPx(),
+            cap = StrokeCap.Round,
+        )
+        drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
     }
 }
 
@@ -250,7 +538,8 @@ private fun RecommendBar(
     diagAny: Boolean,
     subjectDiag: Boolean,
     recommend: KnowledgeNode?,
-    recommendState: StarState?,
+    readiness: PrereqReadiness?,
+    timeCost: LearningTimeCost?,
     onOpenDiagnose: () -> Unit,
     onOpenNode: (KnowledgeNode) -> Unit,
 ) {
@@ -282,10 +571,23 @@ private fun RecommendBar(
             }
         }
     } else if (recommend != null) {
+        val timeText = timeCost?.totalSec?.let { formatDurationShort(it) }.orEmpty()
+        val sub = buildString {
+            append(
+                when {
+                    readiness == null -> ""
+                    readiness.total == 0 -> "没有前置"
+                    readiness.isReady -> "前置 ${readiness.ready}/${readiness.total} 已齐"
+                    else -> "前置 ${readiness.ready}/${readiness.total} · 还差 ${readiness.missing} 个"
+                }
+            )
+            if (timeText.isNotEmpty()) append(" · 预计 $timeText")
+            if (readiness != null && !readiness.isReady) append("（也能先学）")
+        }
         Panel(padding = 12.dp, color = c.container) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    Text("NEXT STAR", style = QType.over, color = c.primary)
+                    Text("现在适合学", style = QType.over, color = c.warning)
                     Spacer(Modifier.height(2.dp))
                     Text(
                         recommend.name,
@@ -294,10 +596,20 @@ private fun RecommendBar(
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
+                    if (sub.isNotBlank()) {
+                        Spacer(Modifier.height(1.dp))
+                        Text(
+                            sub,
+                            style = QType.monoSmall,
+                            color = c.onContainer.copy(alpha = 0.78f),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                 }
                 Spacer(Modifier.width(8.dp))
                 QButton(
-                    text = if (recommendState == StarState.Dim) "擦亮它" else "去点亮",
+                    text = "去学",
                     onClick = { onOpenNode(recommend) },
                     variant = BtnVariant.Filled,
                     size = BtnSize.Sm,

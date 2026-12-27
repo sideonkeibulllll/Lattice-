@@ -10,7 +10,9 @@
   },
   "stats": {
     "nodes": 216,
-    "categories": 16
+    "categories": 16,
+    "totalDurationSec": 246640,
+    "totalDuration": "68:30:40"
   },
   "categories": [
     "第1章 认识化学科学",
@@ -41,7 +43,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 12,
-        "part": "最有味道的单质钠单质"
+        "part": "最有味道的单质钠单质",
+        "durationSec": 981,
+        "duration": "16:21"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -57,7 +61,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 13,
-        "part": "钠的氧化物介绍"
+        "part": "钠的氧化物介绍",
+        "durationSec": 604,
+        "duration": "10:04"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -73,7 +79,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 14,
-        "part": "过氧化钠的燃烧规律（可以不学）"
+        "part": "过氧化钠的燃烧规律（可以不学）",
+        "durationSec": 701,
+        "duration": "11:41"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -89,7 +97,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 15,
-        "part": "钠盐和酸的反应"
+        "part": "钠盐和酸的反应",
+        "durationSec": 394,
+        "duration": "6:34"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -105,7 +115,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 16,
-        "part": "钠盐的性质及侯氏制碱法"
+        "part": "钠盐的性质及侯氏制碱法",
+        "durationSec": 586,
+        "duration": "9:46"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -121,7 +133,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 17,
-        "part": "钠盐的图像及焰色反应（图像可以不学）"
+        "part": "钠盐的图像及焰色反应（图像可以不学）",
+        "durationSec": 647,
+        "duration": "10:47"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -137,7 +151,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 18,
-        "part": "氯元素"
+        "part": "氯元素",
+        "durationSec": 1263,
+        "duration": "21:03"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -153,7 +169,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 55,
-        "part": "实验其他基础仪器"
+        "part": "实验其他基础仪器",
+        "durationSec": 1024,
+        "duration": "17:04"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -169,7 +187,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 56,
-        "part": "常用分离提纯仪器"
+        "part": "常用分离提纯仪器",
+        "durationSec": 1871,
+        "duration": "31:11"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -185,7 +205,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 57,
-        "part": "化学实验基础操作（防倒吸等）"
+        "part": "化学实验基础操作（防倒吸等）",
+        "durationSec": 758,
+        "duration": "12:38"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -201,7 +223,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 58,
-        "part": "高中化学重要基础实验"
+        "part": "高中化学重要基础实验",
+        "durationSec": 2363,
+        "duration": "39:23"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -217,7 +241,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 19,
-        "part": "物质的量"
+        "part": "物质的量",
+        "durationSec": 814,
+        "duration": "13:34"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -233,7 +259,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 20,
-        "part": "阿伏伽德罗常数"
+        "part": "阿伏伽德罗常数",
+        "durationSec": 462,
+        "duration": "7:42"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -249,7 +277,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 21,
-        "part": "摩尔质量"
+        "part": "摩尔质量",
+        "durationSec": 574,
+        "duration": "9:34"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -265,7 +295,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 22,
-        "part": "阿伏伽德罗定律证明"
+        "part": "阿伏伽德罗定律证明",
+        "durationSec": 543,
+        "duration": "9:03"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -281,7 +313,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 23,
-        "part": "气体摩尔体积"
+        "part": "气体摩尔体积",
+        "durationSec": 595,
+        "duration": "9:55"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -297,7 +331,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 24,
-        "part": "理想气体状态方程"
+        "part": "理想气体状态方程",
+        "durationSec": 497,
+        "duration": "8:17"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -313,7 +349,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 25,
-        "part": "化学计量方法提升"
+        "part": "化学计量方法提升",
+        "durationSec": 679,
+        "duration": "11:19"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -329,7 +367,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 26,
-        "part": "物质的量浓度"
+        "part": "物质的量浓度",
+        "durationSec": 426,
+        "duration": "7:06"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -345,7 +385,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 27,
-        "part": "一定物质的量浓度溶液配制"
+        "part": "一定物质的量浓度溶液配制",
+        "durationSec": 1196,
+        "duration": "19:56"
       },
       "book": "必修第一册",
       "chapter": "第1章 认识化学科学",
@@ -361,7 +403,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 2,
-        "part": "物质分类（基本初中都学过，会就跳）"
+        "part": "物质分类（基本初中都学过，会就跳）",
+        "durationSec": 1428,
+        "duration": "23:48"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -377,7 +421,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 3,
-        "part": "胶体知识点 （倍速或者直接看讲义，重要程度很低）"
+        "part": "胶体知识点 （倍速或者直接看讲义，重要程度很低）",
+        "durationSec": 1302,
+        "duration": "21:42"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -393,7 +439,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 29,
-        "part": "合金基本介绍"
+        "part": "合金基本介绍",
+        "durationSec": 156,
+        "duration": "2:36"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -409,7 +457,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 30,
-        "part": "铝及氧化铝性质"
+        "part": "铝及氧化铝性质",
+        "durationSec": 428,
+        "duration": "7:08"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -425,7 +475,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 31,
-        "part": "铝和酸碱产生氢气体积比计算模型"
+        "part": "铝和酸碱产生氢气体积比计算模型",
+        "durationSec": 541,
+        "duration": "9:01"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -441,7 +493,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 32,
-        "part": "氢氧化铝的制备及铝热反应"
+        "part": "氢氧化铝的制备及铝热反应",
+        "durationSec": 921,
+        "duration": "15:21"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -457,7 +511,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 33,
-        "part": "(1)铝盐四大互滴图像"
+        "part": "(1)铝盐四大互滴图像",
+        "durationSec": 797,
+        "duration": "13:17"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -473,7 +529,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 34,
-        "part": "(2)铝盐复合图像"
+        "part": "(2)铝盐复合图像",
+        "durationSec": 661,
+        "duration": "11:01"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -489,7 +547,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 35,
-        "part": "氢氧化铝沉淀速算技巧"
+        "part": "氢氧化铝沉淀速算技巧",
+        "durationSec": 387,
+        "duration": "6:27"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -505,7 +565,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 36,
-        "part": "(扩充）铝土矿制备铝单质"
+        "part": "(扩充）铝土矿制备铝单质",
+        "durationSec": 234,
+        "duration": "3:54"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -521,7 +583,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 4,
-        "part": "电解质和非电解质知识点"
+        "part": "电解质和非电解质知识点",
+        "durationSec": 1473,
+        "duration": "24:33"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -537,7 +601,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 5,
-        "part": "离子方程式书写"
+        "part": "离子方程式书写",
+        "durationSec": 1347,
+        "duration": "22:27"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -553,7 +619,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 6,
-        "part": "和量有关的离子方程式书写"
+        "part": "和量有关的离子方程式书写",
+        "durationSec": 1158,
+        "duration": "19:18"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -569,7 +637,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 7,
-        "part": "离子共存"
+        "part": "离子共存",
+        "durationSec": 331,
+        "duration": "5:31"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -585,7 +655,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 8,
-        "part": "氧化还原反应知识点"
+        "part": "氧化还原反应知识点",
+        "durationSec": 1395,
+        "duration": "23:15"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -601,7 +673,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 9,
-        "part": "氧还规律（上）"
+        "part": "氧还规律（上）",
+        "durationSec": 1037,
+        "duration": "17:17"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -617,7 +691,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 10,
-        "part": "氧还规律（下）"
+        "part": "氧还规律（下）",
+        "durationSec": 739,
+        "duration": "12:19"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -633,7 +709,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 11,
-        "part": "氧还还原方程式配平（上）方程式配平"
+        "part": "氧还还原方程式配平（上）方程式配平",
+        "durationSec": 1251,
+        "duration": "20:51"
       },
       "book": "必修第一册",
       "chapter": "第2章 元素与物质世界",
@@ -649,7 +727,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 28,
-        "part": "铁元素"
+        "part": "铁元素",
+        "durationSec": 1570,
+        "duration": "26:10"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -665,7 +745,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 46,
-        "part": "硫元素"
+        "part": "硫元素",
+        "durationSec": 1117,
+        "duration": "18:37"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -681,7 +763,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 47,
-        "part": "硫酸和硫酸盐"
+        "part": "硫酸和硫酸盐",
+        "durationSec": 647,
+        "duration": "10:47"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -697,7 +781,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 48,
-        "part": "氮及氧化物基础知识点"
+        "part": "氮及氧化物基础知识点",
+        "durationSec": 1063,
+        "duration": "17:43"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -713,7 +799,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 49,
-        "part": "氮的氧化物巧妙计算改"
+        "part": "氮的氧化物巧妙计算改",
+        "durationSec": 894,
+        "duration": "14:54"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -729,7 +817,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 50,
-        "part": "（上）臭宝宝氨气"
+        "part": "（上）臭宝宝氨气",
+        "durationSec": 419,
+        "duration": "6:59"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -745,7 +835,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 51,
-        "part": "(中）喷泉实验"
+        "part": "(中）喷泉实验",
+        "durationSec": 1213,
+        "duration": "20:13"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -761,7 +853,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 52,
-        "part": "（下）氨气实验室制备"
+        "part": "（下）氨气实验室制备",
+        "durationSec": 341,
+        "duration": "5:41"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -777,7 +871,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 53,
-        "part": "硫酸和硝酸"
+        "part": "硫酸和硝酸",
+        "durationSec": 1355,
+        "duration": "22:35"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -793,7 +889,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 85,
-        "part": "无机方程式速记汇总合集"
+        "part": "无机方程式速记汇总合集",
+        "durationSec": 2867,
+        "duration": "47:47"
       },
       "book": "必修第一册",
       "chapter": "第3章 物质的性质与转化",
@@ -809,7 +907,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 37,
-        "part": "元素周期表：质子等概念复习"
+        "part": "元素周期表：质子等概念复习",
+        "durationSec": 661,
+        "duration": "11:01"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -825,7 +925,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 38,
-        "part": "核素同位素"
+        "part": "核素同位素",
+        "durationSec": 830,
+        "duration": "13:50"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -841,7 +943,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 39,
-        "part": "元素周期表二"
+        "part": "元素周期表二",
+        "durationSec": 1066,
+        "duration": "17:46"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -857,7 +961,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 40,
-        "part": "元素周期表习题（上）"
+        "part": "元素周期表习题（上）",
+        "durationSec": 1029,
+        "duration": "17:09"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -873,7 +979,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 41,
-        "part": "元素周期律一"
+        "part": "元素周期律一",
+        "durationSec": 785,
+        "duration": "13:05"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -889,7 +997,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 42,
-        "part": "元素周期律二"
+        "part": "元素周期律二",
+        "durationSec": 1235,
+        "duration": "20:35"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -905,7 +1015,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 43,
-        "part": "元素周期律之半径比较练习正确"
+        "part": "元素周期律之半径比较练习正确",
+        "durationSec": 585,
+        "duration": "9:45"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -921,7 +1033,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 54,
-        "part": "硅单质"
+        "part": "硅单质",
+        "durationSec": 1401,
+        "duration": "23:21"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -937,7 +1051,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 82,
-        "part": "金属的冶炼"
+        "part": "金属的冶炼",
+        "durationSec": 961,
+        "duration": "16:01"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -953,7 +1069,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 83,
-        "part": "海水资源的利用"
+        "part": "海水资源的利用",
+        "durationSec": 433,
+        "duration": "7:13"
       },
       "book": "必修第二册",
       "chapter": "第1章 原子结构 元素周期律",
@@ -969,7 +1087,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 44,
-        "part": "化学键和电子式"
+        "part": "化学键和电子式",
+        "durationSec": 2299,
+        "duration": "38:19"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -985,7 +1105,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 45,
-        "part": "分子间作用力和氢键"
+        "part": "分子间作用力和氢键",
+        "durationSec": 435,
+        "duration": "7:15"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1001,7 +1123,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 59,
-        "part": "化学反应中能量的变化"
+        "part": "化学反应中能量的变化",
+        "durationSec": 1265,
+        "duration": "21:05"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1017,7 +1141,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 60,
-        "part": "从宏微观理解能量变化"
+        "part": "从宏微观理解能量变化",
+        "durationSec": 1481,
+        "duration": "24:41"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1033,7 +1159,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 61,
-        "part": "原电池形成的条件及正负极判断"
+        "part": "原电池形成的条件及正负极判断",
+        "durationSec": 1888,
+        "duration": "31:28"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1049,7 +1177,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 62,
-        "part": "盐桥以及电极方程式书写规则"
+        "part": "盐桥以及电极方程式书写规则",
+        "durationSec": 1608,
+        "duration": "26:48"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1065,7 +1195,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 63,
-        "part": "化学电源"
+        "part": "化学电源",
+        "durationSec": 1330,
+        "duration": "22:10"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1081,7 +1213,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 64,
-        "part": "氢氧燃料电池"
+        "part": "氢氧燃料电池",
+        "durationSec": 818,
+        "duration": "13:38"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1097,7 +1231,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 65,
-        "part": "燃料电池秒杀书写技巧"
+        "part": "燃料电池秒杀书写技巧",
+        "durationSec": 1004,
+        "duration": "16:44"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1113,7 +1249,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 66,
-        "part": "化学反应速率"
+        "part": "化学反应速率",
+        "durationSec": 1746,
+        "duration": "29:06"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1129,7 +1267,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 67,
-        "part": "三段式计算"
+        "part": "三段式计算",
+        "durationSec": 422,
+        "duration": "7:02"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1145,7 +1285,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 68,
-        "part": "可逆反应"
+        "part": "可逆反应",
+        "durationSec": 711,
+        "duration": "11:51"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1161,7 +1303,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 69,
-        "part": "化学平衡状态判定"
+        "part": "化学平衡状态判定",
+        "durationSec": 1248,
+        "duration": "20:48"
       },
       "book": "必修第二册",
       "chapter": "第2章 化学键 化学反应规律",
@@ -1177,7 +1321,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 70,
-        "part": "有机物介绍 (1)"
+        "part": "有机物介绍 (1)",
+        "durationSec": 567,
+        "duration": "9:27"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1193,7 +1339,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 71,
-        "part": "甲烷的性质及取代反应"
+        "part": "甲烷的性质及取代反应",
+        "durationSec": 1567,
+        "duration": "26:07"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1209,7 +1357,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 72,
-        "part": "烷烃"
+        "part": "烷烃",
+        "durationSec": 1166,
+        "duration": "19:26"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1225,7 +1375,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 73,
-        "part": "烷烃同分异构体书写"
+        "part": "烷烃同分异构体书写",
+        "durationSec": 1920,
+        "duration": "32:00"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1241,7 +1393,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 74,
-        "part": "取代物进阶"
+        "part": "取代物进阶",
+        "durationSec": 764,
+        "duration": "12:44"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1257,7 +1411,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 75,
-        "part": "烷烃习题（上）"
+        "part": "烷烃习题（上）",
+        "durationSec": 2019,
+        "duration": "33:39"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1273,7 +1429,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 76,
-        "part": "烷烃习题（下）"
+        "part": "烷烃习题（下）",
+        "durationSec": 917,
+        "duration": "15:17"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1289,7 +1447,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 79,
-        "part": "共线面问题"
+        "part": "共线面问题",
+        "durationSec": 2886,
+        "duration": "48:06"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1305,7 +1465,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 77,
-        "part": "乙烯新版"
+        "part": "乙烯新版",
+        "durationSec": 1721,
+        "duration": "28:41"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1321,7 +1483,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 78,
-        "part": "苯的性质"
+        "part": "苯的性质",
+        "durationSec": 1913,
+        "duration": "31:53"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1337,7 +1501,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 84,
-        "part": "煤、石油、天然气"
+        "part": "煤、石油、天然气",
+        "durationSec": 406,
+        "duration": "6:46"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1353,7 +1519,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 80,
-        "part": "乙酸和乙醇新版"
+        "part": "乙酸和乙醇新版",
+        "durationSec": 2178,
+        "duration": "36:18"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1369,7 +1537,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 81,
-        "part": "基础营养物质新版"
+        "part": "基础营养物质新版",
+        "durationSec": 772,
+        "duration": "12:52"
       },
       "book": "必修第二册",
       "chapter": "第3章 简单的有机化合物",
@@ -1385,7 +1555,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 1,
-        "part": "001  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1）反应热 焓变"
+        "part": "001  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1）反应热 焓变",
+        "durationSec": 1542,
+        "duration": "25:42"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1401,7 +1573,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 2,
-        "part": "002  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1） 解密中和热"
+        "part": "002  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1） 解密中和热",
+        "durationSec": 1655,
+        "duration": "27:35"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1417,7 +1591,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 3,
-        "part": "003  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2）热化学方程式"
+        "part": "003  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2）热化学方程式",
+        "durationSec": 1516,
+        "duration": "25:16"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1433,7 +1609,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 4,
-        "part": "004  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2） 燃烧热"
+        "part": "004  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2） 燃烧热",
+        "durationSec": 1218,
+        "duration": "20:18"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1449,7 +1627,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 5,
-        "part": "005  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 全面解读盖斯定律及其应用"
+        "part": "005  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 全面解读盖斯定律及其应用",
+        "durationSec": 1952,
+        "duration": "32:32"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1465,7 +1645,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 6,
-        "part": "006  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 反应热的大小比较"
+        "part": "006  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 反应热的大小比较",
+        "durationSec": 2060,
+        "duration": "34:20"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1481,7 +1663,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 36,
-        "part": "036  选择性必修1 第四章 第一节 原电池 深度揭秘原电池"
+        "part": "036  选择性必修1 第四章 第一节 原电池 深度揭秘原电池",
+        "durationSec": 2372,
+        "duration": "39:32"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1497,7 +1681,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 37,
-        "part": "037  选择性必修1 第四章 第一节 原电池 新型化学电源"
+        "part": "037  选择性必修1 第四章 第一节 原电池 新型化学电源",
+        "durationSec": 1971,
+        "duration": "32:51"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1513,7 +1699,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 38,
-        "part": "038  选择性必修1 第四章 第二节 电解池（1） 电解原理"
+        "part": "038  选择性必修1 第四章 第二节 电解池（1） 电解原理",
+        "durationSec": 1968,
+        "duration": "32:48"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1529,7 +1717,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 39,
-        "part": "039  选择性必修1 第四章 第二节 电解池（1） 电解原理的应用"
+        "part": "039  选择性必修1 第四章 第二节 电解池（1） 电解原理的应用",
+        "durationSec": 2085,
+        "duration": "34:45"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1545,7 +1735,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 40,
-        "part": "040  选择性必修1 第四章 第二节 电解池（2）电解反应类型及实例分析"
+        "part": "040  选择性必修1 第四章 第二节 电解池（2）电解反应类型及实例分析",
+        "durationSec": 2161,
+        "duration": "36:01"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1561,7 +1753,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 41,
-        "part": "041  选择性必修1 第四章 第二节 电解池（2） 电解电解质溶液的分析方法与规律"
+        "part": "041  选择性必修1 第四章 第二节 电解池（2） 电解电解质溶液的分析方法与规律",
+        "durationSec": 2001,
+        "duration": "33:21"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1577,7 +1771,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 42,
-        "part": "042  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的腐蚀"
+        "part": "042  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的腐蚀",
+        "durationSec": 1670,
+        "duration": "27:50"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1593,7 +1789,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 43,
-        "part": "043  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的防护"
+        "part": "043  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的防护",
+        "durationSec": 1991,
+        "duration": "33:11"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第1章 化学反应与能量转化",
@@ -1609,7 +1807,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 17,
-        "part": "017  选择性必修1 第二章 化学反应速率与化学平衡 第三节 化学反应的方向"
+        "part": "017  选择性必修1 第二章 化学反应速率与化学平衡 第三节 化学反应的方向",
+        "durationSec": 1473,
+        "duration": "24:33"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1625,7 +1825,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 11,
-        "part": "011  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（上）"
+        "part": "011  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（上）",
+        "durationSec": 1579,
+        "duration": "26:19"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1641,7 +1843,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 12,
-        "part": "012  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（下）"
+        "part": "012  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（下）",
+        "durationSec": 1687,
+        "duration": "28:07"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1657,7 +1861,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 13,
-        "part": "013  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2） 化学平衡常数及其应用"
+        "part": "013  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2） 化学平衡常数及其应用",
+        "durationSec": 1892,
+        "duration": "31:32"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1673,7 +1879,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 14,
-        "part": "014  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2）深度剖析等效平衡"
+        "part": "014  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2）深度剖析等效平衡",
+        "durationSec": 1688,
+        "duration": "28:08"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1689,7 +1897,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 15,
-        "part": "015  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（上）"
+        "part": "015  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（上）",
+        "durationSec": 2049,
+        "duration": "34:09"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1705,7 +1915,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 16,
-        "part": "016  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（下）"
+        "part": "016  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（下）",
+        "durationSec": 1250,
+        "duration": "20:50"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1721,7 +1933,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 7,
-        "part": "007  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1）化学反应速率的计算与比较"
+        "part": "007  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1）化学反应速率的计算与比较",
+        "durationSec": 1438,
+        "duration": "23:58"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1737,7 +1951,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 8,
-        "part": "008  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1） 有效碰撞理论与活化能"
+        "part": "008  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1） 有效碰撞理论与活化能",
+        "durationSec": 1047,
+        "duration": "17:27"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1753,7 +1969,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 9,
-        "part": "009  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2） 探究影响化学反应速率的因素——浓度、压强"
+        "part": "009  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2） 探究影响化学反应速率的因素——浓度、压强",
+        "durationSec": 1502,
+        "duration": "25:02"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1769,7 +1987,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 10,
-        "part": "010  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2）探究影响化学反应速率的因素——温度、催化剂"
+        "part": "010  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2）探究影响化学反应速率的因素——温度、催化剂",
+        "durationSec": 1582,
+        "duration": "26:22"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1785,7 +2005,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 18,
-        "part": "018  选择性必修1 第二章 化学反应速率与化学平衡 第四节 化学反应的调控——工业合成氨"
+        "part": "018  选择性必修1 第二章 化学反应速率与化学平衡 第四节 化学反应的调控——工业合成氨",
+        "durationSec": 1798,
+        "duration": "29:58"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第2章 化学反应的方向、限度与速率",
@@ -1801,7 +2023,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 24,
-        "part": "024  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 探究水的电离"
+        "part": "024  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 探究水的电离",
+        "durationSec": 1077,
+        "duration": "17:57"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1817,7 +2041,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 25,
-        "part": "025  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 酸、碱溶液中水的电离平衡"
+        "part": "025  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 酸、碱溶液中水的电离平衡",
+        "durationSec": 1285,
+        "duration": "21:25"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1833,7 +2059,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 26,
-        "part": "026  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 液的酸碱性与pH"
+        "part": "026  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 液的酸碱性与pH",
+        "durationSec": 1280,
+        "duration": "21:20"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1849,7 +2077,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 27,
-        "part": "027  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 溶液的pH的计算"
+        "part": "027  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 溶液的pH的计算",
+        "durationSec": 2399,
+        "duration": "39:59"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1865,7 +2095,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 28,
-        "part": "028  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 酸碱中和滴定"
+        "part": "028  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 酸碱中和滴定",
+        "durationSec": 1974,
+        "duration": "32:54"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1881,7 +2113,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 21,
-        "part": "021  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 强电解质和弱电解质"
+        "part": "021  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 强电解质和弱电解质",
+        "durationSec": 1765,
+        "duration": "29:25"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1897,7 +2131,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 22,
-        "part": "022  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 深度剖析弱电解质的电离平衡"
+        "part": "022  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 深度剖析弱电解质的电离平衡",
+        "durationSec": 1620,
+        "duration": "27:00"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1913,7 +2149,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 23,
-        "part": "023  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 电离平衡常数"
+        "part": "023  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 电离平衡常数",
+        "durationSec": 1427,
+        "duration": "23:47"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1929,7 +2167,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 29,
-        "part": "029  选择性必修1 第三章 第三节 盐类的水解（1） 盐类的水解"
+        "part": "029  选择性必修1 第三章 第三节 盐类的水解（1） 盐类的水解",
+        "durationSec": 1737,
+        "duration": "28:57"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1945,7 +2185,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 30,
-        "part": "030  选择性必修1 第三章 第三节 盐类的水解（1） 影响盐类水解的因素"
+        "part": "030  选择性必修1 第三章 第三节 盐类的水解（1） 影响盐类水解的因素",
+        "durationSec": 1393,
+        "duration": "23:13"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1961,7 +2203,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 31,
-        "part": "031  选择性必修1 第三章 第三节 盐类的水解（1） 盐类水解的应用"
+        "part": "031  选择性必修1 第三章 第三节 盐类的水解（1） 盐类水解的应用",
+        "durationSec": 2322,
+        "duration": "38:42"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1977,7 +2221,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 32,
-        "part": "032  选择性必修1 第三章 第三节 盐类的水解（2） 浅析化学三大守恒规律"
+        "part": "032  选择性必修1 第三章 第三节 盐类的水解（2） 浅析化学三大守恒规律",
+        "durationSec": 2286,
+        "duration": "38:06"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -1993,7 +2239,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 33,
-        "part": "033  选择性必修1 第三章 第三节 盐类的水解（2） 突破溶液中粒子浓度的大小比较"
+        "part": "033  选择性必修1 第三章 第三节 盐类的水解（2） 突破溶液中粒子浓度的大小比较",
+        "durationSec": 2165,
+        "duration": "36:05"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -2009,7 +2257,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 34,
-        "part": "034  选择性必修1 第三章 第四节 沉淀溶解平衡 难溶电解质的沉淀溶解平衡"
+        "part": "034  选择性必修1 第三章 第四节 沉淀溶解平衡 难溶电解质的沉淀溶解平衡",
+        "durationSec": 1805,
+        "duration": "30:05"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -2025,7 +2275,9 @@
       "source": {
         "bvid": "BV1gzmjBmEWb",
         "page": 35,
-        "part": "035  选择性必修1 第三章 第四节 沉淀溶解平衡 沉淀溶解平衡的应用"
+        "part": "035  选择性必修1 第三章 第四节 沉淀溶解平衡 沉淀溶解平衡的应用",
+        "durationSec": 1921,
+        "duration": "32:01"
       },
       "book": "选择性必修1 化学反应原理",
       "chapter": "第3章 物质在水溶液中的行为",
@@ -2041,7 +2293,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 1,
-        "part": "1原子结构与性质1——原子结构的演变"
+        "part": "1原子结构与性质1——原子结构的演变",
+        "durationSec": 935,
+        "duration": "15:35"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2057,7 +2311,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 2,
-        "part": "1原子结构与性质2——能量最低原理"
+        "part": "1原子结构与性质2——能量最低原理",
+        "durationSec": 2180,
+        "duration": "36:20"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2073,7 +2329,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 3,
-        "part": "1原子结构与性质3——原子轨道"
+        "part": "1原子结构与性质3——原子轨道",
+        "durationSec": 1340,
+        "duration": "22:20"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2089,7 +2347,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 4,
-        "part": "1原子结构与性质4——泡里原理和洪特规则"
+        "part": "1原子结构与性质4——泡里原理和洪特规则",
+        "durationSec": 1068,
+        "duration": "17:48"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2105,7 +2365,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 5,
-        "part": "1原子结构与性质5——元素周期表"
+        "part": "1原子结构与性质5——元素周期表",
+        "durationSec": 1558,
+        "duration": "25:58"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2121,7 +2383,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 6,
-        "part": "1原子结构与性质6——周期表习题解析"
+        "part": "1原子结构与性质6——周期表习题解析",
+        "durationSec": 336,
+        "duration": "5:36"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2137,7 +2401,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 7,
-        "part": "1原子结构与性质7——元素周期律"
+        "part": "1原子结构与性质7——元素周期律",
+        "durationSec": 352,
+        "duration": "5:52"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2153,7 +2419,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 8,
-        "part": "1原子结构与性质8——电离能"
+        "part": "1原子结构与性质8——电离能",
+        "durationSec": 590,
+        "duration": "9:50"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2169,7 +2437,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 9,
-        "part": "1原子结构与性质9——电负性"
+        "part": "1原子结构与性质9——电负性",
+        "durationSec": 574,
+        "duration": "9:34"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第1章 原子结构与元素性质",
@@ -2185,7 +2455,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 10,
-        "part": "2分子结构与性质1——共价键特征及成键方式"
+        "part": "2分子结构与性质1——共价键特征及成键方式",
+        "durationSec": 1082,
+        "duration": "18:02"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2201,7 +2473,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 11,
-        "part": "2分子结构与性质2——共建键习题解析"
+        "part": "2分子结构与性质2——共建键习题解析",
+        "durationSec": 468,
+        "duration": "7:48"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2217,7 +2491,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 12,
-        "part": "2分子结构与性质3——共价键的键参数"
+        "part": "2分子结构与性质3——共价键的键参数",
+        "durationSec": 1209,
+        "duration": "20:09"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2233,7 +2509,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 13,
-        "part": "2分子结构与性质4——分子的空间构型"
+        "part": "2分子结构与性质4——分子的空间构型",
+        "durationSec": 801,
+        "duration": "13:21"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2249,7 +2527,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 14,
-        "part": "2分子结构与性质5——价层电子对互斥模型"
+        "part": "2分子结构与性质5——价层电子对互斥模型",
+        "durationSec": 1308,
+        "duration": "21:48"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2265,7 +2545,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 15,
-        "part": "2分子结构与性质6——等电子原理"
+        "part": "2分子结构与性质6——等电子原理",
+        "durationSec": 542,
+        "duration": "9:02"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2281,7 +2563,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 16,
-        "part": "2分子结构与性质7——杂化轨道理论介绍"
+        "part": "2分子结构与性质7——杂化轨道理论介绍",
+        "durationSec": 1477,
+        "duration": "24:37"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2297,7 +2581,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 17,
-        "part": "2分子结构与性质8——杂化轨道及习题解析"
+        "part": "2分子结构与性质8——杂化轨道及习题解析",
+        "durationSec": 808,
+        "duration": "13:28"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2313,7 +2599,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 18,
-        "part": "2分子结构与性质9——分子的极性"
+        "part": "2分子结构与性质9——分子的极性",
+        "durationSec": 1097,
+        "duration": "18:17"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2329,7 +2617,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 19,
-        "part": "2分子结构与性质10——分子间作用力"
+        "part": "2分子结构与性质10——分子间作用力",
+        "durationSec": 650,
+        "duration": "10:50"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2345,7 +2635,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 20,
-        "part": "2分子结构与性质11——氢键"
+        "part": "2分子结构与性质11——氢键",
+        "durationSec": 829,
+        "duration": "13:49"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2361,7 +2653,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 21,
-        "part": "2分子结构与性质12——分子的性质"
+        "part": "2分子结构与性质12——分子的性质",
+        "durationSec": 1052,
+        "duration": "17:32"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第2章 微粒间相互作用与物质性质",
@@ -2377,7 +2671,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 22,
-        "part": "3晶体的结构与性质1——晶体常识"
+        "part": "3晶体的结构与性质1——晶体常识",
+        "durationSec": 638,
+        "duration": "10:38"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2393,7 +2689,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 23,
-        "part": "3晶体结构与性质2——晶胞"
+        "part": "3晶体结构与性质2——晶胞",
+        "durationSec": 881,
+        "duration": "14:41"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2409,7 +2707,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 24,
-        "part": "3晶体结构与性质3——晶胞密度计算"
+        "part": "3晶体结构与性质3——晶胞密度计算",
+        "durationSec": 742,
+        "duration": "12:22"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2425,7 +2725,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 25,
-        "part": "3晶体结构与性质——4分子晶体"
+        "part": "3晶体结构与性质——4分子晶体",
+        "durationSec": 774,
+        "duration": "12:54"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2441,7 +2743,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 26,
-        "part": "3晶体结构与性质——5共价晶体"
+        "part": "3晶体结构与性质——5共价晶体",
+        "durationSec": 952,
+        "duration": "15:52"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2457,7 +2761,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 27,
-        "part": "3晶体结构与性质——6金属晶体"
+        "part": "3晶体结构与性质——6金属晶体",
+        "durationSec": 1020,
+        "duration": "17:00"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2473,7 +2779,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 28,
-        "part": "3晶体结构与性质7——金属晶体习题"
+        "part": "3晶体结构与性质7——金属晶体习题",
+        "durationSec": 461,
+        "duration": "7:41"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2489,7 +2797,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 29,
-        "part": "3晶体结构与性质8——金属晶体排列方式"
+        "part": "3晶体结构与性质8——金属晶体排列方式",
+        "durationSec": 1703,
+        "duration": "28:23"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2505,7 +2815,9 @@
       "source": {
         "bvid": "BV1444y1L7vt",
         "page": 30,
-        "part": "3晶体结构与性质9——离子晶体"
+        "part": "3晶体结构与性质9——离子晶体",
+        "durationSec": 1359,
+        "duration": "22:39"
       },
       "book": "选择性必修2 物质结构与性质",
       "chapter": "第3章 不同聚集状态的物质与性质",
@@ -2521,7 +2833,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 2,
-        "part": "1-1 分类"
+        "part": "1-1 分类",
+        "durationSec": 1320,
+        "duration": "22:00"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2537,7 +2851,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 3,
-        "part": "1-2 结构表示方法"
+        "part": "1-2 结构表示方法",
+        "durationSec": 965,
+        "duration": "16:05"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2553,7 +2869,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 4,
-        "part": "1-3 有机物结构初步"
+        "part": "1-3 有机物结构初步",
+        "durationSec": 961,
+        "duration": "16:01"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2569,7 +2887,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 6,
-        "part": "1-5 有机物的研究方法"
+        "part": "1-5 有机物的研究方法",
+        "durationSec": 1100,
+        "duration": "18:20"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2585,7 +2905,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 5,
-        "part": "1-4 不饱和度"
+        "part": "1-4 不饱和度",
+        "durationSec": 846,
+        "duration": "14:06"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2601,7 +2923,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 7,
-        "part": "2-1 甲烷与烷烃"
+        "part": "2-1 甲烷与烷烃",
+        "durationSec": 778,
+        "duration": "12:58"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2617,7 +2941,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 8,
-        "part": "2-2 烷烃的命名"
+        "part": "2-2 烷烃的命名",
+        "durationSec": 1130,
+        "duration": "18:50"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2633,7 +2959,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 9,
-        "part": "2-3 烯烃和炔烃"
+        "part": "2-3 烯烃和炔烃",
+        "durationSec": 1198,
+        "duration": "19:58"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2649,7 +2977,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 10,
-        "part": "2-4 苯和芳香烃"
+        "part": "2-4 苯和芳香烃",
+        "durationSec": 837,
+        "duration": "13:57"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第1章 有机化合物的结构与性质 烃",
@@ -2665,7 +2995,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 11,
-        "part": "3-1 卤代烃"
+        "part": "3-1 卤代烃",
+        "durationSec": 851,
+        "duration": "14:11"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2681,7 +3013,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 12,
-        "part": "3-2 醇和酚"
+        "part": "3-2 醇和酚",
+        "durationSec": 1440,
+        "duration": "24:00"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2697,7 +3031,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 13,
-        "part": "3-3 醛和酮"
+        "part": "3-3 醛和酮",
+        "durationSec": 635,
+        "duration": "10:35"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2713,7 +3049,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 18,
-        "part": "4-3 糖类和油脂"
+        "part": "4-3 糖类和油脂",
+        "durationSec": 1052,
+        "duration": "17:32"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2729,7 +3067,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 14,
-        "part": "3-4 羧酸及其衍生物"
+        "part": "3-4 羧酸及其衍生物",
+        "durationSec": 968,
+        "duration": "16:08"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2745,7 +3085,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 19,
-        "part": "4-4 氨基酸蛋白质与核酸"
+        "part": "4-4 氨基酸蛋白质与核酸",
+        "durationSec": 587,
+        "duration": "9:47"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第2章 官能团与有机化学反应 烃的衍生物",
@@ -2761,7 +3103,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 15,
-        "part": "3-5 合成路线初步"
+        "part": "3-5 合成路线初步",
+        "durationSec": 1116,
+        "duration": "18:36"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第3章 有机合成及其应用 合成高分子化合物",
@@ -2777,7 +3121,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 16,
-        "part": "4-1 聚合反应"
+        "part": "4-1 聚合反应",
+        "durationSec": 932,
+        "duration": "15:32"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第3章 有机合成及其应用 合成高分子化合物",
@@ -2793,7 +3139,9 @@
       "source": {
         "bvid": "BV1MDZTByEV9",
         "page": 17,
-        "part": "4-2 高分子材料"
+        "part": "4-2 高分子材料",
+        "durationSec": 1031,
+        "duration": "17:11"
       },
       "book": "选择性必修3 有机化学基础",
       "chapter": "第3章 有机合成及其应用 合成高分子化合物",
@@ -2809,7 +3157,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 86,
-        "part": "【中考化学部分】1构成物质的微观粒子;分子、原子、离子（1）"
+        "part": "【中考化学部分】1构成物质的微观粒子;分子、原子、离子（1）",
+        "durationSec": 589,
+        "duration": "9:49"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2825,7 +3175,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 87,
-        "part": "2分子原子的性质及相对原子质量（1）"
+        "part": "2分子原子的性质及相对原子质量（1）",
+        "durationSec": 1068,
+        "duration": "17:48"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2841,7 +3193,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 88,
-        "part": "2构成物质的微观粒子;分子、原子、离子（2）"
+        "part": "2构成物质的微观粒子;分子、原子、离子（2）",
+        "durationSec": 464,
+        "duration": "7:44"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2857,7 +3211,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 89,
-        "part": "3分子原子的性质及相对原子质量（2）"
+        "part": "3分子原子的性质及相对原子质量（2）",
+        "durationSec": 1058,
+        "duration": "17:38"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2873,7 +3229,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 90,
-        "part": "4离子"
+        "part": "4离子",
+        "durationSec": 888,
+        "duration": "14:48"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2889,7 +3247,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 91,
-        "part": "5构成物质的微观粒子习题（上）"
+        "part": "5构成物质的微观粒子习题（上）",
+        "durationSec": 727,
+        "duration": "12:07"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2905,7 +3265,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 92,
-        "part": "6构成物质的微观粒子习题（下）"
+        "part": "6构成物质的微观粒子习题（下）",
+        "durationSec": 803,
+        "duration": "13:23"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2921,7 +3283,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 93,
-        "part": "7元素及元素周期表"
+        "part": "7元素及元素周期表",
+        "durationSec": 1006,
+        "duration": "16:46"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2937,7 +3301,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 94,
-        "part": "8元素及元素周期表习题（1）"
+        "part": "8元素及元素周期表习题（1）",
+        "durationSec": 499,
+        "duration": "8:19"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2953,7 +3319,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 95,
-        "part": "9元素及元素周期表习题（2）"
+        "part": "9元素及元素周期表习题（2）",
+        "durationSec": 674,
+        "duration": "11:14"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2969,7 +3337,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 96,
-        "part": "10化学式的书写（1）"
+        "part": "10化学式的书写（1）",
+        "durationSec": 271,
+        "duration": "4:31"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -2985,7 +3355,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 97,
-        "part": "11真正认识化合价（原理篇）"
+        "part": "11真正认识化合价（原理篇）",
+        "durationSec": 1365,
+        "duration": "22:45"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3001,7 +3373,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 98,
-        "part": "12化合价的应用"
+        "part": "12化合价的应用",
+        "durationSec": 591,
+        "duration": "9:51"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3017,7 +3391,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 99,
-        "part": "13化学式的计算"
+        "part": "13化学式的计算",
+        "durationSec": 420,
+        "duration": "7:00"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3033,7 +3409,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 100,
-        "part": "14化学式的计算习题（基础巩固）"
+        "part": "14化学式的计算习题（基础巩固）",
+        "durationSec": 1125,
+        "duration": "18:45"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3049,7 +3427,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 101,
-        "part": "15化学式的计算练习（稍有难度）"
+        "part": "15化学式的计算练习（稍有难度）",
+        "durationSec": 673,
+        "duration": "11:13"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3065,7 +3445,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 102,
-        "part": "16初中重要化合价及化学式书写总结"
+        "part": "16初中重要化合价及化学式书写总结",
+        "durationSec": 522,
+        "duration": "8:42"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3081,7 +3463,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 103,
-        "part": "17质量守恒定律"
+        "part": "17质量守恒定律",
+        "durationSec": 791,
+        "duration": "13:11"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3097,7 +3481,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 104,
-        "part": "18质量守恒定律的应用（二）"
+        "part": "18质量守恒定律的应用（二）",
+        "durationSec": 1141,
+        "duration": "19:01"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3113,7 +3499,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 105,
-        "part": "19质量守恒定律的应用（一）"
+        "part": "19质量守恒定律的应用（一）",
+        "durationSec": 1061,
+        "duration": "17:41"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3129,7 +3517,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 106,
-        "part": "20化学方程式的含义"
+        "part": "20化学方程式的含义",
+        "durationSec": 444,
+        "duration": "7:24"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3145,7 +3535,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 107,
-        "part": "21化学方程式的读法（不重要）"
+        "part": "21化学方程式的读法（不重要）",
+        "durationSec": 195,
+        "duration": "3:15"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3161,7 +3553,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 108,
-        "part": "22化学方程式书写要求"
+        "part": "22化学方程式书写要求",
+        "durationSec": 229,
+        "duration": "3:49"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3177,7 +3571,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 109,
-        "part": "23方程式的配平方法"
+        "part": "23方程式的配平方法",
+        "durationSec": 590,
+        "duration": "9:50"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3193,7 +3589,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 110,
-        "part": "24方程式配平训练"
+        "part": "24方程式配平训练",
+        "durationSec": 806,
+        "duration": "13:26"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3209,7 +3607,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 111,
-        "part": "25方程式配平再总结"
+        "part": "25方程式配平再总结",
+        "durationSec": 334,
+        "duration": "5:34"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3225,7 +3625,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 112,
-        "part": "26应用方程式进行计算"
+        "part": "26应用方程式进行计算",
+        "durationSec": 2412,
+        "duration": "40:12"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3241,7 +3643,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 113,
-        "part": "27金属的化学性质"
+        "part": "27金属的化学性质",
+        "durationSec": 930,
+        "duration": "15:30"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3257,7 +3661,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 114,
-        "part": "28金属的化学性质练习上正确"
+        "part": "28金属的化学性质练习上正确",
+        "durationSec": 1646,
+        "duration": "27:26"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3273,7 +3679,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 115,
-        "part": "29金属的化学性质练习下"
+        "part": "29金属的化学性质练习下",
+        "durationSec": 619,
+        "duration": "10:19"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3289,7 +3697,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 116,
-        "part": "30金属的化学性质练习中"
+        "part": "30金属的化学性质练习中",
+        "durationSec": 509,
+        "duration": "8:29"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3305,7 +3715,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 117,
-        "part": "31初识酸碱盐及酸的性质"
+        "part": "31初识酸碱盐及酸的性质",
+        "durationSec": 1861,
+        "duration": "31:01"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3321,7 +3733,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 118,
-        "part": "32酸的性质习题"
+        "part": "32酸的性质习题",
+        "durationSec": 1009,
+        "duration": "16:49"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3337,7 +3751,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 119,
-        "part": "33碱的性质"
+        "part": "33碱的性质",
+        "durationSec": 1056,
+        "duration": "17:36"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3353,7 +3769,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 120,
-        "part": "34碱的变质和中和反应"
+        "part": "34碱的变质和中和反应",
+        "durationSec": 1004,
+        "duration": "16:44"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3369,7 +3787,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 121,
-        "part": "35碱的性质习题（上）"
+        "part": "35碱的性质习题（上）",
+        "durationSec": 1478,
+        "duration": "24:38"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3385,7 +3805,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 122,
-        "part": "36碱的性质习题（下）"
+        "part": "36碱的性质习题（下）",
+        "durationSec": 1899,
+        "duration": "31:39"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3401,7 +3823,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 123,
-        "part": "37盐和复分解反应"
+        "part": "37盐和复分解反应",
+        "durationSec": 815,
+        "duration": "13:35"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3417,7 +3841,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 124,
-        "part": "38粗盐提纯"
+        "part": "38粗盐提纯",
+        "durationSec": 419,
+        "duration": "6:59"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3433,7 +3859,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 125,
-        "part": "39盐和复分解反应习题（上）"
+        "part": "39盐和复分解反应习题（上）",
+        "durationSec": 738,
+        "duration": "12:18"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3449,7 +3877,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 126,
-        "part": "40盐和复分解反应习题（下）"
+        "part": "40盐和复分解反应习题（下）",
+        "durationSec": 3188,
+        "duration": "53:08"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3465,7 +3895,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 127,
-        "part": "41化肥"
+        "part": "41化肥",
+        "durationSec": 654,
+        "duration": "10:54"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",
@@ -3481,7 +3913,9 @@
       "source": {
         "bvid": "BV1kXKFzBEYC",
         "page": 128,
-        "part": "42盐和化肥习题"
+        "part": "42盐和化肥习题",
+        "durationSec": 1846,
+        "duration": "30:46"
       },
       "book": "初中衔接（预备）",
       "chapter": "初中衔接",

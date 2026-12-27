@@ -10,7 +10,9 @@
   },
   "stats": {
     "nodes": 234,
-    "categories": 30
+    "categories": 30,
+    "totalDurationSec": 524958,
+    "totalDuration": "145:49:18"
   },
   "categories": [
     "第1章 运动的描述",
@@ -55,7 +57,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 4,
-        "part": "【运动描述】1.2参考系（基础）"
+        "part": "【运动描述】1.2参考系（基础）",
+        "durationSec": 613,
+        "duration": "10:13"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -71,7 +75,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 5,
-        "part": "【运动描述】1.3时间时刻（基础）"
+        "part": "【运动描述】1.3时间时刻（基础）",
+        "durationSec": 780,
+        "duration": "13:00"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -87,7 +93,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 3,
-        "part": "【运动描述】1.1质点（基础）"
+        "part": "【运动描述】1.1质点（基础）",
+        "durationSec": 900,
+        "duration": "15:00"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -103,7 +111,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 6,
-        "part": "【运动描述】1.4位移路程、矢量标量（基础）"
+        "part": "【运动描述】1.4位移路程、矢量标量（基础）",
+        "durationSec": 2028,
+        "duration": "33:48"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -119,7 +129,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 7,
-        "part": "【运动描述】1.5速度速率（基础）"
+        "part": "【运动描述】1.5速度速率（基础）",
+        "durationSec": 2463,
+        "duration": "41:03"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -135,7 +147,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 8,
-        "part": "【运动描述】1.6速度变化量（基础）"
+        "part": "【运动描述】1.6速度变化量（基础）",
+        "durationSec": 954,
+        "duration": "15:54"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -151,7 +165,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 9,
-        "part": "【运动描述】1.7加速度（基础）"
+        "part": "【运动描述】1.7加速度（基础）",
+        "durationSec": 2317,
+        "duration": "38:37"
       },
       "book": "必修第一册",
       "chapter": "第1章 运动的描述",
@@ -167,7 +183,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 11,
-        "part": "【直线运动】2.2v-t图像（基础）"
+        "part": "【直线运动】2.2v-t图像（基础）",
+        "durationSec": 3851,
+        "duration": "1:04:11"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -183,7 +201,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 12,
-        "part": "【直线运动】2.3基本公式（基础）"
+        "part": "【直线运动】2.3基本公式（基础）",
+        "durationSec": 1600,
+        "duration": "26:40"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -199,7 +219,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 10,
-        "part": "【直线运动】2.1x-t图像（基础）"
+        "part": "【直线运动】2.1x-t图像（基础）",
+        "durationSec": 3385,
+        "duration": "56:25"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -215,7 +237,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 13,
-        "part": "【直线运动】2.4常见题型（考点）"
+        "part": "【直线运动】2.4常见题型（考点）",
+        "durationSec": 2175,
+        "duration": "36:15"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -231,7 +255,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 14,
-        "part": "【直线运动】2.5中时速、中位速（考点）"
+        "part": "【直线运动】2.5中时速、中位速（考点）",
+        "durationSec": 2717,
+        "duration": "45:17"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -247,7 +273,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 15,
-        "part": "【直线运动】2.6多过程a相同（考点）"
+        "part": "【直线运动】2.6多过程a相同（考点）",
+        "durationSec": 2339,
+        "duration": "38:59"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -263,7 +291,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 16,
-        "part": "【直线运动】2.7多过程a不同（考点）"
+        "part": "【直线运动】2.7多过程a不同（考点）",
+        "durationSec": 1675,
+        "duration": "27:55"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -279,7 +309,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 17,
-        "part": "【直线运动】2.8其他复杂图像（考点）"
+        "part": "【直线运动】2.8其他复杂图像（考点）",
+        "durationSec": 2790,
+        "duration": "46:30"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -295,7 +327,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 18,
-        "part": "【直线运动】2.9追及相遇（考点）"
+        "part": "【直线运动】2.9追及相遇（考点）",
+        "durationSec": 3914,
+        "duration": "1:05:14"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -311,7 +345,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 21,
-        "part": "【直线运动】2.12比例推论（考点）"
+        "part": "【直线运动】2.12比例推论（考点）",
+        "durationSec": 1984,
+        "duration": "33:04"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -327,7 +363,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 19,
-        "part": "【直线运动】2.10自由落体（基础）"
+        "part": "【直线运动】2.10自由落体（基础）",
+        "durationSec": 1175,
+        "duration": "19:35"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -343,7 +381,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 20,
-        "part": "【直线运动】2.11竖直上抛（基础）"
+        "part": "【直线运动】2.11竖直上抛（基础）",
+        "durationSec": 1328,
+        "duration": "22:08"
       },
       "book": "必修第一册",
       "chapter": "第2章 匀变速直线运动",
@@ -359,7 +399,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 22,
-        "part": "【相互作用】3.1重力（基础）"
+        "part": "【相互作用】3.1重力（基础）",
+        "durationSec": 653,
+        "duration": "10:53"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -375,7 +417,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 23,
-        "part": "【相互作用】3.2弹力本质（基础）"
+        "part": "【相互作用】3.2弹力本质（基础）",
+        "durationSec": 503,
+        "duration": "8:23"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -391,7 +435,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 24,
-        "part": "【相互作用】3.3弹力方向（基础）"
+        "part": "【相互作用】3.3弹力方向（基础）",
+        "durationSec": 1597,
+        "duration": "26:37"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -407,7 +453,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 25,
-        "part": "【相互作用】3.4胡克定律（基础）"
+        "part": "【相互作用】3.4胡克定律（基础）",
+        "durationSec": 1854,
+        "duration": "30:54"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -423,7 +471,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 26,
-        "part": "【相互作用】3.5滑动摩擦力（基础）"
+        "part": "【相互作用】3.5滑动摩擦力（基础）",
+        "durationSec": 1263,
+        "duration": "21:03"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -439,7 +489,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 27,
-        "part": "【相互作用】3.6静摩擦力（基础）"
+        "part": "【相互作用】3.6静摩擦力（基础）",
+        "durationSec": 1111,
+        "duration": "18:31"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -455,7 +507,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 28,
-        "part": "【相互作用】3.7受力分析（基础）"
+        "part": "【相互作用】3.7受力分析（基础）",
+        "durationSec": 862,
+        "duration": "14:22"
       },
       "book": "必修第一册",
       "chapter": "第3章 相互作用",
@@ -471,7 +525,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 29,
-        "part": "【相互作用】3.8力的合成与分解（基础）"
+        "part": "【相互作用】3.8力的合成与分解（基础）",
+        "durationSec": 1056,
+        "duration": "17:36"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -487,7 +543,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 30,
-        "part": "【相互作用】3.9正交分解法（基础）"
+        "part": "【相互作用】3.9正交分解法（基础）",
+        "durationSec": 1461,
+        "duration": "24:21"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -503,7 +561,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 31,
-        "part": "【相互作用】3.10整体隔离法（考点）"
+        "part": "【相互作用】3.10整体隔离法（考点）",
+        "durationSec": 1635,
+        "duration": "27:15"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -519,7 +579,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 32,
-        "part": "【相互作用】3.11动态三角形解题法（考点）"
+        "part": "【相互作用】3.11动态三角形解题法（考点）",
+        "durationSec": 2053,
+        "duration": "34:13"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -535,7 +597,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 33,
-        "part": "【相互作用】3.12相似三角形解题法（考点）"
+        "part": "【相互作用】3.12相似三角形解题法（考点）",
+        "durationSec": 1349,
+        "duration": "22:29"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -551,7 +615,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 34,
-        "part": "【相互作用】3.13辅助圆解题法（考点）"
+        "part": "【相互作用】3.13辅助圆解题法（考点）",
+        "durationSec": 785,
+        "duration": "13:05"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -567,7 +633,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 35,
-        "part": "【相互作用】3.14拉密定理解题法（考点）"
+        "part": "【相互作用】3.14拉密定理解题法（考点）",
+        "durationSec": 1853,
+        "duration": "30:53"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -583,7 +651,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 36,
-        "part": "【相互作用】3.15晾衣绳模型（考点）"
+        "part": "【相互作用】3.15晾衣绳模型（考点）",
+        "durationSec": 1948,
+        "duration": "32:28"
       },
       "book": "必修第一册",
       "chapter": "第4章 力与平衡",
@@ -599,7 +669,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 37,
-        "part": "【牛顿定律】4.1牛顿定律"
+        "part": "【牛顿定律】4.1牛顿定律",
+        "durationSec": 528,
+        "duration": "8:48"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -615,7 +687,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 38,
-        "part": "【牛顿定律】4.2两类基本问题"
+        "part": "【牛顿定律】4.2两类基本问题",
+        "durationSec": 1399,
+        "duration": "23:19"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -631,7 +705,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 39,
-        "part": "【牛顿定律】4.3分总分解题法"
+        "part": "【牛顿定律】4.3分总分解题法",
+        "durationSec": 1713,
+        "duration": "28:33"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -647,7 +723,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 40,
-        "part": "【牛顿定律】4.4总分解题法（整体法）"
+        "part": "【牛顿定律】4.4总分解题法（整体法）",
+        "durationSec": 993,
+        "duration": "16:33"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -663,7 +741,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 41,
-        "part": "【牛顿定律】4.5连接体问题（质量分配）"
+        "part": "【牛顿定律】4.5连接体问题（质量分配）",
+        "durationSec": 1527,
+        "duration": "25:27"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -679,7 +759,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 42,
-        "part": "【牛顿定律】4.6变向连接体（滑轮轻绳）"
+        "part": "【牛顿定律】4.6变向连接体（滑轮轻绳）",
+        "durationSec": 767,
+        "duration": "12:47"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -695,7 +777,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 44,
-        "part": "【牛顿定律】4.8等时圆解题法"
+        "part": "【牛顿定律】4.8等时圆解题法",
+        "durationSec": 976,
+        "duration": "16:16"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -711,7 +795,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 45,
-        "part": "【牛顿定律】4.9弹簧变化类问题"
+        "part": "【牛顿定律】4.9弹簧变化类问题",
+        "durationSec": 1798,
+        "duration": "29:58"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -727,7 +813,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 46,
-        "part": "【牛顿定律】4.10弹簧突变"
+        "part": "【牛顿定律】4.10弹簧突变",
+        "durationSec": 2577,
+        "duration": "42:57"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -743,7 +831,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 47,
-        "part": "【牛顿定律】4.11异步整体法（部分加速度整体分析）"
+        "part": "【牛顿定律】4.11异步整体法（部分加速度整体分析）",
+        "durationSec": 1048,
+        "duration": "17:28"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -759,7 +849,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 48,
-        "part": "【牛顿定律】4.12临界问题"
+        "part": "【牛顿定律】4.12临界问题",
+        "durationSec": 2472,
+        "duration": "41:12"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -775,7 +867,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 49,
-        "part": "【牛顿定律】4.13板块问题"
+        "part": "【牛顿定律】4.13板块问题",
+        "durationSec": 2014,
+        "duration": "33:34"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -791,7 +885,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 50,
-        "part": "【牛顿定律】4.14板块问题（进阶）"
+        "part": "【牛顿定律】4.14板块问题（进阶）",
+        "durationSec": 2419,
+        "duration": "40:19"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -807,7 +903,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 51,
-        "part": "【牛顿定律】4.15水平传送带"
+        "part": "【牛顿定律】4.15水平传送带",
+        "durationSec": 3620,
+        "duration": "1:00:20"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -823,7 +921,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 52,
-        "part": "【牛顿定律】4.16斜面传送带"
+        "part": "【牛顿定律】4.16斜面传送带",
+        "durationSec": 4789,
+        "duration": "1:19:49"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -839,7 +939,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 43,
-        "part": "【牛顿定律】4.7失重超重"
+        "part": "【牛顿定律】4.7失重超重",
+        "durationSec": 813,
+        "duration": "13:33"
       },
       "book": "必修第一册",
       "chapter": "第5章 牛顿运动定律",
@@ -855,7 +957,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 73,
-        "part": "【能量守恒】8.1功"
+        "part": "【能量守恒】8.1功",
+        "durationSec": 1656,
+        "duration": "27:36"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -871,7 +975,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 74,
-        "part": "【能量守恒】8.2功-经典题"
+        "part": "【能量守恒】8.2功-经典题",
+        "durationSec": 1484,
+        "duration": "24:44"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -887,7 +993,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 75,
-        "part": "【能量守恒】8.3功率"
+        "part": "【能量守恒】8.3功率",
+        "durationSec": 2637,
+        "duration": "43:57"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -903,7 +1011,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 76,
-        "part": "【能量守恒】8.4机车启动-恒定功率"
+        "part": "【能量守恒】8.4机车启动-恒定功率",
+        "durationSec": 2064,
+        "duration": "34:24"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -919,7 +1029,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 77,
-        "part": "【能量守恒】8.5机车启动-恒定加速度"
+        "part": "【能量守恒】8.5机车启动-恒定加速度",
+        "durationSec": 2681,
+        "duration": "44:41"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -935,7 +1047,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 80,
-        "part": "【能量守恒】8.8动能定理"
+        "part": "【能量守恒】8.8动能定理",
+        "durationSec": 1715,
+        "duration": "28:35"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -951,7 +1065,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 81,
-        "part": "【能量守恒】8.9动能定理习题"
+        "part": "【能量守恒】8.9动能定理习题",
+        "durationSec": 2437,
+        "duration": "40:37"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -967,7 +1083,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 82,
-        "part": "【能量守恒】8.10动能定理多过程"
+        "part": "【能量守恒】8.10动能定理多过程",
+        "durationSec": 1152,
+        "duration": "19:12"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -983,7 +1101,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 78,
-        "part": "【能量守恒】8.6重力势能"
+        "part": "【能量守恒】8.6重力势能",
+        "durationSec": 1255,
+        "duration": "20:55"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -999,7 +1119,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 79,
-        "part": "【能量守恒】8.7弹性势能"
+        "part": "【能量守恒】8.7弹性势能",
+        "durationSec": 1087,
+        "duration": "18:07"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -1015,7 +1137,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 83,
-        "part": "【能量守恒】8.11机械能守恒的判断"
+        "part": "【能量守恒】8.11机械能守恒的判断",
+        "durationSec": 2084,
+        "duration": "34:44"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -1031,7 +1155,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 84,
-        "part": "【能量守恒】8.12机械能守恒的应用"
+        "part": "【能量守恒】8.12机械能守恒的应用",
+        "durationSec": 2324,
+        "duration": "38:44"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -1047,7 +1173,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 85,
-        "part": "【能量守恒】8.13能量守恒（功能关系）"
+        "part": "【能量守恒】8.13能量守恒（功能关系）",
+        "durationSec": 1835,
+        "duration": "30:35"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -1063,7 +1191,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 86,
-        "part": "【能量守恒】8.14能量守恒（涉及摩擦生热专题）"
+        "part": "【能量守恒】8.14能量守恒（涉及摩擦生热专题）",
+        "durationSec": 3012,
+        "duration": "50:12"
       },
       "book": "必修第二册",
       "chapter": "第1章 功和机械能",
@@ -1079,7 +1209,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 53,
-        "part": "【抛体运动】5.1曲线运动"
+        "part": "【抛体运动】5.1曲线运动",
+        "durationSec": 1053,
+        "duration": "17:33"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1095,7 +1227,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 54,
-        "part": "【抛体运动】5.2运动合成与分解"
+        "part": "【抛体运动】5.2运动合成与分解",
+        "durationSec": 893,
+        "duration": "14:53"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1111,7 +1245,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 55,
-        "part": "【抛体运动】5.3小船过河"
+        "part": "【抛体运动】5.3小船过河",
+        "durationSec": 2322,
+        "duration": "38:42"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1127,7 +1263,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 56,
-        "part": "【抛体运动】5.4关联速度"
+        "part": "【抛体运动】5.4关联速度",
+        "durationSec": 1194,
+        "duration": "19:54"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1143,7 +1281,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 57,
-        "part": "【抛体运动】5.5平抛运动"
+        "part": "【抛体运动】5.5平抛运动",
+        "durationSec": 2262,
+        "duration": "37:42"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1159,7 +1299,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 58,
-        "part": "【抛体运动】5.6平抛临界"
+        "part": "【抛体运动】5.6平抛临界",
+        "durationSec": 1139,
+        "duration": "18:59"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1175,7 +1317,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 59,
-        "part": "【抛体运动】5.7偏转角解题法"
+        "part": "【抛体运动】5.7偏转角解题法",
+        "durationSec": 2779,
+        "duration": "46:19"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1191,7 +1335,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 60,
-        "part": "【抛体运动】5.8斜抛运动"
+        "part": "【抛体运动】5.8斜抛运动",
+        "durationSec": 1266,
+        "duration": "21:06"
       },
       "book": "必修第二册",
       "chapter": "第2章 抛体运动",
@@ -1207,7 +1353,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 61,
-        "part": "【圆周运动】6.1圆周运动物理量"
+        "part": "【圆周运动】6.1圆周运动物理量",
+        "durationSec": 1878,
+        "duration": "31:18"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1223,7 +1371,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 64,
-        "part": "【圆周运动】6.4传动问题"
+        "part": "【圆周运动】6.4传动问题",
+        "durationSec": 1091,
+        "duration": "18:11"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1239,7 +1389,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 62,
-        "part": "【圆周运动】6.2向心力"
+        "part": "【圆周运动】6.2向心力",
+        "durationSec": 1956,
+        "duration": "32:36"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1255,7 +1407,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 63,
-        "part": "【圆周运动】6.3向心加速度"
+        "part": "【圆周运动】6.3向心加速度",
+        "durationSec": 1434,
+        "duration": "23:54"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1271,7 +1425,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 65,
-        "part": "【圆周运动】6.5圆锥摆"
+        "part": "【圆周运动】6.5圆锥摆",
+        "durationSec": 1991,
+        "duration": "33:11"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1287,7 +1443,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 66,
-        "part": "【圆周运动】6.6漏斗圆周"
+        "part": "【圆周运动】6.6漏斗圆周",
+        "durationSec": 2279,
+        "duration": "37:59"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1303,7 +1461,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 67,
-        "part": "【圆周运动】6.7圆盘圆周"
+        "part": "【圆周运动】6.7圆盘圆周",
+        "durationSec": 2678,
+        "duration": "44:38"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1319,7 +1479,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 68,
-        "part": "【圆周运动】6.8竖直面圆周-绳模型"
+        "part": "【圆周运动】6.8竖直面圆周-绳模型",
+        "durationSec": 1458,
+        "duration": "24:18"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1335,7 +1497,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 69,
-        "part": "【圆周运动】6.9竖直面内圆周-杆模型"
+        "part": "【圆周运动】6.9竖直面内圆周-杆模型",
+        "durationSec": 1544,
+        "duration": "25:44"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1351,7 +1515,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 70,
-        "part": "【圆周运动】6.10倾斜圆周"
+        "part": "【圆周运动】6.10倾斜圆周",
+        "durationSec": 2323,
+        "duration": "38:43"
       },
       "book": "必修第二册",
       "chapter": "第3章 圆周运动",
@@ -1367,7 +1533,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 71,
-        "part": "【万有引力】7.1天体计算（合集）"
+        "part": "【万有引力】7.1天体计算（合集）",
+        "durationSec": 4001,
+        "duration": "1:06:41"
       },
       "book": "必修第二册",
       "chapter": "第4章 万有引力定律及航天",
@@ -1383,7 +1551,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 72,
-        "part": "【万有引力】7.2卫星考点（合集）"
+        "part": "【万有引力】7.2卫星考点（合集）",
+        "durationSec": 3855,
+        "duration": "1:04:15"
       },
       "book": "必修第二册",
       "chapter": "第4章 万有引力定律及航天",
@@ -1399,7 +1569,13 @@
       "source": {
         "bvid": "BV13x411e7f3",
         "page": 23,
-        "part": "第7讲 电磁波、相对论基本原理（上）"
+        "part": "第7讲 电磁波、相对论基本原理（上）",
+        "durationSec": 5943,
+        "duration": "1:39:03",
+        "pages": [
+          23,
+          24
+        ]
       },
       "book": "必修第二册",
       "chapter": "第5章 科学进步无止境",
@@ -1415,7 +1591,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 99,
-        "part": "【静电场】10.1电荷"
+        "part": "【静电场】10.1电荷",
+        "durationSec": 2519,
+        "duration": "41:59"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1431,7 +1609,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 100,
-        "part": "【静电场】10.2库仑定律"
+        "part": "【静电场】10.2库仑定律",
+        "durationSec": 2389,
+        "duration": "39:49"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1447,7 +1627,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 101,
-        "part": "【静电场】10.3电场强度"
+        "part": "【静电场】10.3电场强度",
+        "durationSec": 2465,
+        "duration": "41:05"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1463,7 +1645,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 102,
-        "part": "【静电场】10.4电场强度叠加"
+        "part": "【静电场】10.4电场强度叠加",
+        "durationSec": 1210,
+        "duration": "20:10"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1479,7 +1663,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 106,
-        "part": "【静电场】10.8典型电场"
+        "part": "【静电场】10.8典型电场",
+        "durationSec": 3602,
+        "duration": "1:00:02"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1495,7 +1681,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 107,
-        "part": "【静电场】10.9复杂电场叠加"
+        "part": "【静电场】10.9复杂电场叠加",
+        "durationSec": 2166,
+        "duration": "36:06"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1511,7 +1699,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 108,
-        "part": "【静电场】10.10电场轨迹"
+        "part": "【静电场】10.10电场轨迹",
+        "durationSec": 1795,
+        "duration": "29:55"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1527,7 +1717,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 109,
-        "part": "【静电场】10.11静电平衡屏蔽"
+        "part": "【静电场】10.11静电平衡屏蔽",
+        "durationSec": 1995,
+        "duration": "33:15"
       },
       "book": "必修第三册",
       "chapter": "第1章 静电力与电场强度",
@@ -1543,7 +1735,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 103,
-        "part": "【静电场】10.5电势能、电势"
+        "part": "【静电场】10.5电势能、电势",
+        "durationSec": 5345,
+        "duration": "1:29:05"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1559,7 +1753,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 104,
-        "part": "【静电场】10.6电势差和等势面"
+        "part": "【静电场】10.6电势差和等势面",
+        "durationSec": 2533,
+        "duration": "42:13"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1575,7 +1771,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 105,
-        "part": "【静电场】10.7电势差与电场强度"
+        "part": "【静电场】10.7电势差与电场强度",
+        "durationSec": 3065,
+        "duration": "51:05"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1591,7 +1789,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 114,
-        "part": "【静电场】10.16粒子运动-加速电场"
+        "part": "【静电场】10.16粒子运动-加速电场",
+        "durationSec": 2318,
+        "duration": "38:38"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1607,7 +1807,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 115,
-        "part": "【静电场】10.17粒子运动-偏转电场"
+        "part": "【静电场】10.17粒子运动-偏转电场",
+        "durationSec": 1889,
+        "duration": "31:29"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1623,7 +1825,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 116,
-        "part": "【静电场】10.18粒子运动-拼接场"
+        "part": "【静电场】10.18粒子运动-拼接场",
+        "durationSec": 2709,
+        "duration": "45:09"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1639,7 +1843,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 117,
-        "part": "【静电场】10.19粒子运动-周期电场"
+        "part": "【静电场】10.19粒子运动-周期电场",
+        "durationSec": 1927,
+        "duration": "32:07"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1655,7 +1861,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 118,
-        "part": "【静电场】10.20粒子运动-叠加电场"
+        "part": "【静电场】10.20粒子运动-叠加电场",
+        "durationSec": 2558,
+        "duration": "42:38"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1671,7 +1879,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 110,
-        "part": "【静电场】10.12电容器"
+        "part": "【静电场】10.12电容器",
+        "durationSec": 2136,
+        "duration": "35:36"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1687,7 +1897,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 111,
-        "part": "【静电场】10.13静电计"
+        "part": "【静电场】10.13静电计",
+        "durationSec": 485,
+        "duration": "8:05"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1703,7 +1915,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 112,
-        "part": "【静电场】10.14电容器-U不变"
+        "part": "【静电场】10.14电容器-U不变",
+        "durationSec": 1552,
+        "duration": "25:52"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1719,7 +1933,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 113,
-        "part": "【静电场】10.15电容器-Q不变"
+        "part": "【静电场】10.15电容器-Q不变",
+        "durationSec": 1485,
+        "duration": "24:45"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1735,7 +1951,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 144,
-        "part": "【电学实验】补充实验-电容充放电"
+        "part": "【电学实验】补充实验-电容充放电",
+        "durationSec": 2328,
+        "duration": "38:48"
       },
       "book": "必修第三册",
       "chapter": "第2章 电势能与电势差",
@@ -1751,7 +1969,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 119,
-        "part": "【电路应用】11.1电流微观解释"
+        "part": "【电路应用】11.1电流微观解释",
+        "durationSec": 999,
+        "duration": "16:39"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1767,7 +1987,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 120,
-        "part": "【电路应用】11.2电阻率"
+        "part": "【电路应用】11.2电阻率",
+        "durationSec": 748,
+        "duration": "12:28"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1783,7 +2005,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 122,
-        "part": "【电路能量】12.1电功、电功率、欧姆定律"
+        "part": "【电路能量】12.1电功、电功率、欧姆定律",
+        "durationSec": 2187,
+        "duration": "36:27"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1799,7 +2023,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 123,
-        "part": "【电路能量】12.2电动机"
+        "part": "【电路能量】12.2电动机",
+        "durationSec": 1302,
+        "duration": "21:42"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1815,7 +2041,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 121,
-        "part": "【电路应用】11.3串并联电路简化"
+        "part": "【电路应用】11.3串并联电路简化",
+        "durationSec": 1429,
+        "duration": "23:49"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1831,7 +2059,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 128,
-        "part": "【电学实验】基础-电表读数"
+        "part": "【电学实验】基础-电表读数",
+        "durationSec": 978,
+        "duration": "16:18"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1847,7 +2077,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 129,
-        "part": "【电学实验】伏安测电阻-内接外接"
+        "part": "【电学实验】伏安测电阻-内接外接",
+        "durationSec": 1920,
+        "duration": "32:00"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1863,7 +2095,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 130,
-        "part": "【电学实验】伏安测电阻-分压限流"
+        "part": "【电学实验】伏安测电阻-分压限流",
+        "durationSec": 1724,
+        "duration": "28:44"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1879,7 +2113,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 131,
-        "part": "【电学实验】伏安测电阻-选表"
+        "part": "【电学实验】伏安测电阻-选表",
+        "durationSec": 1057,
+        "duration": "17:37"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1895,7 +2131,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 132,
-        "part": "【电学实验】伏安测电阻-小灯泡伏安曲线"
+        "part": "【电学实验】伏安测电阻-小灯泡伏安曲线",
+        "durationSec": 1196,
+        "duration": "19:56"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1911,7 +2149,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 133,
-        "part": "【电学实验】其他测电阻-单电表测量法"
+        "part": "【电学实验】其他测电阻-单电表测量法",
+        "durationSec": 1630,
+        "duration": "27:10"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1927,7 +2167,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 134,
-        "part": "【电学实验】其他测电阻-替代法"
+        "part": "【电学实验】其他测电阻-替代法",
+        "durationSec": 1177,
+        "duration": "19:37"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1943,7 +2185,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 135,
-        "part": "【电学实验】其他测电阻-电桥法"
+        "part": "【电学实验】其他测电阻-电桥法",
+        "durationSec": 1856,
+        "duration": "30:56"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1959,7 +2203,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 136,
-        "part": "【电学实验】其他测电阻-半偏法"
+        "part": "【电学实验】其他测电阻-半偏法",
+        "durationSec": 2305,
+        "duration": "38:25"
       },
       "book": "必修第三册",
       "chapter": "第3章 恒定电流",
@@ -1975,7 +2221,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 124,
-        "part": "【电路能量】12.3电动势内阻"
+        "part": "【电路能量】12.3电动势内阻",
+        "durationSec": 1832,
+        "duration": "30:32"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -1991,7 +2239,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 125,
-        "part": "【电路能量】12.4闭合电路"
+        "part": "【电路能量】12.4闭合电路",
+        "durationSec": 993,
+        "duration": "16:33"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2007,7 +2257,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 126,
-        "part": "【电路能量】12.5电源功率"
+        "part": "【电路能量】12.5电源功率",
+        "durationSec": 2584,
+        "duration": "43:04"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2023,7 +2275,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 127,
-        "part": "【电路能量】12.6动态电路"
+        "part": "【电路能量】12.6动态电路",
+        "durationSec": 3760,
+        "duration": "1:02:40"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2039,7 +2293,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 137,
-        "part": "【电学实验】测电源-UI测电源"
+        "part": "【电学实验】测电源-UI测电源",
+        "durationSec": 5131,
+        "duration": "1:25:31"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2055,7 +2311,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 138,
-        "part": "【电学实验】测电源-IR测电源"
+        "part": "【电学实验】测电源-IR测电源",
+        "durationSec": 2202,
+        "duration": "36:42"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2071,7 +2329,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 139,
-        "part": "【电学实验】测电源-UR测电源"
+        "part": "【电学实验】测电源-UR测电源",
+        "durationSec": 1183,
+        "duration": "19:43"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2087,7 +2347,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 140,
-        "part": "【电学实验】电表相关-电表改装"
+        "part": "【电学实验】电表相关-电表改装",
+        "durationSec": 1591,
+        "duration": "26:31"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2103,7 +2365,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 141,
-        "part": "【电学实验】电表相关-电表校对"
+        "part": "【电学实验】电表相关-电表校对",
+        "durationSec": 2086,
+        "duration": "34:46"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2119,7 +2383,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 142,
-        "part": "【电学实验】电表相关-多用电表原理"
+        "part": "【电学实验】电表相关-多用电表原理",
+        "durationSec": 3679,
+        "duration": "1:01:19"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2135,7 +2401,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 143,
-        "part": "【电学实验】电表相关-多用电表使用"
+        "part": "【电学实验】电表相关-多用电表使用",
+        "durationSec": 2288,
+        "duration": "38:08"
       },
       "book": "必修第三册",
       "chapter": "第4章 闭合电路欧姆定律与科学用电",
@@ -2151,7 +2419,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 145,
-        "part": "【磁场】12.1磁场"
+        "part": "【磁场】12.1磁场",
+        "durationSec": 2321,
+        "duration": "38:41"
       },
       "book": "必修第三册",
       "chapter": "第5章 初识电磁场与电磁波",
@@ -2167,7 +2437,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 146,
-        "part": "【磁场】12.2磁感应强度"
+        "part": "【磁场】12.2磁感应强度",
+        "durationSec": 1852,
+        "duration": "30:52"
       },
       "book": "必修第三册",
       "chapter": "第5章 初识电磁场与电磁波",
@@ -2183,7 +2455,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 147,
-        "part": "【磁场】12.3磁通量"
+        "part": "【磁场】12.3磁通量",
+        "durationSec": 2010,
+        "duration": "33:30"
       },
       "book": "必修第三册",
       "chapter": "第5章 初识电磁场与电磁波",
@@ -2199,7 +2473,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 163,
-        "part": "【电磁感应】13.1感应电流"
+        "part": "【电磁感应】13.1感应电流",
+        "durationSec": 815,
+        "duration": "13:35"
       },
       "book": "必修第三册",
       "chapter": "第5章 初识电磁场与电磁波",
@@ -2215,7 +2491,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 87,
-        "part": "【动量守恒】9.1动量、冲量"
+        "part": "【动量守恒】9.1动量、冲量",
+        "durationSec": 2928,
+        "duration": "48:48"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2231,7 +2509,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 88,
-        "part": "【动量守恒】9.2动量定理"
+        "part": "【动量守恒】9.2动量定理",
+        "durationSec": 2180,
+        "duration": "36:20"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2247,7 +2527,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 89,
-        "part": "【动量守恒】9.3流体动量定理"
+        "part": "【动量守恒】9.3流体动量定理",
+        "durationSec": 1032,
+        "duration": "17:12"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2263,7 +2545,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 90,
-        "part": "【动量守恒】9.4动量守恒及判断"
+        "part": "【动量守恒】9.4动量守恒及判断",
+        "durationSec": 2784,
+        "duration": "46:24"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2279,7 +2563,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 91,
-        "part": "【动量守恒】9.5人船模型"
+        "part": "【动量守恒】9.5人船模型",
+        "durationSec": 2046,
+        "duration": "34:06"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2295,7 +2581,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 95,
-        "part": "【动量守恒】9.9弹簧滑块"
+        "part": "【动量守恒】9.9弹簧滑块",
+        "durationSec": 3719,
+        "duration": "1:01:59"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2311,7 +2599,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 96,
-        "part": "【动量守恒】9.10板块摩擦"
+        "part": "【动量守恒】9.10板块摩擦",
+        "durationSec": 1756,
+        "duration": "29:16"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2327,7 +2617,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 97,
-        "part": "【动量守恒】9.11可动轨道"
+        "part": "【动量守恒】9.11可动轨道",
+        "durationSec": 3116,
+        "duration": "51:56"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2343,7 +2635,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 98,
-        "part": "【动量守恒】9.12爆炸反冲"
+        "part": "【动量守恒】9.12爆炸反冲",
+        "durationSec": 2283,
+        "duration": "38:03"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2359,7 +2653,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 92,
-        "part": "【动量守恒】9.6碰撞分类"
+        "part": "【动量守恒】9.6碰撞分类",
+        "durationSec": 1496,
+        "duration": "24:56"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2375,7 +2671,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 93,
-        "part": "【动量守恒】9.7弹性碰撞"
+        "part": "【动量守恒】9.7弹性碰撞",
+        "durationSec": 2780,
+        "duration": "46:20"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2391,7 +2689,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 94,
-        "part": "【动量守恒】9.8非弹性碰撞"
+        "part": "【动量守恒】9.8非弹性碰撞",
+        "durationSec": 2160,
+        "duration": "36:00"
       },
       "book": "选择性必修第一册",
       "chapter": "第1章 动量及其守恒定律",
@@ -2407,7 +2707,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 1,
-        "part": "01：简谐运动的基本规律"
+        "part": "01：简谐运动的基本规律",
+        "durationSec": 4241,
+        "duration": "1:10:41"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2423,7 +2725,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 7,
-        "part": "07：弹簧振子1(基础)：单个物体的弹簧振动问题"
+        "part": "07：弹簧振子1(基础)：单个物体的弹簧振动问题",
+        "durationSec": 2948,
+        "duration": "49:08"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2439,7 +2743,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 8,
-        "part": "08：弹簧振子2(高阶)：弹簧连接体的分离、滑动等临界问题"
+        "part": "08：弹簧振子2(高阶)：弹簧连接体的分离、滑动等临界问题",
+        "durationSec": 2928,
+        "duration": "48:48"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2455,7 +2761,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 2,
-        "part": "02：简谐运动的回复力、能量和周期性问题"
+        "part": "02：简谐运动的回复力、能量和周期性问题",
+        "durationSec": 5075,
+        "duration": "1:24:35"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2471,7 +2779,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 3,
-        "part": "03：“三角对应法”定量求解非特殊点"
+        "part": "03：“三角对应法”定量求解非特殊点",
+        "durationSec": 2800,
+        "duration": "46:40"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2487,7 +2797,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 4,
-        "part": "04：单摆1(基础)：受力分析与周期公式"
+        "part": "04：单摆1(基础)：受力分析与周期公式",
+        "durationSec": 3988,
+        "duration": "1:06:28"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2503,7 +2815,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 5,
-        "part": "05：单摆2(高阶)：等效单摆及其他拓展"
+        "part": "05：单摆2(高阶)：等效单摆及其他拓展",
+        "durationSec": 3502,
+        "duration": "58:22"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2519,7 +2833,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 6,
-        "part": "06：实验：用单摆测量重力加速度"
+        "part": "06：实验：用单摆测量重力加速度",
+        "durationSec": 2299,
+        "duration": "38:19"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2535,7 +2851,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 9,
-        "part": "09：实验：弹簧振子相关实验"
+        "part": "09：实验：弹簧振子相关实验",
+        "durationSec": 1472,
+        "duration": "24:32"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2551,7 +2869,9 @@
       "source": {
         "bvid": "BV1bPNEzcEqt",
         "page": 10,
-        "part": "10：阻尼振动、受迫振动、共振"
+        "part": "10：阻尼振动、受迫振动、共振",
+        "durationSec": 1537,
+        "duration": "25:37"
       },
       "book": "选择性必修第一册",
       "chapter": "第2章 机械振动",
@@ -2567,7 +2887,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 1,
-        "part": "01：机械波的物理量、公式和图像"
+        "part": "01：机械波的物理量、公式和图像",
+        "durationSec": 3233,
+        "duration": "53:53"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2583,7 +2905,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 2,
-        "part": "02：振动和波动图像、波在介质中的传播"
+        "part": "02：振动和波动图像、波在介质中的传播",
+        "durationSec": 2555,
+        "duration": "42:35"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2599,7 +2923,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 3,
-        "part": "03：波振综合问题、周期性、多解性问题"
+        "part": "03：波振综合问题、周期性、多解性问题",
+        "durationSec": 3677,
+        "duration": "1:01:17"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2615,7 +2941,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 4,
-        "part": "04：三角对应法、振动和波的非特殊点"
+        "part": "04：三角对应法、振动和波的非特殊点",
+        "durationSec": 2640,
+        "duration": "44:00"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2631,7 +2959,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 5,
-        "part": "05：波的相遇、叠加和干涉"
+        "part": "05：波的相遇、叠加和干涉",
+        "durationSec": 5054,
+        "duration": "1:24:14"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2647,7 +2977,9 @@
       "source": {
         "bvid": "BV15YNEz3ETF",
         "page": 6,
-        "part": "06：波的衍射、多普勒效应"
+        "part": "06：波的衍射、多普勒效应",
+        "durationSec": 1653,
+        "duration": "27:33"
       },
       "book": "选择性必修第一册",
       "chapter": "第3章 机械波",
@@ -2663,7 +2995,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 1,
-        "part": "01：光的折射"
+        "part": "01：光的折射",
+        "durationSec": 4043,
+        "duration": "1:07:23"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2679,7 +3013,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 2,
-        "part": "02：折射的应用（猫眼、井底之蛙等）"
+        "part": "02：折射的应用（猫眼、井底之蛙等）",
+        "durationSec": 4264,
+        "duration": "1:11:04"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2695,7 +3031,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 11,
-        "part": "11：几何光学综合计算（立体型）"
+        "part": "11：几何光学综合计算（立体型）",
+        "durationSec": 3463,
+        "duration": "57:43"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2711,7 +3049,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 12,
-        "part": "12：线状光源、水下发光体形成的光带问题"
+        "part": "12：线状光源、水下发光体形成的光带问题",
+        "durationSec": 3503,
+        "duration": "58:23"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2727,7 +3067,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 4,
-        "part": "04：实验：测定玻璃的折射率"
+        "part": "04：实验：测定玻璃的折射率",
+        "durationSec": 2942,
+        "duration": "49:02"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2743,7 +3085,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 3,
-        "part": "03：光的全反射及应用"
+        "part": "03：光的全反射及应用",
+        "durationSec": 4784,
+        "duration": "1:19:44"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2759,7 +3103,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 5,
-        "part": "05：光的干涉1-双缝干涉"
+        "part": "05：光的干涉1-双缝干涉",
+        "durationSec": 2931,
+        "duration": "48:51"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2775,7 +3121,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 6,
-        "part": "06：实验：双缝干涉测量光的波长"
+        "part": "06：实验：双缝干涉测量光的波长",
+        "durationSec": 2917,
+        "duration": "48:37"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2791,7 +3139,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 7,
-        "part": "07：光的干涉2-薄膜干涉（劈尖干涉、牛顿环、增透膜等）"
+        "part": "07：光的干涉2-薄膜干涉（劈尖干涉、牛顿环、增透膜等）",
+        "durationSec": 4286,
+        "duration": "1:11:26"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2807,7 +3157,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 8,
-        "part": "08：光的衍射与偏振、激光"
+        "part": "08：光的衍射与偏振、激光",
+        "durationSec": 2967,
+        "duration": "49:27"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2823,7 +3175,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 9,
-        "part": "09：几何光学与物理光学概念、现象大梳理"
+        "part": "09：几何光学与物理光学概念、现象大梳理",
+        "durationSec": 1519,
+        "duration": "25:19"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2839,7 +3193,9 @@
       "source": {
         "bvid": "BV1VLNJzkEi8",
         "page": 10,
-        "part": "10：双缝干涉实验的几个易错点、误差分析"
+        "part": "10：双缝干涉实验的几个易错点、误差分析",
+        "durationSec": 1338,
+        "duration": "22:18"
       },
       "book": "选择性必修第一册",
       "chapter": "第4章 光的折射和全反射",
@@ -2855,7 +3211,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 148,
-        "part": "【磁场】12.4安培力"
+        "part": "【磁场】12.4安培力",
+        "durationSec": 1546,
+        "duration": "25:46"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2871,7 +3229,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 149,
-        "part": "【磁场】12.5安培力常见题型"
+        "part": "【磁场】12.5安培力常见题型",
+        "durationSec": 1910,
+        "duration": "31:50"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2887,7 +3247,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 150,
-        "part": "【磁场】12.6洛伦兹力"
+        "part": "【磁场】12.6洛伦兹力",
+        "durationSec": 2173,
+        "duration": "36:13"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2903,7 +3265,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 151,
-        "part": "【磁场】12.7无边界磁场"
+        "part": "【磁场】12.7无边界磁场",
+        "durationSec": 1201,
+        "duration": "20:01"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2919,7 +3283,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 152,
-        "part": "【磁场】12.8单边界磁场"
+        "part": "【磁场】12.8单边界磁场",
+        "durationSec": 1915,
+        "duration": "31:55"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2935,7 +3301,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 153,
-        "part": "【磁场】12.9多边界磁场"
+        "part": "【磁场】12.9多边界磁场",
+        "durationSec": 1437,
+        "duration": "23:57"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2951,7 +3319,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 154,
-        "part": "【磁场】12.10圆形磁场"
+        "part": "【磁场】12.10圆形磁场",
+        "durationSec": 2136,
+        "duration": "35:36"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2967,7 +3337,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 155,
-        "part": "【磁场】12.11缩放圆"
+        "part": "【磁场】12.11缩放圆",
+        "durationSec": 2198,
+        "duration": "36:38"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2983,7 +3355,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 156,
-        "part": "【磁场】12.12旋转圆"
+        "part": "【磁场】12.12旋转圆",
+        "durationSec": 3529,
+        "duration": "58:49"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -2999,7 +3373,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 157,
-        "part": "【磁场】12.13拼接场"
+        "part": "【磁场】12.13拼接场",
+        "durationSec": 1368,
+        "duration": "22:48"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3015,7 +3391,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 158,
-        "part": "【磁场】12.14叠加场"
+        "part": "【磁场】12.14叠加场",
+        "durationSec": 2405,
+        "duration": "40:05"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3031,7 +3409,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 159,
-        "part": "【磁场】12.15配速法"
+        "part": "【磁场】12.15配速法",
+        "durationSec": 2828,
+        "duration": "47:08"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3047,7 +3427,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 160,
-        "part": "【磁场】12.16质谱仪"
+        "part": "【磁场】12.16质谱仪",
+        "durationSec": 1133,
+        "duration": "18:53"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3063,7 +3445,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 161,
-        "part": "【磁场】12.17霍尔效应"
+        "part": "【磁场】12.17霍尔效应",
+        "durationSec": 1539,
+        "duration": "25:39"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3079,7 +3463,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 162,
-        "part": "【磁场】12.18回旋加速器"
+        "part": "【磁场】12.18回旋加速器",
+        "durationSec": 1878,
+        "duration": "31:18"
       },
       "book": "选择性必修第二册",
       "chapter": "第1章 安培力与洛伦兹力",
@@ -3095,7 +3481,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 164,
-        "part": "【电磁感应】13.2楞次定律"
+        "part": "【电磁感应】13.2楞次定律",
+        "durationSec": 2393,
+        "duration": "39:53"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3111,7 +3499,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 165,
-        "part": "【电磁感应】13.3感生电动势"
+        "part": "【电磁感应】13.3感生电动势",
+        "durationSec": 1902,
+        "duration": "31:42"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3127,7 +3517,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 166,
-        "part": "【电磁感应】13.4感生电动势-图像问题"
+        "part": "【电磁感应】13.4感生电动势-图像问题",
+        "durationSec": 1599,
+        "duration": "26:39"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3143,7 +3535,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 167,
-        "part": "【电磁感应】13.5动生电动势"
+        "part": "【电磁感应】13.5动生电动势",
+        "durationSec": 2412,
+        "duration": "40:12"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3159,7 +3553,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 168,
-        "part": "【电磁感应】13.6旋转切割"
+        "part": "【电磁感应】13.6旋转切割",
+        "durationSec": 2412,
+        "duration": "40:12"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3175,7 +3571,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 169,
-        "part": "【电磁感应】13.7力与运动"
+        "part": "【电磁感应】13.7力与运动",
+        "durationSec": 2140,
+        "duration": "35:40"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3191,7 +3589,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 170,
-        "part": "【电磁感应】13.8与动量结合"
+        "part": "【电磁感应】13.8与动量结合",
+        "durationSec": 1706,
+        "duration": "28:26"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3207,7 +3607,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 171,
-        "part": "【电磁感应】13.9涉及电容充放电"
+        "part": "【电磁感应】13.9涉及电容充放电",
+        "durationSec": 2845,
+        "duration": "47:25"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3223,7 +3625,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 172,
-        "part": "【电磁感应】13.10双杆切割"
+        "part": "【电磁感应】13.10双杆切割",
+        "durationSec": 4074,
+        "duration": "1:07:54"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3239,7 +3643,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 173,
-        "part": "【电磁感应】13.11涡流和电磁驱动"
+        "part": "【电磁感应】13.11涡流和电磁驱动",
+        "durationSec": 2332,
+        "duration": "38:52"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3255,7 +3661,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 174,
-        "part": "【电磁感应】13.12自感互感"
+        "part": "【电磁感应】13.12自感互感",
+        "durationSec": 1713,
+        "duration": "28:33"
       },
       "book": "选择性必修第二册",
       "chapter": "第2章 电磁感应及其应用",
@@ -3271,7 +3679,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 175,
-        "part": "【交流电】14.1交流电基础"
+        "part": "【交流电】14.1交流电基础",
+        "durationSec": 2827,
+        "duration": "47:07"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3287,7 +3697,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 176,
-        "part": "【交流电】14.2电路中的电容电感"
+        "part": "【交流电】14.2电路中的电容电感",
+        "durationSec": 1277,
+        "duration": "21:17"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3303,7 +3715,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 177,
-        "part": "【交流电】14.3交流电的产生"
+        "part": "【交流电】14.3交流电的产生",
+        "durationSec": 2723,
+        "duration": "45:23"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3319,7 +3733,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 178,
-        "part": "【交流电】14.4交流电图像"
+        "part": "【交流电】14.4交流电图像",
+        "durationSec": 2917,
+        "duration": "48:37"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3335,7 +3751,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 179,
-        "part": "【交流电】14.5变压器原理"
+        "part": "【交流电】14.5变压器原理",
+        "durationSec": 1621,
+        "duration": "27:01"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3351,7 +3769,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 180,
-        "part": "【交流电】14.6变压器复杂电路"
+        "part": "【交流电】14.6变压器复杂电路",
+        "durationSec": 3444,
+        "duration": "57:24"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3367,7 +3787,9 @@
       "source": {
         "bvid": "BV1A3T46KEyH",
         "page": 181,
-        "part": "【交流电】14.7远距离输电"
+        "part": "【交流电】14.7远距离输电",
+        "durationSec": 1463,
+        "duration": "24:23"
       },
       "book": "选择性必修第二册",
       "chapter": "第3章 交变电流与远距离输电",
@@ -3383,7 +3805,9 @@
       "source": {
         "bvid": "BV192o7Y9Ejm",
         "page": 1,
-        "part": "13.4 感抗与容抗、电磁振荡、电磁波"
+        "part": "13.4 感抗与容抗、电磁振荡、电磁波",
+        "durationSec": 2537,
+        "duration": "42:17"
       },
       "book": "选择性必修第二册",
       "chapter": "第4章 电磁波",
@@ -3399,7 +3823,13 @@
       "source": {
         "bvid": "BV1jx411S71c",
         "page": 19,
-        "part": "第1讲 传感器及其工作原理---1"
+        "part": "第1讲 传感器及其工作原理---1",
+        "durationSec": 4968,
+        "duration": "1:22:48",
+        "pages": [
+          19,
+          20
+        ]
       },
       "book": "选择性必修第二册",
       "chapter": "第5章 传感器及其应用",
@@ -3415,7 +3845,13 @@
       "source": {
         "bvid": "BV1jx411S71c",
         "page": 21,
-        "part": "第2讲 传感器的应用（一）---1"
+        "part": "第2讲 传感器的应用（一）---1",
+        "durationSec": 5540,
+        "duration": "1:32:20",
+        "pages": [
+          21,
+          22
+        ]
       },
       "book": "选择性必修第二册",
       "chapter": "第5章 传感器及其应用",
@@ -3431,7 +3867,13 @@
       "source": {
         "bvid": "BV1jx411S71c",
         "page": 23,
-        "part": "第3讲 传感器的应用（二）---1"
+        "part": "第3讲 传感器的应用（二）---1",
+        "durationSec": 5350,
+        "duration": "1:29:10",
+        "pages": [
+          23,
+          24
+        ]
       },
       "book": "选择性必修第二册",
       "chapter": "第5章 传感器及其应用",
@@ -3447,7 +3889,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 1,
-        "part": "001.第1讲 分子动理论的基本内容"
+        "part": "001.第1讲 分子动理论的基本内容",
+        "durationSec": 4814,
+        "duration": "1:20:14"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3463,7 +3907,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 4,
-        "part": "004.第4讲 分子动能和分子势能"
+        "part": "004.第4讲 分子动能和分子势能",
+        "durationSec": 2123,
+        "duration": "35:23"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3479,7 +3925,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 2,
-        "part": "002.第2讲 实验：用油膜法估测油酸分子的大小"
+        "part": "002.第2讲 实验：用油膜法估测油酸分子的大小",
+        "durationSec": 1505,
+        "duration": "25:05"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3495,7 +3943,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 3,
-        "part": "003.第3讲 分子运动速率分布规律"
+        "part": "003.第3讲 分子运动速率分布规律",
+        "durationSec": 1793,
+        "duration": "29:53"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3511,7 +3961,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 5,
-        "part": "005.第1讲 温度和温标"
+        "part": "005.第1讲 温度和温标",
+        "durationSec": 1431,
+        "duration": "23:51"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3527,7 +3979,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 6,
-        "part": "006.第2讲 气体的等温变化"
+        "part": "006.第2讲 气体的等温变化",
+        "durationSec": 3377,
+        "duration": "56:17"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3543,7 +3997,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 7,
-        "part": "007.第3讲 气体的等压变化和等容变化"
+        "part": "007.第3讲 气体的等压变化和等容变化",
+        "durationSec": 4394,
+        "duration": "1:13:14"
       },
       "book": "选择性必修第三册",
       "chapter": "第1章 分子动理论与气体实验定律",
@@ -3559,7 +4015,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 8,
-        "part": "008.第4讲 固体"
+        "part": "008.第4讲 固体",
+        "durationSec": 1737,
+        "duration": "28:57"
       },
       "book": "选择性必修第三册",
       "chapter": "第2章 固体与液体",
@@ -3575,7 +4033,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 9,
-        "part": "009.第5讲 液体"
+        "part": "009.第5讲 液体",
+        "durationSec": 1367,
+        "duration": "22:47"
       },
       "book": "选择性必修第三册",
       "chapter": "第2章 固体与液体",
@@ -3591,7 +4051,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 10,
-        "part": "010.第1讲 功、热和内能的改变"
+        "part": "010.第1讲 功、热和内能的改变",
+        "durationSec": 2215,
+        "duration": "36:55"
       },
       "book": "选择性必修第三册",
       "chapter": "第3章 热力学定律",
@@ -3607,7 +4069,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 11,
-        "part": "011.第2讲 热力学第一定律"
+        "part": "011.第2讲 热力学第一定律",
+        "durationSec": 3094,
+        "duration": "51:34"
       },
       "book": "选择性必修第三册",
       "chapter": "第3章 热力学定律",
@@ -3623,7 +4087,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 12,
-        "part": "012.第3讲 能量守恒定律"
+        "part": "012.第3讲 能量守恒定律",
+        "durationSec": 967,
+        "duration": "16:07"
       },
       "book": "选择性必修第三册",
       "chapter": "第3章 热力学定律",
@@ -3639,7 +4105,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 13,
-        "part": "013.第4讲 热力学第二定律"
+        "part": "013.第4讲 热力学第二定律",
+        "durationSec": 1267,
+        "duration": "21:07"
       },
       "book": "选择性必修第三册",
       "chapter": "第3章 热力学定律",
@@ -3655,7 +4123,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 16,
-        "part": "016.第3讲 原子的核式结构模型"
+        "part": "016.第3讲 原子的核式结构模型",
+        "durationSec": 2457,
+        "duration": "40:57"
       },
       "book": "选择性必修第三册",
       "chapter": "第4章 原子结构",
@@ -3671,7 +4141,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 17,
-        "part": "017.第4讲 氢原子光谱和玻尔的原子模型"
+        "part": "017.第4讲 氢原子光谱和玻尔的原子模型",
+        "durationSec": 3275,
+        "duration": "54:35"
       },
       "book": "选择性必修第三册",
       "chapter": "第4章 原子结构",
@@ -3687,7 +4159,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 19,
-        "part": "019.第1讲 原子核的组成"
+        "part": "019.第1讲 原子核的组成",
+        "durationSec": 2307,
+        "duration": "38:27"
       },
       "book": "选择性必修第三册",
       "chapter": "第5章 原子核与核能",
@@ -3703,7 +4177,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 20,
-        "part": "020.第2讲 放射性元素的衰变"
+        "part": "020.第2讲 放射性元素的衰变",
+        "durationSec": 3755,
+        "duration": "1:02:35"
       },
       "book": "选择性必修第三册",
       "chapter": "第5章 原子核与核能",
@@ -3719,7 +4195,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 21,
-        "part": "021.第3讲 核力与结合能"
+        "part": "021.第3讲 核力与结合能",
+        "durationSec": 2535,
+        "duration": "42:15"
       },
       "book": "选择性必修第三册",
       "chapter": "第5章 原子核与核能",
@@ -3735,7 +4213,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 22,
-        "part": "022.第4讲 核裂变与核聚变"
+        "part": "022.第4讲 核裂变与核聚变",
+        "durationSec": 2627,
+        "duration": "43:47"
       },
       "book": "选择性必修第三册",
       "chapter": "第5章 原子核与核能",
@@ -3751,7 +4231,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 14,
-        "part": "014.第1讲 普朗克黑体辐射理论"
+        "part": "014.第1讲 普朗克黑体辐射理论",
+        "durationSec": 1913,
+        "duration": "31:53"
       },
       "book": "选择性必修第三册",
       "chapter": "第6章 波粒二象性",
@@ -3767,7 +4249,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 15,
-        "part": "015.第2讲 光电效应"
+        "part": "015.第2讲 光电效应",
+        "durationSec": 4390,
+        "duration": "1:13:10"
       },
       "book": "选择性必修第三册",
       "chapter": "第6章 波粒二象性",
@@ -3783,7 +4267,9 @@
       "source": {
         "bvid": "BV1HJcZzUEwB",
         "page": 18,
-        "part": "018.第5讲 粒子的波动性和量子力学的建立"
+        "part": "018.第5讲 粒子的波动性和量子力学的建立",
+        "durationSec": 893,
+        "duration": "14:53"
       },
       "book": "选择性必修第三册",
       "chapter": "第6章 波粒二象性",

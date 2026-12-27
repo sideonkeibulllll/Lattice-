@@ -3,14 +3,24 @@ package com.yiyan.lattice.ui
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -19,16 +29,20 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
@@ -46,21 +60,33 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.yiyan.lattice.data.KnowledgeNode
-import com.yiyan.lattice.data.NodeGroup
+import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.StarState
-import com.yiyan.lattice.data.buildGroups
+import com.yiyan.lattice.data.ViewportStore
+import com.yiyan.lattice.data.formatDurationShort
+import com.yiyan.lattice.data.formatDurationZh
+import com.yiyan.lattice.theme.GraphPalette
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.QEase
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QType
+import com.yiyan.lattice.theme.contrastOn
+import com.yiyan.lattice.theme.mix
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.ceil
+import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sqrt
 
-private const val MAX_ROWS = 4
+private const val NODE_W_DP = 142f
+private const val NODE_H_DP = 44f
+private const val COL_GAP_DP = 74f
+private const val ROW_GAP_DP = 14f
+private const val GRAPH_PAD_DP = 64f
 
-/** 画布上的一个知识节点块（坐标单位为像素） */
+/** 画布上的一个知识节点卡片（坐标单位为像素） */
 data class GraphNode(
     val node: KnowledgeNode,
     val x: Float,
@@ -69,52 +95,67 @@ data class GraphNode(
     val h: Float,
 )
 
-/** 一条连线：trunk = 主干，branch = 分支 */
-data class GraphEdge(val path: Path, val trunk: Boolean)
+/** 一条边：前置 → 后继，或模块模式里的结构连线 */
+data class GraphEdge(
+    val from: GraphNode,
+    val to: GraphNode,
+    val path: Path,
+    val structural: Boolean = false,
+)
 
-/** 一个分区（章节 / 专题） */
-data class GraphCluster(
-    val group: NodeGroup,
+/** 模块模式里的一个分组框（函数、直线与圆……） */
+data class GraphSection(
+    val title: String,
     val index: Int,
     val x: Float,
     val y: Float,
     val w: Float,
     val h: Float,
-    val titleRect: Rect,
+    val nodeIds: List<String>,
+)
+
+/** 一张可绘制的图：主图、只看ta 临时树、模块模式共用 */
+class DrawableGraph(
     val nodes: List<GraphNode>,
     val edges: List<GraphEdge>,
-)
-
-/** 一个学科的知识网络画布 */
-data class SubjectGraph(
-    val clusters: List<GraphCluster>,
     val width: Float,
     val height: Float,
-)
+    val targetId: String? = null,
+    val sections: List<GraphSection> = emptyList(),
+) {
+    val nodeById: Map<String, GraphNode> = nodes.associateBy { it.node.id }
+}
 
-/**
- * 把学科的节点排成「分区 + 节点块 + 连线」的知识网络。
- * 每个分组一个分区：主干横向串起每列第一个节点，其余节点作为分支挂在主干下。
- * 单列（≤4 个节点）时纵向串成一条链。
- */
-fun buildSubjectGraph(nodes: List<KnowledgeNode>, subject: String, d: Float): SubjectGraph {
-    val groups = buildGroups(nodes, subject)
-    val nodeW = 132f * d
-    val nodeH = 40f * d
+private fun makeEdgePath(from: GraphNode, to: GraphNode, d: Float): Path {
+    val p = Path()
+    val x1 = from.x + from.w
+    val y1 = from.y + from.h / 2f
+    val x2 = to.x - 8f * d
+    val y2 = to.y + to.h / 2f
+    val dx = ((x2 - x1) * 0.5f).coerceAtLeast(12f * d)
+    p.moveTo(x1, y1)
+    p.cubicTo(x1 + dx, y1, x2 - dx, y2, x2, y2)
+    return p
+}
+
+/** 模块模式：把节点按分组装回「函数」「直线与圆」这样的老式分组框，框内 4 行一列、主干 + 分支 */
+fun buildModuleGraph(nodesToShow: List<KnowledgeNode>, d: Float): DrawableGraph {
+    if (nodesToShow.isEmpty()) return DrawableGraph(emptyList(), emptyList(), 1f, 1f)
+    val byGroup = LinkedHashMap<String, MutableList<KnowledgeNode>>()
+    for (n in nodesToShow) {
+        byGroup.getOrPut("${n.subject}|${n.category}") { ArrayList() }.add(n)
+    }
+    val multiSubject = nodesToShow.map { it.subject }.distinct().size > 1
+    val nodeW = NODE_W_DP * d
+    val nodeH = NODE_H_DP * d
     val colGap = 34f * d
-    val rowGap = 14f * d
+    val rowGap = ROW_GAP_DP * d
     val padH = 16f * d
     val padTop = 54f * d
     val padBottom = 18f * d
     val clusterGap = 44f * d
     val maxRowWidth = 1360f * d
-    val titleH = 34f * d
-
-    var cursorX = 0f
-    var cursorY = 0f
-    var rowH = 0f
-    var maxW = 0f
-    val clusters = ArrayList<GraphCluster>(groups.size)
+    val maxRows = 4
 
     fun trunkPath(from: GraphNode, to: GraphNode): Path {
         val p = Path()
@@ -140,13 +181,21 @@ fun buildSubjectGraph(nodes: List<KnowledgeNode>, subject: String, d: Float): Su
         return p
     }
 
-    groups.forEachIndexed { gi, g ->
-        val n = g.nodes.size
-        val cols = if (n <= MAX_ROWS) 1 else ceil(n / MAX_ROWS.toFloat()).toInt()
-        val rowsUsed = if (n <= MAX_ROWS) n else MAX_ROWS
+    var cursorX = 0f
+    var cursorY = 0f
+    var rowH = 0f
+    var maxW = 0f
+    val allNodes = ArrayList<GraphNode>(nodesToShow.size)
+    val edges = ArrayList<GraphEdge>()
+    val sections = ArrayList<GraphSection>()
+    var sectionIndex = 0
+
+    for ((key, list) in byGroup) {
+        val n = list.size
+        val cols = if (n <= maxRows) 1 else ceil(n / maxRows.toFloat()).toInt()
+        val rowsUsed = if (n <= maxRows) n else maxRows
         val cw = padH * 2 + cols * nodeW + (cols - 1) * colGap
         val ch = padTop + rowsUsed * nodeH + (rowsUsed - 1) * rowGap + padBottom
-
         if (cursorX > 0f && cursorX + cw > maxRowWidth) {
             cursorX = 0f
             cursorY += rowH + clusterGap
@@ -154,92 +203,408 @@ fun buildSubjectGraph(nodes: List<KnowledgeNode>, subject: String, d: Float): Su
         }
         val cx = cursorX
         val cy = cursorY
-
         val gNodes = ArrayList<GraphNode>(n)
         for (i in 0 until n) {
-            val col = i / MAX_ROWS
-            val row = i % MAX_ROWS
-            gNodes.add(
-                GraphNode(
-                    node = g.nodes[i],
-                    x = cx + padH + col * (nodeW + colGap),
-                    y = cy + padTop + row * (nodeH + rowGap),
-                    w = nodeW,
-                    h = nodeH,
-                )
+            val col = i / maxRows
+            val row = i % maxRows
+            val gn = GraphNode(
+                node = list[i],
+                x = cx + padH + col * (nodeW + colGap),
+                y = cy + padTop + row * (nodeH + rowGap),
+                w = nodeW,
+                h = nodeH,
             )
+            gNodes.add(gn)
+            allNodes.add(gn)
         }
-
-        val edges = ArrayList<GraphEdge>()
         if (cols == 1) {
             for (i in 0 until n - 1) {
-                edges.add(GraphEdge(branchPath(gNodes[i], gNodes[i + 1]), trunk = true))
+                edges.add(
+                    GraphEdge(gNodes[i], gNodes[i + 1], branchPath(gNodes[i], gNodes[i + 1]), structural = true)
+                )
             }
         } else {
             for (col in 0 until cols - 1) {
-                edges.add(GraphEdge(trunkPath(gNodes[col * MAX_ROWS], gNodes[(col + 1) * MAX_ROWS]), trunk = true))
+                val a = gNodes[col * maxRows]
+                val b = gNodes[(col + 1) * maxRows]
+                edges.add(GraphEdge(a, b, trunkPath(a, b), structural = true))
             }
             for (col in 0 until cols) {
-                val trunkIdx = col * MAX_ROWS
+                val trunkIdx = col * maxRows
                 if (trunkIdx >= n) continue
-                for (row in 1 until MAX_ROWS) {
-                    val idx = col * MAX_ROWS + row
+                for (row in 1 until maxRows) {
+                    val idx = trunkIdx + row
                     if (idx >= n) break
-                    edges.add(GraphEdge(branchPath(gNodes[trunkIdx], gNodes[idx]), trunk = false))
+                    edges.add(
+                        GraphEdge(
+                            gNodes[trunkIdx],
+                            gNodes[idx],
+                            branchPath(gNodes[trunkIdx], gNodes[idx]),
+                            structural = true,
+                        )
+                    )
                 }
             }
         }
-
-        clusters.add(
-            GraphCluster(
-                group = g,
-                index = gi,
+        val subjectPrefix = if (multiSubject) key.substringBefore("|") + " · " else ""
+        sections.add(
+            GraphSection(
+                title = "$subjectPrefix${list.first().category}",
+                index = sectionIndex,
                 x = cx,
                 y = cy,
                 w = cw,
                 h = ch,
-                titleRect = Rect(cx + padH, cy + 10f * d, cx + cw - padH, cy + 10f * d + titleH),
-                nodes = gNodes,
-                edges = edges,
+                nodeIds = list.map { it.id },
             )
         )
+        sectionIndex++
         cursorX += cw + clusterGap
-        maxW = maxOf(maxW, cx + cw)
-        rowH = maxOf(rowH, ch)
+        maxW = max(maxW, cx + cw)
+        rowH = max(rowH, ch)
     }
-    val totalH = if (clusters.isEmpty()) 0f else cursorY + rowH
-    return SubjectGraph(clusters, maxOf(maxW, 1f), maxOf(totalH, 1f))
+    val totalH = cursorY + rowH
+    return DrawableGraph(allNodes, edges, max(maxW, 1f), max(totalH, 1f), sections = sections)
+}
+
+/** 没有任何前置边时的兜底网格，避免 194 个节点挤成一列 */
+private fun buildGridGraph(subNodes: List<KnowledgeNode>, d: Float): DrawableGraph {
+    val nodeW = NODE_W_DP * d
+    val nodeH = NODE_H_DP * d
+    val gapX = 22f * d
+    val gapY = 14f * d
+    val pad = GRAPH_PAD_DP * d
+    val cols = max(1, ceil(sqrt(subNodes.size.toFloat() * 1.5f)).toInt())
+    val rows = ceil(subNodes.size / cols.toFloat()).toInt()
+    val nodes = ArrayList<GraphNode>(subNodes.size)
+    subNodes.forEachIndexed { i, n ->
+        val col = i % cols
+        val row = i / cols
+        nodes.add(
+            GraphNode(
+                node = n,
+                x = pad + col * (nodeW + gapX),
+                y = pad + row * (nodeH + gapY),
+                w = nodeW,
+                h = nodeH,
+            )
+        )
+    }
+    val width = pad * 2 + cols * nodeW + (cols - 1) * gapX
+    val height = pad * 2 + rows * nodeH + (rows - 1) * gapY
+    return DrawableGraph(nodes, emptyList(), max(width, 1f), max(height, 1f))
+}
+
+/**
+ * 学科主图：按前提关系分层铺开的 DAG。
+ * 列 = 前提深度，同一列内用重心法排序减少交叉；跨科前置只参与就绪度计算，不画在主图里。
+ */
+fun buildSubjectGraph(
+    nodes: List<KnowledgeNode>,
+    subject: String,
+    prereqGraph: PrerequisiteGraph,
+    d: Float,
+): DrawableGraph {
+    val subNodes = nodes.filter { it.subject == subject }
+    if (subNodes.isEmpty()) return DrawableGraph(emptyList(), emptyList(), 1f, 1f)
+
+    val idSet = subNodes.map { it.id }.toHashSet()
+    val prereqInSubject = HashMap<String, List<String>>(subNodes.size)
+    val dependentsInSubject = HashMap<String, MutableList<String>>(subNodes.size)
+    for (n in subNodes) dependentsInSubject[n.id] = ArrayList()
+    var edgeCount = 0
+    for (n in subNodes) {
+        val ps = prereqGraph.prereqsOf(n.id).filter { it in idSet }
+        prereqInSubject[n.id] = ps
+        edgeCount += ps.size
+        for (p in ps) dependentsInSubject.getValue(p).add(n.id)
+    }
+    if (edgeCount == 0) return buildGridGraph(subNodes, d)
+
+    // Kahn 拓扑排序
+    val indegree = HashMap<String, Int>(subNodes.size)
+    for (n in subNodes) indegree[n.id] = prereqInSubject.getValue(n.id).size
+    val queue = ArrayDeque<String>()
+    for (n in subNodes) if (indegree.getValue(n.id) == 0) queue.add(n.id)
+    val topo = ArrayList<String>(subNodes.size)
+    while (queue.isNotEmpty()) {
+        val u = queue.removeFirst()
+        topo.add(u)
+        for (v in dependentsInSubject.getValue(u)) {
+            val deg = indegree.getValue(v) - 1
+            indegree[v] = deg
+            if (deg == 0) queue.add(v)
+        }
+    }
+    if (topo.size < subNodes.size) {
+        for (n in subNodes) if (n.id !in topo) topo.add(n.id)
+    }
+
+    // 分层：depth = 最长前置链长度
+    val depth = HashMap<String, Int>(subNodes.size)
+    var maxDepth = 0
+    for (id in topo) {
+        var dep = if (prereqGraph.hasExternalPrereq(id, subject)) 1 else 0
+        for (p in prereqInSubject.getValue(id)) {
+            dep = max(dep, (depth[p] ?: 0) + 1)
+        }
+        depth[id] = dep
+        if (dep > maxDepth) maxDepth = dep
+    }
+    val columns = Array(maxDepth + 1) { ArrayList<KnowledgeNode>() }
+    for (n in subNodes) columns[depth.getValue(n.id)].add(n)
+
+    fun sweep() {
+        val pos = HashMap<String, Int>(subNodes.size)
+        for (col in columns) col.forEachIndexed { i, n -> pos[n.id] = i }
+        for (dep in 1..maxDepth) {
+            columns[dep].sortBy { n ->
+                val ps = prereqInSubject.getValue(n.id).mapNotNull { pos[it] }
+                if (ps.isEmpty()) (pos[n.id] ?: 0).toFloat() else ps.average().toFloat()
+            }
+            columns[dep].forEachIndexed { i, n -> pos[n.id] = i }
+        }
+        for (dep in maxDepth - 1 downTo 0) {
+            columns[dep].sortBy { n ->
+                val ds = dependentsInSubject.getValue(n.id).mapNotNull { pos[it] }
+                if (ds.isEmpty()) (pos[n.id] ?: 0).toFloat() else ds.average().toFloat()
+            }
+            columns[dep].forEachIndexed { i, n -> pos[n.id] = i }
+        }
+    }
+    repeat(2) { sweep() }
+
+    val nodeW = NODE_W_DP * d
+    val nodeH = NODE_H_DP * d
+    val colGap = COL_GAP_DP * d
+    val rowGap = ROW_GAP_DP * d
+    val pad = GRAPH_PAD_DP * d
+    val colHeights = FloatArray(maxDepth + 1) { dep ->
+        val count = columns[dep].size
+        if (count == 0) 0f else count * nodeH + (count - 1) * rowGap
+    }
+    val maxColH = colHeights.maxOrNull() ?: 0f
+
+    val gNodes = ArrayList<GraphNode>(subNodes.size)
+    val map = HashMap<String, GraphNode>(subNodes.size)
+    for (dep in 0..maxDepth) {
+        val col = columns[dep]
+        val startY = pad + (maxColH - colHeights[dep]) / 2f
+        val x = pad + dep * (nodeW + colGap)
+        col.forEachIndexed { i, n ->
+            val gn = GraphNode(n, x, startY + i * (nodeH + rowGap), nodeW, nodeH)
+            gNodes.add(gn)
+            map[n.id] = gn
+        }
+    }
+    val edges = ArrayList<GraphEdge>()
+    for (n in subNodes) {
+        val to = map[n.id] ?: continue
+        for (p in prereqInSubject.getValue(n.id)) {
+            val from = map[p] ?: continue
+            edges.add(GraphEdge(from, to, makeEdgePath(from, to, d)))
+        }
+    }
+    val width = pad * 2 + (maxDepth + 1) * nodeW + maxDepth * colGap
+    val height = pad * 2 + maxColH
+    return DrawableGraph(gNodes, edges, max(width, 1f), max(height, 1f))
+}
+
+/**
+ * 「只看ta」临时思维导图：目标居中，全部前置向左展开，全部后续向右展开。
+ * 每个节点的列 = 离目标的依赖距离（取最长路径），保证边从左指向右。
+ */
+fun buildFocusGraph(
+    targetId: String,
+    nodes: List<KnowledgeNode>,
+    prereqGraph: PrerequisiteGraph,
+    d: Float,
+): DrawableGraph {
+    prereqGraph.node(targetId) ?: return DrawableGraph(emptyList(), emptyList(), 1f, 1f)
+    val ids = prereqGraph.focusNodeIds(targetId)
+    val subNodes = nodes.filter { it.id in ids }
+    if (subNodes.isEmpty()) return DrawableGraph(emptyList(), emptyList(), 1f, 1f)
+
+    val edgesPairs = prereqGraph.edgesWithin(ids)
+    val prereqInSub = HashMap<String, MutableList<String>>(subNodes.size)
+    val dependentsInSub = HashMap<String, MutableList<String>>(subNodes.size)
+    for (n in subNodes) {
+        prereqInSub[n.id] = ArrayList()
+        dependentsInSub[n.id] = ArrayList()
+    }
+    for ((from, to) in edgesPairs) {
+        prereqInSub.getValue(to).add(from)
+        dependentsInSub.getValue(from).add(to)
+    }
+
+    val indegree = HashMap<String, Int>(subNodes.size)
+    for (n in subNodes) indegree[n.id] = prereqInSub.getValue(n.id).size
+    val q = ArrayDeque<String>()
+    for (n in subNodes) if (indegree.getValue(n.id) == 0) q.add(n.id)
+    val topo = ArrayList<String>(subNodes.size)
+    while (q.isNotEmpty()) {
+        val u = q.removeFirst()
+        topo.add(u)
+        for (v in dependentsInSub.getValue(u)) {
+            val deg = indegree.getValue(v) - 1
+            indegree[v] = deg
+            if (deg == 0) q.add(v)
+        }
+    }
+    if (topo.size < subNodes.size) {
+        for (n in subNodes) if (n.id !in topo) topo.add(n.id)
+    }
+
+    val ancestorIds = prereqGraph.ancestors(targetId)
+    val descendantIds = prereqGraph.descendants(targetId)
+    val layer = HashMap<String, Int>(subNodes.size)
+    layer[targetId] = 0
+    for (id in topo) {
+        if (id !in descendantIds) continue
+        var dep = 1
+        for (p in prereqInSub.getValue(id)) {
+            val pl = layer[p] ?: continue
+            if (pl >= 0) dep = max(dep, pl + 1)
+        }
+        layer[id] = dep
+    }
+    for (id in topo.asReversed()) {
+        if (id !in ancestorIds) continue
+        var best: Int? = null
+        for (dep in dependentsInSub.getValue(id)) {
+            val dl = layer[dep] ?: continue
+            if (dl <= 0) {
+                val cand = dl - 1
+                if (best == null || cand < best) best = cand
+            }
+        }
+        layer[id] = best ?: -1
+    }
+
+    val minLayer = layer.values.minOrNull() ?: 0
+    val maxLayer = layer.values.maxOrNull() ?: 0
+    val colCount = maxLayer - minLayer + 1
+    val columns = Array(colCount) { ArrayList<KnowledgeNode>() }
+    val orderIndex = HashMap<String, Int>(nodes.size)
+    nodes.forEachIndexed { i, n -> orderIndex[n.id] = i }
+    for (n in subNodes) {
+        val l = layer[n.id] ?: 0
+        columns[(l - minLayer).coerceIn(0, colCount - 1)].add(n)
+    }
+    for (col in columns) col.sortBy { orderIndex[it.id] ?: 0 }
+
+    fun sweep() {
+        val pos = HashMap<String, Int>(subNodes.size)
+        for (col in columns) col.forEachIndexed { i, n -> pos[n.id] = i }
+        for (ci in 1 until colCount) {
+            columns[ci].sortBy { n ->
+                val ps = prereqInSub.getValue(n.id).mapNotNull { pos[it] }
+                if (ps.isEmpty()) (pos[n.id] ?: 0).toFloat() else ps.average().toFloat()
+            }
+            columns[ci].forEachIndexed { i, n -> pos[n.id] = i }
+        }
+        for (ci in colCount - 2 downTo 0) {
+            columns[ci].sortBy { n ->
+                val ds = dependentsInSub.getValue(n.id).mapNotNull { pos[it] }
+                if (ds.isEmpty()) (pos[n.id] ?: 0).toFloat() else ds.average().toFloat()
+            }
+            columns[ci].forEachIndexed { i, n -> pos[n.id] = i }
+        }
+    }
+    repeat(2) { sweep() }
+
+    val nodeW = NODE_W_DP * d
+    val nodeH = NODE_H_DP * d
+    val colGap = COL_GAP_DP * d
+    val rowGap = ROW_GAP_DP * d
+    val pad = GRAPH_PAD_DP * d
+    val colHeights = FloatArray(colCount) { ci ->
+        val count = columns[ci].size
+        if (count == 0) 0f else count * nodeH + (count - 1) * rowGap
+    }
+    val maxColH = colHeights.maxOrNull() ?: 0f
+
+    val gNodes = ArrayList<GraphNode>(subNodes.size)
+    val map = HashMap<String, GraphNode>(subNodes.size)
+    for (ci in 0 until colCount) {
+        val col = columns[ci]
+        val startY = pad + (maxColH - colHeights[ci]) / 2f
+        val x = pad + ci * (nodeW + colGap)
+        col.forEachIndexed { i, n ->
+            val gn = GraphNode(n, x, startY + i * (nodeH + rowGap), nodeW, nodeH)
+            gNodes.add(gn)
+            map[n.id] = gn
+        }
+    }
+    val edges = ArrayList<GraphEdge>()
+    for ((fromId, toId) in edgesPairs) {
+        val from = map[fromId] ?: continue
+        val to = map[toId] ?: continue
+        edges.add(GraphEdge(from, to, makeEdgePath(from, to, d)))
+    }
+    val width = pad * 2 + colCount * nodeW + (colCount - 1) * colGap
+    val height = pad * 2 + maxColH
+    return DrawableGraph(gNodes, edges, max(width, 1f), max(height, 1f), targetId = targetId)
 }
 
 /**
  * 可平移、可缩放的星图画布。
- * 单指拖动平移，双指捏合缩放，双击或点右下角按钮回到全貌，
- * 点节点打开详情，点分区标题聚焦到该分区。
+ * 单指拖动平移，双指捏合缩放；不再提供重置视角，统一记住上次的平移缩放。
+ * 点节点打开详情；「只看ta」时顶部出现回到全图胶囊。
  */
 @Composable
 fun StarGraphCanvas(
-    graph: SubjectGraph,
+    graph: DrawableGraph,
+    moduleGraph: DrawableGraph,
+    viewKey: String,
+    focusTarget: KnowledgeNode?,
+    prereqGraph: PrerequisiteGraph,
+    categoryIndex: Map<String, Int>,
     store: ProgressStore,
     now: Long,
     recommendId: String?,
+    viewStore: ViewportStore,
     onOpenNode: (KnowledgeNode) -> Unit,
+    onExitFocus: () -> Unit,
+    eyeHidden: Boolean,
+    onToggleEye: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalQ.current
     val textMeasurer = rememberTextMeasurer(cacheSize = 2048)
+    val density = LocalDensity.current.density
     val scope = rememberCoroutineScope()
 
-    var scale by remember { mutableFloatStateOf(1f) }
-    var offset by remember { mutableStateOf(Offset.Zero) }
+    var moduleMode by remember(viewKey) { mutableStateOf(false) }
+    val activeGraph = if (moduleMode) moduleGraph else graph
+    val effectiveViewKey = "$viewKey:${if (moduleMode) "module" else "net"}"
+    var scale by remember(effectiveViewKey) { mutableFloatStateOf(1f) }
+    var offset by remember(effectiveViewKey) { mutableStateOf(Offset.Zero) }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
-    var didInit by remember(graph) { mutableStateOf(false) }
+    var restored by remember(effectiveViewKey) { mutableStateOf(false) }
+    val timeCosts = remember(activeGraph, prereqGraph, store.records, store.fogged, store.groupDiag, now) {
+        activeGraph.nodes.associate { it.node.id to prereqGraph.timeCost(it.node.id, store, now) }
+    }
+    val focusTimeCost = remember(focusTarget?.id, prereqGraph, store.records, store.fogged, store.groupDiag, now) {
+        focusTarget?.let { prereqGraph.timeCost(it.id, store, now) }
+    }
+
+    fun fitToView() {
+        if (viewport.width == 0 || viewport.height == 0) return
+        val s = (min(viewport.width / activeGraph.width, viewport.height / activeGraph.height) * 0.92f)
+            .coerceIn(0.12f, 1.6f)
+        val ox = (viewport.width - activeGraph.width * s) / 2f
+        val oy = (viewport.height - activeGraph.height * s) / 2f
+        scale = s
+        offset = Offset(ox, oy)
+    }
 
     fun animateTo(targetScale: Float, targetOffset: Offset) {
         scope.launch {
             val s0 = scale
             val o0 = offset
             val progress = Animatable(0f)
-            progress.animateTo(1f, tween(420, easing = QEase.emphasized)) {
+            progress.animateTo(1f, tween(320, easing = QEase.emphasized)) {
                 val t = value
                 scale = s0 + (targetScale - s0) * t
                 offset = Offset(o0.x + (targetOffset.x - o0.x) * t, o0.y + (targetOffset.y - o0.y) * t)
@@ -247,42 +612,53 @@ fun StarGraphCanvas(
         }
     }
 
-    fun fit(animate: Boolean) {
+    fun resetToOverview() {
         if (viewport.width == 0 || viewport.height == 0) return
-        val s = (min(viewport.width / graph.width, viewport.height / graph.height) * 0.94f).coerceIn(0.10f, 1.2f)
-        val ox = (viewport.width - graph.width * s) / 2f
-        val oy = (viewport.height - graph.height * s) / 2f
-        if (animate) animateTo(s, Offset(ox, oy)) else {
-            scale = s
-            offset = Offset(ox, oy)
-        }
+        val s = (min(viewport.width / activeGraph.width, viewport.height / activeGraph.height) * 0.92f)
+            .coerceIn(0.12f, 1.6f)
+        val ox = (viewport.width - activeGraph.width * s) / 2f
+        val oy = (viewport.height - activeGraph.height * s) / 2f
+        animateTo(s, Offset(ox, oy))
     }
 
-    fun focusCluster(cl: GraphCluster) {
+    fun zoomBy(factor: Float) {
         if (viewport.width == 0 || viewport.height == 0) return
-        val ts = (min(viewport.width / cl.w, viewport.height / cl.h) * 0.72f).coerceIn(0.35f, 2.4f)
-        val cx = cl.x + cl.w / 2f
-        val cy = cl.y + cl.h / 2f
-        animateTo(ts, Offset(viewport.width / 2f - cx * ts, viewport.height / 2f - cy * ts))
+        val targetScale = (scale * factor).coerceIn(0.08f, 3.6f)
+        val k = targetScale / scale
+        val center = Offset(viewport.width / 2f, viewport.height / 2f)
+        animateTo(targetScale, center + (offset - center) * k)
     }
 
-    LaunchedEffect(viewport, graph) {
-        if (!didInit && viewport.width > 0 && viewport.height > 0) {
-            // 第一次打开先聚焦到推荐节点所在的分区（没有推荐就聚焦第一个分区），
-            // 让节点和连线清晰可见；想看全貌双击或点右下角按钮。
-            val target = graph.clusters.firstOrNull { cl -> cl.nodes.any { it.node.id == recommendId } }
-                ?: graph.clusters.firstOrNull()
-            if (target != null) {
-                val ts = (min(viewport.width / target.w, viewport.height / target.h) * 0.82f).coerceIn(0.35f, 2.4f)
-                val cx = target.x + target.w / 2f
-                val cy = target.y + target.h / 2f
-                scale = ts
-                offset = Offset(viewport.width / 2f - cx * ts, viewport.height / 2f - cy * ts)
+    LaunchedEffect(effectiveViewKey, viewport, activeGraph) {
+        if (!restored && viewport.width > 0 && viewport.height > 0) {
+            val saved = viewStore.viewportOf(effectiveViewKey)
+            if (saved != null && saved.scale > 0.05f) {
+                scale = saved.scale.coerceIn(0.08f, 4f)
+                offset = Offset(saved.x, saved.y)
+            } else if (focusTarget != null || moduleMode) {
+                fitToView()
             } else {
-                fit(false)
+                // 第一次进入：定位到推荐/第一个未完成节点附近；之后都恢复上次视角
+                val target = recommendId?.let { activeGraph.nodeById[it] } ?: activeGraph.nodes.firstOrNull()
+                if (target != null) {
+                    val s = 0.95f
+                    scale = s
+                    offset = Offset(
+                        viewport.width / 2f - (target.x + target.w / 2f) * s,
+                        viewport.height / 2f - (target.y + target.h / 2f) * s,
+                    )
+                } else {
+                    fitToView()
+                }
             }
-            didInit = true
+            restored = true
         }
+    }
+
+    LaunchedEffect(effectiveViewKey, scale, offset, restored) {
+        if (!restored) return@LaunchedEffect
+        delay(350)
+        viewStore.saveViewport(effectiveViewKey, scale, offset.x, offset.y)
     }
 
     Box(modifier.fillMaxSize().clipToBounds()) {
@@ -290,39 +666,19 @@ fun StarGraphCanvas(
             Modifier
                 .fillMaxSize()
                 .onSizeChanged { viewport = it }
-                .pointerInput(graph) {
-                    detectTapGestures(
-                        onTap = { pos ->
-                            val cx = (pos.x - offset.x) / scale
-                            val cy = (pos.y - offset.y) / scale
-                            var hit: KnowledgeNode? = null
-                            for (cl in graph.clusters) {
-                                if (cx < cl.x || cx > cl.x + cl.w || cy < cl.y || cy > cl.y + cl.h) continue
-                                for (gn in cl.nodes.asReversed()) {
-                                    if (cx >= gn.x && cx <= gn.x + gn.w && cy >= gn.y && cy <= gn.y + gn.h) {
-                                        hit = gn.node
-                                        break
-                                    }
-                                }
-                                if (hit != null) break
-                            }
-                            if (hit != null) {
-                                onOpenNode(hit)
-                            } else {
-                                for (cl in graph.clusters) {
-                                    if (cl.titleRect.contains(Offset(cx, cy))) {
-                                        focusCluster(cl)
-                                        break
-                                    }
-                                }
-                            }
-                        },
-                        onDoubleTap = { fit(true) },
-                    )
+                .pointerInput(effectiveViewKey, activeGraph) {
+                    detectTapGestures { pos ->
+                        val wx = (pos.x - offset.x) / scale
+                        val wy = (pos.y - offset.y) / scale
+                        val hit = activeGraph.nodes.asReversed().firstOrNull { gn ->
+                            wx >= gn.x && wx <= gn.x + gn.w && wy >= gn.y && wy <= gn.y + gn.h
+                        }
+                        if (hit != null) onOpenNode(hit.node)
+                    }
                 }
-                .pointerInput(graph) {
+                .pointerInput(effectiveViewKey, activeGraph) {
                     detectTransformGestures { centroid, pan, zoom, _ ->
-                        val newScale = (scale * zoom).coerceIn(0.10f, 3.2f)
+                        val newScale = (scale * zoom).coerceIn(0.08f, 3.6f)
                         val k = newScale / scale
                         offset = centroid + (offset - centroid) * k + pan
                         scale = newScale
@@ -337,130 +693,219 @@ fun StarGraphCanvas(
             val vRight = (size.width - ox) / s
             val vBottom = (size.height - oy) / s
             val showText = s >= 0.42f
+            val showSub = s >= 0.72f
             val d = density
+            val edgeColor = c.inkFaint.copy(alpha = if (c.dark) 0.38f else 0.32f)
+            val focusColor = c.warning.copy(alpha = 0.72f)
 
             withTransform({
                 translate(ox, oy)
                 scale(s, s, pivot = Offset.Zero)
             }) {
-                for (cl in graph.clusters) {
-                    if (cl.x + cl.w < vLeft || cl.x > vRight || cl.y + cl.h < vTop || cl.y > vBottom) continue
-
-                    // 分区背景 + 描边
-                    val clusterCorner = CornerRadius(20f * d, 20f * d)
+                // 模块模式的分组框与标题
+                for (sec in activeGraph.sections) {
+                    if (sec.x + sec.w < vLeft || sec.x > vRight || sec.y + sec.h < vTop || sec.y > vBottom) continue
+                    val corner = CornerRadius(20f * d, 20f * d)
                     drawRoundRect(
                         color = c.primary.copy(alpha = if (c.dark) 0.055f else 0.04f),
-                        topLeft = Offset(cl.x, cl.y),
-                        size = Size(cl.w, cl.h),
-                        cornerRadius = clusterCorner,
+                        topLeft = Offset(sec.x, sec.y),
+                        size = Size(sec.w, sec.h),
+                        cornerRadius = corner,
                     )
                     drawRoundRect(
                         color = c.lineSoft,
-                        topLeft = Offset(cl.x, cl.y),
-                        size = Size(cl.w, cl.h),
-                        cornerRadius = clusterCorner,
+                        topLeft = Offset(sec.x, sec.y),
+                        size = Size(sec.w, sec.h),
+                        cornerRadius = corner,
                         style = Stroke(width = 1.2f * d),
                     )
-
-                    // 标题
-                    val lit = cl.nodes.count {
-                        val st = store.stateOf(it.node, now)
-                        st == StarState.Lit || st == StarState.Dim
+                    if (s >= 0.2f) {
+                        val lit = sec.nodeIds.count { id ->
+                            val n = prereqGraph.node(id)
+                            if (n == null) false else {
+                                val st = store.stateOf(n, now)
+                                st == StarState.Lit || st == StarState.Dim
+                            }
+                        }
+                        val progText = "$lit/${sec.nodeIds.size}"
+                        val progLayout = textMeasurer.measure(
+                            AnnotatedString(progText),
+                            style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = c.inkFaint),
+                            maxLines = 1,
+                        )
+                        val titleMaxW = (sec.w - 32f * d - progLayout.size.width - 12f * d)
+                            .toInt().coerceAtLeast(1)
+                        val titleLayout = textMeasurer.measure(
+                            AnnotatedString("${sec.index + 1}  ${sec.title}"),
+                            style = TextStyle(fontSize = 14.sp, fontWeight = FontWeight.Bold, color = c.ink),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            constraints = Constraints(maxWidth = titleMaxW),
+                        )
+                        drawText(titleLayout, topLeft = Offset(sec.x + 16f * d, sec.y + 14f * d))
+                        drawText(
+                            progLayout,
+                            topLeft = Offset(sec.x + sec.w - 16f * d - progLayout.size.width, sec.y + 16f * d),
+                        )
                     }
-                    val progText = "$lit/${cl.nodes.size}"
-                    val progLayout = textMeasurer.measure(
-                        AnnotatedString(progText),
-                        style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.Medium, color = c.inkFaint),
-                        maxLines = 1,
-                    )
-                    val titleMaxW = (cl.w - 32f * d - progLayout.size.width - 12f * d).toInt().coerceAtLeast(1)
-                    val titleLayout = textMeasurer.measure(
-                        AnnotatedString("${cl.index + 1}  ${cl.group.category}"),
-                        style = TextStyle(fontSize = 15.sp, fontWeight = FontWeight.Bold, color = c.ink),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        constraints = Constraints(maxWidth = titleMaxW),
-                    )
-                    drawText(titleLayout, topLeft = Offset(cl.x + 16f * d, cl.y + 14f * d))
-                    drawText(
-                        progLayout,
-                        topLeft = Offset(cl.x + cl.w - 16f * d - progLayout.size.width, cl.y + 16f * d),
-                    )
+                }
 
-                    // 连线
-                    for (e in cl.edges) {
-                        drawPath(
-                            path = e.path,
-                            color = if (e.trunk) {
-                                c.primary.copy(alpha = if (c.dark) 0.45f else 0.36f)
-                            } else {
-                                c.line
-                            },
-                            style = Stroke(width = (if (e.trunk) 2f else 1.4f) * d, cap = StrokeCap.Round),
+                // 连线 + 箭头
+                for (e in activeGraph.edges) {
+                    val highlight = !e.structural &&
+                        ((focusTarget != null && e.to.node.id == focusTarget.id) || e.to.node.id == recommendId)
+                    val color = if (highlight) focusColor else edgeColor
+                    val strokeW = if (highlight) 2.0f * d else 1.4f * d
+                    drawPath(e.path, color = color, style = Stroke(width = strokeW, cap = StrokeCap.Round))
+                    if (!e.structural) {
+                        val tipX = e.to.x - 1f * d
+                        val tipY = e.to.y + e.to.h / 2f
+                        val baseX = e.to.x - 8f * d
+                        val arrow = Path().apply {
+                            moveTo(tipX, tipY)
+                            lineTo(baseX, tipY - 4.5f * d)
+                            lineTo(baseX, tipY + 4.5f * d)
+                            close()
+                        }
+                        drawPath(arrow, color = color)
+                    }
+                }
+
+                // 节点卡片
+                for (gn in activeGraph.nodes) {
+                    if (gn.x + gn.w < vLeft || gn.x > vRight || gn.y + gn.h < vTop || gn.y > vBottom) continue
+                    val node = gn.node
+                    val st = store.stateOf(node, now)
+                    val readiness = prereqGraph.readiness(node.id, store, now)
+                    val hue = GraphPalette.categoryColor(categoryIndex, node.subject, node.category, c.dark)
+                    val isTarget = focusTarget?.id == node.id
+                    val isRec = node.id == recommendId
+                    val readyUnlit = readiness.isReady && st != StarState.Lit && st != StarState.Dim
+                    val emphasize = isTarget || readyUnlit
+
+                    val fill: Color = when (st) {
+                        StarState.Lit -> hue
+                        StarState.Dim -> mix(c.surfaceLow, hue, 0.35f)
+                        else -> GraphPalette.readinessFill(hue, readiness.ratio, c.dark)
+                    }
+                    val textColor = contrastOn(fill)
+                    val corner = CornerRadius(10f * d, 10f * d)
+
+                    if (emphasize) {
+                        drawRoundRect(
+                            color = c.warning.copy(alpha = 0.22f),
+                            topLeft = Offset(gn.x - 4f * d, gn.y - 4f * d),
+                            size = Size(gn.w + 8f * d, gn.h + 8f * d),
+                            cornerRadius = CornerRadius(14f * d, 14f * d),
+                            style = Stroke(width = 3f * d),
                         )
                     }
 
-                    // 节点
-                    for (gn in cl.nodes) {
-                        if (gn.x + gn.w < vLeft || gn.x > vRight || gn.y + gn.h < vTop || gn.y > vBottom) continue
-                        val st = store.stateOf(gn.node, now)
-                        val fill: Color = when (st) {
-                            StarState.Unknown -> c.surfaceLow
-                            StarState.Black -> c.inkFaint.copy(alpha = 0.18f)
-                            StarState.Fog -> c.warningContainer
-                            StarState.Lit -> c.primary
-                            StarState.Dim -> c.container
-                        }
-                        val stroke: Color? = when (st) {
-                            StarState.Unknown -> c.line
-                            StarState.Black -> c.inkFaint.copy(alpha = 0.40f)
-                            StarState.Fog -> c.warning.copy(alpha = 0.55f)
-                            StarState.Lit -> null
-                            StarState.Dim -> c.primary
-                        }
-                        val textColor: Color = when (st) {
-                            StarState.Lit -> c.onPrimary
-                            StarState.Black -> c.inkFaint
-                            else -> c.ink
-                        }
-                        val corner = CornerRadius(11f * d, 11f * d)
-                        drawRoundRect(
-                            color = fill,
+                    drawRoundRect(
+                        color = fill,
+                        topLeft = Offset(gn.x, gn.y),
+                        size = Size(gn.w, gn.h),
+                        cornerRadius = corner,
+                    )
+
+                    when {
+                        emphasize -> drawRoundRect(
+                            color = c.warning,
                             topLeft = Offset(gn.x, gn.y),
                             size = Size(gn.w, gn.h),
                             cornerRadius = corner,
+                            style = Stroke(width = if (isRec || isTarget) 2.6f * d else 2.0f * d),
                         )
-                        if (stroke != null) {
-                            drawRoundRect(
-                                color = stroke,
-                                topLeft = Offset(gn.x, gn.y),
-                                size = Size(gn.w, gn.h),
-                                cornerRadius = corner,
-                                style = Stroke(width = 1.3f * d),
-                            )
+                        st == StarState.Lit -> drawRoundRect(
+                            color = c.success,
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                            style = Stroke(width = 2.0f * d),
+                        )
+                        st == StarState.Dim -> drawRoundRect(
+                            color = c.warning,
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                            style = Stroke(
+                                width = 1.6f * d,
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f * d, 4f * d)),
+                            ),
+                        )
+                        else -> drawRoundRect(
+                            color = hue.copy(alpha = 0.55f),
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                            style = Stroke(width = 1.2f * d),
+                        )
+                    }
+
+                    if (st == StarState.Lit) {
+                        val cx = gn.x + gn.w - 10f * d
+                        val cy = gn.y + 10f * d
+                        drawCircle(color = c.success, radius = 7f * d, center = Offset(cx, cy))
+                        val check = Path().apply {
+                            moveTo(cx - 3.4f * d, cy + 0.2f * d)
+                            lineTo(cx - 1.0f * d, cy + 2.6f * d)
+                            lineTo(cx + 3.4f * d, cy - 2.4f * d)
                         }
-                        if (gn.node.id == recommendId) {
-                            drawRoundRect(
-                                color = c.primary,
-                                topLeft = Offset(gn.x - 3f * d, gn.y - 3f * d),
-                                size = Size(gn.w + 6f * d, gn.h + 6f * d),
-                                cornerRadius = CornerRadius(13f * d, 13f * d),
-                                style = Stroke(width = 2.2f * d),
-                            )
-                        }
-                        if (showText) {
-                            val tl = textMeasurer.measure(
-                                AnnotatedString(gn.node.name),
-                                style = TextStyle(fontSize = 12.sp, fontWeight = FontWeight.SemiBold, color = textColor),
+                        drawPath(
+                            check,
+                            color = contrastOn(c.success),
+                            style = Stroke(width = 1.8f * d, cap = StrokeCap.Round),
+                        )
+                    }
+
+                    if (showText) {
+                        val maxW = (gn.w - (if (st == StarState.Lit) 28f * d else 18f * d))
+                            .toInt().coerceAtLeast(1)
+                        val titleLayout = textMeasurer.measure(
+                            AnnotatedString(node.name),
+                            style = TextStyle(
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = textColor,
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            constraints = Constraints(maxWidth = maxW),
+                        )
+                        if (showSub) {
+                            val timeText = timeCosts[node.id]?.totalSec?.let { formatDurationShort(it) }.orEmpty()
+                            val subText = when {
+                                st == StarState.Lit -> "已点亮"
+                                st == StarState.Dim -> "待复习"
+                                readiness.total == 0 -> if (timeText.isNotEmpty()) "无前置 · $timeText" else "无前置 · 可学"
+                                readiness.isReady -> if (timeText.isNotEmpty()) "前置齐 · $timeText" else "前置齐 · 可学"
+                                else -> "前置 ${readiness.ready}/${readiness.total}" + if (timeText.isNotEmpty()) " · $timeText" else ""
+                            }
+                            val subLayout = textMeasurer.measure(
+                                AnnotatedString(subText),
+                                style = TextStyle(
+                                    fontSize = 10.sp,
+                                    fontWeight = if (readyUnlit) FontWeight.SemiBold else FontWeight.Normal,
+                                    color = textColor.copy(
+                                        alpha = when {
+                                            st == StarState.Lit -> 0.88f
+                                            readyUnlit -> 0.95f
+                                            else -> 0.72f
+                                        }
+                                    ),
+                                ),
                                 maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
-                                constraints = Constraints(maxWidth = (gn.w - 16f * d).toInt().coerceAtLeast(1)),
+                                constraints = Constraints(maxWidth = maxW),
                             )
+                            drawText(titleLayout, topLeft = Offset(gn.x + 9f * d, gn.y + gn.h * 0.14f))
+                            drawText(subLayout, topLeft = Offset(gn.x + 9f * d, gn.y + gn.h * 0.52f))
+                        } else {
                             drawText(
-                                tl,
+                                titleLayout,
                                 topLeft = Offset(
-                                    gn.x + (gn.w - tl.size.width) / 2f,
-                                    gn.y + (gn.h - tl.size.height) / 2f,
+                                    gn.x + (gn.w - titleLayout.size.width) / 2f,
+                                    gn.y + (gn.h - titleLayout.size.height) / 2f,
                                 ),
                             )
                         }
@@ -469,37 +914,278 @@ fun StarGraphCanvas(
             }
         }
 
-        // 左下角图例（Panel 内部是 Box，必须用 Column 才不会叠在一起）
-        Panel(
-            modifier = Modifier
-                .align(Alignment.BottomStart)
-                .padding(start = 12.dp, bottom = 12.dp),
-            padding = 10.dp,
-            color = c.surface.copy(alpha = 0.92f),
-            radius = 10.dp,
-        ) {
-            Column {
-                WrapRow(h = 10.dp, v = 4.dp) {
-                    LegendItem(c.inkFaint.copy(alpha = 0.18f), "黑域", ring = c.inkFaint.copy(alpha = 0.40f))
-                    LegendItem(c.warningContainer, "微光", ring = c.warning.copy(alpha = 0.55f))
-                    LegendItem(c.primary, "亮星")
-                    LegendItem(c.container, "变暗", ring = c.primary)
+        if (focusTarget != null) {
+            Panel(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .padding(horizontal = 12.dp, vertical = 12.dp)
+                    .fillMaxWidth(),
+                padding = 8.dp,
+                color = c.surface.copy(alpha = 0.94f),
+                radius = 12.dp,
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            "只看ta · ${focusTarget.name}",
+                            style = QType.label,
+                            color = c.ink,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        val ftc = focusTimeCost
+                        val fstate = store.stateOf(focusTarget, now)
+                        val focusTimeText = when {
+                            ftc == null -> ""
+                            fstate == StarState.Lit || fstate == StarState.Dim ->
+                                "本节约 ${formatDurationZh(ftc.ownSec)}"
+                            ftc.remainingPrereqCount == 0 ->
+                                "本节约 ${formatDurationZh(ftc.ownSec)}（前置已齐）"
+                            else -> "学完剩余前置 + 本节预计约 ${formatDurationZh(ftc.totalSec)}"
+                        }
+                        if (focusTimeText.isNotBlank()) {
+                            Text(
+                                focusTimeText,
+                                style = QType.monoSmall,
+                                color = c.inkFaint,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    QButton(
+                        text = "回到全图",
+                        onClick = onExitFocus,
+                        variant = BtnVariant.Tonal,
+                        size = BtnSize.Sm,
+                        icon = QIcons.arrowLeft,
+                    )
                 }
-                Spacer(Modifier.height(5.dp))
-                Text("拖动平移 · 双指缩放 · 点标题聚焦", style = QType.monoSmall, color = c.inkFaint)
             }
         }
 
-        // 右下角适应屏幕
-        QIconButton(
-            icon = QIcons.grid,
-            onClick = { fit(true) },
-            filled = true,
-            tint = c.primary,
-            contentDescription = "回到全貌",
+        if (!eyeHidden) {
+            Panel(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(start = 12.dp, bottom = 132.dp),
+                padding = 10.dp,
+                color = c.surface.copy(alpha = 0.92f),
+                radius = 10.dp,
+            ) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("前置就绪度", style = QType.monoSmall, color = c.inkFaint)
+                        Spacer(Modifier.width(6.dp))
+                        val sampleHue = GraphPalette.categoryColor(0, c.dark)
+                        repeat(4) { i ->
+                            Box(
+                                Modifier
+                                    .size(10.dp)
+                                    .clip(RoundedCornerShape(3.dp))
+                                    .background(GraphPalette.readinessFill(sampleHue, i / 3f, c.dark)),
+                            )
+                            if (i < 3) Spacer(Modifier.width(2.dp))
+                        }
+                        Spacer(Modifier.width(6.dp))
+                        Text("淡 → 浓", style = QType.monoSmall, color = c.inkFaint)
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    WrapRow(h = 10.dp, v = 4.dp) {
+                        LegendItem(c.success, "已点亮")
+                        LegendItem(c.warning.copy(alpha = 0.22f), "现在适合学", ring = c.warning)
+                        LegendItem(c.surfaceHigh, "待复习", ring = c.warning)
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Text("拖动/方向盘平移 · 双指缩放 · 长按复位切模块", style = QType.monoSmall, color = c.inkFaint)
+                }
+            }
+        }
+
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomStart)
+                .padding(start = 12.dp, bottom = 12.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.Bottom,
+        ) {
+            VirtualJoystick(
+                onMove = { nx, ny ->
+                    val step = 6.5f * density * viewStore.joystickSpeed
+                    offset = Offset(offset.x - nx * step, offset.y - ny * step)
+                },
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                QIconButton(
+                    icon = QIcons.plus,
+                    onClick = { zoomBy(1.25f) },
+                    filled = true,
+                    contentDescription = "放大",
+                )
+                QIconButton(
+                    icon = QIcons.minus,
+                    onClick = { zoomBy(0.8f) },
+                    filled = true,
+                    contentDescription = "缩小",
+                )
+            }
+        }
+
+        Row(
             modifier = Modifier
                 .align(Alignment.BottomEnd)
                 .padding(end = 12.dp, bottom = 12.dp),
-        )
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            QIconButton(
+                icon = if (moduleMode) QIcons.layers else QIcons.grid,
+                onClick = { resetToOverview() },
+                onLongClick = { moduleMode = !moduleMode },
+                filled = true,
+                tint = if (moduleMode) c.warning else c.primary,
+                contentDescription = if (moduleMode) "回到全貌（模块模式，长按切回前提网络）" else "回到全貌（长按切换模块模式）",
+            )
+            QIconButton(
+                icon = if (eyeHidden) QIcons.eyeOff else QIcons.eye,
+                onClick = onToggleEye,
+                filled = true,
+                tint = if (eyeHidden) c.primary else c.ink,
+                contentDescription = if (eyeHidden) "显示顶部信息" else "隐藏顶部信息",
+            )
+        }
+    }
+}
+
+/** 左下角方向盘：按住拖动持续平移画布，速度由设置里的倍率决定 */
+@Composable
+private fun VirtualJoystick(
+    onMove: (Float, Float) -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalQ.current
+    val density = LocalDensity.current
+    val baseDp = 108.dp
+    val knobDp = 42.dp
+    val maxRadius = with(density) { (baseDp - knobDp).toPx() / 2f }
+    var knob by remember { mutableStateOf(Offset.Zero) }
+    var active by remember { mutableStateOf(false) }
+    var baseSize by remember { mutableStateOf(IntSize.Zero) }
+    val currentOnMove by rememberUpdatedState(onMove)
+
+    fun clamp(v: Offset): Offset {
+        val len = v.getDistance()
+        return if (len <= maxRadius || len == 0f) v else v * (maxRadius / len)
+    }
+
+    LaunchedEffect(active) {
+        while (active) {
+            withFrameNanos { }
+            val k = knob
+            if (k.getDistance() > maxRadius * 0.08f) {
+                currentOnMove(
+                    (k.x / maxRadius).coerceIn(-1f, 1f),
+                    (k.y / maxRadius).coerceIn(-1f, 1f),
+                )
+            }
+        }
+    }
+
+    Box(
+        modifier = modifier
+            .size(baseDp)
+            .onSizeChanged { baseSize = it }
+            .clip(CircleShape)
+            .background(c.surface.copy(alpha = 0.88f))
+            .border(1.dp, c.line, CircleShape)
+            .pointerInput(maxRadius) {
+                detectDragGestures(
+                    onDragStart = { pos ->
+                        val center = Offset(baseSize.width / 2f, baseSize.height / 2f)
+                        knob = clamp(pos - center)
+                        active = true
+                    },
+                    onDrag = { change, drag ->
+                        change.consume()
+                        knob = clamp(knob + drag)
+                    },
+                    onDragEnd = {
+                        knob = Offset.Zero
+                        active = false
+                    },
+                    onDragCancel = {
+                        knob = Offset.Zero
+                        active = false
+                    },
+                )
+            },
+        contentAlignment = Alignment.Center,
+    ) {
+        Canvas(Modifier.fillMaxSize()) {
+            val cx = size.width / 2f
+            val cy = size.height / 2f
+            val r = size.width * 0.37f
+            val a = 4.dp.toPx()
+            val color = c.inkFaint.copy(alpha = 0.5f)
+            drawPath(
+                Path().apply {
+                    moveTo(cx, cy - r)
+                    lineTo(cx - a, cy - r + a * 1.5f)
+                    lineTo(cx + a, cy - r + a * 1.5f)
+                    close()
+                },
+                color,
+            )
+            drawPath(
+                Path().apply {
+                    moveTo(cx, cy + r)
+                    lineTo(cx - a, cy + r - a * 1.5f)
+                    lineTo(cx + a, cy + r - a * 1.5f)
+                    close()
+                },
+                color,
+            )
+            drawPath(
+                Path().apply {
+                    moveTo(cx - r, cy)
+                    lineTo(cx - r + a * 1.5f, cy - a)
+                    lineTo(cx - r + a * 1.5f, cy + a)
+                    close()
+                },
+                color,
+            )
+            drawPath(
+                Path().apply {
+                    moveTo(cx + r, cy)
+                    lineTo(cx + r - a * 1.5f, cy - a)
+                    lineTo(cx + r - a * 1.5f, cy + a)
+                    close()
+                },
+                color,
+            )
+        }
+        Box(
+            Modifier
+                .size(knobDp)
+                .graphicsLayer {
+                    translationX = knob.x
+                    translationY = knob.y
+                }
+                .clip(CircleShape)
+                .background(if (active) c.primary else c.primary.copy(alpha = 0.84f))
+                .border(2.dp, c.surface, CircleShape),
+            contentAlignment = Alignment.Center,
+        ) {
+            Box(
+                Modifier
+                    .size(8.dp)
+                    .clip(CircleShape)
+                    .background(c.onPrimary.copy(alpha = 0.55f)),
+            )
+        }
     }
 }

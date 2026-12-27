@@ -10,7 +10,9 @@
   },
   "stats": {
     "nodes": 38,
-    "categories": 7
+    "categories": 7,
+    "totalDurationSec": 92393,
+    "totalDuration": "25:39:53"
   },
   "categories": [
     "句子成分与基础",
@@ -32,7 +34,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 1,
-        "part": "1.简单句 中英文句子对比"
+        "part": "1.简单句 中英文句子对比",
+        "durationSec": 2913,
+        "duration": "48:33"
       }
     },
     {
@@ -45,7 +49,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 2,
-        "part": "2.简单句的成分"
+        "part": "2.简单句的成分",
+        "durationSec": 1821,
+        "duration": "30:21"
       }
     },
     {
@@ -58,7 +64,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 3,
-        "part": "3.非谓语动词"
+        "part": "3.非谓语动词",
+        "durationSec": 2078,
+        "duration": "34:38"
       }
     },
     {
@@ -71,7 +79,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 4,
-        "part": "4.主语的成分"
+        "part": "4.主语的成分",
+        "durationSec": 1998,
+        "duration": "33:18"
       }
     },
     {
@@ -84,7 +94,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 5,
-        "part": "5.主语的练习 宾语成分"
+        "part": "5.主语的练习 宾语成分",
+        "durationSec": 1765,
+        "duration": "29:25"
       }
     },
     {
@@ -97,7 +109,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 6,
-        "part": "6.动词和动词的时态与语态"
+        "part": "6.动词和动词的时态与语态",
+        "durationSec": 2563,
+        "duration": "42:43"
       }
     },
     {
@@ -110,7 +124,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 7,
-        "part": "7.英语中的16种时态"
+        "part": "7.英语中的16种时态",
+        "durationSec": 2832,
+        "duration": "47:12"
       }
     },
     {
@@ -123,7 +139,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 8,
-        "part": "8.简单句在高考中的应用"
+        "part": "8.简单句在高考中的应用",
+        "durationSec": 3499,
+        "duration": "58:19"
       }
     },
     {
@@ -136,7 +154,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 9,
-        "part": "9.并列句"
+        "part": "9.并列句",
+        "durationSec": 2059,
+        "duration": "34:19"
       }
     },
     {
@@ -149,7 +169,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 10,
-        "part": "10.并列句的关系"
+        "part": "10.并列句的关系",
+        "durationSec": 1851,
+        "duration": "30:51"
       }
     },
     {
@@ -162,7 +184,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 11,
-        "part": "11.并列句的考点分析"
+        "part": "11.并列句的考点分析",
+        "durationSec": 2479,
+        "duration": "41:19"
       }
     },
     {
@@ -175,7 +199,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 12,
-        "part": "12.并列句的读懂句子真题"
+        "part": "12.并列句的读懂句子真题",
+        "durationSec": 2239,
+        "duration": "37:19"
       }
     },
     {
@@ -188,7 +214,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 13,
-        "part": "13.名词和名词性从句"
+        "part": "13.名词和名词性从句",
+        "durationSec": 2150,
+        "duration": "35:50"
       }
     },
     {
@@ -201,7 +229,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 14,
-        "part": "14.名词性从句的3类型"
+        "part": "14.名词性从句的3类型",
+        "durationSec": 2156,
+        "duration": "35:56"
       }
     },
     {
@@ -214,7 +244,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 15,
-        "part": "15.主语从句"
+        "part": "15.主语从句",
+        "durationSec": 2354,
+        "duration": "39:14"
       }
     },
     {
@@ -227,7 +259,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 16,
-        "part": "16.宾语从句"
+        "part": "16.宾语从句",
+        "durationSec": 2510,
+        "duration": "41:50"
       }
     },
     {
@@ -240,7 +274,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 17,
-        "part": "17.同位语从句"
+        "part": "17.同位语从句",
+        "durationSec": 2822,
+        "duration": "47:02"
       }
     },
     {
@@ -253,7 +289,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 18,
-        "part": "18.单句改错 一"
+        "part": "18.单句改错 一",
+        "durationSec": 1763,
+        "duration": "29:23"
       }
     },
     {
@@ -266,7 +304,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 19,
-        "part": "19.单句改错 二"
+        "part": "19.单句改错 二",
+        "durationSec": 2064,
+        "duration": "34:24"
       }
     },
     {
@@ -279,7 +319,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 20,
-        "part": "20.定语和定语从句"
+        "part": "20.定语和定语从句",
+        "durationSec": 2765,
+        "duration": "46:05"
       }
     },
     {
@@ -292,7 +334,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 21,
-        "part": "21.定语从句的构成"
+        "part": "21.定语从句的构成",
+        "durationSec": 3417,
+        "duration": "56:57"
       }
     },
     {
@@ -305,7 +349,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 22,
-        "part": "22.定语从句的特殊用法"
+        "part": "22.定语从句的特殊用法",
+        "durationSec": 3131,
+        "duration": "52:11"
       }
     },
     {
@@ -318,7 +364,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 23,
-        "part": "23.定语从句和同位语从句的区别"
+        "part": "23.定语从句和同位语从句的区别",
+        "durationSec": 2159,
+        "duration": "35:59"
       }
     },
     {
@@ -331,7 +379,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 24,
-        "part": "24.定语从句之写作"
+        "part": "24.定语从句之写作",
+        "durationSec": 1957,
+        "duration": "32:37"
       }
     },
     {
@@ -344,7 +394,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 25,
-        "part": "25.定语从句之读懂句子真题"
+        "part": "25.定语从句之读懂句子真题",
+        "durationSec": 2821,
+        "duration": "47:01"
       }
     },
     {
@@ -357,7 +409,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 26,
-        "part": "26.状语和状语从句"
+        "part": "26.状语和状语从句",
+        "durationSec": 2239,
+        "duration": "37:19"
       }
     },
     {
@@ -370,7 +424,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 27,
-        "part": "27.状语从句的构成"
+        "part": "27.状语从句的构成",
+        "durationSec": 2398,
+        "duration": "39:58"
       }
     },
     {
@@ -383,7 +439,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 28,
-        "part": "28.状语从句与定语从句的区别"
+        "part": "28.状语从句与定语从句的区别",
+        "durationSec": 1658,
+        "duration": "27:38"
       }
     },
     {
@@ -396,7 +454,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 29,
-        "part": "29.让步状语从句"
+        "part": "29.让步状语从句",
+        "durationSec": 2002,
+        "duration": "33:22"
       }
     },
     {
@@ -409,7 +469,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 30,
-        "part": "30.状语从句转化成分词做状语"
+        "part": "30.状语从句转化成分词做状语",
+        "durationSec": 2427,
+        "duration": "40:27"
       }
     },
     {
@@ -422,7 +484,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 31,
-        "part": "31.状语和状语从句考点使用"
+        "part": "31.状语和状语从句考点使用",
+        "durationSec": 1941,
+        "duration": "32:21"
       }
     },
     {
@@ -435,7 +499,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 32,
-        "part": "32.状语之读懂句子真题"
+        "part": "32.状语之读懂句子真题",
+        "durationSec": 3350,
+        "duration": "55:50"
       }
     },
     {
@@ -448,7 +514,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 33,
-        "part": "33.句子所有成分大总结"
+        "part": "33.句子所有成分大总结",
+        "durationSec": 3449,
+        "duration": "57:29"
       }
     },
     {
@@ -461,7 +529,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 34,
-        "part": "34.英语中的特殊结构"
+        "part": "34.英语中的特殊结构",
+        "durationSec": 2137,
+        "duration": "35:37"
       }
     },
     {
@@ -474,7 +544,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 35,
-        "part": "35.英语特殊结构之例句"
+        "part": "35.英语特殊结构之例句",
+        "durationSec": 3421,
+        "duration": "57:01"
       }
     },
     {
@@ -487,7 +559,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 36,
-        "part": "36.倒装句"
+        "part": "36.倒装句",
+        "durationSec": 2523,
+        "duration": "42:03"
       }
     },
     {
@@ -500,7 +574,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 37,
-        "part": "37.感叹句"
+        "part": "37.感叹句",
+        "durationSec": 2236,
+        "duration": "37:16"
       }
     },
     {
@@ -513,7 +589,9 @@
       "source": {
         "bvid": "BV1Q6TQ6HEFk",
         "page": 38,
-        "part": "38.特殊结构之读懂句子"
+        "part": "38.特殊结构之读懂句子",
+        "durationSec": 2446,
+        "duration": "40:46"
       }
     }
   ]

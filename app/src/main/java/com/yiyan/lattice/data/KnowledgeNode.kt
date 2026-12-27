@@ -19,6 +19,8 @@ data class KnowledgeNode(
     val bvid: String,
     val page: Int,
     val part: String,
+    val durationSec: Int = 0,
+    val duration: String = "",
 ) {
     /** 分组键：学科 + 分组名 */
     val groupKey: String get() = "$subject|$category"
@@ -54,6 +56,8 @@ fun parseNodes(json: String): List<KnowledgeNode> {
                 bvid = o.optString("bvid"),
                 page = o.optInt("page"),
                 part = o.optString("part"),
+                durationSec = o.optInt("durationSec"),
+                duration = o.optString("duration"),
             )
         )
     }

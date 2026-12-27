@@ -28,7 +28,9 @@
       "up": "见木方深",
       "pages": 60,
       "url": "https://www.bilibili.com/video/BV1KW411g71Y",
-      "nodes": 60
+      "nodes": 60,
+      "totalDurationSec": 79015,
+      "totalDuration": "21:56:55"
     },
     "数学": {
       "bvid": "BV147411K7xu",
@@ -36,7 +38,9 @@
       "up": "一数",
       "pages": 198,
       "url": "https://www.bilibili.com/video/BV147411K7xu",
-      "nodes": 194
+      "nodes": 194,
+      "totalDurationSec": 409087,
+      "totalDuration": "113:38:07"
     },
     "英语": {
       "bvid": "BV1Q6TQ6HEFk",
@@ -44,7 +48,9 @@
       "up": "晓艳英语四级",
       "pages": 38,
       "url": "https://www.bilibili.com/video/BV1Q6TQ6HEFk",
-      "nodes": 38
+      "nodes": 38,
+      "totalDurationSec": 92393,
+      "totalDuration": "25:39:53"
     },
     "物理": {
       "bvid": "BV1A3T46KEyH",
@@ -53,6 +59,8 @@
       "pages": 181,
       "url": "https://www.bilibili.com/video/BV1A3T46KEyH",
       "nodes": 234,
+      "totalDurationSec": 524958,
+      "totalDuration": "145:49:18",
       "textbook": {
         "edition": "鲁科版（2019）",
         "press": "山东科学技术出版社",
@@ -127,6 +135,8 @@
       "pages": 128,
       "url": "https://www.bilibili.com/video/BV1kXKFzBEYC",
       "nodes": 216,
+      "totalDurationSec": 246640,
+      "totalDuration": "68:30:40",
       "textbook": {
         "edition": "鲁科版（2019）",
         "press": "山东科学技术出版社",
@@ -174,7 +184,9 @@
       "up": "刘勖雯政史地",
       "pages": 74,
       "url": "https://www.bilibili.com/video/BV1Nb42177tc",
-      "nodes": 74
+      "nodes": 74,
+      "totalDurationSec": 86445,
+      "totalDuration": "24:00:45"
     }
   },
   "alternates": {

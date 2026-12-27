@@ -4,26 +4,81 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- 青岚标识：三重山岚弧线 + 一点曦光 -->
+    <!-- 知识星图：三个前置节点汇聚到一颗「现在适合学」的金色亮星 -->
+
+    <!-- 主星周围的柔光 -->
     <path
-        android:pathData="M36,47 Q54,35 72,47"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="5"
+        android:pathData="M62,43 m-27,0 a27,27 0 1,0 54,0 a27,27 0 1,0 -54,0"
+        android:fillColor="#E0B064"
+        android:fillAlpha="0.10" />
+
+    <!-- 前置 → 目标的三条曲线 -->
+    <path
+        android:pathData="M34,58 Q46,49 62,43"
+        android:strokeColor="#E5FFF2"
+        android:strokeAlpha="0.58"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M32,60 Q54,48 76,60"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="5"
+        android:pathData="M46,74 Q52,57 62,43"
+        android:strokeColor="#E5FFF2"
+        android:strokeAlpha="0.58"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
     <path
-        android:pathData="M40,73 Q54,63 68,73"
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="5"
+        android:pathData="M64,74 Q65,58 62,43"
+        android:strokeColor="#E5FFF2"
+        android:strokeAlpha="0.58"
+        android:strokeWidth="2.6"
         android:strokeLineCap="round"
         android:fillColor="#00000000" />
+
+    <!-- 主星的琥珀色光环：现在适合学 -->
     <path
-        android:pathData="M73,35 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"
-        android:fillColor="#FFFFFFFF" />
+        android:pathData="M62,43 m-17.5,0 a17.5,17.5 0 1,0 35,0 a17.5,17.5 0 1,0 -35,0"
+        android:strokeColor="#E0B064"
+        android:strokeWidth="2.4"
+        android:fillColor="#00000000" />
+
+    <!-- 主星：四角星 -->
+    <path
+        android:pathData="M62,27 Q64.6,40.4 78,43 Q64.6,45.6 62,59 Q59.4,45.6 46,43 Q59.4,40.4 62,27 Z"
+        android:fillColor="#F0C078" />
+    <path
+        android:pathData="M62,43 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"
+        android:fillColor="#FFF8E8" />
+
+    <!-- 三个前置节点：已点亮（绿勾）、紫、靛蓝 -->
+    <path
+        android:pathData="M34,58 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"
+        android:fillColor="#6AC49C" />
+    <path
+        android:pathData="M31,58 L33.2,60.2 L37.2,56"
+        android:strokeColor="#0B1B18"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:fillColor="#00000000" />
+    <path
+        android:pathData="M46,74 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"
+        android:fillColor="#D3A9E4" />
+    <path
+        android:pathData="M64,74 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0"
+        android:fillColor="#A9BDF4" />
+
+    <!-- 远处的小星与光点 -->
+    <path
+        android:pathData="M32,34 Q33,38 37,39 Q33,40 32,44 Q31,40 27,39 Q31,38 32,34 Z"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.62" />
+    <path
+        android:pathData="M80,62 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.38" />
+    <path
+        android:pathData="M26,46 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0"
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.32" />
 </vector>

@@ -86,7 +86,7 @@ fun ReviewScreen(
                         Text("星空很稳", style = QType.h3, color = c.ink)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            "没有变暗的星。点亮一颗星后，1 天后它会回来找你复习。",
+                            "没有变暗的星。点亮一颗星后，会按艾宾浩斯曲线（1、2、4、7、15…天）回来找你复习。",
                             style = QType.small,
                             color = c.inkSoft,
                         )

@@ -4,9 +4,11 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -130,7 +132,8 @@ fun QButton(
     }
 }
 
-/** 圆形图标按钮；filled=true 时带底色与描边 */
+/** 圆形图标按钮；filled=true 时带底色与描边；可传 onLongClick 支持长按 */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun QIconButton(
     icon: ImageVector,
@@ -142,6 +145,7 @@ fun QIconButton(
     size: Dp = 44.dp,
     iconSize: Dp = 20.dp,
     enabled: Boolean = true,
+    onLongClick: (() -> Unit)? = null,
 ) {
     val c = LocalQ.current
     val haptics = LocalHapticFeedback.current
@@ -163,10 +167,32 @@ fun QIconButton(
             .clip(CircleShape)
             .background(bg)
             .then(if (filled) Modifier.border(1.dp, c.line, CircleShape) else Modifier)
-            .clickable(interactionSource = interaction, indication = ripple(color = tint ?: c.ink), enabled = enabled) {
-                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                onClick()
-            },
+            .then(
+                if (onLongClick != null) {
+                    Modifier.combinedClickable(
+                        interactionSource = interaction,
+                        indication = ripple(color = tint ?: c.ink),
+                        enabled = enabled,
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                            onLongClick()
+                        },
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onClick()
+                        },
+                    )
+                } else {
+                    Modifier.clickable(
+                        interactionSource = interaction,
+                        indication = ripple(color = tint ?: c.ink),
+                        enabled = enabled,
+                    ) {
+                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                        onClick()
+                    }
+                }
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Icon(icon, contentDescription = contentDescription, tint = tint ?: c.ink, modifier = Modifier.size(iconSize))

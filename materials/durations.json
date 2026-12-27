@@ -1,0 +1,5473 @@
+{
+  "project": "Lattice",
+  "kind": "video-durations",
+  "generatedAt": "2026-12-27",
+  "tool": "bili-bgm info (pages[].duration)",
+  "unit": "秒（duration 为格式化文本）",
+  "collectionCount": 16,
+  "pageCount": 881,
+  "collections": {
+    "BV13x411e7f3": {
+      "bvid": "BV13x411e7f3",
+      "title": "【精华学校】高中物理选修3-4宋晓垒  内容：机械振动~相对论简介",
+      "up": "萌ちゃん桃",
+      "pageCount": 30,
+      "totalDurationSec": 78825,
+      "totalDuration": "21:53:45",
+      "url": "https://www.bilibili.com/video/BV13x411e7f3",
+      "pages": [
+        {
+          "p": 1,
+          "part": "1-1简谐运动及简谐运动的描述",
+          "durationSec": 2703,
+          "duration": "45:03"
+        },
+        {
+          "p": 2,
+          "part": "1-2简谐运动及简谐运动的描述",
+          "durationSec": 2803,
+          "duration": "46:43"
+        },
+        {
+          "p": 3,
+          "part": "2-1单摆",
+          "durationSec": 2700,
+          "duration": "45:00"
+        },
+        {
+          "p": 4,
+          "part": "2-2单摆",
+          "durationSec": 2718,
+          "duration": "45:18"
+        },
+        {
+          "p": 5,
+          "part": "3-1机械波的产生、描述及图像",
+          "durationSec": 2736,
+          "duration": "45:36"
+        },
+        {
+          "p": 6,
+          "part": "3-2机械波的产生、描述及图像",
+          "durationSec": 2691,
+          "duration": "44:51"
+        },
+        {
+          "p": 7,
+          "part": "4-1关于机械波的几个问题",
+          "durationSec": 2017,
+          "duration": "33:37"
+        },
+        {
+          "p": 8,
+          "part": "4-2关于机械波的几个问题",
+          "durationSec": 2252,
+          "duration": "37:32"
+        },
+        {
+          "p": 9,
+          "part": "5-1波的特有现象",
+          "durationSec": 2337,
+          "duration": "38:57"
+        },
+        {
+          "p": 10,
+          "part": "5-2波的特有现象",
+          "durationSec": 2360,
+          "duration": "39:20"
+        },
+        {
+          "p": 11,
+          "part": "6-1光的直线传播及光的反射",
+          "durationSec": 3042,
+          "duration": "50:42"
+        },
+        {
+          "p": 12,
+          "part": "6-2光的直线传播及光的反射",
+          "durationSec": 2861,
+          "duration": "47:41"
+        },
+        {
+          "p": 13,
+          "part": "7-1光的折射及全反射、棱镜及色散",
+          "durationSec": 2187,
+          "duration": "36:27"
+        },
+        {
+          "p": 14,
+          "part": "7-2光的折射及全反射、棱镜及色散",
+          "durationSec": 2372,
+          "duration": "39:32"
+        },
+        {
+          "p": 15,
+          "part": "第8讲 光的本性01",
+          "durationSec": 3104,
+          "duration": "51:44"
+        },
+        {
+          "p": 16,
+          "part": "第8讲 光的本性02",
+          "durationSec": 2183,
+          "duration": "36:23"
+        },
+        {
+          "p": 17,
+          "part": "第1讲 原子结构（上）",
+          "durationSec": 2804,
+          "duration": "46:44"
+        },
+        {
+          "p": 18,
+          "part": "第2讲 原子结构（下）",
+          "durationSec": 2765,
+          "duration": "46:05"
+        },
+        {
+          "p": 19,
+          "part": "第3讲 原子核（上）",
+          "durationSec": 3130,
+          "duration": "52:10"
+        },
+        {
+          "p": 20,
+          "part": "第4讲 原子核（下）",
+          "durationSec": 2461,
+          "duration": "41:01"
+        },
+        {
+          "p": 21,
+          "part": "第5讲 原子物理、物理光学习题课（上）",
+          "durationSec": 3235,
+          "duration": "53:55"
+        },
+        {
+          "p": 22,
+          "part": "第6讲 原子物理、物理光学习题课（下）",
+          "durationSec": 2239,
+          "duration": "37:19"
+        },
+        {
+          "p": 23,
+          "part": "第7讲 电磁波、相对论基本原理（上）",
+          "durationSec": 2907,
+          "duration": "48:27"
+        },
+        {
+          "p": 24,
+          "part": "第8讲 电磁波、相对论基本原理（下）",
+          "durationSec": 3036,
+          "duration": "50:36"
+        },
+        {
+          "p": 25,
+          "part": "第9讲 新课程下的创新题（上）",
+          "durationSec": 2602,
+          "duration": "43:22"
+        },
+        {
+          "p": 26,
+          "part": "第10讲 新课程下的创新题（下）",
+          "durationSec": 2018,
+          "duration": "33:38"
+        },
+        {
+          "p": 27,
+          "part": "第11讲 高中物理实验（一）",
+          "durationSec": 3191,
+          "duration": "53:11"
+        },
+        {
+          "p": 28,
+          "part": "第12讲 高中物理实验（二）",
+          "durationSec": 2813,
+          "duration": "46:53"
+        },
+        {
+          "p": 29,
+          "part": "第13讲 高中物理实验（三）",
+          "durationSec": 2374,
+          "duration": "39:34"
+        },
+        {
+          "p": 30,
+          "part": "第14讲 高中物理实验（四）",
+          "durationSec": 2184,
+          "duration": "36:24"
+        }
+      ]
+    },
+    "BV1444y1L7vt": {
+      "bvid": "BV1444y1L7vt",
+      "title": "精品：高中化学《物质结构与性质》完整系统课程",
+      "up": "老夏化学趣",
+      "pageCount": 30,
+      "totalDurationSec": 28786,
+      "totalDuration": "7:59:46",
+      "url": "https://www.bilibili.com/video/BV1444y1L7vt",
+      "pages": [
+        {
+          "p": 1,
+          "part": "1原子结构与性质1——原子结构的演变",
+          "durationSec": 935,
+          "duration": "15:35"
+        },
+        {
+          "p": 2,
+          "part": "1原子结构与性质2——能量最低原理",
+          "durationSec": 2180,
+          "duration": "36:20"
+        },
+        {
+          "p": 3,
+          "part": "1原子结构与性质3——原子轨道",
+          "durationSec": 1340,
+          "duration": "22:20"
+        },
+        {
+          "p": 4,
+          "part": "1原子结构与性质4——泡里原理和洪特规则",
+          "durationSec": 1068,
+          "duration": "17:48"
+        },
+        {
+          "p": 5,
+          "part": "1原子结构与性质5——元素周期表",
+          "durationSec": 1558,
+          "duration": "25:58"
+        },
+        {
+          "p": 6,
+          "part": "1原子结构与性质6——周期表习题解析",
+          "durationSec": 336,
+          "duration": "5:36"
+        },
+        {
+          "p": 7,
+          "part": "1原子结构与性质7——元素周期律",
+          "durationSec": 352,
+          "duration": "5:52"
+        },
+        {
+          "p": 8,
+          "part": "1原子结构与性质8——电离能",
+          "durationSec": 590,
+          "duration": "9:50"
+        },
+        {
+          "p": 9,
+          "part": "1原子结构与性质9——电负性",
+          "durationSec": 574,
+          "duration": "9:34"
+        },
+        {
+          "p": 10,
+          "part": "2分子结构与性质1——共价键特征及成键方式",
+          "durationSec": 1082,
+          "duration": "18:02"
+        },
+        {
+          "p": 11,
+          "part": "2分子结构与性质2——共建键习题解析",
+          "durationSec": 468,
+          "duration": "7:48"
+        },
+        {
+          "p": 12,
+          "part": "2分子结构与性质3——共价键的键参数",
+          "durationSec": 1209,
+          "duration": "20:09"
+        },
+        {
+          "p": 13,
+          "part": "2分子结构与性质4——分子的空间构型",
+          "durationSec": 801,
+          "duration": "13:21"
+        },
+        {
+          "p": 14,
+          "part": "2分子结构与性质5——价层电子对互斥模型",
+          "durationSec": 1308,
+          "duration": "21:48"
+        },
+        {
+          "p": 15,
+          "part": "2分子结构与性质6——等电子原理",
+          "durationSec": 542,
+          "duration": "9:02"
+        },
+        {
+          "p": 16,
+          "part": "2分子结构与性质7——杂化轨道理论介绍",
+          "durationSec": 1477,
+          "duration": "24:37"
+        },
+        {
+          "p": 17,
+          "part": "2分子结构与性质8——杂化轨道及习题解析",
+          "durationSec": 808,
+          "duration": "13:28"
+        },
+        {
+          "p": 18,
+          "part": "2分子结构与性质9——分子的极性",
+          "durationSec": 1097,
+          "duration": "18:17"
+        },
+        {
+          "p": 19,
+          "part": "2分子结构与性质10——分子间作用力",
+          "durationSec": 650,
+          "duration": "10:50"
+        },
+        {
+          "p": 20,
+          "part": "2分子结构与性质11——氢键",
+          "durationSec": 829,
+          "duration": "13:49"
+        },
+        {
+          "p": 21,
+          "part": "2分子结构与性质12——分子的性质",
+          "durationSec": 1052,
+          "duration": "17:32"
+        },
+        {
+          "p": 22,
+          "part": "3晶体的结构与性质1——晶体常识",
+          "durationSec": 638,
+          "duration": "10:38"
+        },
+        {
+          "p": 23,
+          "part": "3晶体结构与性质2——晶胞",
+          "durationSec": 881,
+          "duration": "14:41"
+        },
+        {
+          "p": 24,
+          "part": "3晶体结构与性质3——晶胞密度计算",
+          "durationSec": 742,
+          "duration": "12:22"
+        },
+        {
+          "p": 25,
+          "part": "3晶体结构与性质——4分子晶体",
+          "durationSec": 774,
+          "duration": "12:54"
+        },
+        {
+          "p": 26,
+          "part": "3晶体结构与性质——5共价晶体",
+          "durationSec": 952,
+          "duration": "15:52"
+        },
+        {
+          "p": 27,
+          "part": "3晶体结构与性质——6金属晶体",
+          "durationSec": 1020,
+          "duration": "17:00"
+        },
+        {
+          "p": 28,
+          "part": "3晶体结构与性质7——金属晶体习题",
+          "durationSec": 461,
+          "duration": "7:41"
+        },
+        {
+          "p": 29,
+          "part": "3晶体结构与性质8——金属晶体排列方式",
+          "durationSec": 1703,
+          "duration": "28:23"
+        },
+        {
+          "p": 30,
+          "part": "3晶体结构与性质9——离子晶体",
+          "durationSec": 1359,
+          "duration": "22:39"
+        }
+      ]
+    },
+    "BV147411K7xu": {
+      "bvid": "BV147411K7xu",
+      "title": "高中数学基础与解法全集（涵盖所有）|长期更新|从零开始拯救所有学渣！2025年新视频持续更新中！|涵盖新教材必修一必修二选必一选必二选必三|看完视频记得刷题练习",
+      "up": "一数",
+      "pageCount": 198,
+      "totalDurationSec": 409643,
+      "totalDuration": "113:47:23",
+      "url": "https://www.bilibili.com/video/BV147411K7xu",
+      "pages": [
+        {
+          "p": 1,
+          "part": "一数指南",
+          "durationSec": 33,
+          "duration": "0:33"
+        },
+        {
+          "p": 2,
+          "part": "初高衔接】1等式变形方法回顾",
+          "durationSec": 2082,
+          "duration": "34:42"
+        },
+        {
+          "p": 3,
+          "part": "初高衔接】2不等式解法梳理",
+          "durationSec": 1753,
+          "duration": "29:13"
+        },
+        {
+          "p": 4,
+          "part": "《高中数学一本通》必修一介绍",
+          "durationSec": 243,
+          "duration": "4:03"
+        },
+        {
+          "p": 5,
+          "part": "集合】1集合的概念（易）",
+          "durationSec": 1509,
+          "duration": "25:09"
+        },
+        {
+          "p": 6,
+          "part": "集合】2子集的概念（易）",
+          "durationSec": 2390,
+          "duration": "39:50"
+        },
+        {
+          "p": 7,
+          "part": "集合】3交并补运算（易）",
+          "durationSec": 1409,
+          "duration": "23:29"
+        },
+        {
+          "p": 8,
+          "part": "集合】4综合大题练习（中档）",
+          "durationSec": 788,
+          "duration": "13:08"
+        },
+        {
+          "p": 9,
+          "part": "集合】5易错大盘点（中档）",
+          "durationSec": 1676,
+          "duration": "27:56"
+        },
+        {
+          "p": 10,
+          "part": "集合】6新定义问题（中档）",
+          "durationSec": 1002,
+          "duration": "16:42"
+        },
+        {
+          "p": 11,
+          "part": "逻辑】1充分必要条件（易）",
+          "durationSec": 1803,
+          "duration": "30:03"
+        },
+        {
+          "p": 12,
+          "part": "逻辑】2全称与存在量词（易）",
+          "durationSec": 931,
+          "duration": "15:31"
+        },
+        {
+          "p": 13,
+          "part": "不等式】1不等式的性质（易）",
+          "durationSec": 1450,
+          "duration": "24:10"
+        },
+        {
+          "p": 14,
+          "part": "不等式】2 基本不等式（易-中档）",
+          "durationSec": 2260,
+          "duration": "37:40"
+        },
+        {
+          "p": 15,
+          "part": "不等式】3基本不等式进阶篇（稍难）",
+          "durationSec": 3139,
+          "duration": "52:19"
+        },
+        {
+          "p": 16,
+          "part": "二次】1二次函数中的a、b、c与不等式（中档）",
+          "durationSec": 1604,
+          "duration": "26:44"
+        },
+        {
+          "p": 17,
+          "part": "二次】2二次函数根分布问题（中档）",
+          "durationSec": 1448,
+          "duration": "24:08"
+        },
+        {
+          "p": 18,
+          "part": "函数】1引导课：高中为什么用f(x)",
+          "durationSec": 1473,
+          "duration": "24:33"
+        },
+        {
+          "p": 19,
+          "part": "函数】2函数的定义域与解析式（易）",
+          "durationSec": 2344,
+          "duration": "39:04"
+        },
+        {
+          "p": 20,
+          "part": "函数】3分段函数与复合函数（中档）",
+          "durationSec": 1426,
+          "duration": "23:46"
+        },
+        {
+          "p": 21,
+          "part": "函数】4分式函数的值域（易）",
+          "durationSec": 2299,
+          "duration": "38:19"
+        },
+        {
+          "p": 22,
+          "part": "函数】5函数单调性（易）",
+          "durationSec": 2632,
+          "duration": "43:52"
+        },
+        {
+          "p": 23,
+          "part": "函数】6复合函数单调性：同增异减（易）",
+          "durationSec": 819,
+          "duration": "13:39"
+        },
+        {
+          "p": 24,
+          "part": "函数】7恒成立问题！分类讨论+必要探路+分离参数！（中档-拔高）",
+          "durationSec": 2430,
+          "duration": "40:30"
+        },
+        {
+          "p": 25,
+          "part": "函数】8函数奇偶性（易-中档）",
+          "durationSec": 2301,
+          "duration": "38:21"
+        },
+        {
+          "p": 26,
+          "part": "函数】9单调奇偶考法复习（易）",
+          "durationSec": 1446,
+          "duration": "24:06"
+        },
+        {
+          "p": 27,
+          "part": "函数】10单调奇偶综合拓展（中档）（承接上集）",
+          "durationSec": 2353,
+          "duration": "39:13"
+        },
+        {
+          "p": 28,
+          "part": "函数】11函数的对称性与周期性（中档-进阶）",
+          "durationSec": 2488,
+          "duration": "41:28"
+        },
+        {
+          "p": 29,
+          "part": "函数】12「抽象函数」性质大综合问题！（基础-中档）",
+          "durationSec": 2243,
+          "duration": "37:23"
+        },
+        {
+          "p": 30,
+          "part": "函数】13抽象函数、恒成立、构造函数期中压轴复习（拔高）",
+          "durationSec": 2979,
+          "duration": "49:39"
+        },
+        {
+          "p": 31,
+          "part": "初等函数】1幂函数（基础）",
+          "durationSec": 1175,
+          "duration": "19:35"
+        },
+        {
+          "p": 32,
+          "part": "初等函数】2分数指数幂的计算（基础）",
+          "durationSec": 972,
+          "duration": "16:12"
+        },
+        {
+          "p": 33,
+          "part": "初等函数】3指数函数（基础）",
+          "durationSec": 1285,
+          "duration": "21:25"
+        },
+        {
+          "p": 34,
+          "part": "初等函数】4指数函数+幂函数，重点难点全梳理！",
+          "durationSec": 2869,
+          "duration": "47:49"
+        },
+        {
+          "p": 35,
+          "part": "初等函数】5对数定义+基本运算规则（基础）",
+          "durationSec": 1584,
+          "duration": "26:24"
+        },
+        {
+          "p": 36,
+          "part": "初等函数】6对数换底公式+练习（基础）",
+          "durationSec": 927,
+          "duration": "15:27"
+        },
+        {
+          "p": 37,
+          "part": "初等函数】7对数函数（基础）",
+          "durationSec": 1330,
+          "duration": "22:10"
+        },
+        {
+          "p": 38,
+          "part": "初等函数】8指对幂比大小问题（基础-中档）",
+          "durationSec": 2737,
+          "duration": "45:37"
+        },
+        {
+          "p": 39,
+          "part": "初等函数】9指数、对数的常见重要“丑函数”（拔高）",
+          "durationSec": 2440,
+          "duration": "40:40"
+        },
+        {
+          "p": 40,
+          "part": "初等函数】10零点问题!存在定理+分段函数+复合函数(基础-拔高)",
+          "durationSec": 1915,
+          "duration": "31:55"
+        },
+        {
+          "p": 41,
+          "part": "初等函数】11函数问题的解题流程总结（中档-拔高）",
+          "durationSec": 2939,
+          "duration": "48:59"
+        },
+        {
+          "p": 42,
+          "part": "初等函数】12函数最后一课（中档+拔高）",
+          "durationSec": 2773,
+          "duration": "46:13"
+        },
+        {
+          "p": 43,
+          "part": "三角函数】1任意角的表示（易）",
+          "durationSec": 1197,
+          "duration": "19:57"
+        },
+        {
+          "p": 44,
+          "part": "三角函数】2弧度制（易）",
+          "durationSec": 1059,
+          "duration": "17:39"
+        },
+        {
+          "p": 45,
+          "part": "三角函数】3弧长与扇形面积公式（易）",
+          "durationSec": 1025,
+          "duration": "17:05"
+        },
+        {
+          "p": 46,
+          "part": "三角函数】4三角函数的定义（易）",
+          "durationSec": 1680,
+          "duration": "28:00"
+        },
+        {
+          "p": 47,
+          "part": "三角函数】5同角三角函数关系（易+中档）",
+          "durationSec": 985,
+          "duration": "16:25"
+        },
+        {
+          "p": 48,
+          "part": "三角函数】6诱导公式（易）",
+          "durationSec": 2074,
+          "duration": "34:34"
+        },
+        {
+          "p": 49,
+          "part": "三角函数】7sinx的图像与性质（易+中档）",
+          "durationSec": 1934,
+          "duration": "32:14"
+        },
+        {
+          "p": 50,
+          "part": "三角函数】8cosx的图像与性质（易+中档）",
+          "durationSec": 823,
+          "duration": "13:43"
+        },
+        {
+          "p": 51,
+          "part": "三角函数】9tanx的图像与性质（易+中档）",
+          "durationSec": 460,
+          "duration": "7:40"
+        },
+        {
+          "p": 52,
+          "part": "三角函数】10三角4个解题妙招（中档）",
+          "durationSec": 1653,
+          "duration": "27:33"
+        },
+        {
+          "p": 53,
+          "part": "三角函数】11三角函数的平移伸缩（易）",
+          "durationSec": 902,
+          "duration": "15:02"
+        },
+        {
+          "p": 54,
+          "part": "三角函数】12三角函数一般形式的各参数含义（易）",
+          "durationSec": 649,
+          "duration": "10:49"
+        },
+        {
+          "p": 55,
+          "part": "三角函数】13整体换元法（中档）",
+          "durationSec": 1761,
+          "duration": "29:21"
+        },
+        {
+          "p": 56,
+          "part": "三角函数】14三角函数取值范围大串讲！（超级拔高）",
+          "durationSec": 2168,
+          "duration": "36:08"
+        },
+        {
+          "p": 57,
+          "part": "三角恒等变换】1 sincos两角和差公式（易）",
+          "durationSec": 1966,
+          "duration": "32:46"
+        },
+        {
+          "p": 58,
+          "part": "三角恒等变换】2tan两角和差公式（易）",
+          "durationSec": 788,
+          "duration": "13:08"
+        },
+        {
+          "p": 59,
+          "part": "三角恒等变换】3两角和差公式进阶练习（中档）",
+          "durationSec": 1284,
+          "duration": "21:24"
+        },
+        {
+          "p": 60,
+          "part": "三角恒等变换】4二倍角公式（易）",
+          "durationSec": 1421,
+          "duration": "23:41"
+        },
+        {
+          "p": 61,
+          "part": "三角恒等变换】5二倍角公式进阶变形（中档）",
+          "durationSec": 916,
+          "duration": "15:16"
+        },
+        {
+          "p": 62,
+          "part": "三角恒等变换】6二倍角与半角公式复习（中档）",
+          "durationSec": 1264,
+          "duration": "21:04"
+        },
+        {
+          "p": 63,
+          "part": "三角恒等变换】7辅助角公式（易）",
+          "durationSec": 1663,
+          "duration": "27:43"
+        },
+        {
+          "p": 64,
+          "part": "三角恒等变换】8和差化积积化和差（选学，拔高）",
+          "durationSec": 1050,
+          "duration": "17:30"
+        },
+        {
+          "p": 65,
+          "part": "三角恒等变换】9恒等变换公式大梳理（中档）",
+          "durationSec": 2334,
+          "duration": "38:54"
+        },
+        {
+          "p": 66,
+          "part": "三角恒等变换】10三角恒等变换做题思路总结（中档-拔高）",
+          "durationSec": 1632,
+          "duration": "27:12"
+        },
+        {
+          "p": 67,
+          "part": "【高一上】期末大复习（中档-拔高）",
+          "durationSec": 3108,
+          "duration": "51:48"
+        },
+        {
+          "p": 68,
+          "part": "《高中数学一本通》必修二介绍",
+          "durationSec": 198,
+          "duration": "3:18"
+        },
+        {
+          "p": 69,
+          "part": "平面向量】1平面向量的概念（易）",
+          "durationSec": 968,
+          "duration": "16:08"
+        },
+        {
+          "p": 70,
+          "part": "平面向量】2向量的加减数乘运算（易）",
+          "durationSec": 1301,
+          "duration": "21:41"
+        },
+        {
+          "p": 71,
+          "part": "平面向量】3向量技巧三点共线定理（中档-拔高）",
+          "durationSec": 3280,
+          "duration": "54:40"
+        },
+        {
+          "p": 72,
+          "part": "平面向量】4向量的数量积（易）",
+          "durationSec": 1566,
+          "duration": "26:06"
+        },
+        {
+          "p": 73,
+          "part": "平面向量】5向量的数量积进阶（中档-拔高）",
+          "durationSec": 3427,
+          "duration": "57:07"
+        },
+        {
+          "p": 74,
+          "part": "平面向量】6平面向量基本定理（易）",
+          "durationSec": 804,
+          "duration": "13:24"
+        },
+        {
+          "p": 75,
+          "part": "平面向量】7向量的坐标运算（易）",
+          "durationSec": 1405,
+          "duration": "23:25"
+        },
+        {
+          "p": 76,
+          "part": "平面向量】8向量的坐标运算进阶（中档-拔高）",
+          "durationSec": 2449,
+          "duration": "40:49"
+        },
+        {
+          "p": 77,
+          "part": "平面向量】9 平面向量必会十题 上（中档-拔高）",
+          "durationSec": 2782,
+          "duration": "46:22"
+        },
+        {
+          "p": 78,
+          "part": "平面向量】10 平面向量必会十题 下（中档-拔高）",
+          "durationSec": 1524,
+          "duration": "25:24"
+        },
+        {
+          "p": 79,
+          "part": "解三角形】1正余弦定理基础（易）",
+          "durationSec": 1918,
+          "duration": "31:58"
+        },
+        {
+          "p": 80,
+          "part": "解三角形】2角形解个数与测量（中档）",
+          "durationSec": 1500,
+          "duration": "25:00"
+        },
+        {
+          "p": 81,
+          "part": "解三角形】3边角化简（中档）",
+          "durationSec": 2102,
+          "duration": "35:02"
+        },
+        {
+          "p": 82,
+          "part": "解三角形】4最值范围问题（中档-拔高）",
+          "durationSec": 1451,
+          "duration": "24:11"
+        },
+        {
+          "p": 83,
+          "part": "解三角形】5多三角形问题（拔高）",
+          "durationSec": 3018,
+          "duration": "50:18"
+        },
+        {
+          "p": 84,
+          "part": "解三角形】6奔驰定理与四心最后最后一版（拔高）",
+          "durationSec": 2068,
+          "duration": "34:28"
+        },
+        {
+          "p": 85,
+          "part": "复数】1复数的概念（易）",
+          "durationSec": 574,
+          "duration": "9:34"
+        },
+        {
+          "p": 86,
+          "part": "复数】2复数的运算（易-中档）",
+          "durationSec": 1441,
+          "duration": "24:01"
+        },
+        {
+          "p": 87,
+          "part": "立体几何】1空间几何体（基础）",
+          "durationSec": 2247,
+          "duration": "37:27"
+        },
+        {
+          "p": 88,
+          "part": "立体几何】2斜二测画法（基础）",
+          "durationSec": 770,
+          "duration": "12:50"
+        },
+        {
+          "p": 89,
+          "part": "立体几何】3柱体、锥体、台体的体积（基础）",
+          "durationSec": 1583,
+          "duration": "26:23"
+        },
+        {
+          "p": 90,
+          "part": "立体几何】4球的体积与表面积（基础）",
+          "durationSec": 1153,
+          "duration": "19:13"
+        },
+        {
+          "p": 91,
+          "part": "立体几何】5空间中的点线面（基础）",
+          "durationSec": 1775,
+          "duration": "29:35"
+        },
+        {
+          "p": 92,
+          "part": "立体几何】6空间中的平行（基础）",
+          "durationSec": 3697,
+          "duration": "1:01:37"
+        },
+        {
+          "p": 93,
+          "part": "立体几何】7平行证明辅助线套路总结（中档）",
+          "durationSec": 2061,
+          "duration": "34:21"
+        },
+        {
+          "p": 94,
+          "part": "立体几何】8空间中的垂直（基础）",
+          "durationSec": 2830,
+          "duration": "47:10"
+        },
+        {
+          "p": 95,
+          "part": "立体几何】9垂直证明定理应用（中档）",
+          "durationSec": 1677,
+          "duration": "27:57"
+        },
+        {
+          "p": 96,
+          "part": "立体几何】10垂直辅助线技巧梳理（中档-拔高）",
+          "durationSec": 2348,
+          "duration": "39:08"
+        },
+        {
+          "p": 97,
+          "part": "立体几何】11空间中的角度（中档）",
+          "durationSec": 3296,
+          "duration": "54:56"
+        },
+        {
+          "p": 98,
+          "part": "立体几何】12角度与动点问题（拔高）",
+          "durationSec": 1549,
+          "duration": "25:49"
+        },
+        {
+          "p": 99,
+          "part": "立体几何】13外接球问题 上（基础-中档）",
+          "durationSec": 2019,
+          "duration": "33:39"
+        },
+        {
+          "p": 100,
+          "part": "立体几何】14外接球问题 下（中档-拔高）",
+          "durationSec": 1346,
+          "duration": "22:26"
+        },
+        {
+          "p": 101,
+          "part": "立体几何】15内切球问题（中档-进阶）",
+          "durationSec": 2897,
+          "duration": "48:17"
+        },
+        {
+          "p": 102,
+          "part": "统计必修】1随机抽样&用样本估计总体（易）",
+          "durationSec": 1872,
+          "duration": "31:12"
+        },
+        {
+          "p": 103,
+          "part": "统计必修】2方差进阶问题（中档）",
+          "durationSec": 1883,
+          "duration": "31:23"
+        },
+        {
+          "p": 104,
+          "part": "统计必修】3频率分布直方图（易-中档）",
+          "durationSec": 1782,
+          "duration": "29:42"
+        },
+        {
+          "p": 105,
+          "part": "概率必修】4随机事件与概率（易）",
+          "durationSec": 2091,
+          "duration": "34:51"
+        },
+        {
+          "p": 106,
+          "part": "概率必修】5事件的独立性（中档）",
+          "durationSec": 2651,
+          "duration": "44:11"
+        },
+        {
+          "p": 107,
+          "part": "概率必修】6概率常考大题串讲（中档）",
+          "durationSec": 1675,
+          "duration": "27:55"
+        },
+        {
+          "p": 108,
+          "part": "概率必修】7频率与概率（易）",
+          "durationSec": 877,
+          "duration": "14:37"
+        },
+        {
+          "p": 109,
+          "part": "空间向量】1空间向量及其运算（易）",
+          "durationSec": 1153,
+          "duration": "19:13"
+        },
+        {
+          "p": 110,
+          "part": "空间向量】2建系与坐标运算（易）",
+          "durationSec": 1193,
+          "duration": "19:53"
+        },
+        {
+          "p": 111,
+          "part": "空间向量】3证明平行垂直（易-中档）",
+          "durationSec": 1583,
+          "duration": "26:23"
+        },
+        {
+          "p": 112,
+          "part": "空间向量】4空间中的角度问题（中档）",
+          "durationSec": 2247,
+          "duration": "37:27"
+        },
+        {
+          "p": 113,
+          "part": "空间向量】5空间中的距离问题（中档）",
+          "durationSec": 3102,
+          "duration": "51:42"
+        },
+        {
+          "p": 114,
+          "part": "空间向量】四点共面问题（中档）",
+          "durationSec": 1167,
+          "duration": "19:27"
+        },
+        {
+          "p": 115,
+          "part": "空间向量】6立体几何不好建系的处理策略（中档-稍难）",
+          "durationSec": 2924,
+          "duration": "48:44"
+        },
+        {
+          "p": 116,
+          "part": "三道题搞定建系",
+          "durationSec": 2683,
+          "duration": "44:43"
+        },
+        {
+          "p": 117,
+          "part": "立体几何大题】赛博刷题！（中档-拔高）",
+          "durationSec": 2370,
+          "duration": "39:30"
+        },
+        {
+          "p": 118,
+          "part": "空间向量】7盘点高考历年最难立体几何大题（稍难）",
+          "durationSec": 3184,
+          "duration": "53:04"
+        },
+        {
+          "p": 119,
+          "part": "直线与圆】1 直线倾斜角与斜率（易）",
+          "durationSec": 1710,
+          "duration": "28:30"
+        },
+        {
+          "p": 120,
+          "part": "直线与圆】2 直线的方程（易）",
+          "durationSec": 909,
+          "duration": "15:09"
+        },
+        {
+          "p": 121,
+          "part": "直线与圆】3 交点坐标与距离公式（易-中档）",
+          "durationSec": 1959,
+          "duration": "32:39"
+        },
+        {
+          "p": 122,
+          "part": "直线与圆】4 圆的标准方程（易）",
+          "durationSec": 1445,
+          "duration": "24:05"
+        },
+        {
+          "p": 123,
+          "part": "直线与圆】5 圆的一般方程（易）",
+          "durationSec": 1676,
+          "duration": "27:56"
+        },
+        {
+          "p": 124,
+          "part": "直线与圆】6 直线与圆位置关系（易-中档）",
+          "durationSec": 2042,
+          "duration": "34:02"
+        },
+        {
+          "p": 125,
+          "part": "直线与圆】7 圆与圆的位置关系（中档）",
+          "durationSec": 1540,
+          "duration": "25:40"
+        },
+        {
+          "p": 126,
+          "part": "直线与圆】8 直线与圆的最值问题（中档）",
+          "durationSec": 1637,
+          "duration": "27:17"
+        },
+        {
+          "p": 127,
+          "part": "直线和圆】9数形结合+参数方程！（中档-拔高）",
+          "durationSec": 1171,
+          "duration": "19:31"
+        },
+        {
+          "p": 128,
+          "part": "直线和圆】10切线问题+隐圆阿氏圆（中档-拔高）",
+          "durationSec": 4065,
+          "duration": "1:07:45"
+        },
+        {
+          "p": 129,
+          "part": "直线和圆】11对称问题（易-中档）",
+          "durationSec": 1239,
+          "duration": "20:39"
+        },
+        {
+          "p": 130,
+          "part": "圆锥曲线】1椭圆的标准方程（易）",
+          "durationSec": 1507,
+          "duration": "25:07"
+        },
+        {
+          "p": 131,
+          "part": "圆锥曲线】2椭圆核心题型（中档）",
+          "durationSec": 2354,
+          "duration": "39:14"
+        },
+        {
+          "p": 132,
+          "part": "圆锥曲线】3椭圆离心率核心思路（中档-稍难）",
+          "durationSec": 1592,
+          "duration": "26:32"
+        },
+        {
+          "p": 133,
+          "part": "圆锥曲线】4椭圆离心率进阶技巧（拔高）",
+          "durationSec": 1876,
+          "duration": "31:16"
+        },
+        {
+          "p": 134,
+          "part": "圆锥曲线】5「椭圆大题」一小时零基础上手！（中档-拔高）",
+          "durationSec": 3793,
+          "duration": "1:03:13"
+        },
+        {
+          "p": 135,
+          "part": "圆锥曲线】6双曲线的标准方程（易）",
+          "durationSec": 1247,
+          "duration": "20:47"
+        },
+        {
+          "p": 136,
+          "part": "圆锥曲线】7双曲线的几何性质（易-中档）",
+          "durationSec": 1436,
+          "duration": "23:56"
+        },
+        {
+          "p": 137,
+          "part": "圆锥曲线】8双曲线与几何问题进阶（中档-稍难）",
+          "durationSec": 2981,
+          "duration": "49:41"
+        },
+        {
+          "p": 138,
+          "part": "圆锥曲线】9直线与双曲线（中档）",
+          "durationSec": 1455,
+          "duration": "24:15"
+        },
+        {
+          "p": 139,
+          "part": "圆锥曲线】10抛物线的标准方程与常见题型（易）",
+          "durationSec": 1606,
+          "duration": "26:46"
+        },
+        {
+          "p": 140,
+          "part": "圆锥曲线】11抛物线常见二级结论（中档-稍难）",
+          "durationSec": 1609,
+          "duration": "26:49"
+        },
+        {
+          "p": 141,
+          "part": "圆锥曲线大题】12解析大题方法论（中档）",
+          "durationSec": 1935,
+          "duration": "32:15"
+        },
+        {
+          "p": 142,
+          "part": "圆锥曲线大题】13弦长、面积问题（拔高）",
+          "durationSec": 3254,
+          "duration": "54:14"
+        },
+        {
+          "p": 143,
+          "part": "圆锥曲线大题】14定点问题（拔高）",
+          "durationSec": 3622,
+          "duration": "1:00:22"
+        },
+        {
+          "p": 144,
+          "part": "圆锥曲线大题】15切线问题（拔高）",
+          "durationSec": 3118,
+          "duration": "51:58"
+        },
+        {
+          "p": 145,
+          "part": "圆锥曲线大题】16条件翻译大总结（拔高）",
+          "durationSec": 2216,
+          "duration": "36:56"
+        },
+        {
+          "p": 146,
+          "part": "圆锥曲线大题】17解析大题模型盘点（拔高）",
+          "durationSec": 2022,
+          "duration": "33:42"
+        },
+        {
+          "p": 147,
+          "part": "圆锥曲线大题】18阿基米德三角形问题（拔高）",
+          "durationSec": 2809,
+          "duration": "46:49"
+        },
+        {
+          "p": 148,
+          "part": "圆锥曲线】19常见二级结论汇总（补充）（拔高）",
+          "durationSec": 2715,
+          "duration": "45:15"
+        },
+        {
+          "p": 149,
+          "part": "数列】1数列的基本概念（易）",
+          "durationSec": 845,
+          "duration": "14:05"
+        },
+        {
+          "p": 150,
+          "part": "数列】2等差数列定义（易）",
+          "durationSec": 1494,
+          "duration": "24:54"
+        },
+        {
+          "p": 151,
+          "part": "数列】3公式+结论+变形（易-中档-稍难）",
+          "durationSec": 2575,
+          "duration": "42:55"
+        },
+        {
+          "p": 152,
+          "part": "数列】4等比数列定义与公式（易）",
+          "durationSec": 2282,
+          "duration": "38:02"
+        },
+        {
+          "p": 153,
+          "part": "数列】5等比数列的常见结论（中档）",
+          "durationSec": 813,
+          "duration": "13:33"
+        },
+        {
+          "p": 154,
+          "part": "数列】6等差等比公式考点综合梳理（中档）",
+          "durationSec": 2270,
+          "duration": "37:50"
+        },
+        {
+          "p": 155,
+          "part": "数列】7数列求和：错位相减+裂项相消（中档-拔高）",
+          "durationSec": 2383,
+          "duration": "39:43"
+        },
+        {
+          "p": 156,
+          "part": "数列】8数列求和：分组求和+倒序相加（易-中档）",
+          "durationSec": 915,
+          "duration": "15:15"
+        },
+        {
+          "p": 157,
+          "part": "数列】9数列求通项重要方法总结（中档）",
+          "durationSec": 2771,
+          "duration": "46:11"
+        },
+        {
+          "p": 158,
+          "part": "数列】10奇偶数列问题全梳理（中档-拔高）",
+          "durationSec": 2429,
+          "duration": "40:29"
+        },
+        {
+          "p": 159,
+          "part": "数列】11必做十题系列 上篇（中档-稍难）",
+          "durationSec": 3060,
+          "duration": "51:00"
+        },
+        {
+          "p": 160,
+          "part": "数列】12必做十题系列 中篇（拔高）",
+          "durationSec": 2897,
+          "duration": "48:17"
+        },
+        {
+          "p": 161,
+          "part": "数列】13必做十题系列 终篇（拔高）",
+          "durationSec": 3985,
+          "duration": "1:06:25"
+        },
+        {
+          "p": 162,
+          "part": "导数】1导数的基本概念、常见函数的导数（易）",
+          "durationSec": 1758,
+          "duration": "29:18"
+        },
+        {
+          "p": 163,
+          "part": "导数】2导数的四则运算（易）",
+          "durationSec": 986,
+          "duration": "16:26"
+        },
+        {
+          "p": 164,
+          "part": "导数】3复合函数求导法则（中档）",
+          "durationSec": 771,
+          "duration": "12:51"
+        },
+        {
+          "p": 165,
+          "part": "导数】4导数与切线问题汇总（易-中档）",
+          "durationSec": 1942,
+          "duration": "32:22"
+        },
+        {
+          "p": 166,
+          "part": "导数】5导数的运用：单调性、极值（易-中档）",
+          "durationSec": 2005,
+          "duration": "33:25"
+        },
+        {
+          "p": 167,
+          "part": "导数】6利用导数研究复杂函数（中档）",
+          "durationSec": 3266,
+          "duration": "54:26"
+        },
+        {
+          "p": 168,
+          "part": "导数】7高频问题：含参函数的单调性讨论（中档）",
+          "durationSec": 3396,
+          "duration": "56:36"
+        },
+        {
+          "p": 169,
+          "part": "导数】8不等式证明！直接求导+变换主元！（易-中档）",
+          "durationSec": 2744,
+          "duration": "45:44"
+        },
+        {
+          "p": 170,
+          "part": "导数】9导数恒成立问题！分离参数与分类讨论！（易-中档）",
+          "durationSec": 3367,
+          "duration": "56:07"
+        },
+        {
+          "p": 171,
+          "part": "导数】10数形结合+双变量必会题型！（中档-拔高）",
+          "durationSec": 5317,
+          "duration": "1:28:37"
+        },
+        {
+          "p": 172,
+          "part": "导数】11隐零点问题（拔高）",
+          "durationSec": 3323,
+          "duration": "55:23"
+        },
+        {
+          "p": 173,
+          "part": "导数】12导数放缩 上（拔高）",
+          "durationSec": 1937,
+          "duration": "32:17"
+        },
+        {
+          "p": 174,
+          "part": "导数】13导数放缩 下（拔高）",
+          "durationSec": 1883,
+          "duration": "31:23"
+        },
+        {
+          "p": 175,
+          "part": "导数】14恒成立问题之“端点效应”（拔高）",
+          "durationSec": 1379,
+          "duration": "22:59"
+        },
+        {
+          "p": 176,
+          "part": "导数】15端点效应失效应对策略（拔高）",
+          "durationSec": 2075,
+          "duration": "34:35"
+        },
+        {
+          "p": 177,
+          "part": "导数】16必要探路法！恒成立利器（拔高）",
+          "durationSec": 7605,
+          "duration": "2:06:45"
+        },
+        {
+          "p": 178,
+          "part": "导数】17同构思想（拔高）",
+          "durationSec": 1340,
+          "duration": "22:20"
+        },
+        {
+          "p": 179,
+          "part": "导数】18指对同构（拔高）",
+          "durationSec": 1953,
+          "duration": "32:33"
+        },
+        {
+          "p": 180,
+          "part": "导数】19导数含参零点问题（拔高）",
+          "durationSec": 5621,
+          "duration": "1:33:41"
+        },
+        {
+          "p": 181,
+          "part": "导数】20极值点偏移核心题型（拔高）",
+          "durationSec": 3680,
+          "duration": "1:01:20"
+        },
+        {
+          "p": 182,
+          "part": "导数】21极值点偏移进阶思路（拔高）",
+          "durationSec": 2165,
+          "duration": "36:05"
+        },
+        {
+          "p": 183,
+          "part": "计数原理】1 加法与乘法+排列与组合（易-中档）",
+          "durationSec": 4734,
+          "duration": "1:18:54"
+        },
+        {
+          "p": 184,
+          "part": "计数原理】2排列组合技巧（易-中档）",
+          "durationSec": 5352,
+          "duration": "1:29:12"
+        },
+        {
+          "p": 185,
+          "part": "计数原理】3排列组合常考题型（易-中档）",
+          "durationSec": 3059,
+          "duration": "50:59"
+        },
+        {
+          "p": 186,
+          "part": "计数原理】4二项式定理（易-中档）",
+          "durationSec": 5355,
+          "duration": "1:29:15"
+        },
+        {
+          "p": 187,
+          "part": "概率选修】1条件概率（易）",
+          "durationSec": 3419,
+          "duration": "56:59"
+        },
+        {
+          "p": 188,
+          "part": "概率选修】2全概率公式（易-中档）",
+          "durationSec": 2772,
+          "duration": "46:12"
+        },
+        {
+          "p": 189,
+          "part": "概率选修】3离散型随机变量分布列与数字特征（易）",
+          "durationSec": 4623,
+          "duration": "1:17:03"
+        },
+        {
+          "p": 190,
+          "part": "概率选修】4二项分布（易-中档）",
+          "durationSec": 3595,
+          "duration": "59:55"
+        },
+        {
+          "p": 191,
+          "part": "概率选修】5超几何分布（易-中档）",
+          "durationSec": 2871,
+          "duration": "47:51"
+        },
+        {
+          "p": 192,
+          "part": "概率选修】6正态分布（易）",
+          "durationSec": 1815,
+          "duration": "30:15"
+        },
+        {
+          "p": 193,
+          "part": "概率选修】7概率最值问题（拔高）",
+          "durationSec": 2737,
+          "duration": "45:37"
+        },
+        {
+          "p": 194,
+          "part": "概率选修】8马尔可夫链（拔高）",
+          "durationSec": 1642,
+          "duration": "27:22"
+        },
+        {
+          "p": 195,
+          "part": "统计选修】1成对数据的线性相关性（易）",
+          "durationSec": 2938,
+          "duration": "48:58"
+        },
+        {
+          "p": 196,
+          "part": "统计选修】2一元线性回归（易-中档）",
+          "durationSec": 2632,
+          "duration": "43:52"
+        },
+        {
+          "p": 197,
+          "part": "统计选修】3独立性检验（易）",
+          "durationSec": 1289,
+          "duration": "21:29"
+        },
+        {
+          "p": 198,
+          "part": "2026书籍介绍最后",
+          "durationSec": 82,
+          "duration": "1:22"
+        }
+      ]
+    },
+    "BV15YNEz3ETF": {
+      "bvid": "BV15YNEz3ETF",
+      "title": "【坤哥】物理选修一系统课 | 机械波 | 适合高二新课、高三零基础学员 | 高中物理高考物理公益课免费课坤哥物理",
+      "up": "坤哥物理",
+      "pageCount": 6,
+      "totalDurationSec": 18812,
+      "totalDuration": "5:13:32",
+      "url": "https://www.bilibili.com/video/BV15YNEz3ETF",
+      "pages": [
+        {
+          "p": 1,
+          "part": "01：机械波的物理量、公式和图像",
+          "durationSec": 3233,
+          "duration": "53:53"
+        },
+        {
+          "p": 2,
+          "part": "02：振动和波动图像、波在介质中的传播",
+          "durationSec": 2555,
+          "duration": "42:35"
+        },
+        {
+          "p": 3,
+          "part": "03：波振综合问题、周期性、多解性问题",
+          "durationSec": 3677,
+          "duration": "1:01:17"
+        },
+        {
+          "p": 4,
+          "part": "04：三角对应法、振动和波的非特殊点",
+          "durationSec": 2640,
+          "duration": "44:00"
+        },
+        {
+          "p": 5,
+          "part": "05：波的相遇、叠加和干涉",
+          "durationSec": 5054,
+          "duration": "1:24:14"
+        },
+        {
+          "p": 6,
+          "part": "06：波的衍射、多普勒效应",
+          "durationSec": 1653,
+          "duration": "27:33"
+        }
+      ]
+    },
+    "BV192o7Y9Ejm": {
+      "bvid": "BV192o7Y9Ejm",
+      "title": "【高中物理一轮复习系统课】13.4 感抗与容抗、电磁振荡、电磁波|交变电流模块完结撒花~~",
+      "up": "北大学长跳跳",
+      "pageCount": 1,
+      "totalDurationSec": 2537,
+      "totalDuration": "42:17",
+      "url": "https://www.bilibili.com/video/BV192o7Y9Ejm",
+      "pages": [
+        {
+          "p": 1,
+          "part": "13.4 感抗与容抗、电磁振荡、电磁波",
+          "durationSec": 2537,
+          "duration": "42:17"
+        }
+      ]
+    },
+    "BV1A3T46KEyH": {
+      "bvid": "BV1A3T46KEyH",
+      "title": "【新高一适用】高中物理基础与解法全集|持续更新ing|从零开始拯救所有学渣！",
+      "up": "一物儿",
+      "pageCount": 181,
+      "totalDurationSec": 358155,
+      "totalDuration": "99:29:15",
+      "url": "https://www.bilibili.com/video/BV1A3T46KEyH",
+      "pages": [
+        {
+          "p": 1,
+          "part": "一物指南",
+          "durationSec": 35,
+          "duration": "0:35"
+        },
+        {
+          "p": 2,
+          "part": "《一本通——必修一》介绍视频",
+          "durationSec": 295,
+          "duration": "4:55"
+        },
+        {
+          "p": 3,
+          "part": "【运动描述】1.1质点（基础）",
+          "durationSec": 900,
+          "duration": "15:00"
+        },
+        {
+          "p": 4,
+          "part": "【运动描述】1.2参考系（基础）",
+          "durationSec": 613,
+          "duration": "10:13"
+        },
+        {
+          "p": 5,
+          "part": "【运动描述】1.3时间时刻（基础）",
+          "durationSec": 780,
+          "duration": "13:00"
+        },
+        {
+          "p": 6,
+          "part": "【运动描述】1.4位移路程、矢量标量（基础）",
+          "durationSec": 2028,
+          "duration": "33:48"
+        },
+        {
+          "p": 7,
+          "part": "【运动描述】1.5速度速率（基础）",
+          "durationSec": 2463,
+          "duration": "41:03"
+        },
+        {
+          "p": 8,
+          "part": "【运动描述】1.6速度变化量（基础）",
+          "durationSec": 954,
+          "duration": "15:54"
+        },
+        {
+          "p": 9,
+          "part": "【运动描述】1.7加速度（基础）",
+          "durationSec": 2317,
+          "duration": "38:37"
+        },
+        {
+          "p": 10,
+          "part": "【直线运动】2.1x-t图像（基础）",
+          "durationSec": 3385,
+          "duration": "56:25"
+        },
+        {
+          "p": 11,
+          "part": "【直线运动】2.2v-t图像（基础）",
+          "durationSec": 3851,
+          "duration": "1:04:11"
+        },
+        {
+          "p": 12,
+          "part": "【直线运动】2.3基本公式（基础）",
+          "durationSec": 1600,
+          "duration": "26:40"
+        },
+        {
+          "p": 13,
+          "part": "【直线运动】2.4常见题型（考点）",
+          "durationSec": 2175,
+          "duration": "36:15"
+        },
+        {
+          "p": 14,
+          "part": "【直线运动】2.5中时速、中位速（考点）",
+          "durationSec": 2717,
+          "duration": "45:17"
+        },
+        {
+          "p": 15,
+          "part": "【直线运动】2.6多过程a相同（考点）",
+          "durationSec": 2339,
+          "duration": "38:59"
+        },
+        {
+          "p": 16,
+          "part": "【直线运动】2.7多过程a不同（考点）",
+          "durationSec": 1675,
+          "duration": "27:55"
+        },
+        {
+          "p": 17,
+          "part": "【直线运动】2.8其他复杂图像（考点）",
+          "durationSec": 2790,
+          "duration": "46:30"
+        },
+        {
+          "p": 18,
+          "part": "【直线运动】2.9追及相遇（考点）",
+          "durationSec": 3914,
+          "duration": "1:05:14"
+        },
+        {
+          "p": 19,
+          "part": "【直线运动】2.10自由落体（基础）",
+          "durationSec": 1175,
+          "duration": "19:35"
+        },
+        {
+          "p": 20,
+          "part": "【直线运动】2.11竖直上抛（基础）",
+          "durationSec": 1328,
+          "duration": "22:08"
+        },
+        {
+          "p": 21,
+          "part": "【直线运动】2.12比例推论（考点）",
+          "durationSec": 1984,
+          "duration": "33:04"
+        },
+        {
+          "p": 22,
+          "part": "【相互作用】3.1重力（基础）",
+          "durationSec": 653,
+          "duration": "10:53"
+        },
+        {
+          "p": 23,
+          "part": "【相互作用】3.2弹力本质（基础）",
+          "durationSec": 503,
+          "duration": "8:23"
+        },
+        {
+          "p": 24,
+          "part": "【相互作用】3.3弹力方向（基础）",
+          "durationSec": 1597,
+          "duration": "26:37"
+        },
+        {
+          "p": 25,
+          "part": "【相互作用】3.4胡克定律（基础）",
+          "durationSec": 1854,
+          "duration": "30:54"
+        },
+        {
+          "p": 26,
+          "part": "【相互作用】3.5滑动摩擦力（基础）",
+          "durationSec": 1263,
+          "duration": "21:03"
+        },
+        {
+          "p": 27,
+          "part": "【相互作用】3.6静摩擦力（基础）",
+          "durationSec": 1111,
+          "duration": "18:31"
+        },
+        {
+          "p": 28,
+          "part": "【相互作用】3.7受力分析（基础）",
+          "durationSec": 862,
+          "duration": "14:22"
+        },
+        {
+          "p": 29,
+          "part": "【相互作用】3.8力的合成与分解（基础）",
+          "durationSec": 1056,
+          "duration": "17:36"
+        },
+        {
+          "p": 30,
+          "part": "【相互作用】3.9正交分解法（基础）",
+          "durationSec": 1461,
+          "duration": "24:21"
+        },
+        {
+          "p": 31,
+          "part": "【相互作用】3.10整体隔离法（考点）",
+          "durationSec": 1635,
+          "duration": "27:15"
+        },
+        {
+          "p": 32,
+          "part": "【相互作用】3.11动态三角形解题法（考点）",
+          "durationSec": 2053,
+          "duration": "34:13"
+        },
+        {
+          "p": 33,
+          "part": "【相互作用】3.12相似三角形解题法（考点）",
+          "durationSec": 1349,
+          "duration": "22:29"
+        },
+        {
+          "p": 34,
+          "part": "【相互作用】3.13辅助圆解题法（考点）",
+          "durationSec": 785,
+          "duration": "13:05"
+        },
+        {
+          "p": 35,
+          "part": "【相互作用】3.14拉密定理解题法（考点）",
+          "durationSec": 1853,
+          "duration": "30:53"
+        },
+        {
+          "p": 36,
+          "part": "【相互作用】3.15晾衣绳模型（考点）",
+          "durationSec": 1948,
+          "duration": "32:28"
+        },
+        {
+          "p": 37,
+          "part": "【牛顿定律】4.1牛顿定律",
+          "durationSec": 528,
+          "duration": "8:48"
+        },
+        {
+          "p": 38,
+          "part": "【牛顿定律】4.2两类基本问题",
+          "durationSec": 1399,
+          "duration": "23:19"
+        },
+        {
+          "p": 39,
+          "part": "【牛顿定律】4.3分总分解题法",
+          "durationSec": 1713,
+          "duration": "28:33"
+        },
+        {
+          "p": 40,
+          "part": "【牛顿定律】4.4总分解题法（整体法）",
+          "durationSec": 993,
+          "duration": "16:33"
+        },
+        {
+          "p": 41,
+          "part": "【牛顿定律】4.5连接体问题（质量分配）",
+          "durationSec": 1527,
+          "duration": "25:27"
+        },
+        {
+          "p": 42,
+          "part": "【牛顿定律】4.6变向连接体（滑轮轻绳）",
+          "durationSec": 767,
+          "duration": "12:47"
+        },
+        {
+          "p": 43,
+          "part": "【牛顿定律】4.7失重超重",
+          "durationSec": 813,
+          "duration": "13:33"
+        },
+        {
+          "p": 44,
+          "part": "【牛顿定律】4.8等时圆解题法",
+          "durationSec": 976,
+          "duration": "16:16"
+        },
+        {
+          "p": 45,
+          "part": "【牛顿定律】4.9弹簧变化类问题",
+          "durationSec": 1798,
+          "duration": "29:58"
+        },
+        {
+          "p": 46,
+          "part": "【牛顿定律】4.10弹簧突变",
+          "durationSec": 2577,
+          "duration": "42:57"
+        },
+        {
+          "p": 47,
+          "part": "【牛顿定律】4.11异步整体法（部分加速度整体分析）",
+          "durationSec": 1048,
+          "duration": "17:28"
+        },
+        {
+          "p": 48,
+          "part": "【牛顿定律】4.12临界问题",
+          "durationSec": 2472,
+          "duration": "41:12"
+        },
+        {
+          "p": 49,
+          "part": "【牛顿定律】4.13板块问题",
+          "durationSec": 2014,
+          "duration": "33:34"
+        },
+        {
+          "p": 50,
+          "part": "【牛顿定律】4.14板块问题（进阶）",
+          "durationSec": 2419,
+          "duration": "40:19"
+        },
+        {
+          "p": 51,
+          "part": "【牛顿定律】4.15水平传送带",
+          "durationSec": 3620,
+          "duration": "1:00:20"
+        },
+        {
+          "p": 52,
+          "part": "【牛顿定律】4.16斜面传送带",
+          "durationSec": 4789,
+          "duration": "1:19:49"
+        },
+        {
+          "p": 53,
+          "part": "【抛体运动】5.1曲线运动",
+          "durationSec": 1053,
+          "duration": "17:33"
+        },
+        {
+          "p": 54,
+          "part": "【抛体运动】5.2运动合成与分解",
+          "durationSec": 893,
+          "duration": "14:53"
+        },
+        {
+          "p": 55,
+          "part": "【抛体运动】5.3小船过河",
+          "durationSec": 2322,
+          "duration": "38:42"
+        },
+        {
+          "p": 56,
+          "part": "【抛体运动】5.4关联速度",
+          "durationSec": 1194,
+          "duration": "19:54"
+        },
+        {
+          "p": 57,
+          "part": "【抛体运动】5.5平抛运动",
+          "durationSec": 2262,
+          "duration": "37:42"
+        },
+        {
+          "p": 58,
+          "part": "【抛体运动】5.6平抛临界",
+          "durationSec": 1139,
+          "duration": "18:59"
+        },
+        {
+          "p": 59,
+          "part": "【抛体运动】5.7偏转角解题法",
+          "durationSec": 2779,
+          "duration": "46:19"
+        },
+        {
+          "p": 60,
+          "part": "【抛体运动】5.8斜抛运动",
+          "durationSec": 1266,
+          "duration": "21:06"
+        },
+        {
+          "p": 61,
+          "part": "【圆周运动】6.1圆周运动物理量",
+          "durationSec": 1878,
+          "duration": "31:18"
+        },
+        {
+          "p": 62,
+          "part": "【圆周运动】6.2向心力",
+          "durationSec": 1956,
+          "duration": "32:36"
+        },
+        {
+          "p": 63,
+          "part": "【圆周运动】6.3向心加速度",
+          "durationSec": 1434,
+          "duration": "23:54"
+        },
+        {
+          "p": 64,
+          "part": "【圆周运动】6.4传动问题",
+          "durationSec": 1091,
+          "duration": "18:11"
+        },
+        {
+          "p": 65,
+          "part": "【圆周运动】6.5圆锥摆",
+          "durationSec": 1991,
+          "duration": "33:11"
+        },
+        {
+          "p": 66,
+          "part": "【圆周运动】6.6漏斗圆周",
+          "durationSec": 2279,
+          "duration": "37:59"
+        },
+        {
+          "p": 67,
+          "part": "【圆周运动】6.7圆盘圆周",
+          "durationSec": 2678,
+          "duration": "44:38"
+        },
+        {
+          "p": 68,
+          "part": "【圆周运动】6.8竖直面圆周-绳模型",
+          "durationSec": 1458,
+          "duration": "24:18"
+        },
+        {
+          "p": 69,
+          "part": "【圆周运动】6.9竖直面内圆周-杆模型",
+          "durationSec": 1544,
+          "duration": "25:44"
+        },
+        {
+          "p": 70,
+          "part": "【圆周运动】6.10倾斜圆周",
+          "durationSec": 2323,
+          "duration": "38:43"
+        },
+        {
+          "p": 71,
+          "part": "【万有引力】7.1天体计算（合集）",
+          "durationSec": 4001,
+          "duration": "1:06:41"
+        },
+        {
+          "p": 72,
+          "part": "【万有引力】7.2卫星考点（合集）",
+          "durationSec": 3855,
+          "duration": "1:04:15"
+        },
+        {
+          "p": 73,
+          "part": "【能量守恒】8.1功",
+          "durationSec": 1656,
+          "duration": "27:36"
+        },
+        {
+          "p": 74,
+          "part": "【能量守恒】8.2功-经典题",
+          "durationSec": 1484,
+          "duration": "24:44"
+        },
+        {
+          "p": 75,
+          "part": "【能量守恒】8.3功率",
+          "durationSec": 2637,
+          "duration": "43:57"
+        },
+        {
+          "p": 76,
+          "part": "【能量守恒】8.4机车启动-恒定功率",
+          "durationSec": 2064,
+          "duration": "34:24"
+        },
+        {
+          "p": 77,
+          "part": "【能量守恒】8.5机车启动-恒定加速度",
+          "durationSec": 2681,
+          "duration": "44:41"
+        },
+        {
+          "p": 78,
+          "part": "【能量守恒】8.6重力势能",
+          "durationSec": 1255,
+          "duration": "20:55"
+        },
+        {
+          "p": 79,
+          "part": "【能量守恒】8.7弹性势能",
+          "durationSec": 1087,
+          "duration": "18:07"
+        },
+        {
+          "p": 80,
+          "part": "【能量守恒】8.8动能定理",
+          "durationSec": 1715,
+          "duration": "28:35"
+        },
+        {
+          "p": 81,
+          "part": "【能量守恒】8.9动能定理习题",
+          "durationSec": 2437,
+          "duration": "40:37"
+        },
+        {
+          "p": 82,
+          "part": "【能量守恒】8.10动能定理多过程",
+          "durationSec": 1152,
+          "duration": "19:12"
+        },
+        {
+          "p": 83,
+          "part": "【能量守恒】8.11机械能守恒的判断",
+          "durationSec": 2084,
+          "duration": "34:44"
+        },
+        {
+          "p": 84,
+          "part": "【能量守恒】8.12机械能守恒的应用",
+          "durationSec": 2324,
+          "duration": "38:44"
+        },
+        {
+          "p": 85,
+          "part": "【能量守恒】8.13能量守恒（功能关系）",
+          "durationSec": 1835,
+          "duration": "30:35"
+        },
+        {
+          "p": 86,
+          "part": "【能量守恒】8.14能量守恒（涉及摩擦生热专题）",
+          "durationSec": 3012,
+          "duration": "50:12"
+        },
+        {
+          "p": 87,
+          "part": "【动量守恒】9.1动量、冲量",
+          "durationSec": 2928,
+          "duration": "48:48"
+        },
+        {
+          "p": 88,
+          "part": "【动量守恒】9.2动量定理",
+          "durationSec": 2180,
+          "duration": "36:20"
+        },
+        {
+          "p": 89,
+          "part": "【动量守恒】9.3流体动量定理",
+          "durationSec": 1032,
+          "duration": "17:12"
+        },
+        {
+          "p": 90,
+          "part": "【动量守恒】9.4动量守恒及判断",
+          "durationSec": 2784,
+          "duration": "46:24"
+        },
+        {
+          "p": 91,
+          "part": "【动量守恒】9.5人船模型",
+          "durationSec": 2046,
+          "duration": "34:06"
+        },
+        {
+          "p": 92,
+          "part": "【动量守恒】9.6碰撞分类",
+          "durationSec": 1496,
+          "duration": "24:56"
+        },
+        {
+          "p": 93,
+          "part": "【动量守恒】9.7弹性碰撞",
+          "durationSec": 2780,
+          "duration": "46:20"
+        },
+        {
+          "p": 94,
+          "part": "【动量守恒】9.8非弹性碰撞",
+          "durationSec": 2160,
+          "duration": "36:00"
+        },
+        {
+          "p": 95,
+          "part": "【动量守恒】9.9弹簧滑块",
+          "durationSec": 3719,
+          "duration": "1:01:59"
+        },
+        {
+          "p": 96,
+          "part": "【动量守恒】9.10板块摩擦",
+          "durationSec": 1756,
+          "duration": "29:16"
+        },
+        {
+          "p": 97,
+          "part": "【动量守恒】9.11可动轨道",
+          "durationSec": 3116,
+          "duration": "51:56"
+        },
+        {
+          "p": 98,
+          "part": "【动量守恒】9.12爆炸反冲",
+          "durationSec": 2283,
+          "duration": "38:03"
+        },
+        {
+          "p": 99,
+          "part": "【静电场】10.1电荷",
+          "durationSec": 2519,
+          "duration": "41:59"
+        },
+        {
+          "p": 100,
+          "part": "【静电场】10.2库仑定律",
+          "durationSec": 2389,
+          "duration": "39:49"
+        },
+        {
+          "p": 101,
+          "part": "【静电场】10.3电场强度",
+          "durationSec": 2465,
+          "duration": "41:05"
+        },
+        {
+          "p": 102,
+          "part": "【静电场】10.4电场强度叠加",
+          "durationSec": 1210,
+          "duration": "20:10"
+        },
+        {
+          "p": 103,
+          "part": "【静电场】10.5电势能、电势",
+          "durationSec": 5345,
+          "duration": "1:29:05"
+        },
+        {
+          "p": 104,
+          "part": "【静电场】10.6电势差和等势面",
+          "durationSec": 2533,
+          "duration": "42:13"
+        },
+        {
+          "p": 105,
+          "part": "【静电场】10.7电势差与电场强度",
+          "durationSec": 3065,
+          "duration": "51:05"
+        },
+        {
+          "p": 106,
+          "part": "【静电场】10.8典型电场",
+          "durationSec": 3602,
+          "duration": "1:00:02"
+        },
+        {
+          "p": 107,
+          "part": "【静电场】10.9复杂电场叠加",
+          "durationSec": 2166,
+          "duration": "36:06"
+        },
+        {
+          "p": 108,
+          "part": "【静电场】10.10电场轨迹",
+          "durationSec": 1795,
+          "duration": "29:55"
+        },
+        {
+          "p": 109,
+          "part": "【静电场】10.11静电平衡屏蔽",
+          "durationSec": 1995,
+          "duration": "33:15"
+        },
+        {
+          "p": 110,
+          "part": "【静电场】10.12电容器",
+          "durationSec": 2136,
+          "duration": "35:36"
+        },
+        {
+          "p": 111,
+          "part": "【静电场】10.13静电计",
+          "durationSec": 485,
+          "duration": "8:05"
+        },
+        {
+          "p": 112,
+          "part": "【静电场】10.14电容器-U不变",
+          "durationSec": 1552,
+          "duration": "25:52"
+        },
+        {
+          "p": 113,
+          "part": "【静电场】10.15电容器-Q不变",
+          "durationSec": 1485,
+          "duration": "24:45"
+        },
+        {
+          "p": 114,
+          "part": "【静电场】10.16粒子运动-加速电场",
+          "durationSec": 2318,
+          "duration": "38:38"
+        },
+        {
+          "p": 115,
+          "part": "【静电场】10.17粒子运动-偏转电场",
+          "durationSec": 1889,
+          "duration": "31:29"
+        },
+        {
+          "p": 116,
+          "part": "【静电场】10.18粒子运动-拼接场",
+          "durationSec": 2709,
+          "duration": "45:09"
+        },
+        {
+          "p": 117,
+          "part": "【静电场】10.19粒子运动-周期电场",
+          "durationSec": 1927,
+          "duration": "32:07"
+        },
+        {
+          "p": 118,
+          "part": "【静电场】10.20粒子运动-叠加电场",
+          "durationSec": 2558,
+          "duration": "42:38"
+        },
+        {
+          "p": 119,
+          "part": "【电路应用】11.1电流微观解释",
+          "durationSec": 999,
+          "duration": "16:39"
+        },
+        {
+          "p": 120,
+          "part": "【电路应用】11.2电阻率",
+          "durationSec": 748,
+          "duration": "12:28"
+        },
+        {
+          "p": 121,
+          "part": "【电路应用】11.3串并联电路简化",
+          "durationSec": 1429,
+          "duration": "23:49"
+        },
+        {
+          "p": 122,
+          "part": "【电路能量】12.1电功、电功率、欧姆定律",
+          "durationSec": 2187,
+          "duration": "36:27"
+        },
+        {
+          "p": 123,
+          "part": "【电路能量】12.2电动机",
+          "durationSec": 1302,
+          "duration": "21:42"
+        },
+        {
+          "p": 124,
+          "part": "【电路能量】12.3电动势内阻",
+          "durationSec": 1832,
+          "duration": "30:32"
+        },
+        {
+          "p": 125,
+          "part": "【电路能量】12.4闭合电路",
+          "durationSec": 993,
+          "duration": "16:33"
+        },
+        {
+          "p": 126,
+          "part": "【电路能量】12.5电源功率",
+          "durationSec": 2584,
+          "duration": "43:04"
+        },
+        {
+          "p": 127,
+          "part": "【电路能量】12.6动态电路",
+          "durationSec": 3760,
+          "duration": "1:02:40"
+        },
+        {
+          "p": 128,
+          "part": "【电学实验】基础-电表读数",
+          "durationSec": 978,
+          "duration": "16:18"
+        },
+        {
+          "p": 129,
+          "part": "【电学实验】伏安测电阻-内接外接",
+          "durationSec": 1920,
+          "duration": "32:00"
+        },
+        {
+          "p": 130,
+          "part": "【电学实验】伏安测电阻-分压限流",
+          "durationSec": 1724,
+          "duration": "28:44"
+        },
+        {
+          "p": 131,
+          "part": "【电学实验】伏安测电阻-选表",
+          "durationSec": 1057,
+          "duration": "17:37"
+        },
+        {
+          "p": 132,
+          "part": "【电学实验】伏安测电阻-小灯泡伏安曲线",
+          "durationSec": 1196,
+          "duration": "19:56"
+        },
+        {
+          "p": 133,
+          "part": "【电学实验】其他测电阻-单电表测量法",
+          "durationSec": 1630,
+          "duration": "27:10"
+        },
+        {
+          "p": 134,
+          "part": "【电学实验】其他测电阻-替代法",
+          "durationSec": 1177,
+          "duration": "19:37"
+        },
+        {
+          "p": 135,
+          "part": "【电学实验】其他测电阻-电桥法",
+          "durationSec": 1856,
+          "duration": "30:56"
+        },
+        {
+          "p": 136,
+          "part": "【电学实验】其他测电阻-半偏法",
+          "durationSec": 2305,
+          "duration": "38:25"
+        },
+        {
+          "p": 137,
+          "part": "【电学实验】测电源-UI测电源",
+          "durationSec": 5131,
+          "duration": "1:25:31"
+        },
+        {
+          "p": 138,
+          "part": "【电学实验】测电源-IR测电源",
+          "durationSec": 2202,
+          "duration": "36:42"
+        },
+        {
+          "p": 139,
+          "part": "【电学实验】测电源-UR测电源",
+          "durationSec": 1183,
+          "duration": "19:43"
+        },
+        {
+          "p": 140,
+          "part": "【电学实验】电表相关-电表改装",
+          "durationSec": 1591,
+          "duration": "26:31"
+        },
+        {
+          "p": 141,
+          "part": "【电学实验】电表相关-电表校对",
+          "durationSec": 2086,
+          "duration": "34:46"
+        },
+        {
+          "p": 142,
+          "part": "【电学实验】电表相关-多用电表原理",
+          "durationSec": 3679,
+          "duration": "1:01:19"
+        },
+        {
+          "p": 143,
+          "part": "【电学实验】电表相关-多用电表使用",
+          "durationSec": 2288,
+          "duration": "38:08"
+        },
+        {
+          "p": 144,
+          "part": "【电学实验】补充实验-电容充放电",
+          "durationSec": 2328,
+          "duration": "38:48"
+        },
+        {
+          "p": 145,
+          "part": "【磁场】12.1磁场",
+          "durationSec": 2321,
+          "duration": "38:41"
+        },
+        {
+          "p": 146,
+          "part": "【磁场】12.2磁感应强度",
+          "durationSec": 1852,
+          "duration": "30:52"
+        },
+        {
+          "p": 147,
+          "part": "【磁场】12.3磁通量",
+          "durationSec": 2010,
+          "duration": "33:30"
+        },
+        {
+          "p": 148,
+          "part": "【磁场】12.4安培力",
+          "durationSec": 1546,
+          "duration": "25:46"
+        },
+        {
+          "p": 149,
+          "part": "【磁场】12.5安培力常见题型",
+          "durationSec": 1910,
+          "duration": "31:50"
+        },
+        {
+          "p": 150,
+          "part": "【磁场】12.6洛伦兹力",
+          "durationSec": 2173,
+          "duration": "36:13"
+        },
+        {
+          "p": 151,
+          "part": "【磁场】12.7无边界磁场",
+          "durationSec": 1201,
+          "duration": "20:01"
+        },
+        {
+          "p": 152,
+          "part": "【磁场】12.8单边界磁场",
+          "durationSec": 1915,
+          "duration": "31:55"
+        },
+        {
+          "p": 153,
+          "part": "【磁场】12.9多边界磁场",
+          "durationSec": 1437,
+          "duration": "23:57"
+        },
+        {
+          "p": 154,
+          "part": "【磁场】12.10圆形磁场",
+          "durationSec": 2136,
+          "duration": "35:36"
+        },
+        {
+          "p": 155,
+          "part": "【磁场】12.11缩放圆",
+          "durationSec": 2198,
+          "duration": "36:38"
+        },
+        {
+          "p": 156,
+          "part": "【磁场】12.12旋转圆",
+          "durationSec": 3529,
+          "duration": "58:49"
+        },
+        {
+          "p": 157,
+          "part": "【磁场】12.13拼接场",
+          "durationSec": 1368,
+          "duration": "22:48"
+        },
+        {
+          "p": 158,
+          "part": "【磁场】12.14叠加场",
+          "durationSec": 2405,
+          "duration": "40:05"
+        },
+        {
+          "p": 159,
+          "part": "【磁场】12.15配速法",
+          "durationSec": 2828,
+          "duration": "47:08"
+        },
+        {
+          "p": 160,
+          "part": "【磁场】12.16质谱仪",
+          "durationSec": 1133,
+          "duration": "18:53"
+        },
+        {
+          "p": 161,
+          "part": "【磁场】12.17霍尔效应",
+          "durationSec": 1539,
+          "duration": "25:39"
+        },
+        {
+          "p": 162,
+          "part": "【磁场】12.18回旋加速器",
+          "durationSec": 1878,
+          "duration": "31:18"
+        },
+        {
+          "p": 163,
+          "part": "【电磁感应】13.1感应电流",
+          "durationSec": 815,
+          "duration": "13:35"
+        },
+        {
+          "p": 164,
+          "part": "【电磁感应】13.2楞次定律",
+          "durationSec": 2393,
+          "duration": "39:53"
+        },
+        {
+          "p": 165,
+          "part": "【电磁感应】13.3感生电动势",
+          "durationSec": 1902,
+          "duration": "31:42"
+        },
+        {
+          "p": 166,
+          "part": "【电磁感应】13.4感生电动势-图像问题",
+          "durationSec": 1599,
+          "duration": "26:39"
+        },
+        {
+          "p": 167,
+          "part": "【电磁感应】13.5动生电动势",
+          "durationSec": 2412,
+          "duration": "40:12"
+        },
+        {
+          "p": 168,
+          "part": "【电磁感应】13.6旋转切割",
+          "durationSec": 2412,
+          "duration": "40:12"
+        },
+        {
+          "p": 169,
+          "part": "【电磁感应】13.7力与运动",
+          "durationSec": 2140,
+          "duration": "35:40"
+        },
+        {
+          "p": 170,
+          "part": "【电磁感应】13.8与动量结合",
+          "durationSec": 1706,
+          "duration": "28:26"
+        },
+        {
+          "p": 171,
+          "part": "【电磁感应】13.9涉及电容充放电",
+          "durationSec": 2845,
+          "duration": "47:25"
+        },
+        {
+          "p": 172,
+          "part": "【电磁感应】13.10双杆切割",
+          "durationSec": 4074,
+          "duration": "1:07:54"
+        },
+        {
+          "p": 173,
+          "part": "【电磁感应】13.11涡流和电磁驱动",
+          "durationSec": 2332,
+          "duration": "38:52"
+        },
+        {
+          "p": 174,
+          "part": "【电磁感应】13.12自感互感",
+          "durationSec": 1713,
+          "duration": "28:33"
+        },
+        {
+          "p": 175,
+          "part": "【交流电】14.1交流电基础",
+          "durationSec": 2827,
+          "duration": "47:07"
+        },
+        {
+          "p": 176,
+          "part": "【交流电】14.2电路中的电容电感",
+          "durationSec": 1277,
+          "duration": "21:17"
+        },
+        {
+          "p": 177,
+          "part": "【交流电】14.3交流电的产生",
+          "durationSec": 2723,
+          "duration": "45:23"
+        },
+        {
+          "p": 178,
+          "part": "【交流电】14.4交流电图像",
+          "durationSec": 2917,
+          "duration": "48:37"
+        },
+        {
+          "p": 179,
+          "part": "【交流电】14.5变压器原理",
+          "durationSec": 1621,
+          "duration": "27:01"
+        },
+        {
+          "p": 180,
+          "part": "【交流电】14.6变压器复杂电路",
+          "durationSec": 3444,
+          "duration": "57:24"
+        },
+        {
+          "p": 181,
+          "part": "【交流电】14.7远距离输电",
+          "durationSec": 1463,
+          "duration": "24:23"
+        }
+      ]
+    },
+    "BV1HJcZzUEwB": {
+      "bvid": "BV1HJcZzUEwB",
+      "title": "物理《选择性必修第三册》",
+      "up": "学海舟-倩倩",
+      "pageCount": 22,
+      "totalDurationSec": 54236,
+      "totalDuration": "15:03:56",
+      "url": "https://www.bilibili.com/video/BV1HJcZzUEwB",
+      "pages": [
+        {
+          "p": 1,
+          "part": "001.第1讲 分子动理论的基本内容",
+          "durationSec": 4814,
+          "duration": "1:20:14"
+        },
+        {
+          "p": 2,
+          "part": "002.第2讲 实验：用油膜法估测油酸分子的大小",
+          "durationSec": 1505,
+          "duration": "25:05"
+        },
+        {
+          "p": 3,
+          "part": "003.第3讲 分子运动速率分布规律",
+          "durationSec": 1793,
+          "duration": "29:53"
+        },
+        {
+          "p": 4,
+          "part": "004.第4讲 分子动能和分子势能",
+          "durationSec": 2123,
+          "duration": "35:23"
+        },
+        {
+          "p": 5,
+          "part": "005.第1讲 温度和温标",
+          "durationSec": 1431,
+          "duration": "23:51"
+        },
+        {
+          "p": 6,
+          "part": "006.第2讲 气体的等温变化",
+          "durationSec": 3377,
+          "duration": "56:17"
+        },
+        {
+          "p": 7,
+          "part": "007.第3讲 气体的等压变化和等容变化",
+          "durationSec": 4394,
+          "duration": "1:13:14"
+        },
+        {
+          "p": 8,
+          "part": "008.第4讲 固体",
+          "durationSec": 1737,
+          "duration": "28:57"
+        },
+        {
+          "p": 9,
+          "part": "009.第5讲 液体",
+          "durationSec": 1367,
+          "duration": "22:47"
+        },
+        {
+          "p": 10,
+          "part": "010.第1讲 功、热和内能的改变",
+          "durationSec": 2215,
+          "duration": "36:55"
+        },
+        {
+          "p": 11,
+          "part": "011.第2讲 热力学第一定律",
+          "durationSec": 3094,
+          "duration": "51:34"
+        },
+        {
+          "p": 12,
+          "part": "012.第3讲 能量守恒定律",
+          "durationSec": 967,
+          "duration": "16:07"
+        },
+        {
+          "p": 13,
+          "part": "013.第4讲 热力学第二定律",
+          "durationSec": 1267,
+          "duration": "21:07"
+        },
+        {
+          "p": 14,
+          "part": "014.第1讲 普朗克黑体辐射理论",
+          "durationSec": 1913,
+          "duration": "31:53"
+        },
+        {
+          "p": 15,
+          "part": "015.第2讲 光电效应",
+          "durationSec": 4390,
+          "duration": "1:13:10"
+        },
+        {
+          "p": 16,
+          "part": "016.第3讲 原子的核式结构模型",
+          "durationSec": 2457,
+          "duration": "40:57"
+        },
+        {
+          "p": 17,
+          "part": "017.第4讲 氢原子光谱和玻尔的原子模型",
+          "durationSec": 3275,
+          "duration": "54:35"
+        },
+        {
+          "p": 18,
+          "part": "018.第5讲 粒子的波动性和量子力学的建立",
+          "durationSec": 893,
+          "duration": "14:53"
+        },
+        {
+          "p": 19,
+          "part": "019.第1讲 原子核的组成",
+          "durationSec": 2307,
+          "duration": "38:27"
+        },
+        {
+          "p": 20,
+          "part": "020.第2讲 放射性元素的衰变",
+          "durationSec": 3755,
+          "duration": "1:02:35"
+        },
+        {
+          "p": 21,
+          "part": "021.第3讲 核力与结合能",
+          "durationSec": 2535,
+          "duration": "42:15"
+        },
+        {
+          "p": 22,
+          "part": "022.第4讲 核裂变与核聚变",
+          "durationSec": 2627,
+          "duration": "43:47"
+        }
+      ]
+    },
+    "BV1KW411g71Y": {
+      "bvid": "BV1KW411g71Y",
+      "title": "【语文课堂】高考语文大一轮精讲",
+      "up": "见木方深",
+      "pageCount": 60,
+      "totalDurationSec": 79015,
+      "totalDuration": "21:56:55",
+      "url": "https://www.bilibili.com/video/BV1KW411g71Y",
+      "pages": [
+        {
+          "p": 1,
+          "part": "基础知识1.字音",
+          "durationSec": 1506,
+          "duration": "25:06"
+        },
+        {
+          "p": 2,
+          "part": "基础知识2.字形",
+          "durationSec": 1210,
+          "duration": "20:10"
+        },
+        {
+          "p": 3,
+          "part": "基础知识3.成语题",
+          "durationSec": 1355,
+          "duration": "22:35"
+        },
+        {
+          "p": 4,
+          "part": "基础知识4.选词填空",
+          "durationSec": 1350,
+          "duration": "22:30"
+        },
+        {
+          "p": 5,
+          "part": "基础知识5.病句类型1-5",
+          "durationSec": 993,
+          "duration": "16:33"
+        },
+        {
+          "p": 6,
+          "part": "基础知识6.病句6-10",
+          "durationSec": 1140,
+          "duration": "19:00"
+        },
+        {
+          "p": 7,
+          "part": "基础知识7.缩写与扩写语段",
+          "durationSec": 1225,
+          "duration": "20:25"
+        },
+        {
+          "p": 8,
+          "part": "基础知识8.仿写与变换句式",
+          "durationSec": 1279,
+          "duration": "21:19"
+        },
+        {
+          "p": 9,
+          "part": "现代文--科学类文本阅读1.客观题技巧",
+          "durationSec": 1381,
+          "duration": "23:01"
+        },
+        {
+          "p": 10,
+          "part": "现代文--科学类文本阅读2.主观题技巧",
+          "durationSec": 1099,
+          "duration": "18:19"
+        },
+        {
+          "p": 11,
+          "part": "现代文--散文1.含义题",
+          "durationSec": 981,
+          "duration": "16:21"
+        },
+        {
+          "p": 12,
+          "part": "现代文--散文2.作用题",
+          "durationSec": 934,
+          "duration": "15:34"
+        },
+        {
+          "p": 13,
+          "part": "现代文--散文3.手法题",
+          "durationSec": 1003,
+          "duration": "16:43"
+        },
+        {
+          "p": 14,
+          "part": "现代文--散文4.多细节题",
+          "durationSec": 1259,
+          "duration": "20:59"
+        },
+        {
+          "p": 15,
+          "part": "现代文--散文5.感情分析题",
+          "durationSec": 1400,
+          "duration": "23:20"
+        },
+        {
+          "p": 16,
+          "part": "现代文--散文6.主旨评价题",
+          "durationSec": 1128,
+          "duration": "18:48"
+        },
+        {
+          "p": 17,
+          "part": "现代文--小说1.人物题",
+          "durationSec": 1654,
+          "duration": "27:34"
+        },
+        {
+          "p": 18,
+          "part": "现代文--小说2.情节题",
+          "durationSec": 1625,
+          "duration": "27:05"
+        },
+        {
+          "p": 19,
+          "part": "现代文--小说3.环境题一",
+          "durationSec": 1101,
+          "duration": "18:21"
+        },
+        {
+          "p": 20,
+          "part": "现代文--小说4.环境题二",
+          "durationSec": 1171,
+          "duration": "19:31"
+        },
+        {
+          "p": 21,
+          "part": "现代文--小说5.主旨题",
+          "durationSec": 954,
+          "duration": "15:54"
+        },
+        {
+          "p": 22,
+          "part": "现代文--小说6.写作特色鉴赏题",
+          "durationSec": 1107,
+          "duration": "18:27"
+        },
+        {
+          "p": 23,
+          "part": "古诗词鉴赏1.比喻、夸张",
+          "durationSec": 1300,
+          "duration": "21:40"
+        },
+        {
+          "p": 24,
+          "part": "古诗词鉴赏2.借代、比拟、对偶",
+          "durationSec": 1244,
+          "duration": "20:44"
+        },
+        {
+          "p": 25,
+          "part": "古诗词鉴赏3.用典、对比、衬托",
+          "durationSec": 1378,
+          "duration": "22:58"
+        },
+        {
+          "p": 26,
+          "part": "古诗词鉴赏4.象征、借景抒情、托物言志",
+          "durationSec": 1276,
+          "duration": "21:16"
+        },
+        {
+          "p": 27,
+          "part": "古诗词鉴赏5.动静结合、正面描写、侧面描写、视听味嗅触",
+          "durationSec": 1320,
+          "duration": "22:00"
+        },
+        {
+          "p": 28,
+          "part": "古诗词鉴赏6.景物形象及答题模板",
+          "durationSec": 1465,
+          "duration": "24:25"
+        },
+        {
+          "p": 29,
+          "part": "古诗词鉴赏7.人物形象",
+          "durationSec": 1615,
+          "duration": "26:55"
+        },
+        {
+          "p": 30,
+          "part": "古诗词鉴赏8.诗人写作风格介绍",
+          "durationSec": 1287,
+          "duration": "21:27"
+        },
+        {
+          "p": 31,
+          "part": "古诗词鉴赏9.被贬、思乡、惜春",
+          "durationSec": 1193,
+          "duration": "19:53"
+        },
+        {
+          "p": 32,
+          "part": "古诗词鉴赏10.战争",
+          "durationSec": 1213,
+          "duration": "20:13"
+        },
+        {
+          "p": 33,
+          "part": "古诗词鉴赏11.山水、豁达、哲理",
+          "durationSec": 1250,
+          "duration": "20:50"
+        },
+        {
+          "p": 34,
+          "part": "古诗词鉴赏12.炼字题答题模板",
+          "durationSec": 1255,
+          "duration": "20:55"
+        },
+        {
+          "p": 35,
+          "part": "文言文1.古今异义",
+          "durationSec": 1217,
+          "duration": "20:17"
+        },
+        {
+          "p": 36,
+          "part": "文言文2.词类活用",
+          "durationSec": 1178,
+          "duration": "19:38"
+        },
+        {
+          "p": 37,
+          "part": "文言文3.实词解题技巧",
+          "durationSec": 1085,
+          "duration": "18:05"
+        },
+        {
+          "p": 38,
+          "part": "文言文4.而、且、以",
+          "durationSec": 1218,
+          "duration": "20:18"
+        },
+        {
+          "p": 39,
+          "part": "文言文5.乃、于、焉",
+          "durationSec": 1032,
+          "duration": "17:12"
+        },
+        {
+          "p": 40,
+          "part": "文言文6.其、为、因",
+          "durationSec": 1320,
+          "duration": "22:00"
+        },
+        {
+          "p": 41,
+          "part": "文言文7.之、所、则",
+          "durationSec": 1204,
+          "duration": "20:04"
+        },
+        {
+          "p": 42,
+          "part": "文言文8.文言文断句方法技巧（一）",
+          "durationSec": 1110,
+          "duration": "18:30"
+        },
+        {
+          "p": 43,
+          "part": "文言文9.文言文断句方法技巧（二）",
+          "durationSec": 977,
+          "duration": "16:17"
+        },
+        {
+          "p": 44,
+          "part": "文言文10.文言文翻译技巧（一）",
+          "durationSec": 942,
+          "duration": "15:42"
+        },
+        {
+          "p": 45,
+          "part": "文言文11.文言文翻译技巧（二）",
+          "durationSec": 1034,
+          "duration": "17:14"
+        },
+        {
+          "p": 46,
+          "part": "作文1.描写与陈述",
+          "durationSec": 1512,
+          "duration": "25:12"
+        },
+        {
+          "p": 47,
+          "part": "作文2.议论的三种方法",
+          "durationSec": 1497,
+          "duration": "24:57"
+        },
+        {
+          "p": 48,
+          "part": "作文3.修辞技巧",
+          "durationSec": 1232,
+          "duration": "20:32"
+        },
+        {
+          "p": 49,
+          "part": "作文4.开头与结尾",
+          "durationSec": 1255,
+          "duration": "20:55"
+        },
+        {
+          "p": 50,
+          "part": "作文5.文章布局结构与例文",
+          "durationSec": 1108,
+          "duration": "18:28"
+        },
+        {
+          "p": 51,
+          "part": "作文6.物对我的影响类文章写法",
+          "durationSec": 1182,
+          "duration": "19:42"
+        },
+        {
+          "p": 52,
+          "part": "作文7.物对我的影响类文章结构",
+          "durationSec": 1254,
+          "duration": "20:54"
+        },
+        {
+          "p": 53,
+          "part": "作文8.物的变化类文章",
+          "durationSec": 1088,
+          "duration": "18:08"
+        },
+        {
+          "p": 54,
+          "part": "作文9.物的变化类文章写法",
+          "durationSec": 1498,
+          "duration": "24:58"
+        },
+        {
+          "p": 55,
+          "part": "作文10.景物描写技巧",
+          "durationSec": 1203,
+          "duration": "20:03"
+        },
+        {
+          "p": 56,
+          "part": "作文11.写人的文章布局结构与例文",
+          "durationSec": 1362,
+          "duration": "22:42"
+        },
+        {
+          "p": 57,
+          "part": "作文12.人物描写的方法",
+          "durationSec": 1322,
+          "duration": "22:02"
+        },
+        {
+          "p": 58,
+          "part": "作文13.人物描写技巧",
+          "durationSec": 1581,
+          "duration": "26:21"
+        },
+        {
+          "p": 59,
+          "part": "作文14.议论文的文章布局结构与例文",
+          "durationSec": 1116,
+          "duration": "18:36"
+        },
+        {
+          "p": 60,
+          "part": "特别：作文素材记忆法",
+          "durationSec": 5837,
+          "duration": "1:37:17"
+        }
+      ]
+    },
+    "BV1MDZTByEV9": {
+      "bvid": "BV1MDZTByEV9",
+      "title": "【寒假预习必看】高二有机基础18讲｜从零重建完整有机体系 (全集)｜高中化学同步课：选择性必修三 R1",
+      "up": "Daniel高考化学",
+      "pageCount": 19,
+      "totalDurationSec": 18620,
+      "totalDuration": "5:10:20",
+      "url": "https://www.bilibili.com/video/BV1MDZTByEV9",
+      "pages": [
+        {
+          "p": 1,
+          "part": "0 课程介绍",
+          "durationSec": 873,
+          "duration": "14:33"
+        },
+        {
+          "p": 2,
+          "part": "1-1 分类",
+          "durationSec": 1320,
+          "duration": "22:00"
+        },
+        {
+          "p": 3,
+          "part": "1-2 结构表示方法",
+          "durationSec": 965,
+          "duration": "16:05"
+        },
+        {
+          "p": 4,
+          "part": "1-3 有机物结构初步",
+          "durationSec": 961,
+          "duration": "16:01"
+        },
+        {
+          "p": 5,
+          "part": "1-4 不饱和度",
+          "durationSec": 846,
+          "duration": "14:06"
+        },
+        {
+          "p": 6,
+          "part": "1-5 有机物的研究方法",
+          "durationSec": 1100,
+          "duration": "18:20"
+        },
+        {
+          "p": 7,
+          "part": "2-1 甲烷与烷烃",
+          "durationSec": 778,
+          "duration": "12:58"
+        },
+        {
+          "p": 8,
+          "part": "2-2 烷烃的命名",
+          "durationSec": 1130,
+          "duration": "18:50"
+        },
+        {
+          "p": 9,
+          "part": "2-3 烯烃和炔烃",
+          "durationSec": 1198,
+          "duration": "19:58"
+        },
+        {
+          "p": 10,
+          "part": "2-4 苯和芳香烃",
+          "durationSec": 837,
+          "duration": "13:57"
+        },
+        {
+          "p": 11,
+          "part": "3-1 卤代烃",
+          "durationSec": 851,
+          "duration": "14:11"
+        },
+        {
+          "p": 12,
+          "part": "3-2 醇和酚",
+          "durationSec": 1440,
+          "duration": "24:00"
+        },
+        {
+          "p": 13,
+          "part": "3-3 醛和酮",
+          "durationSec": 635,
+          "duration": "10:35"
+        },
+        {
+          "p": 14,
+          "part": "3-4 羧酸及其衍生物",
+          "durationSec": 968,
+          "duration": "16:08"
+        },
+        {
+          "p": 15,
+          "part": "3-5 合成路线初步",
+          "durationSec": 1116,
+          "duration": "18:36"
+        },
+        {
+          "p": 16,
+          "part": "4-1 聚合反应",
+          "durationSec": 932,
+          "duration": "15:32"
+        },
+        {
+          "p": 17,
+          "part": "4-2 高分子材料",
+          "durationSec": 1031,
+          "duration": "17:11"
+        },
+        {
+          "p": 18,
+          "part": "4-3 糖类和油脂",
+          "durationSec": 1052,
+          "duration": "17:32"
+        },
+        {
+          "p": 19,
+          "part": "4-4 氨基酸蛋白质与核酸",
+          "durationSec": 587,
+          "duration": "9:47"
+        }
+      ]
+    },
+    "BV1Nb42177tc": {
+      "bvid": "BV1Nb42177tc",
+      "title": "【2027届必刷】耗时2年整理的高中政治七本书【无废话纯享版】快速预习，轻松上分！丨刘勖雯-高考政治",
+      "up": "刘勖雯政史地",
+      "pageCount": 74,
+      "totalDurationSec": 86445,
+      "totalDuration": "24:00:45",
+      "url": "https://www.bilibili.com/video/BV1Nb42177tc",
+      "pages": [
+        {
+          "p": 1,
+          "part": "必修一中特第一课第1框 原始社会的解体和阶级社会的演进",
+          "durationSec": 801,
+          "duration": "13:21"
+        },
+        {
+          "p": 2,
+          "part": "必修一中特第一课第二节 【科学社会主义的理论和实践】",
+          "durationSec": 957,
+          "duration": "15:57"
+        },
+        {
+          "p": 3,
+          "part": "必修二经济与社会第一课第一节：公有制为主体，多种所有制形式共同发展",
+          "durationSec": 3501,
+          "duration": "58:21"
+        },
+        {
+          "p": 4,
+          "part": "必修二经济与社会第一课第二节：坚持“两个毫不动摇”",
+          "durationSec": 1686,
+          "duration": "28:06"
+        },
+        {
+          "p": 5,
+          "part": "必修三政治与法治第一单元第1课：历史和人民的选择",
+          "durationSec": 1686,
+          "duration": "28:06"
+        },
+        {
+          "p": 6,
+          "part": "必修三政治与法治第一单元第2课：中国共产党的先进性",
+          "durationSec": 1601,
+          "duration": "26:41"
+        },
+        {
+          "p": 7,
+          "part": "必修三政治与法治第一单元第3课：坚持和加强党的全面领导",
+          "durationSec": 1498,
+          "duration": "24:58"
+        },
+        {
+          "p": 8,
+          "part": "必修三政治与法治第一单元第4课：人民民主专政的社会主义",
+          "durationSec": 1397,
+          "duration": "23:17"
+        },
+        {
+          "p": 9,
+          "part": "必修三政治与法治第二单元第5课：我国的根本政治制度",
+          "durationSec": 1938,
+          "duration": "32:18"
+        },
+        {
+          "p": 10,
+          "part": "必修四《哲学与文化》第一单元第一课 【追求智慧的学问】",
+          "durationSec": 518,
+          "duration": "8:38"
+        },
+        {
+          "p": 11,
+          "part": "必修四《哲学与文化》第一单元第一课 【哲学的基本问题】",
+          "durationSec": 472,
+          "duration": "7:52"
+        },
+        {
+          "p": 12,
+          "part": "必修四《哲学与文化》第一单元第一课 【科学的世界观和方法论】",
+          "durationSec": 184,
+          "duration": "3:04"
+        },
+        {
+          "p": 13,
+          "part": "必修四《哲学与文化》第一单元第二课 【世界的物质性】",
+          "durationSec": 618,
+          "duration": "10:18"
+        },
+        {
+          "p": 14,
+          "part": "必修四《哲学与文化》第一单元第二课 【运动的规律性】",
+          "durationSec": 795,
+          "duration": "13:15"
+        },
+        {
+          "p": 15,
+          "part": "必修四《哲学与文化》第一单元第三课 【世界是普遍联系的】",
+          "durationSec": 1067,
+          "duration": "17:47"
+        },
+        {
+          "p": 16,
+          "part": "必修四《哲学与文化》第一单元第三课 【世界是永恒发展的】",
+          "durationSec": 869,
+          "duration": "14:29"
+        },
+        {
+          "p": 17,
+          "part": "必修四《哲学与文化》第一单元第三课 【唯物辩证法的实质与核心】",
+          "durationSec": 2197,
+          "duration": "36:37"
+        },
+        {
+          "p": 18,
+          "part": "必修四《哲学与文化》第二单元第四课 【人的认识从何而来】",
+          "durationSec": 1541,
+          "duration": "25:41"
+        },
+        {
+          "p": 19,
+          "part": "必修四《哲学与文化》第二单元第四课 【在实践中追求和发展真理】",
+          "durationSec": 825,
+          "duration": "13:45"
+        },
+        {
+          "p": 20,
+          "part": "必修四《哲学与文化》第二单元第五课 【社会历史的本质】",
+          "durationSec": 783,
+          "duration": "13:03"
+        },
+        {
+          "p": 21,
+          "part": "必修四《哲学与文化》第二单元第五课 【社会历史的发展】",
+          "durationSec": 1025,
+          "duration": "17:05"
+        },
+        {
+          "p": 22,
+          "part": "必修四《哲学与文化》第二单元第五课 【社会历史的主体】",
+          "durationSec": 630,
+          "duration": "10:30"
+        },
+        {
+          "p": 23,
+          "part": "必修四《哲学与文化》第二单元第六课 【价值与价值观】",
+          "durationSec": 1281,
+          "duration": "21:21"
+        },
+        {
+          "p": 24,
+          "part": "必修四《哲学与文化》第二单元第六课 【价值判断与价值选择】",
+          "durationSec": 393,
+          "duration": "6:33"
+        },
+        {
+          "p": 25,
+          "part": "必修四《哲学与文化》第二单元第六课 【价值的创造和实现】",
+          "durationSec": 157,
+          "duration": "2:37"
+        },
+        {
+          "p": 26,
+          "part": "必修四《哲学与文化》第三单元第七课 【文化的内涵与功能】",
+          "durationSec": 1746,
+          "duration": "29:06"
+        },
+        {
+          "p": 27,
+          "part": "必修四《哲学与文化》第三单元第七课 【正确认识中华传统文化】",
+          "durationSec": 1545,
+          "duration": "25:45"
+        },
+        {
+          "p": 28,
+          "part": "必修四《哲学与文化》第三单元第七课 【弘扬中华优秀传统文化和民族精神】",
+          "durationSec": 1037,
+          "duration": "17:17"
+        },
+        {
+          "p": 29,
+          "part": "必修四《哲学与文化》第三单元第八课 【文化的民族性和多样性】",
+          "durationSec": 752,
+          "duration": "12:32"
+        },
+        {
+          "p": 30,
+          "part": "必修四《哲学与文化》第三单元第八课 【文化的交流与交融】",
+          "durationSec": 329,
+          "duration": "5:29"
+        },
+        {
+          "p": 31,
+          "part": "必修四《哲学与文化》第三单元第八课 【正确对待外来文化】",
+          "durationSec": 472,
+          "duration": "7:52"
+        },
+        {
+          "p": 32,
+          "part": "必修四《哲学与文化》第三单元第九课 【文化发展的必然选择】",
+          "durationSec": 1261,
+          "duration": "21:01"
+        },
+        {
+          "p": 33,
+          "part": "必修四《哲学与文化》第三单元第九课 【文化发展的基本路径】",
+          "durationSec": 1441,
+          "duration": "24:01"
+        },
+        {
+          "p": 34,
+          "part": "必修四《哲学与文化》第三单元第九课 【文化强国与文化自信】",
+          "durationSec": 953,
+          "duration": "15:53"
+        },
+        {
+          "p": 35,
+          "part": "选必一国际第一课第一节：国家是什么",
+          "durationSec": 1853,
+          "duration": "30:53"
+        },
+        {
+          "p": 36,
+          "part": "选必一国际第一课第三节：政党和利益集团",
+          "durationSec": 474,
+          "duration": "7:54"
+        },
+        {
+          "p": 37,
+          "part": "选必一国际第一课第二节：国家的政权组织形式",
+          "durationSec": 1406,
+          "duration": "23:26"
+        },
+        {
+          "p": 38,
+          "part": "选必三《逻辑与思维》第一单元第一课 【思维的含义与特征】",
+          "durationSec": 594,
+          "duration": "9:54"
+        },
+        {
+          "p": 39,
+          "part": "选必三《逻辑与思维》第一单元第一课 【思维形态及其特征】",
+          "durationSec": 294,
+          "duration": "4:54"
+        },
+        {
+          "p": 40,
+          "part": "选必三《逻辑与思维》第一单元第二课 【把握逻辑要义（三定律）】",
+          "durationSec": 2049,
+          "duration": "34:09"
+        },
+        {
+          "p": 41,
+          "part": "选必三《逻辑与思维》第一单元第三课 【科学思维的含义与特征】",
+          "durationSec": 229,
+          "duration": "3:49"
+        },
+        {
+          "p": 42,
+          "part": "选必三《逻辑与思维》第一单元第三课 【学习科学思维的意义】",
+          "durationSec": 129,
+          "duration": "2:09"
+        },
+        {
+          "p": 43,
+          "part": "选必三《逻辑与思维》第二单元第四课 【准确把握概念】",
+          "durationSec": 1065,
+          "duration": "17:45"
+        },
+        {
+          "p": 44,
+          "part": "选必三《逻辑与思维》第二单元第五课 【正确运用判断】",
+          "durationSec": 3338,
+          "duration": "55:38"
+        },
+        {
+          "p": 45,
+          "part": "选必三《逻辑与思维》第二单元第六课 【掌握演绎推理方法】",
+          "durationSec": 4369,
+          "duration": "1:12:49"
+        },
+        {
+          "p": 46,
+          "part": "选必三《逻辑与思维》第二单元第七课 【学会归纳与类比推理】",
+          "durationSec": 1123,
+          "duration": "18:43"
+        },
+        {
+          "p": 47,
+          "part": "选必三《逻辑与思维》第三单元第八课 【辩证思维的含义与特征】",
+          "durationSec": 717,
+          "duration": "11:57"
+        },
+        {
+          "p": 48,
+          "part": "选必三《逻辑与思维》第三单元第八课 【分析与综合及其辩证关系】",
+          "durationSec": 478,
+          "duration": "7:58"
+        },
+        {
+          "p": 49,
+          "part": "选必三《逻辑与思维》第三单元第九课 【认识质量互变规律】",
+          "durationSec": 317,
+          "duration": "5:17"
+        },
+        {
+          "p": 50,
+          "part": "选必三《逻辑与思维》第三单元第九课 【把握适度原则】",
+          "durationSec": 275,
+          "duration": "4:35"
+        },
+        {
+          "p": 51,
+          "part": "选必三《逻辑与思维》第三单元第十课 【不作简单肯定或否定】",
+          "durationSec": 516,
+          "duration": "8:36"
+        },
+        {
+          "p": 52,
+          "part": "选必三《逻辑与思维》第三单元第十课 【体会认识发展的历程】",
+          "durationSec": 500,
+          "duration": "8:20"
+        },
+        {
+          "p": 53,
+          "part": "选必三《逻辑与思维》第四单元第十一课 【创新思维的含义与特征】",
+          "durationSec": 611,
+          "duration": "10:11"
+        },
+        {
+          "p": 54,
+          "part": "选必三《逻辑与思维》第四单元第十一课 【联想思维的含义与方法】",
+          "durationSec": 753,
+          "duration": "12:33"
+        },
+        {
+          "p": 55,
+          "part": "选必三《逻辑与思维》第四单元第十二课 【发散思维与聚合思维的方法】",
+          "durationSec": 597,
+          "duration": "9:57"
+        },
+        {
+          "p": 56,
+          "part": "选必三《逻辑与思维》第四单元第十二课 【逆向思维的含义与作用】",
+          "durationSec": 523,
+          "duration": "8:43"
+        },
+        {
+          "p": 57,
+          "part": "选必三《逻辑与思维》第四单元第十三课 【超前思维的含义与特征】",
+          "durationSec": 385,
+          "duration": "6:25"
+        },
+        {
+          "p": 58,
+          "part": "选必三《逻辑与思维》第四单元第十三课 【超前思维的方法与意义】",
+          "durationSec": 310,
+          "duration": "5:10"
+        },
+        {
+          "p": 59,
+          "part": "选必二《法律与生活》第一单元 34个考点",
+          "durationSec": 778,
+          "duration": "12:58"
+        },
+        {
+          "p": 60,
+          "part": "选必二《法律与生活》第一单元第一课【 认真对待民事权利与义务】",
+          "durationSec": 1256,
+          "duration": "20:56"
+        },
+        {
+          "p": 61,
+          "part": "选必二《法律与生活》第一单元第一课【 积极维护人生权利1】",
+          "durationSec": 381,
+          "duration": "6:21"
+        },
+        {
+          "p": 62,
+          "part": "选必二《法律与生活》第一单元第一课【 积极维护人生权利2】",
+          "durationSec": 1846,
+          "duration": "30:46"
+        },
+        {
+          "p": 63,
+          "part": "选必二《法律与生活》第一单元第二课【 保障各类物权】",
+          "durationSec": 1618,
+          "duration": "26:58"
+        },
+        {
+          "p": 64,
+          "part": "选必二《法律与生活》第一单元第二课【 尊重知识产权】",
+          "durationSec": 2453,
+          "duration": "40:53"
+        },
+        {
+          "p": 65,
+          "part": "选必二《法律与生活》第一单元第三课【订立合同学问大】",
+          "durationSec": 1127,
+          "duration": "18:47"
+        },
+        {
+          "p": 66,
+          "part": "选必二《法律与生活》第一单元第三课【有约必守 违约有责】",
+          "durationSec": 1440,
+          "duration": "24:00"
+        },
+        {
+          "p": 67,
+          "part": "选必二《法律与生活》第一单元第四课【权利保障 于法有据】",
+          "durationSec": 2816,
+          "duration": "46:56"
+        },
+        {
+          "p": 68,
+          "part": "选必二《法律与生活》第二单元第五课【家和万事兴】",
+          "durationSec": 1537,
+          "duration": "25:37"
+        },
+        {
+          "p": 69,
+          "part": "选必二《法律与生活》第二单元第五课【薪火相传有继承】",
+          "durationSec": 2264,
+          "duration": "37:44"
+        },
+        {
+          "p": 70,
+          "part": "选必二《法律与生活》第二单元第六课【法律保护下的婚姻】",
+          "durationSec": 1397,
+          "duration": "23:17"
+        },
+        {
+          "p": 71,
+          "part": "选必二《法律与生活》第二单元第六课【夫妻地位平等】",
+          "durationSec": 1693,
+          "duration": "28:13"
+        },
+        {
+          "p": 72,
+          "part": "选必二《法律与生活》第三单元第七课【立足职场有法宝】",
+          "durationSec": 2093,
+          "duration": "34:53"
+        },
+        {
+          "p": 73,
+          "part": "选必二《法律与生活》第二单元第七课【心中有数上职场】",
+          "durationSec": 1967,
+          "duration": "32:47"
+        },
+        {
+          "p": 74,
+          "part": "选必二《法律与生活》第三单元第八课【自主创业 公平竞争】",
+          "durationSec": 918,
+          "duration": "15:18"
+        }
+      ]
+    },
+    "BV1Q6TQ6HEFk": {
+      "bvid": "BV1Q6TQ6HEFk",
+      "title": "【高中英语】【刘晓艳】高中英语语法精讲（2026年新版）",
+      "up": "晓艳英语四级",
+      "pageCount": 38,
+      "totalDurationSec": 92393,
+      "totalDuration": "25:39:53",
+      "url": "https://www.bilibili.com/video/BV1Q6TQ6HEFk",
+      "pages": [
+        {
+          "p": 1,
+          "part": "1.简单句 中英文句子对比",
+          "durationSec": 2913,
+          "duration": "48:33"
+        },
+        {
+          "p": 2,
+          "part": "2.简单句的成分",
+          "durationSec": 1821,
+          "duration": "30:21"
+        },
+        {
+          "p": 3,
+          "part": "3.非谓语动词",
+          "durationSec": 2078,
+          "duration": "34:38"
+        },
+        {
+          "p": 4,
+          "part": "4.主语的成分",
+          "durationSec": 1998,
+          "duration": "33:18"
+        },
+        {
+          "p": 5,
+          "part": "5.主语的练习 宾语成分",
+          "durationSec": 1765,
+          "duration": "29:25"
+        },
+        {
+          "p": 6,
+          "part": "6.动词和动词的时态与语态",
+          "durationSec": 2563,
+          "duration": "42:43"
+        },
+        {
+          "p": 7,
+          "part": "7.英语中的16种时态",
+          "durationSec": 2832,
+          "duration": "47:12"
+        },
+        {
+          "p": 8,
+          "part": "8.简单句在高考中的应用",
+          "durationSec": 3499,
+          "duration": "58:19"
+        },
+        {
+          "p": 9,
+          "part": "9.并列句",
+          "durationSec": 2059,
+          "duration": "34:19"
+        },
+        {
+          "p": 10,
+          "part": "10.并列句的关系",
+          "durationSec": 1851,
+          "duration": "30:51"
+        },
+        {
+          "p": 11,
+          "part": "11.并列句的考点分析",
+          "durationSec": 2479,
+          "duration": "41:19"
+        },
+        {
+          "p": 12,
+          "part": "12.并列句的读懂句子真题",
+          "durationSec": 2239,
+          "duration": "37:19"
+        },
+        {
+          "p": 13,
+          "part": "13.名词和名词性从句",
+          "durationSec": 2150,
+          "duration": "35:50"
+        },
+        {
+          "p": 14,
+          "part": "14.名词性从句的3类型",
+          "durationSec": 2156,
+          "duration": "35:56"
+        },
+        {
+          "p": 15,
+          "part": "15.主语从句",
+          "durationSec": 2354,
+          "duration": "39:14"
+        },
+        {
+          "p": 16,
+          "part": "16.宾语从句",
+          "durationSec": 2510,
+          "duration": "41:50"
+        },
+        {
+          "p": 17,
+          "part": "17.同位语从句",
+          "durationSec": 2822,
+          "duration": "47:02"
+        },
+        {
+          "p": 18,
+          "part": "18.单句改错 一",
+          "durationSec": 1763,
+          "duration": "29:23"
+        },
+        {
+          "p": 19,
+          "part": "19.单句改错 二",
+          "durationSec": 2064,
+          "duration": "34:24"
+        },
+        {
+          "p": 20,
+          "part": "20.定语和定语从句",
+          "durationSec": 2765,
+          "duration": "46:05"
+        },
+        {
+          "p": 21,
+          "part": "21.定语从句的构成",
+          "durationSec": 3417,
+          "duration": "56:57"
+        },
+        {
+          "p": 22,
+          "part": "22.定语从句的特殊用法",
+          "durationSec": 3131,
+          "duration": "52:11"
+        },
+        {
+          "p": 23,
+          "part": "23.定语从句和同位语从句的区别",
+          "durationSec": 2159,
+          "duration": "35:59"
+        },
+        {
+          "p": 24,
+          "part": "24.定语从句之写作",
+          "durationSec": 1957,
+          "duration": "32:37"
+        },
+        {
+          "p": 25,
+          "part": "25.定语从句之读懂句子真题",
+          "durationSec": 2821,
+          "duration": "47:01"
+        },
+        {
+          "p": 26,
+          "part": "26.状语和状语从句",
+          "durationSec": 2239,
+          "duration": "37:19"
+        },
+        {
+          "p": 27,
+          "part": "27.状语从句的构成",
+          "durationSec": 2398,
+          "duration": "39:58"
+        },
+        {
+          "p": 28,
+          "part": "28.状语从句与定语从句的区别",
+          "durationSec": 1658,
+          "duration": "27:38"
+        },
+        {
+          "p": 29,
+          "part": "29.让步状语从句",
+          "durationSec": 2002,
+          "duration": "33:22"
+        },
+        {
+          "p": 30,
+          "part": "30.状语从句转化成分词做状语",
+          "durationSec": 2427,
+          "duration": "40:27"
+        },
+        {
+          "p": 31,
+          "part": "31.状语和状语从句考点使用",
+          "durationSec": 1941,
+          "duration": "32:21"
+        },
+        {
+          "p": 32,
+          "part": "32.状语之读懂句子真题",
+          "durationSec": 3350,
+          "duration": "55:50"
+        },
+        {
+          "p": 33,
+          "part": "33.句子所有成分大总结",
+          "durationSec": 3449,
+          "duration": "57:29"
+        },
+        {
+          "p": 34,
+          "part": "34.英语中的特殊结构",
+          "durationSec": 2137,
+          "duration": "35:37"
+        },
+        {
+          "p": 35,
+          "part": "35.英语特殊结构之例句",
+          "durationSec": 3421,
+          "duration": "57:01"
+        },
+        {
+          "p": 36,
+          "part": "36.倒装句",
+          "durationSec": 2523,
+          "duration": "42:03"
+        },
+        {
+          "p": 37,
+          "part": "37.感叹句",
+          "durationSec": 2236,
+          "duration": "37:16"
+        },
+        {
+          "p": 38,
+          "part": "38.特殊结构之读懂句子",
+          "durationSec": 2446,
+          "duration": "40:46"
+        }
+      ]
+    },
+    "BV1VLNJzkEi8": {
+      "bvid": "BV1VLNJzkEi8",
+      "title": "【坤哥】物理选修一系统课 | 光学 | 适合高二新课、高三零基础学员 | 高中物理高考物理公益课免费课坤哥物理",
+      "up": "坤哥物理",
+      "pageCount": 12,
+      "totalDurationSec": 38957,
+      "totalDuration": "10:49:17",
+      "url": "https://www.bilibili.com/video/BV1VLNJzkEi8",
+      "pages": [
+        {
+          "p": 1,
+          "part": "01：光的折射",
+          "durationSec": 4043,
+          "duration": "1:07:23"
+        },
+        {
+          "p": 2,
+          "part": "02：折射的应用（猫眼、井底之蛙等）",
+          "durationSec": 4264,
+          "duration": "1:11:04"
+        },
+        {
+          "p": 3,
+          "part": "03：光的全反射及应用",
+          "durationSec": 4784,
+          "duration": "1:19:44"
+        },
+        {
+          "p": 4,
+          "part": "04：实验：测定玻璃的折射率",
+          "durationSec": 2942,
+          "duration": "49:02"
+        },
+        {
+          "p": 5,
+          "part": "05：光的干涉1-双缝干涉",
+          "durationSec": 2931,
+          "duration": "48:51"
+        },
+        {
+          "p": 6,
+          "part": "06：实验：双缝干涉测量光的波长",
+          "durationSec": 2917,
+          "duration": "48:37"
+        },
+        {
+          "p": 7,
+          "part": "07：光的干涉2-薄膜干涉（劈尖干涉、牛顿环、增透膜等）",
+          "durationSec": 4286,
+          "duration": "1:11:26"
+        },
+        {
+          "p": 8,
+          "part": "08：光的衍射与偏振、激光",
+          "durationSec": 2967,
+          "duration": "49:27"
+        },
+        {
+          "p": 9,
+          "part": "09：几何光学与物理光学概念、现象大梳理",
+          "durationSec": 1519,
+          "duration": "25:19"
+        },
+        {
+          "p": 10,
+          "part": "10：双缝干涉实验的几个易错点、误差分析",
+          "durationSec": 1338,
+          "duration": "22:18"
+        },
+        {
+          "p": 11,
+          "part": "11：几何光学综合计算（立体型）",
+          "durationSec": 3463,
+          "duration": "57:43"
+        },
+        {
+          "p": 12,
+          "part": "12：线状光源、水下发光体形成的光带问题",
+          "durationSec": 3503,
+          "duration": "58:23"
+        }
+      ]
+    },
+    "BV1bPNEzcEqt": {
+      "bvid": "BV1bPNEzcEqt",
+      "title": "【坤哥】物理选修一系统课 | 机械振动 | 适合高二新课、高三零基础学员 | 高中物理高考物理公益课免费课坤哥物理",
+      "up": "坤哥物理",
+      "pageCount": 10,
+      "totalDurationSec": 30790,
+      "totalDuration": "8:33:10",
+      "url": "https://www.bilibili.com/video/BV1bPNEzcEqt",
+      "pages": [
+        {
+          "p": 1,
+          "part": "01：简谐运动的基本规律",
+          "durationSec": 4241,
+          "duration": "1:10:41"
+        },
+        {
+          "p": 2,
+          "part": "02：简谐运动的回复力、能量和周期性问题",
+          "durationSec": 5075,
+          "duration": "1:24:35"
+        },
+        {
+          "p": 3,
+          "part": "03：“三角对应法”定量求解非特殊点",
+          "durationSec": 2800,
+          "duration": "46:40"
+        },
+        {
+          "p": 4,
+          "part": "04：单摆1(基础)：受力分析与周期公式",
+          "durationSec": 3988,
+          "duration": "1:06:28"
+        },
+        {
+          "p": 5,
+          "part": "05：单摆2(高阶)：等效单摆及其他拓展",
+          "durationSec": 3502,
+          "duration": "58:22"
+        },
+        {
+          "p": 6,
+          "part": "06：实验：用单摆测量重力加速度",
+          "durationSec": 2299,
+          "duration": "38:19"
+        },
+        {
+          "p": 7,
+          "part": "07：弹簧振子1(基础)：单个物体的弹簧振动问题",
+          "durationSec": 2948,
+          "duration": "49:08"
+        },
+        {
+          "p": 8,
+          "part": "08：弹簧振子2(高阶)：弹簧连接体的分离、滑动等临界问题",
+          "durationSec": 2928,
+          "duration": "48:48"
+        },
+        {
+          "p": 9,
+          "part": "09：实验：弹簧振子相关实验",
+          "durationSec": 1472,
+          "duration": "24:32"
+        },
+        {
+          "p": 10,
+          "part": "10：阻尼振动、受迫振动、共振",
+          "durationSec": 1537,
+          "duration": "25:37"
+        }
+      ]
+    },
+    "BV1gzmjBmEWb": {
+      "bvid": "BV1gzmjBmEWb",
+      "title": "【共102集】高二化学选择性必修一 化学课本详细讲解化学（附配套讲义）高中化学选必一化学 课本同步，从基础到精通 ，一个视频带你学好高中化学 建议收藏！！",
+      "up": "你的网课大爹",
+      "pageCount": 48,
+      "totalDurationSec": 118676,
+      "totalDuration": "32:57:56",
+      "url": "https://www.bilibili.com/video/BV1gzmjBmEWb",
+      "pages": [
+        {
+          "p": 1,
+          "part": "001  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1）反应热 焓变",
+          "durationSec": 1542,
+          "duration": "25:42"
+        },
+        {
+          "p": 2,
+          "part": "002  选择性必修1 第一章 化学反应的热效应 第一节 反应热（1） 解密中和热",
+          "durationSec": 1655,
+          "duration": "27:35"
+        },
+        {
+          "p": 3,
+          "part": "003  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2）热化学方程式",
+          "durationSec": 1516,
+          "duration": "25:16"
+        },
+        {
+          "p": 4,
+          "part": "004  选择性必修1 第一章 化学反应的热效应 第一节 反应热（2） 燃烧热",
+          "durationSec": 1218,
+          "duration": "20:18"
+        },
+        {
+          "p": 5,
+          "part": "005  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 全面解读盖斯定律及其应用",
+          "durationSec": 1952,
+          "duration": "32:32"
+        },
+        {
+          "p": 6,
+          "part": "006  选择性必修1 第一章 化学反应的热效应 第二节 反应热的计算 反应热的大小比较",
+          "durationSec": 2060,
+          "duration": "34:20"
+        },
+        {
+          "p": 7,
+          "part": "007  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1）化学反应速率的计算与比较",
+          "durationSec": 1438,
+          "duration": "23:58"
+        },
+        {
+          "p": 8,
+          "part": "008  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（1） 有效碰撞理论与活化能",
+          "durationSec": 1047,
+          "duration": "17:27"
+        },
+        {
+          "p": 9,
+          "part": "009  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2） 探究影响化学反应速率的因素——浓度、压强",
+          "durationSec": 1502,
+          "duration": "25:02"
+        },
+        {
+          "p": 10,
+          "part": "010  选择性必修1 第二章 化学反应速率与化学平衡 第一节 化学反应速率（2）探究影响化学反应速率的因素——温度、催化剂",
+          "durationSec": 1582,
+          "duration": "26:22"
+        },
+        {
+          "p": 11,
+          "part": "011  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（上）",
+          "durationSec": 1579,
+          "duration": "26:19"
+        },
+        {
+          "p": 12,
+          "part": "012  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（1） 探究影响化学平衡移动的因素（下）",
+          "durationSec": 1687,
+          "duration": "28:07"
+        },
+        {
+          "p": 13,
+          "part": "013  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2） 化学平衡常数及其应用",
+          "durationSec": 1892,
+          "duration": "31:32"
+        },
+        {
+          "p": 14,
+          "part": "014  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（2）深度剖析等效平衡",
+          "durationSec": 1688,
+          "duration": "28:08"
+        },
+        {
+          "p": 15,
+          "part": "015  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（上）",
+          "durationSec": 2049,
+          "duration": "34:09"
+        },
+        {
+          "p": 16,
+          "part": "016  选择性必修1 第二章 化学反应速率与化学平衡 第二节 化学平衡（3） 化学反应平衡图像分析（下）",
+          "durationSec": 1250,
+          "duration": "20:50"
+        },
+        {
+          "p": 17,
+          "part": "017  选择性必修1 第二章 化学反应速率与化学平衡 第三节 化学反应的方向",
+          "durationSec": 1473,
+          "duration": "24:33"
+        },
+        {
+          "p": 18,
+          "part": "018  选择性必修1 第二章 化学反应速率与化学平衡 第四节 化学反应的调控——工业合成氨",
+          "durationSec": 1798,
+          "duration": "29:58"
+        },
+        {
+          "p": 19,
+          "part": "019  期中试卷讲评（上）",
+          "durationSec": 2226,
+          "duration": "37:06"
+        },
+        {
+          "p": 20,
+          "part": "020  期中试卷讲评 （下）",
+          "durationSec": 1612,
+          "duration": "26:52"
+        },
+        {
+          "p": 21,
+          "part": "021  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 强电解质和弱电解质",
+          "durationSec": 1765,
+          "duration": "29:25"
+        },
+        {
+          "p": 22,
+          "part": "022  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 深度剖析弱电解质的电离平衡",
+          "durationSec": 1620,
+          "duration": "27:00"
+        },
+        {
+          "p": 23,
+          "part": "023  选择性必修1 第三章 水溶液中的离子反应与平衡 第一节 电离平衡常数",
+          "durationSec": 1427,
+          "duration": "23:47"
+        },
+        {
+          "p": 24,
+          "part": "024  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 探究水的电离",
+          "durationSec": 1077,
+          "duration": "17:57"
+        },
+        {
+          "p": 25,
+          "part": "025  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（1） 酸、碱溶液中水的电离平衡",
+          "durationSec": 1285,
+          "duration": "21:25"
+        },
+        {
+          "p": 26,
+          "part": "026  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 液的酸碱性与pH",
+          "durationSec": 1280,
+          "duration": "21:20"
+        },
+        {
+          "p": 27,
+          "part": "027  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 溶液的pH的计算",
+          "durationSec": 2399,
+          "duration": "39:59"
+        },
+        {
+          "p": 28,
+          "part": "028  选择性必修1 第三章 第二节 水的电离平衡和溶液的pH（2） 酸碱中和滴定",
+          "durationSec": 1974,
+          "duration": "32:54"
+        },
+        {
+          "p": 29,
+          "part": "029  选择性必修1 第三章 第三节 盐类的水解（1） 盐类的水解",
+          "durationSec": 1737,
+          "duration": "28:57"
+        },
+        {
+          "p": 30,
+          "part": "030  选择性必修1 第三章 第三节 盐类的水解（1） 影响盐类水解的因素",
+          "durationSec": 1393,
+          "duration": "23:13"
+        },
+        {
+          "p": 31,
+          "part": "031  选择性必修1 第三章 第三节 盐类的水解（1） 盐类水解的应用",
+          "durationSec": 2322,
+          "duration": "38:42"
+        },
+        {
+          "p": 32,
+          "part": "032  选择性必修1 第三章 第三节 盐类的水解（2） 浅析化学三大守恒规律",
+          "durationSec": 2286,
+          "duration": "38:06"
+        },
+        {
+          "p": 33,
+          "part": "033  选择性必修1 第三章 第三节 盐类的水解（2） 突破溶液中粒子浓度的大小比较",
+          "durationSec": 2165,
+          "duration": "36:05"
+        },
+        {
+          "p": 34,
+          "part": "034  选择性必修1 第三章 第四节 沉淀溶解平衡 难溶电解质的沉淀溶解平衡",
+          "durationSec": 1805,
+          "duration": "30:05"
+        },
+        {
+          "p": 35,
+          "part": "035  选择性必修1 第三章 第四节 沉淀溶解平衡 沉淀溶解平衡的应用",
+          "durationSec": 1921,
+          "duration": "32:01"
+        },
+        {
+          "p": 36,
+          "part": "036  选择性必修1 第四章 第一节 原电池 深度揭秘原电池",
+          "durationSec": 2372,
+          "duration": "39:32"
+        },
+        {
+          "p": 37,
+          "part": "037  选择性必修1 第四章 第一节 原电池 新型化学电源",
+          "durationSec": 1971,
+          "duration": "32:51"
+        },
+        {
+          "p": 38,
+          "part": "038  选择性必修1 第四章 第二节 电解池（1） 电解原理",
+          "durationSec": 1968,
+          "duration": "32:48"
+        },
+        {
+          "p": 39,
+          "part": "039  选择性必修1 第四章 第二节 电解池（1） 电解原理的应用",
+          "durationSec": 2085,
+          "duration": "34:45"
+        },
+        {
+          "p": 40,
+          "part": "040  选择性必修1 第四章 第二节 电解池（2）电解反应类型及实例分析",
+          "durationSec": 2161,
+          "duration": "36:01"
+        },
+        {
+          "p": 41,
+          "part": "041  选择性必修1 第四章 第二节 电解池（2） 电解电解质溶液的分析方法与规律",
+          "durationSec": 2001,
+          "duration": "33:21"
+        },
+        {
+          "p": 42,
+          "part": "042  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的腐蚀",
+          "durationSec": 1670,
+          "duration": "27:50"
+        },
+        {
+          "p": 43,
+          "part": "043  选择性必修1 第四章 第三节 金属的腐蚀与防护 金属的防护",
+          "durationSec": 1991,
+          "duration": "33:11"
+        },
+        {
+          "p": 44,
+          "part": "044  期末试卷讲评（上）",
+          "durationSec": 2296,
+          "duration": "38:16"
+        },
+        {
+          "p": 45,
+          "part": "045  期末试卷讲评 （中）",
+          "durationSec": 1174,
+          "duration": "19:34"
+        },
+        {
+          "p": 46,
+          "part": "046  期末试卷讲评 （下）",
+          "durationSec": 1884,
+          "duration": "31:24"
+        },
+        {
+          "p": 47,
+          "part": "047  专题：解密五大平衡常数 （一）",
+          "durationSec": 2809,
+          "duration": "46:49"
+        },
+        {
+          "p": 48,
+          "part": "自习课 (1)",
+          "durationSec": 35072,
+          "duration": "9:44:32"
+        }
+      ]
+    },
+    "BV1jx411S71c": {
+      "bvid": "BV1jx411S71c",
+      "title": "【精华学校】高中物理选修3-2宋晓垒  内容：电磁感应~传感器",
+      "up": "萌ちゃん桃",
+      "pageCount": 24,
+      "totalDurationSec": 58897,
+      "totalDuration": "16:21:37",
+      "url": "https://www.bilibili.com/video/BV1jx411S71c",
+      "pages": [
+        {
+          "p": 1,
+          "part": "第1讲 电磁感应现象和楞次定律---1",
+          "durationSec": 2843,
+          "duration": "47:23"
+        },
+        {
+          "p": 2,
+          "part": "第1讲 电磁感应现象和楞次定律---2",
+          "durationSec": 2548,
+          "duration": "42:28"
+        },
+        {
+          "p": 3,
+          "part": "第2讲 法拉第电磁感应定律---1",
+          "durationSec": 2733,
+          "duration": "45:33"
+        },
+        {
+          "p": 4,
+          "part": "第2讲 法拉第电磁感应定律---2",
+          "durationSec": 2542,
+          "duration": "42:22"
+        },
+        {
+          "p": 5,
+          "part": "第3讲 法拉第电磁感应习题分析---1",
+          "durationSec": 2455,
+          "duration": "40:55"
+        },
+        {
+          "p": 6,
+          "part": "第3讲 法拉第电磁感应习题分析---2",
+          "durationSec": 2508,
+          "duration": "41:48"
+        },
+        {
+          "p": 7,
+          "part": "第4讲 电磁感应问题综合应用---1",
+          "durationSec": 1882,
+          "duration": "31:22"
+        },
+        {
+          "p": 8,
+          "part": "第4讲 电磁感应问题综合应用---2",
+          "durationSec": 2418,
+          "duration": "40:18"
+        },
+        {
+          "p": 9,
+          "part": "第5讲 互感和自感---1",
+          "durationSec": 2359,
+          "duration": "39:19"
+        },
+        {
+          "p": 10,
+          "part": "第5讲 互感和自感---2",
+          "durationSec": 2493,
+          "duration": "41:33"
+        },
+        {
+          "p": 11,
+          "part": "第6讲 涡流---1",
+          "durationSec": 2008,
+          "duration": "33:28"
+        },
+        {
+          "p": 12,
+          "part": "第6讲 涡流---2",
+          "durationSec": 1791,
+          "duration": "29:51"
+        },
+        {
+          "p": 13,
+          "part": "第7讲 交流电的产生及变化规律---1",
+          "durationSec": 2817,
+          "duration": "46:57"
+        },
+        {
+          "p": 14,
+          "part": "第7讲 交流电的产生及变化规律---2",
+          "durationSec": 2403,
+          "duration": "40:03"
+        },
+        {
+          "p": 15,
+          "part": "第8讲 交流电的描述---1",
+          "durationSec": 2183,
+          "duration": "36:23"
+        },
+        {
+          "p": 16,
+          "part": "第8讲 交流电的描述---2",
+          "durationSec": 1977,
+          "duration": "32:57"
+        },
+        {
+          "p": 17,
+          "part": "第9讲 电容、电感及变压器---1",
+          "durationSec": 2473,
+          "duration": "41:13"
+        },
+        {
+          "p": 18,
+          "part": "第9讲 电容、电感及变压器---2",
+          "durationSec": 2606,
+          "duration": "43:26"
+        },
+        {
+          "p": 19,
+          "part": "第1讲 传感器及其工作原理---1",
+          "durationSec": 2104,
+          "duration": "35:04"
+        },
+        {
+          "p": 20,
+          "part": "第1讲 传感器及其工作原理---2",
+          "durationSec": 2864,
+          "duration": "47:44"
+        },
+        {
+          "p": 21,
+          "part": "第2讲 传感器的应用（一）---1",
+          "durationSec": 2664,
+          "duration": "44:24"
+        },
+        {
+          "p": 22,
+          "part": "第2讲 传感器的应用（一）---2",
+          "durationSec": 2876,
+          "duration": "47:56"
+        },
+        {
+          "p": 23,
+          "part": "第3讲 传感器的应用（二）---1",
+          "durationSec": 2763,
+          "duration": "46:03"
+        },
+        {
+          "p": 24,
+          "part": "第3讲 传感器的应用（二）---2",
+          "durationSec": 2587,
+          "duration": "43:07"
+        }
+      ]
+    },
+    "BV1kXKFzBEYC": {
+      "bvid": "BV1kXKFzBEYC",
+      "title": "【0基础福音，初中不会也能救！】高三化学0轮课程&无初中基础同学注意听第一p！",
+      "up": "化学超人",
+      "pageCount": 128,
+      "totalDurationSec": 128882,
+      "totalDuration": "35:48:02",
+      "url": "https://www.bilibili.com/video/BV1kXKFzBEYC",
+      "pages": [
+        {
+          "p": 1,
+          "part": "0轮介绍（初中课程后续传在合集最后）",
+          "durationSec": 378,
+          "duration": "6:18"
+        },
+        {
+          "p": 2,
+          "part": "物质分类（基本初中都学过，会就跳）",
+          "durationSec": 1428,
+          "duration": "23:48"
+        },
+        {
+          "p": 3,
+          "part": "胶体知识点 （倍速或者直接看讲义，重要程度很低）",
+          "durationSec": 1302,
+          "duration": "21:42"
+        },
+        {
+          "p": 4,
+          "part": "电解质和非电解质知识点",
+          "durationSec": 1473,
+          "duration": "24:33"
+        },
+        {
+          "p": 5,
+          "part": "离子方程式书写",
+          "durationSec": 1347,
+          "duration": "22:27"
+        },
+        {
+          "p": 6,
+          "part": "和量有关的离子方程式书写",
+          "durationSec": 1158,
+          "duration": "19:18"
+        },
+        {
+          "p": 7,
+          "part": "离子共存",
+          "durationSec": 331,
+          "duration": "5:31"
+        },
+        {
+          "p": 8,
+          "part": "氧化还原反应知识点",
+          "durationSec": 1395,
+          "duration": "23:15"
+        },
+        {
+          "p": 9,
+          "part": "氧还规律（上）",
+          "durationSec": 1037,
+          "duration": "17:17"
+        },
+        {
+          "p": 10,
+          "part": "氧还规律（下）",
+          "durationSec": 739,
+          "duration": "12:19"
+        },
+        {
+          "p": 11,
+          "part": "氧还还原方程式配平（上）方程式配平",
+          "durationSec": 1251,
+          "duration": "20:51"
+        },
+        {
+          "p": 12,
+          "part": "最有味道的单质钠单质",
+          "durationSec": 981,
+          "duration": "16:21"
+        },
+        {
+          "p": 13,
+          "part": "钠的氧化物介绍",
+          "durationSec": 604,
+          "duration": "10:04"
+        },
+        {
+          "p": 14,
+          "part": "过氧化钠的燃烧规律（可以不学）",
+          "durationSec": 701,
+          "duration": "11:41"
+        },
+        {
+          "p": 15,
+          "part": "钠盐和酸的反应",
+          "durationSec": 394,
+          "duration": "6:34"
+        },
+        {
+          "p": 16,
+          "part": "钠盐的性质及侯氏制碱法",
+          "durationSec": 586,
+          "duration": "9:46"
+        },
+        {
+          "p": 17,
+          "part": "钠盐的图像及焰色反应（图像可以不学）",
+          "durationSec": 647,
+          "duration": "10:47"
+        },
+        {
+          "p": 18,
+          "part": "氯元素",
+          "durationSec": 1263,
+          "duration": "21:03"
+        },
+        {
+          "p": 19,
+          "part": "物质的量",
+          "durationSec": 814,
+          "duration": "13:34"
+        },
+        {
+          "p": 20,
+          "part": "阿伏伽德罗常数",
+          "durationSec": 462,
+          "duration": "7:42"
+        },
+        {
+          "p": 21,
+          "part": "摩尔质量",
+          "durationSec": 574,
+          "duration": "9:34"
+        },
+        {
+          "p": 22,
+          "part": "阿伏伽德罗定律证明",
+          "durationSec": 543,
+          "duration": "9:03"
+        },
+        {
+          "p": 23,
+          "part": "气体摩尔体积",
+          "durationSec": 595,
+          "duration": "9:55"
+        },
+        {
+          "p": 24,
+          "part": "理想气体状态方程",
+          "durationSec": 497,
+          "duration": "8:17"
+        },
+        {
+          "p": 25,
+          "part": "化学计量方法提升",
+          "durationSec": 679,
+          "duration": "11:19"
+        },
+        {
+          "p": 26,
+          "part": "物质的量浓度",
+          "durationSec": 426,
+          "duration": "7:06"
+        },
+        {
+          "p": 27,
+          "part": "一定物质的量浓度溶液配制",
+          "durationSec": 1196,
+          "duration": "19:56"
+        },
+        {
+          "p": 28,
+          "part": "铁元素",
+          "durationSec": 1570,
+          "duration": "26:10"
+        },
+        {
+          "p": 29,
+          "part": "合金基本介绍",
+          "durationSec": 156,
+          "duration": "2:36"
+        },
+        {
+          "p": 30,
+          "part": "铝及氧化铝性质",
+          "durationSec": 428,
+          "duration": "7:08"
+        },
+        {
+          "p": 31,
+          "part": "铝和酸碱产生氢气体积比计算模型",
+          "durationSec": 541,
+          "duration": "9:01"
+        },
+        {
+          "p": 32,
+          "part": "氢氧化铝的制备及铝热反应",
+          "durationSec": 921,
+          "duration": "15:21"
+        },
+        {
+          "p": 33,
+          "part": "(1)铝盐四大互滴图像",
+          "durationSec": 797,
+          "duration": "13:17"
+        },
+        {
+          "p": 34,
+          "part": "(2)铝盐复合图像",
+          "durationSec": 661,
+          "duration": "11:01"
+        },
+        {
+          "p": 35,
+          "part": "氢氧化铝沉淀速算技巧",
+          "durationSec": 387,
+          "duration": "6:27"
+        },
+        {
+          "p": 36,
+          "part": "(扩充）铝土矿制备铝单质",
+          "durationSec": 234,
+          "duration": "3:54"
+        },
+        {
+          "p": 37,
+          "part": "元素周期表：质子等概念复习",
+          "durationSec": 661,
+          "duration": "11:01"
+        },
+        {
+          "p": 38,
+          "part": "核素同位素",
+          "durationSec": 830,
+          "duration": "13:50"
+        },
+        {
+          "p": 39,
+          "part": "元素周期表二",
+          "durationSec": 1066,
+          "duration": "17:46"
+        },
+        {
+          "p": 40,
+          "part": "元素周期表习题（上）",
+          "durationSec": 1029,
+          "duration": "17:09"
+        },
+        {
+          "p": 41,
+          "part": "元素周期律一",
+          "durationSec": 785,
+          "duration": "13:05"
+        },
+        {
+          "p": 42,
+          "part": "元素周期律二",
+          "durationSec": 1235,
+          "duration": "20:35"
+        },
+        {
+          "p": 43,
+          "part": "元素周期律之半径比较练习正确",
+          "durationSec": 585,
+          "duration": "9:45"
+        },
+        {
+          "p": 44,
+          "part": "化学键和电子式",
+          "durationSec": 2299,
+          "duration": "38:19"
+        },
+        {
+          "p": 45,
+          "part": "分子间作用力和氢键",
+          "durationSec": 435,
+          "duration": "7:15"
+        },
+        {
+          "p": 46,
+          "part": "硫元素",
+          "durationSec": 1117,
+          "duration": "18:37"
+        },
+        {
+          "p": 47,
+          "part": "硫酸和硫酸盐",
+          "durationSec": 647,
+          "duration": "10:47"
+        },
+        {
+          "p": 48,
+          "part": "氮及氧化物基础知识点",
+          "durationSec": 1063,
+          "duration": "17:43"
+        },
+        {
+          "p": 49,
+          "part": "氮的氧化物巧妙计算改",
+          "durationSec": 894,
+          "duration": "14:54"
+        },
+        {
+          "p": 50,
+          "part": "（上）臭宝宝氨气",
+          "durationSec": 419,
+          "duration": "6:59"
+        },
+        {
+          "p": 51,
+          "part": "(中）喷泉实验",
+          "durationSec": 1213,
+          "duration": "20:13"
+        },
+        {
+          "p": 52,
+          "part": "（下）氨气实验室制备",
+          "durationSec": 341,
+          "duration": "5:41"
+        },
+        {
+          "p": 53,
+          "part": "硫酸和硝酸",
+          "durationSec": 1355,
+          "duration": "22:35"
+        },
+        {
+          "p": 54,
+          "part": "硅单质",
+          "durationSec": 1401,
+          "duration": "23:21"
+        },
+        {
+          "p": 55,
+          "part": "实验其他基础仪器",
+          "durationSec": 1024,
+          "duration": "17:04"
+        },
+        {
+          "p": 56,
+          "part": "常用分离提纯仪器",
+          "durationSec": 1871,
+          "duration": "31:11"
+        },
+        {
+          "p": 57,
+          "part": "化学实验基础操作（防倒吸等）",
+          "durationSec": 758,
+          "duration": "12:38"
+        },
+        {
+          "p": 58,
+          "part": "高中化学重要基础实验",
+          "durationSec": 2363,
+          "duration": "39:23"
+        },
+        {
+          "p": 59,
+          "part": "化学反应中能量的变化",
+          "durationSec": 1265,
+          "duration": "21:05"
+        },
+        {
+          "p": 60,
+          "part": "从宏微观理解能量变化",
+          "durationSec": 1481,
+          "duration": "24:41"
+        },
+        {
+          "p": 61,
+          "part": "原电池形成的条件及正负极判断",
+          "durationSec": 1888,
+          "duration": "31:28"
+        },
+        {
+          "p": 62,
+          "part": "盐桥以及电极方程式书写规则",
+          "durationSec": 1608,
+          "duration": "26:48"
+        },
+        {
+          "p": 63,
+          "part": "化学电源",
+          "durationSec": 1330,
+          "duration": "22:10"
+        },
+        {
+          "p": 64,
+          "part": "氢氧燃料电池",
+          "durationSec": 818,
+          "duration": "13:38"
+        },
+        {
+          "p": 65,
+          "part": "燃料电池秒杀书写技巧",
+          "durationSec": 1004,
+          "duration": "16:44"
+        },
+        {
+          "p": 66,
+          "part": "化学反应速率",
+          "durationSec": 1746,
+          "duration": "29:06"
+        },
+        {
+          "p": 67,
+          "part": "三段式计算",
+          "durationSec": 422,
+          "duration": "7:02"
+        },
+        {
+          "p": 68,
+          "part": "可逆反应",
+          "durationSec": 711,
+          "duration": "11:51"
+        },
+        {
+          "p": 69,
+          "part": "化学平衡状态判定",
+          "durationSec": 1248,
+          "duration": "20:48"
+        },
+        {
+          "p": 70,
+          "part": "有机物介绍 (1)",
+          "durationSec": 567,
+          "duration": "9:27"
+        },
+        {
+          "p": 71,
+          "part": "甲烷的性质及取代反应",
+          "durationSec": 1567,
+          "duration": "26:07"
+        },
+        {
+          "p": 72,
+          "part": "烷烃",
+          "durationSec": 1166,
+          "duration": "19:26"
+        },
+        {
+          "p": 73,
+          "part": "烷烃同分异构体书写",
+          "durationSec": 1920,
+          "duration": "32:00"
+        },
+        {
+          "p": 74,
+          "part": "取代物进阶",
+          "durationSec": 764,
+          "duration": "12:44"
+        },
+        {
+          "p": 75,
+          "part": "烷烃习题（上）",
+          "durationSec": 2019,
+          "duration": "33:39"
+        },
+        {
+          "p": 76,
+          "part": "烷烃习题（下）",
+          "durationSec": 917,
+          "duration": "15:17"
+        },
+        {
+          "p": 77,
+          "part": "乙烯新版",
+          "durationSec": 1721,
+          "duration": "28:41"
+        },
+        {
+          "p": 78,
+          "part": "苯的性质",
+          "durationSec": 1913,
+          "duration": "31:53"
+        },
+        {
+          "p": 79,
+          "part": "共线面问题",
+          "durationSec": 2886,
+          "duration": "48:06"
+        },
+        {
+          "p": 80,
+          "part": "乙酸和乙醇新版",
+          "durationSec": 2178,
+          "duration": "36:18"
+        },
+        {
+          "p": 81,
+          "part": "基础营养物质新版",
+          "durationSec": 772,
+          "duration": "12:52"
+        },
+        {
+          "p": 82,
+          "part": "金属的冶炼",
+          "durationSec": 961,
+          "duration": "16:01"
+        },
+        {
+          "p": 83,
+          "part": "海水资源的利用",
+          "durationSec": 433,
+          "duration": "7:13"
+        },
+        {
+          "p": 84,
+          "part": "煤、石油、天然气",
+          "durationSec": 406,
+          "duration": "6:46"
+        },
+        {
+          "p": 85,
+          "part": "无机方程式速记汇总合集",
+          "durationSec": 2867,
+          "duration": "47:47"
+        },
+        {
+          "p": 86,
+          "part": "【中考化学部分】1构成物质的微观粒子;分子、原子、离子（1）",
+          "durationSec": 589,
+          "duration": "9:49"
+        },
+        {
+          "p": 87,
+          "part": "2分子原子的性质及相对原子质量（1）",
+          "durationSec": 1068,
+          "duration": "17:48"
+        },
+        {
+          "p": 88,
+          "part": "2构成物质的微观粒子;分子、原子、离子（2）",
+          "durationSec": 464,
+          "duration": "7:44"
+        },
+        {
+          "p": 89,
+          "part": "3分子原子的性质及相对原子质量（2）",
+          "durationSec": 1058,
+          "duration": "17:38"
+        },
+        {
+          "p": 90,
+          "part": "4离子",
+          "durationSec": 888,
+          "duration": "14:48"
+        },
+        {
+          "p": 91,
+          "part": "5构成物质的微观粒子习题（上）",
+          "durationSec": 727,
+          "duration": "12:07"
+        },
+        {
+          "p": 92,
+          "part": "6构成物质的微观粒子习题（下）",
+          "durationSec": 803,
+          "duration": "13:23"
+        },
+        {
+          "p": 93,
+          "part": "7元素及元素周期表",
+          "durationSec": 1006,
+          "duration": "16:46"
+        },
+        {
+          "p": 94,
+          "part": "8元素及元素周期表习题（1）",
+          "durationSec": 499,
+          "duration": "8:19"
+        },
+        {
+          "p": 95,
+          "part": "9元素及元素周期表习题（2）",
+          "durationSec": 674,
+          "duration": "11:14"
+        },
+        {
+          "p": 96,
+          "part": "10化学式的书写（1）",
+          "durationSec": 271,
+          "duration": "4:31"
+        },
+        {
+          "p": 97,
+          "part": "11真正认识化合价（原理篇）",
+          "durationSec": 1365,
+          "duration": "22:45"
+        },
+        {
+          "p": 98,
+          "part": "12化合价的应用",
+          "durationSec": 591,
+          "duration": "9:51"
+        },
+        {
+          "p": 99,
+          "part": "13化学式的计算",
+          "durationSec": 420,
+          "duration": "7:00"
+        },
+        {
+          "p": 100,
+          "part": "14化学式的计算习题（基础巩固）",
+          "durationSec": 1125,
+          "duration": "18:45"
+        },
+        {
+          "p": 101,
+          "part": "15化学式的计算练习（稍有难度）",
+          "durationSec": 673,
+          "duration": "11:13"
+        },
+        {
+          "p": 102,
+          "part": "16初中重要化合价及化学式书写总结",
+          "durationSec": 522,
+          "duration": "8:42"
+        },
+        {
+          "p": 103,
+          "part": "17质量守恒定律",
+          "durationSec": 791,
+          "duration": "13:11"
+        },
+        {
+          "p": 104,
+          "part": "18质量守恒定律的应用（二）",
+          "durationSec": 1141,
+          "duration": "19:01"
+        },
+        {
+          "p": 105,
+          "part": "19质量守恒定律的应用（一）",
+          "durationSec": 1061,
+          "duration": "17:41"
+        },
+        {
+          "p": 106,
+          "part": "20化学方程式的含义",
+          "durationSec": 444,
+          "duration": "7:24"
+        },
+        {
+          "p": 107,
+          "part": "21化学方程式的读法（不重要）",
+          "durationSec": 195,
+          "duration": "3:15"
+        },
+        {
+          "p": 108,
+          "part": "22化学方程式书写要求",
+          "durationSec": 229,
+          "duration": "3:49"
+        },
+        {
+          "p": 109,
+          "part": "23方程式的配平方法",
+          "durationSec": 590,
+          "duration": "9:50"
+        },
+        {
+          "p": 110,
+          "part": "24方程式配平训练",
+          "durationSec": 806,
+          "duration": "13:26"
+        },
+        {
+          "p": 111,
+          "part": "25方程式配平再总结",
+          "durationSec": 334,
+          "duration": "5:34"
+        },
+        {
+          "p": 112,
+          "part": "26应用方程式进行计算",
+          "durationSec": 2412,
+          "duration": "40:12"
+        },
+        {
+          "p": 113,
+          "part": "27金属的化学性质",
+          "durationSec": 930,
+          "duration": "15:30"
+        },
+        {
+          "p": 114,
+          "part": "28金属的化学性质练习上正确",
+          "durationSec": 1646,
+          "duration": "27:26"
+        },
+        {
+          "p": 115,
+          "part": "29金属的化学性质练习下",
+          "durationSec": 619,
+          "duration": "10:19"
+        },
+        {
+          "p": 116,
+          "part": "30金属的化学性质练习中",
+          "durationSec": 509,
+          "duration": "8:29"
+        },
+        {
+          "p": 117,
+          "part": "31初识酸碱盐及酸的性质",
+          "durationSec": 1861,
+          "duration": "31:01"
+        },
+        {
+          "p": 118,
+          "part": "32酸的性质习题",
+          "durationSec": 1009,
+          "duration": "16:49"
+        },
+        {
+          "p": 119,
+          "part": "33碱的性质",
+          "durationSec": 1056,
+          "duration": "17:36"
+        },
+        {
+          "p": 120,
+          "part": "34碱的变质和中和反应",
+          "durationSec": 1004,
+          "duration": "16:44"
+        },
+        {
+          "p": 121,
+          "part": "35碱的性质习题（上）",
+          "durationSec": 1478,
+          "duration": "24:38"
+        },
+        {
+          "p": 122,
+          "part": "36碱的性质习题（下）",
+          "durationSec": 1899,
+          "duration": "31:39"
+        },
+        {
+          "p": 123,
+          "part": "37盐和复分解反应",
+          "durationSec": 815,
+          "duration": "13:35"
+        },
+        {
+          "p": 124,
+          "part": "38粗盐提纯",
+          "durationSec": 419,
+          "duration": "6:59"
+        },
+        {
+          "p": 125,
+          "part": "39盐和复分解反应习题（上）",
+          "durationSec": 738,
+          "duration": "12:18"
+        },
+        {
+          "p": 126,
+          "part": "40盐和复分解反应习题（下）",
+          "durationSec": 3188,
+          "duration": "53:08"
+        },
+        {
+          "p": 127,
+          "part": "41化肥",
+          "durationSec": 654,
+          "duration": "10:54"
+        },
+        {
+          "p": 128,
+          "part": "42盐和化肥习题",
+          "durationSec": 1846,
+          "duration": "30:46"
+        }
+      ]
+    }
+  }
+}
