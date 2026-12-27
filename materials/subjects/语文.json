@@ -1,0 +1,806 @@
+{
+  "subject": "语文",
+  "code": "chn",
+  "source": {
+    "bvid": "BV1KW411g71Y",
+    "title": "【语文课堂】高考语文大一轮精讲",
+    "up": "见木方深",
+    "pages": 60,
+    "url": "https://www.bilibili.com/video/BV1KW411g71Y"
+  },
+  "stats": {
+    "nodes": 60,
+    "categories": 7
+  },
+  "categories": [
+    "基础知识",
+    "现代文·科学类文本",
+    "现代文·散文",
+    "现代文·小说",
+    "古诗词鉴赏",
+    "文言文",
+    "作文"
+  ],
+  "nodes": [
+    {
+      "id": "chn-001",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "字音",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 1,
+        "part": "基础知识1.字音"
+      }
+    },
+    {
+      "id": "chn-002",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "字形",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 2,
+        "part": "基础知识2.字形"
+      }
+    },
+    {
+      "id": "chn-003",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "成语题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 3,
+        "part": "基础知识3.成语题"
+      }
+    },
+    {
+      "id": "chn-004",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "选词填空",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 4,
+        "part": "基础知识4.选词填空"
+      }
+    },
+    {
+      "id": "chn-005",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "病句类型1-5",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 5,
+        "part": "基础知识5.病句类型1-5"
+      }
+    },
+    {
+      "id": "chn-006",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "病句6-10",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 6,
+        "part": "基础知识6.病句6-10"
+      }
+    },
+    {
+      "id": "chn-007",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "缩写与扩写语段",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 7,
+        "part": "基础知识7.缩写与扩写语段"
+      }
+    },
+    {
+      "id": "chn-008",
+      "subject": "语文",
+      "category": "基础知识",
+      "name": "仿写与变换句式",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 8,
+        "part": "基础知识8.仿写与变换句式"
+      }
+    },
+    {
+      "id": "chn-009",
+      "subject": "语文",
+      "category": "现代文·科学类文本",
+      "name": "客观题技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 9,
+        "part": "现代文--科学类文本阅读1.客观题技巧"
+      }
+    },
+    {
+      "id": "chn-010",
+      "subject": "语文",
+      "category": "现代文·科学类文本",
+      "name": "主观题技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 10,
+        "part": "现代文--科学类文本阅读2.主观题技巧"
+      }
+    },
+    {
+      "id": "chn-011",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "含义题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 11,
+        "part": "现代文--散文1.含义题"
+      }
+    },
+    {
+      "id": "chn-012",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "作用题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 12,
+        "part": "现代文--散文2.作用题"
+      }
+    },
+    {
+      "id": "chn-013",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "手法题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 13,
+        "part": "现代文--散文3.手法题"
+      }
+    },
+    {
+      "id": "chn-014",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "多细节题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 14,
+        "part": "现代文--散文4.多细节题"
+      }
+    },
+    {
+      "id": "chn-015",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "感情分析题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 15,
+        "part": "现代文--散文5.感情分析题"
+      }
+    },
+    {
+      "id": "chn-016",
+      "subject": "语文",
+      "category": "现代文·散文",
+      "name": "主旨评价题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 16,
+        "part": "现代文--散文6.主旨评价题"
+      }
+    },
+    {
+      "id": "chn-017",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "人物题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 17,
+        "part": "现代文--小说1.人物题"
+      }
+    },
+    {
+      "id": "chn-018",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "情节题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 18,
+        "part": "现代文--小说2.情节题"
+      }
+    },
+    {
+      "id": "chn-019",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "环境题一",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 19,
+        "part": "现代文--小说3.环境题一"
+      }
+    },
+    {
+      "id": "chn-020",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "环境题二",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 20,
+        "part": "现代文--小说4.环境题二"
+      }
+    },
+    {
+      "id": "chn-021",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "主旨题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 21,
+        "part": "现代文--小说5.主旨题"
+      }
+    },
+    {
+      "id": "chn-022",
+      "subject": "语文",
+      "category": "现代文·小说",
+      "name": "写作特色鉴赏题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 22,
+        "part": "现代文--小说6.写作特色鉴赏题"
+      }
+    },
+    {
+      "id": "chn-023",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "比喻、夸张",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 23,
+        "part": "古诗词鉴赏1.比喻、夸张"
+      }
+    },
+    {
+      "id": "chn-024",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "借代、比拟、对偶",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 24,
+        "part": "古诗词鉴赏2.借代、比拟、对偶"
+      }
+    },
+    {
+      "id": "chn-025",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "用典、对比、衬托",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 25,
+        "part": "古诗词鉴赏3.用典、对比、衬托"
+      }
+    },
+    {
+      "id": "chn-026",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "象征、借景抒情、托物言志",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 26,
+        "part": "古诗词鉴赏4.象征、借景抒情、托物言志"
+      }
+    },
+    {
+      "id": "chn-027",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "动静结合、正面描写、侧面描写、视听味嗅触",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 27,
+        "part": "古诗词鉴赏5.动静结合、正面描写、侧面描写、视听味嗅触"
+      }
+    },
+    {
+      "id": "chn-028",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "景物形象及答题模板",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 28,
+        "part": "古诗词鉴赏6.景物形象及答题模板"
+      }
+    },
+    {
+      "id": "chn-029",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "人物形象",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 29,
+        "part": "古诗词鉴赏7.人物形象"
+      }
+    },
+    {
+      "id": "chn-030",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "诗人写作风格介绍",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 30,
+        "part": "古诗词鉴赏8.诗人写作风格介绍"
+      }
+    },
+    {
+      "id": "chn-031",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "被贬、思乡、惜春",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 31,
+        "part": "古诗词鉴赏9.被贬、思乡、惜春"
+      }
+    },
+    {
+      "id": "chn-032",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "战争",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 32,
+        "part": "古诗词鉴赏10.战争"
+      }
+    },
+    {
+      "id": "chn-033",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "山水、豁达、哲理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 33,
+        "part": "古诗词鉴赏11.山水、豁达、哲理"
+      }
+    },
+    {
+      "id": "chn-034",
+      "subject": "语文",
+      "category": "古诗词鉴赏",
+      "name": "炼字题答题模板",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 34,
+        "part": "古诗词鉴赏12.炼字题答题模板"
+      }
+    },
+    {
+      "id": "chn-035",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "古今异义",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 35,
+        "part": "文言文1.古今异义"
+      }
+    },
+    {
+      "id": "chn-036",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "词类活用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 36,
+        "part": "文言文2.词类活用"
+      }
+    },
+    {
+      "id": "chn-037",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "实词解题技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 37,
+        "part": "文言文3.实词解题技巧"
+      }
+    },
+    {
+      "id": "chn-038",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "而、且、以",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 38,
+        "part": "文言文4.而、且、以"
+      }
+    },
+    {
+      "id": "chn-039",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "乃、于、焉",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 39,
+        "part": "文言文5.乃、于、焉"
+      }
+    },
+    {
+      "id": "chn-040",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "其、为、因",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 40,
+        "part": "文言文6.其、为、因"
+      }
+    },
+    {
+      "id": "chn-041",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "之、所、则",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 41,
+        "part": "文言文7.之、所、则"
+      }
+    },
+    {
+      "id": "chn-042",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "文言文断句方法技巧（一）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 42,
+        "part": "文言文8.文言文断句方法技巧（一）"
+      }
+    },
+    {
+      "id": "chn-043",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "文言文断句方法技巧（二）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 43,
+        "part": "文言文9.文言文断句方法技巧（二）"
+      }
+    },
+    {
+      "id": "chn-044",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "文言文翻译技巧（一）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 44,
+        "part": "文言文10.文言文翻译技巧（一）"
+      }
+    },
+    {
+      "id": "chn-045",
+      "subject": "语文",
+      "category": "文言文",
+      "name": "文言文翻译技巧（二）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 45,
+        "part": "文言文11.文言文翻译技巧（二）"
+      }
+    },
+    {
+      "id": "chn-046",
+      "subject": "语文",
+      "category": "作文",
+      "name": "描写与陈述",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 46,
+        "part": "作文1.描写与陈述"
+      }
+    },
+    {
+      "id": "chn-047",
+      "subject": "语文",
+      "category": "作文",
+      "name": "议论的三种方法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 47,
+        "part": "作文2.议论的三种方法"
+      }
+    },
+    {
+      "id": "chn-048",
+      "subject": "语文",
+      "category": "作文",
+      "name": "修辞技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 48,
+        "part": "作文3.修辞技巧"
+      }
+    },
+    {
+      "id": "chn-049",
+      "subject": "语文",
+      "category": "作文",
+      "name": "开头与结尾",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 49,
+        "part": "作文4.开头与结尾"
+      }
+    },
+    {
+      "id": "chn-050",
+      "subject": "语文",
+      "category": "作文",
+      "name": "文章布局结构与例文",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 50,
+        "part": "作文5.文章布局结构与例文"
+      }
+    },
+    {
+      "id": "chn-051",
+      "subject": "语文",
+      "category": "作文",
+      "name": "物对我的影响类文章写法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 51,
+        "part": "作文6.物对我的影响类文章写法"
+      }
+    },
+    {
+      "id": "chn-052",
+      "subject": "语文",
+      "category": "作文",
+      "name": "物对我的影响类文章结构",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 52,
+        "part": "作文7.物对我的影响类文章结构"
+      }
+    },
+    {
+      "id": "chn-053",
+      "subject": "语文",
+      "category": "作文",
+      "name": "物的变化类文章",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 53,
+        "part": "作文8.物的变化类文章"
+      }
+    },
+    {
+      "id": "chn-054",
+      "subject": "语文",
+      "category": "作文",
+      "name": "物的变化类文章写法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 54,
+        "part": "作文9.物的变化类文章写法"
+      }
+    },
+    {
+      "id": "chn-055",
+      "subject": "语文",
+      "category": "作文",
+      "name": "景物描写技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 55,
+        "part": "作文10.景物描写技巧"
+      }
+    },
+    {
+      "id": "chn-056",
+      "subject": "语文",
+      "category": "作文",
+      "name": "写人的文章布局结构与例文",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 56,
+        "part": "作文11.写人的文章布局结构与例文"
+      }
+    },
+    {
+      "id": "chn-057",
+      "subject": "语文",
+      "category": "作文",
+      "name": "人物描写的方法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 57,
+        "part": "作文12.人物描写的方法"
+      }
+    },
+    {
+      "id": "chn-058",
+      "subject": "语文",
+      "category": "作文",
+      "name": "人物描写技巧",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 58,
+        "part": "作文13.人物描写技巧"
+      }
+    },
+    {
+      "id": "chn-059",
+      "subject": "语文",
+      "category": "作文",
+      "name": "议论文的文章布局结构与例文",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 59,
+        "part": "作文14.议论文的文章布局结构与例文"
+      }
+    },
+    {
+      "id": "chn-060",
+      "subject": "语文",
+      "category": "作文",
+      "name": "作文素材记忆法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1KW411g71Y",
+        "page": 60,
+        "part": "特别：作文素材记忆法"
+      }
+    }
+  ]
+}

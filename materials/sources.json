@@ -1,0 +1,256 @@
+{
+  "fetchedAt": "2026-12-27",
+  "tool": "bili-bgm (C:/Users/tianming/Desktop/test/0_main_videos/0_通用/bili-bgm/scripts/bili_bgm.py) info",
+  "collections": [
+    {
+      "bvid": "BV147411K7xu",
+      "title": "高中数学基础与解法全集（涵盖所有）|长期更新|从零开始拯救所有学渣！2025年新视频持续更新中！|涵盖新教材必修一必修二选必一选必二选必三|看完视频记得刷题练习",
+      "up": "一数",
+      "pages": 198,
+      "durationSec": 409643,
+      "url": "https://www.bilibili.com/video/BV147411K7xu",
+      "usedAs": "主节点名录"
+    },
+    {
+      "bvid": "BV1KN411n7pp",
+      "title": "【阿不】高中数学 · 全集(181p, 100+小时) · 求三连！北大学长、数学博士带你学穿！涵盖所有：高中数学必修一必修二必修三必修四选修一选修二选修三",
+      "up": "阿不高中数学",
+      "pages": 181,
+      "durationSec": 369350,
+      "url": "https://www.bilibili.com/video/BV1KN411n7pp",
+      "usedAs": "备选/交叉校验"
+    }
+  ],
+  "subjects": {
+    "语文": {
+      "bvid": "BV1KW411g71Y",
+      "title": "【语文课堂】高考语文大一轮精讲",
+      "up": "见木方深",
+      "pages": 60,
+      "url": "https://www.bilibili.com/video/BV1KW411g71Y",
+      "nodes": 60
+    },
+    "数学": {
+      "bvid": "BV147411K7xu",
+      "title": "高中数学基础与解法全集（涵盖所有）|长期更新|从零开始拯救所有学渣！",
+      "up": "一数",
+      "pages": 198,
+      "url": "https://www.bilibili.com/video/BV147411K7xu",
+      "nodes": 194
+    },
+    "英语": {
+      "bvid": "BV1Q6TQ6HEFk",
+      "title": "【高中英语】【刘晓艳】高中英语语法精讲（2026年新版）",
+      "up": "晓艳英语四级",
+      "pages": 38,
+      "url": "https://www.bilibili.com/video/BV1Q6TQ6HEFk",
+      "nodes": 38
+    },
+    "物理": {
+      "bvid": "BV1A3T46KEyH",
+      "title": "【新高一适用】高中物理基础与解法全集|持续更新ing|从零开始拯救所有学渣！",
+      "up": "一物儿",
+      "pages": 181,
+      "url": "https://www.bilibili.com/video/BV1A3T46KEyH",
+      "nodes": 234,
+      "textbook": {
+        "edition": "鲁科版（2019）",
+        "press": "山东科学技术出版社",
+        "note": "节点按鲁科版教材册次、章节、节次重排；缺口章节由补充合集补齐",
+        "books": [
+          "必修第一册",
+          "必修第二册",
+          "必修第三册",
+          "选择性必修第一册",
+          "选择性必修第二册",
+          "选择性必修第三册"
+        ]
+      },
+      "gaps": [
+        "必修第三册 / 第6章 能源与可持续发展"
+      ],
+      "collections": {
+        "BV1A3T46KEyH": {
+          "title": "【新高一适用】高中物理基础与解法全集|持续更新ing|从零开始拯救所有学渣！",
+          "up": "一物儿",
+          "url": "https://www.bilibili.com/video/BV1A3T46KEyH",
+          "role": "主合集"
+        },
+        "BV13x411e7f3": {
+          "title": "【精华学校】高中物理选修3-4宋晓垒 内容：机械振动~相对论简介",
+          "up": "萌ちゃん桃",
+          "url": "https://www.bilibili.com/video/BV13x411e7f3",
+          "role": "补缺口合集"
+        },
+        "BV1bPNEzcEqt": {
+          "title": "【坤哥】物理选修一系统课 | 机械振动",
+          "up": "坤哥物理",
+          "url": "https://www.bilibili.com/video/BV1bPNEzcEqt",
+          "role": "补缺口合集"
+        },
+        "BV15YNEz3ETF": {
+          "title": "【坤哥】物理选修一系统课 | 机械波",
+          "up": "坤哥物理",
+          "url": "https://www.bilibili.com/video/BV15YNEz3ETF",
+          "role": "补缺口合集"
+        },
+        "BV1VLNJzkEi8": {
+          "title": "【坤哥】物理选修一系统课 | 光学",
+          "up": "坤哥物理",
+          "url": "https://www.bilibili.com/video/BV1VLNJzkEi8",
+          "role": "补缺口合集"
+        },
+        "BV192o7Y9Ejm": {
+          "title": "【高中物理一轮复习系统课】13.4 感抗与容抗、电磁振荡、电磁波",
+          "up": "北大学长跳跳",
+          "url": "https://www.bilibili.com/video/BV192o7Y9Ejm",
+          "role": "补缺口合集"
+        },
+        "BV1jx411S71c": {
+          "title": "【精华学校】高中物理选修3-2宋晓垒 内容：电磁感应~传感器",
+          "up": "萌ちゃん桃",
+          "url": "https://www.bilibili.com/video/BV1jx411S71c",
+          "role": "补缺口合集"
+        },
+        "BV1HJcZzUEwB": {
+          "title": "物理《选择性必修第三册》",
+          "up": "学海舟-倩倩",
+          "url": "https://www.bilibili.com/video/BV1HJcZzUEwB",
+          "role": "补缺口合集"
+        }
+      }
+    },
+    "化学": {
+      "bvid": "BV1kXKFzBEYC",
+      "title": "【0基础福音，初中不会也能救！】高三化学0轮课程&无初中基础同学注意听第一p！",
+      "up": "化学超人",
+      "pages": 128,
+      "url": "https://www.bilibili.com/video/BV1kXKFzBEYC",
+      "nodes": 216,
+      "textbook": {
+        "edition": "鲁科版（2019）",
+        "press": "山东科学技术出版社",
+        "note": "节点按鲁科版教材册次、章节、节次重排；缺口章节由补充合集补齐",
+        "books": [
+          "必修第一册",
+          "必修第二册",
+          "选择性必修1 化学反应原理",
+          "选择性必修2 物质结构与性质",
+          "选择性必修3 有机化学基础",
+          "初中衔接（预备）"
+        ]
+      },
+      "gaps": [],
+      "collections": {
+        "BV1kXKFzBEYC": {
+          "title": "【0基础福音，初中不会也能救！】高三化学0轮课程&无初中基础同学注意听第一p！",
+          "up": "化学超人",
+          "url": "https://www.bilibili.com/video/BV1kXKFzBEYC",
+          "role": "主合集"
+        },
+        "BV1gzmjBmEWb": {
+          "title": "【共102集】高二化学选择性必修一 化学课本详细讲解",
+          "up": "你的网课大爹",
+          "url": "https://www.bilibili.com/video/BV1gzmjBmEWb",
+          "role": "补缺口合集"
+        },
+        "BV1444y1L7vt": {
+          "title": "精品：高中化学《物质结构与性质》完整系统课程",
+          "up": "老夏化学趣",
+          "url": "https://www.bilibili.com/video/BV1444y1L7vt",
+          "role": "补缺口合集"
+        },
+        "BV1MDZTByEV9": {
+          "title": "【寒假预习必看】高二有机基础18讲｜高中化学同步课：选择性必修三",
+          "up": "Daniel高考化学",
+          "url": "https://www.bilibili.com/video/BV1MDZTByEV9",
+          "role": "补缺口合集"
+        }
+      }
+    },
+    "政治": {
+      "bvid": "BV1Nb42177tc",
+      "title": "【2027届必刷】耗时2年整理的高中政治七本书【无废话纯享版】快速预习，轻松上分！丨刘勖雯-高考政治",
+      "up": "刘勖雯政史地",
+      "pages": 74,
+      "url": "https://www.bilibili.com/video/BV1Nb42177tc",
+      "nodes": 74
+    }
+  },
+  "alternates": {
+    "数学": [
+      {
+        "bvid": "BV1uiqzBQExe",
+        "title": "【全468集】一数讲数学",
+        "pages": 97,
+        "note": "一数另一版合集，交叉校验"
+      }
+    ],
+    "英语": [
+      {
+        "bvid": "BV197cBzEEpg",
+        "title": "【刘晓艳】高中3500单词精讲",
+        "pages": 41,
+        "note": "词汇线，按单元分P"
+      },
+      {
+        "bvid": "BV1JrtBeqEFg",
+        "title": "刘旸教主英语（194P 不完整）",
+        "pages": 194,
+        "note": "含词汇/阅读/写作，分P命名较乱"
+      }
+    ],
+    "化学": [
+      {
+        "bvid": "BV1rZPHzoEs6",
+        "title": "高中化学动漫课（120P）",
+        "pages": 120,
+        "note": "按知识点切分，可作补充"
+      },
+      {
+        "bvid": "BV1i3411x7s9",
+        "title": "一化：物质结构、元素周期律 基础与解法全集",
+        "pages": 9,
+        "note": "单专题"
+      }
+    ],
+    "语文": [
+      {
+        "bvid": "BV1ijmoYLE9C",
+        "title": "国家玮 高中120个文言文实词",
+        "pages": 120,
+        "note": "文言实词专项"
+      }
+    ],
+    "政治": [
+      {
+        "bvid": "BV199L16oE8m",
+        "title": "2026高中政治全集课程（48P）",
+        "pages": 48,
+        "note": "按课切分，可作补充"
+      }
+    ]
+  },
+  "textbookOrder": {
+    "物理": {
+      "edition": "鲁科版（2019）",
+      "press": "山东科学技术出版社",
+      "source": "https://www.shimengyuan.com/banben/303.html"
+    },
+    "化学": {
+      "edition": "鲁科版（2019）",
+      "press": "山东科学技术出版社",
+      "source": "https://www.shimengyuan.com/banben/308.html"
+    },
+    "note": "物理、化学节点按鲁科版教材册次（必修一/二/三、选必1/2/3）与章节顺序重排，其余学科保持原顺序"
+  },
+  "quality": {
+    "nodeGranularity": "一个节点 = 一个可单独学习/出题的知识点或题型；同一讲拆成上下两 P 的合并为一个节点",
+    "traceable": "每个节点都带 source.bvid + source.page + source.part，可回溯到原视频分 P",
+    "naming": "去掉序号、课时、教材前缀等噪声；保留难度/层次标注（如 基础/考点/进阶）",
+    "order": "物理、化学按鲁科版（2019）册次→章→节排序；同节内按原合集讲授顺序",
+    "dedupe": "同一学科内按 book+chapter+name 去重；已校验 0 重复",
+    "gaps": "未覆盖章节写入 subjects.<学科>.gaps；补充合集在 subjects.<学科>.collections 标明角色",
+    "skipRules": "跳过合集里的指南、介绍、试卷讲评、自习课等非知识点分 P"
+  }
+}

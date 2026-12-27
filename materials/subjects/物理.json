@@ -1,0 +1,3859 @@
+{
+  "subject": "物理",
+  "code": "phy",
+  "source": {
+    "bvid": "BV1A3T46KEyH",
+    "title": "【新高一适用】高中物理基础与解法全集|持续更新ing|从零开始拯救所有学渣！",
+    "up": "一物儿",
+    "pages": 181,
+    "url": "https://www.bilibili.com/video/BV1A3T46KEyH"
+  },
+  "stats": {
+    "nodes": 234,
+    "categories": 30
+  },
+  "categories": [
+    "第1章 运动的描述",
+    "第2章 匀变速直线运动",
+    "第3章 相互作用",
+    "第4章 力与平衡",
+    "第5章 牛顿运动定律",
+    "第1章 功和机械能",
+    "第2章 抛体运动",
+    "第3章 圆周运动",
+    "第4章 万有引力定律及航天",
+    "第5章 科学进步无止境",
+    "第1章 静电力与电场强度",
+    "第2章 电势能与电势差",
+    "第3章 恒定电流",
+    "第4章 闭合电路欧姆定律与科学用电",
+    "第5章 初识电磁场与电磁波",
+    "第1章 动量及其守恒定律",
+    "第2章 机械振动",
+    "第3章 机械波",
+    "第4章 光的折射和全反射",
+    "第1章 安培力与洛伦兹力",
+    "第2章 电磁感应及其应用",
+    "第3章 交变电流与远距离输电",
+    "第4章 电磁波",
+    "第5章 传感器及其应用",
+    "第1章 分子动理论与气体实验定律",
+    "第2章 固体与液体",
+    "第3章 热力学定律",
+    "第4章 原子结构",
+    "第5章 原子核与核能",
+    "第6章 波粒二象性"
+  ],
+  "nodes": [
+    {
+      "id": "phy-001",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "参考系",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 4,
+        "part": "【运动描述】1.2参考系（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 1
+    },
+    {
+      "id": "phy-002",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "时间时刻",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 5,
+        "part": "【运动描述】1.3时间时刻（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 1
+    },
+    {
+      "id": "phy-003",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "质点",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 3,
+        "part": "【运动描述】1.1质点（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 2
+    },
+    {
+      "id": "phy-004",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "位移路程、矢量标量",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 6,
+        "part": "【运动描述】1.4位移路程、矢量标量（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 2
+    },
+    {
+      "id": "phy-005",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "速度速率",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 7,
+        "part": "【运动描述】1.5速度速率（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 3
+    },
+    {
+      "id": "phy-006",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "速度变化量",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 8,
+        "part": "【运动描述】1.6速度变化量（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 4
+    },
+    {
+      "id": "phy-007",
+      "subject": "物理",
+      "category": "第1章 运动的描述",
+      "name": "加速度",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 9,
+        "part": "【运动描述】1.7加速度（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第1章 运动的描述",
+      "section": 4
+    },
+    {
+      "id": "phy-008",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "v-t图像",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 11,
+        "part": "【直线运动】2.2v-t图像（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 1
+    },
+    {
+      "id": "phy-009",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "基本公式",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 12,
+        "part": "【直线运动】2.3基本公式（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 1
+    },
+    {
+      "id": "phy-010",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "x-t图像",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 10,
+        "part": "【直线运动】2.1x-t图像（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-011",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "常见题型",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 13,
+        "part": "【直线运动】2.4常见题型（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-012",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "中时速、中位速",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 14,
+        "part": "【直线运动】2.5中时速、中位速（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-013",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "多过程a相同",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 15,
+        "part": "【直线运动】2.6多过程a相同（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-014",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "多过程a不同",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 16,
+        "part": "【直线运动】2.7多过程a不同（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-015",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "其他复杂图像",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 17,
+        "part": "【直线运动】2.8其他复杂图像（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-016",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "追及相遇",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 18,
+        "part": "【直线运动】2.9追及相遇（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-017",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "比例推论",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 21,
+        "part": "【直线运动】2.12比例推论（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 2
+    },
+    {
+      "id": "phy-018",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "自由落体",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 19,
+        "part": "【直线运动】2.10自由落体（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 5
+    },
+    {
+      "id": "phy-019",
+      "subject": "物理",
+      "category": "第2章 匀变速直线运动",
+      "name": "竖直上抛",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 20,
+        "part": "【直线运动】2.11竖直上抛（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第2章 匀变速直线运动",
+      "section": 5
+    },
+    {
+      "id": "phy-020",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "重力",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 22,
+        "part": "【相互作用】3.1重力（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 1
+    },
+    {
+      "id": "phy-021",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "弹力本质",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 23,
+        "part": "【相互作用】3.2弹力本质（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 2
+    },
+    {
+      "id": "phy-022",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "弹力方向",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 24,
+        "part": "【相互作用】3.3弹力方向（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 2
+    },
+    {
+      "id": "phy-023",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "胡克定律",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 25,
+        "part": "【相互作用】3.4胡克定律（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 2
+    },
+    {
+      "id": "phy-024",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "滑动摩擦力",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 26,
+        "part": "【相互作用】3.5滑动摩擦力（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 3
+    },
+    {
+      "id": "phy-025",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "静摩擦力",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 27,
+        "part": "【相互作用】3.6静摩擦力（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 3
+    },
+    {
+      "id": "phy-026",
+      "subject": "物理",
+      "category": "第3章 相互作用",
+      "name": "受力分析",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 28,
+        "part": "【相互作用】3.7受力分析（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第3章 相互作用",
+      "section": 3
+    },
+    {
+      "id": "phy-027",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "力的合成与分解",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 29,
+        "part": "【相互作用】3.8力的合成与分解（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 1
+    },
+    {
+      "id": "phy-028",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "正交分解法",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 30,
+        "part": "【相互作用】3.9正交分解法（基础）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 2
+    },
+    {
+      "id": "phy-029",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "整体隔离法",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 31,
+        "part": "【相互作用】3.10整体隔离法（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-030",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "动态三角形解题法",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 32,
+        "part": "【相互作用】3.11动态三角形解题法（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-031",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "相似三角形解题法",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 33,
+        "part": "【相互作用】3.12相似三角形解题法（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-032",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "辅助圆解题法",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 34,
+        "part": "【相互作用】3.13辅助圆解题法（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-033",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "拉密定理解题法",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 35,
+        "part": "【相互作用】3.14拉密定理解题法（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-034",
+      "subject": "物理",
+      "category": "第4章 力与平衡",
+      "name": "晾衣绳模型",
+      "level": "考点",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 36,
+        "part": "【相互作用】3.15晾衣绳模型（考点）"
+      },
+      "book": "必修第一册",
+      "chapter": "第4章 力与平衡",
+      "section": 3
+    },
+    {
+      "id": "phy-035",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "牛顿定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 37,
+        "part": "【牛顿定律】4.1牛顿定律"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 1
+    },
+    {
+      "id": "phy-036",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "两类基本问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 38,
+        "part": "【牛顿定律】4.2两类基本问题"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-037",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "分总分解题法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 39,
+        "part": "【牛顿定律】4.3分总分解题法"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-038",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "总分解题法（整体法）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 40,
+        "part": "【牛顿定律】4.4总分解题法（整体法）"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-039",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "连接体问题（质量分配）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 41,
+        "part": "【牛顿定律】4.5连接体问题（质量分配）"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-040",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "变向连接体（滑轮轻绳）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 42,
+        "part": "【牛顿定律】4.6变向连接体（滑轮轻绳）"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-041",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "等时圆解题法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 44,
+        "part": "【牛顿定律】4.8等时圆解题法"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-042",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "弹簧变化类问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 45,
+        "part": "【牛顿定律】4.9弹簧变化类问题"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-043",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "弹簧突变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 46,
+        "part": "【牛顿定律】4.10弹簧突变"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-044",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "异步整体法（部分加速度整体分析）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 47,
+        "part": "【牛顿定律】4.11异步整体法（部分加速度整体分析）"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-045",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "临界问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 48,
+        "part": "【牛顿定律】4.12临界问题"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-046",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "板块问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 49,
+        "part": "【牛顿定律】4.13板块问题"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-047",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "板块问题（进阶）",
+      "level": "进阶",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 50,
+        "part": "【牛顿定律】4.14板块问题（进阶）"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-048",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "水平传送带",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 51,
+        "part": "【牛顿定律】4.15水平传送带"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-049",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "斜面传送带",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 52,
+        "part": "【牛顿定律】4.16斜面传送带"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 3
+    },
+    {
+      "id": "phy-050",
+      "subject": "物理",
+      "category": "第5章 牛顿运动定律",
+      "name": "失重超重",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 43,
+        "part": "【牛顿定律】4.7失重超重"
+      },
+      "book": "必修第一册",
+      "chapter": "第5章 牛顿运动定律",
+      "section": 5
+    },
+    {
+      "id": "phy-051",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "功",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 73,
+        "part": "【能量守恒】8.1功"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 1
+    },
+    {
+      "id": "phy-052",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "功-经典题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 74,
+        "part": "【能量守恒】8.2功-经典题"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 1
+    },
+    {
+      "id": "phy-053",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "功率",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 75,
+        "part": "【能量守恒】8.3功率"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 2
+    },
+    {
+      "id": "phy-054",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "机车启动-恒定功率",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 76,
+        "part": "【能量守恒】8.4机车启动-恒定功率"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 2
+    },
+    {
+      "id": "phy-055",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "机车启动-恒定加速度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 77,
+        "part": "【能量守恒】8.5机车启动-恒定加速度"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 2
+    },
+    {
+      "id": "phy-056",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "动能定理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 80,
+        "part": "【能量守恒】8.8动能定理"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 3
+    },
+    {
+      "id": "phy-057",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "动能定理习题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 81,
+        "part": "【能量守恒】8.9动能定理习题"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 3
+    },
+    {
+      "id": "phy-058",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "动能定理多过程",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 82,
+        "part": "【能量守恒】8.10动能定理多过程"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 3
+    },
+    {
+      "id": "phy-059",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "重力势能",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 78,
+        "part": "【能量守恒】8.6重力势能"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 4
+    },
+    {
+      "id": "phy-060",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "弹性势能",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 79,
+        "part": "【能量守恒】8.7弹性势能"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 4
+    },
+    {
+      "id": "phy-061",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "机械能守恒的判断",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 83,
+        "part": "【能量守恒】8.11机械能守恒的判断"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 5
+    },
+    {
+      "id": "phy-062",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "机械能守恒的应用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 84,
+        "part": "【能量守恒】8.12机械能守恒的应用"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 5
+    },
+    {
+      "id": "phy-063",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "能量守恒（功能关系）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 85,
+        "part": "【能量守恒】8.13能量守恒（功能关系）"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 5
+    },
+    {
+      "id": "phy-064",
+      "subject": "物理",
+      "category": "第1章 功和机械能",
+      "name": "能量守恒（涉及摩擦生热专题）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 86,
+        "part": "【能量守恒】8.14能量守恒（涉及摩擦生热专题）"
+      },
+      "book": "必修第二册",
+      "chapter": "第1章 功和机械能",
+      "section": 5
+    },
+    {
+      "id": "phy-065",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "曲线运动",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 53,
+        "part": "【抛体运动】5.1曲线运动"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 1
+    },
+    {
+      "id": "phy-066",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "运动合成与分解",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 54,
+        "part": "【抛体运动】5.2运动合成与分解"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 1
+    },
+    {
+      "id": "phy-067",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "小船过河",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 55,
+        "part": "【抛体运动】5.3小船过河"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 1
+    },
+    {
+      "id": "phy-068",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "关联速度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 56,
+        "part": "【抛体运动】5.4关联速度"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 1
+    },
+    {
+      "id": "phy-069",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "平抛运动",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 57,
+        "part": "【抛体运动】5.5平抛运动"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 2
+    },
+    {
+      "id": "phy-070",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "平抛临界",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 58,
+        "part": "【抛体运动】5.6平抛临界"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 2
+    },
+    {
+      "id": "phy-071",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "偏转角解题法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 59,
+        "part": "【抛体运动】5.7偏转角解题法"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 2
+    },
+    {
+      "id": "phy-072",
+      "subject": "物理",
+      "category": "第2章 抛体运动",
+      "name": "斜抛运动",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 60,
+        "part": "【抛体运动】5.8斜抛运动"
+      },
+      "book": "必修第二册",
+      "chapter": "第2章 抛体运动",
+      "section": 4
+    },
+    {
+      "id": "phy-073",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "圆周运动物理量",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 61,
+        "part": "【圆周运动】6.1圆周运动物理量"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 1
+    },
+    {
+      "id": "phy-074",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "传动问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 64,
+        "part": "【圆周运动】6.4传动问题"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 1
+    },
+    {
+      "id": "phy-075",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "向心力",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 62,
+        "part": "【圆周运动】6.2向心力"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-076",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "向心加速度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 63,
+        "part": "【圆周运动】6.3向心加速度"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-077",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "圆锥摆",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 65,
+        "part": "【圆周运动】6.5圆锥摆"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-078",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "漏斗圆周",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 66,
+        "part": "【圆周运动】6.6漏斗圆周"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-079",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "圆盘圆周",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 67,
+        "part": "【圆周运动】6.7圆盘圆周"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-080",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "竖直面圆周-绳模型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 68,
+        "part": "【圆周运动】6.8竖直面圆周-绳模型"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-081",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "竖直面内圆周-杆模型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 69,
+        "part": "【圆周运动】6.9竖直面内圆周-杆模型"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-082",
+      "subject": "物理",
+      "category": "第3章 圆周运动",
+      "name": "倾斜圆周",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 70,
+        "part": "【圆周运动】6.10倾斜圆周"
+      },
+      "book": "必修第二册",
+      "chapter": "第3章 圆周运动",
+      "section": 2
+    },
+    {
+      "id": "phy-083",
+      "subject": "物理",
+      "category": "第4章 万有引力定律及航天",
+      "name": "天体计算",
+      "level": "合集",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 71,
+        "part": "【万有引力】7.1天体计算（合集）"
+      },
+      "book": "必修第二册",
+      "chapter": "第4章 万有引力定律及航天",
+      "section": 1
+    },
+    {
+      "id": "phy-084",
+      "subject": "物理",
+      "category": "第4章 万有引力定律及航天",
+      "name": "卫星考点",
+      "level": "合集",
+      "tier": "进阶",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 72,
+        "part": "【万有引力】7.2卫星考点（合集）"
+      },
+      "book": "必修第二册",
+      "chapter": "第4章 万有引力定律及航天",
+      "section": 2
+    },
+    {
+      "id": "phy-085",
+      "subject": "物理",
+      "category": "第5章 科学进步无止境",
+      "name": "相对论基本原理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV13x411e7f3",
+        "page": 23,
+        "part": "第7讲 电磁波、相对论基本原理（上）"
+      },
+      "book": "必修第二册",
+      "chapter": "第5章 科学进步无止境",
+      "section": 1
+    },
+    {
+      "id": "phy-086",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "电荷",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 99,
+        "part": "【静电场】10.1电荷"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 1
+    },
+    {
+      "id": "phy-087",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "库仑定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 100,
+        "part": "【静电场】10.2库仑定律"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 2
+    },
+    {
+      "id": "phy-088",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "电场强度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 101,
+        "part": "【静电场】10.3电场强度"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 3
+    },
+    {
+      "id": "phy-089",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "电场强度叠加",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 102,
+        "part": "【静电场】10.4电场强度叠加"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 4
+    },
+    {
+      "id": "phy-090",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "典型电场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 106,
+        "part": "【静电场】10.8典型电场"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 4
+    },
+    {
+      "id": "phy-091",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "复杂电场叠加",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 107,
+        "part": "【静电场】10.9复杂电场叠加"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 4
+    },
+    {
+      "id": "phy-092",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "电场轨迹",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 108,
+        "part": "【静电场】10.10电场轨迹"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 4
+    },
+    {
+      "id": "phy-093",
+      "subject": "物理",
+      "category": "第1章 静电力与电场强度",
+      "name": "静电平衡屏蔽",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 109,
+        "part": "【静电场】10.11静电平衡屏蔽"
+      },
+      "book": "必修第三册",
+      "chapter": "第1章 静电力与电场强度",
+      "section": 5
+    },
+    {
+      "id": "phy-094",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电势能、电势",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 103,
+        "part": "【静电场】10.5电势能、电势"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 1
+    },
+    {
+      "id": "phy-095",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电势差和等势面",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 104,
+        "part": "【静电场】10.6电势差和等势面"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 2
+    },
+    {
+      "id": "phy-096",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电势差与电场强度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 105,
+        "part": "【静电场】10.7电势差与电场强度"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 3
+    },
+    {
+      "id": "phy-097",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "粒子运动-加速电场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 114,
+        "part": "【静电场】10.16粒子运动-加速电场"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 4
+    },
+    {
+      "id": "phy-098",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "粒子运动-偏转电场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 115,
+        "part": "【静电场】10.17粒子运动-偏转电场"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 4
+    },
+    {
+      "id": "phy-099",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "粒子运动-拼接场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 116,
+        "part": "【静电场】10.18粒子运动-拼接场"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 4
+    },
+    {
+      "id": "phy-100",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "粒子运动-周期电场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 117,
+        "part": "【静电场】10.19粒子运动-周期电场"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 4
+    },
+    {
+      "id": "phy-101",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "粒子运动-叠加电场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 118,
+        "part": "【静电场】10.20粒子运动-叠加电场"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 4
+    },
+    {
+      "id": "phy-102",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电容器",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 110,
+        "part": "【静电场】10.12电容器"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 5
+    },
+    {
+      "id": "phy-103",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "静电计",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 111,
+        "part": "【静电场】10.13静电计"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 5
+    },
+    {
+      "id": "phy-104",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电容器-U不变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 112,
+        "part": "【静电场】10.14电容器-U不变"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 5
+    },
+    {
+      "id": "phy-105",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "电容器-Q不变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 113,
+        "part": "【静电场】10.15电容器-Q不变"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 5
+    },
+    {
+      "id": "phy-106",
+      "subject": "物理",
+      "category": "第2章 电势能与电势差",
+      "name": "补充实验-电容充放电",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 144,
+        "part": "【电学实验】补充实验-电容充放电"
+      },
+      "book": "必修第三册",
+      "chapter": "第2章 电势能与电势差",
+      "section": 5
+    },
+    {
+      "id": "phy-107",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "电流微观解释",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 119,
+        "part": "【电路应用】11.1电流微观解释"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 1
+    },
+    {
+      "id": "phy-108",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "电阻率",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 120,
+        "part": "【电路应用】11.2电阻率"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 2
+    },
+    {
+      "id": "phy-109",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "电功、电功率、欧姆定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 122,
+        "part": "【电路能量】12.1电功、电功率、欧姆定律"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 3
+    },
+    {
+      "id": "phy-110",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "电动机",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 123,
+        "part": "【电路能量】12.2电动机"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 3
+    },
+    {
+      "id": "phy-111",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "串并联电路简化",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 121,
+        "part": "【电路应用】11.3串并联电路简化"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 4
+    },
+    {
+      "id": "phy-112",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "电表读数",
+      "level": "基础",
+      "tier": "基础",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 128,
+        "part": "【电学实验】基础-电表读数"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 5
+    },
+    {
+      "id": "phy-113",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "伏安测电阻-内接外接",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 129,
+        "part": "【电学实验】伏安测电阻-内接外接"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-114",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "伏安测电阻-分压限流",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 130,
+        "part": "【电学实验】伏安测电阻-分压限流"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-115",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "伏安测电阻-选表",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 131,
+        "part": "【电学实验】伏安测电阻-选表"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-116",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "伏安测电阻-小灯泡伏安曲线",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 132,
+        "part": "【电学实验】伏安测电阻-小灯泡伏安曲线"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-117",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "其他测电阻-单电表测量法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 133,
+        "part": "【电学实验】其他测电阻-单电表测量法"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-118",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "其他测电阻-替代法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 134,
+        "part": "【电学实验】其他测电阻-替代法"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-119",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "其他测电阻-电桥法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 135,
+        "part": "【电学实验】其他测电阻-电桥法"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-120",
+      "subject": "物理",
+      "category": "第3章 恒定电流",
+      "name": "其他测电阻-半偏法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 136,
+        "part": "【电学实验】其他测电阻-半偏法"
+      },
+      "book": "必修第三册",
+      "chapter": "第3章 恒定电流",
+      "section": 6
+    },
+    {
+      "id": "phy-121",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电动势内阻",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 124,
+        "part": "【电路能量】12.3电动势内阻"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 1
+    },
+    {
+      "id": "phy-122",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "闭合电路",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 125,
+        "part": "【电路能量】12.4闭合电路"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 1
+    },
+    {
+      "id": "phy-123",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电源功率",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 126,
+        "part": "【电路能量】12.5电源功率"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 1
+    },
+    {
+      "id": "phy-124",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "动态电路",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 127,
+        "part": "【电路能量】12.6动态电路"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 1
+    },
+    {
+      "id": "phy-125",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "测电源-UI测电源",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 137,
+        "part": "【电学实验】测电源-UI测电源"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 2
+    },
+    {
+      "id": "phy-126",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "测电源-IR测电源",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 138,
+        "part": "【电学实验】测电源-IR测电源"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 2
+    },
+    {
+      "id": "phy-127",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "测电源-UR测电源",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 139,
+        "part": "【电学实验】测电源-UR测电源"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 2
+    },
+    {
+      "id": "phy-128",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电表相关-电表改装",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 140,
+        "part": "【电学实验】电表相关-电表改装"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 3
+    },
+    {
+      "id": "phy-129",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电表相关-电表校对",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 141,
+        "part": "【电学实验】电表相关-电表校对"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 3
+    },
+    {
+      "id": "phy-130",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电表相关-多用电表原理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 142,
+        "part": "【电学实验】电表相关-多用电表原理"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 3
+    },
+    {
+      "id": "phy-131",
+      "subject": "物理",
+      "category": "第4章 闭合电路欧姆定律与科学用电",
+      "name": "电表相关-多用电表使用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 143,
+        "part": "【电学实验】电表相关-多用电表使用"
+      },
+      "book": "必修第三册",
+      "chapter": "第4章 闭合电路欧姆定律与科学用电",
+      "section": 3
+    },
+    {
+      "id": "phy-132",
+      "subject": "物理",
+      "category": "第5章 初识电磁场与电磁波",
+      "name": "磁场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 145,
+        "part": "【磁场】12.1磁场"
+      },
+      "book": "必修第三册",
+      "chapter": "第5章 初识电磁场与电磁波",
+      "section": 1
+    },
+    {
+      "id": "phy-133",
+      "subject": "物理",
+      "category": "第5章 初识电磁场与电磁波",
+      "name": "磁感应强度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 146,
+        "part": "【磁场】12.2磁感应强度"
+      },
+      "book": "必修第三册",
+      "chapter": "第5章 初识电磁场与电磁波",
+      "section": 1
+    },
+    {
+      "id": "phy-134",
+      "subject": "物理",
+      "category": "第5章 初识电磁场与电磁波",
+      "name": "磁通量",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 147,
+        "part": "【磁场】12.3磁通量"
+      },
+      "book": "必修第三册",
+      "chapter": "第5章 初识电磁场与电磁波",
+      "section": 2
+    },
+    {
+      "id": "phy-135",
+      "subject": "物理",
+      "category": "第5章 初识电磁场与电磁波",
+      "name": "感应电流",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 163,
+        "part": "【电磁感应】13.1感应电流"
+      },
+      "book": "必修第三册",
+      "chapter": "第5章 初识电磁场与电磁波",
+      "section": 2
+    },
+    {
+      "id": "phy-136",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "动量、冲量",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 87,
+        "part": "【动量守恒】9.1动量、冲量"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 1
+    },
+    {
+      "id": "phy-137",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "动量定理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 88,
+        "part": "【动量守恒】9.2动量定理"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 1
+    },
+    {
+      "id": "phy-138",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "流体动量定理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 89,
+        "part": "【动量守恒】9.3流体动量定理"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 1
+    },
+    {
+      "id": "phy-139",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "动量守恒及判断",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 90,
+        "part": "【动量守恒】9.4动量守恒及判断"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-140",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "人船模型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 91,
+        "part": "【动量守恒】9.5人船模型"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-141",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "弹簧滑块",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 95,
+        "part": "【动量守恒】9.9弹簧滑块"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-142",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "板块摩擦",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 96,
+        "part": "【动量守恒】9.10板块摩擦"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-143",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "可动轨道",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 97,
+        "part": "【动量守恒】9.11可动轨道"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-144",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "爆炸反冲",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 98,
+        "part": "【动量守恒】9.12爆炸反冲"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 2
+    },
+    {
+      "id": "phy-145",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "碰撞分类",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 92,
+        "part": "【动量守恒】9.6碰撞分类"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 4
+    },
+    {
+      "id": "phy-146",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "弹性碰撞",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 93,
+        "part": "【动量守恒】9.7弹性碰撞"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 4
+    },
+    {
+      "id": "phy-147",
+      "subject": "物理",
+      "category": "第1章 动量及其守恒定律",
+      "name": "非弹性碰撞",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 94,
+        "part": "【动量守恒】9.8非弹性碰撞"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第1章 动量及其守恒定律",
+      "section": 4
+    },
+    {
+      "id": "phy-148",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "简谐运动的基本规律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 1,
+        "part": "01：简谐运动的基本规律"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 1
+    },
+    {
+      "id": "phy-149",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "弹簧振子（基础）：单个物体的弹簧振动问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 7,
+        "part": "07：弹簧振子1(基础)：单个物体的弹簧振动问题"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 1
+    },
+    {
+      "id": "phy-150",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "弹簧振子（高阶）：弹簧连接体的分离、滑动等临界问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 8,
+        "part": "08：弹簧振子2(高阶)：弹簧连接体的分离、滑动等临界问题"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 1
+    },
+    {
+      "id": "phy-151",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "简谐运动的回复力、能量和周期性问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 2,
+        "part": "02：简谐运动的回复力、能量和周期性问题"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 2
+    },
+    {
+      "id": "phy-152",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "“三角对应法”定量求解非特殊点",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 3,
+        "part": "03：“三角对应法”定量求解非特殊点"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 2
+    },
+    {
+      "id": "phy-153",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "单摆（基础）：受力分析与周期公式",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 4,
+        "part": "04：单摆1(基础)：受力分析与周期公式"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 3
+    },
+    {
+      "id": "phy-154",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "单摆（高阶）：等效单摆及其他拓展",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 5,
+        "part": "05：单摆2(高阶)：等效单摆及其他拓展"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 3
+    },
+    {
+      "id": "phy-155",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "实验：用单摆测量重力加速度",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 6,
+        "part": "06：实验：用单摆测量重力加速度"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 4
+    },
+    {
+      "id": "phy-156",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "实验：弹簧振子相关实验",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 9,
+        "part": "09：实验：弹簧振子相关实验"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 4
+    },
+    {
+      "id": "phy-157",
+      "subject": "物理",
+      "category": "第2章 机械振动",
+      "name": "阻尼振动、受迫振动、共振",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1bPNEzcEqt",
+        "page": 10,
+        "part": "10：阻尼振动、受迫振动、共振"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第2章 机械振动",
+      "section": 5
+    },
+    {
+      "id": "phy-158",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "机械波的物理量、公式和图像",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 1,
+        "part": "01：机械波的物理量、公式和图像"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 1
+    },
+    {
+      "id": "phy-159",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "振动和波动图像、波在介质中的传播",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 2,
+        "part": "02：振动和波动图像、波在介质中的传播"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 1
+    },
+    {
+      "id": "phy-160",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "波振综合问题、周期性、多解性问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 3,
+        "part": "03：波振综合问题、周期性、多解性问题"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 1
+    },
+    {
+      "id": "phy-161",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "三角对应法、振动和波的非特殊点",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 4,
+        "part": "04：三角对应法、振动和波的非特殊点"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 1
+    },
+    {
+      "id": "phy-162",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "波的相遇、叠加和干涉",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 5,
+        "part": "05：波的相遇、叠加和干涉"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 3
+    },
+    {
+      "id": "phy-163",
+      "subject": "物理",
+      "category": "第3章 机械波",
+      "name": "波的衍射、多普勒效应",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV15YNEz3ETF",
+        "page": 6,
+        "part": "06：波的衍射、多普勒效应"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第3章 机械波",
+      "section": 4
+    },
+    {
+      "id": "phy-164",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "光的折射",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 1,
+        "part": "01：光的折射"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 1
+    },
+    {
+      "id": "phy-165",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "折射的应用（猫眼、井底之蛙等）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 2,
+        "part": "02：折射的应用（猫眼、井底之蛙等）"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 1
+    },
+    {
+      "id": "phy-166",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "几何光学综合计算（立体型）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 11,
+        "part": "11：几何光学综合计算（立体型）"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 1
+    },
+    {
+      "id": "phy-167",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "线状光源、水下发光体形成的光带问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 12,
+        "part": "12：线状光源、水下发光体形成的光带问题"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 1
+    },
+    {
+      "id": "phy-168",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "实验：测定玻璃的折射率",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 4,
+        "part": "04：实验：测定玻璃的折射率"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 2
+    },
+    {
+      "id": "phy-169",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "光的全反射及应用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 3,
+        "part": "03：光的全反射及应用"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 3
+    },
+    {
+      "id": "phy-170",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "光的干涉1-双缝干涉",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 5,
+        "part": "05：光的干涉1-双缝干涉"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-171",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "实验：双缝干涉测量光的波长",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 6,
+        "part": "06：实验：双缝干涉测量光的波长"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-172",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "光的干涉2-薄膜干涉（劈尖干涉、牛顿环、增透膜等）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 7,
+        "part": "07：光的干涉2-薄膜干涉（劈尖干涉、牛顿环、增透膜等）"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-173",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "光的衍射与偏振、激光",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 8,
+        "part": "08：光的衍射与偏振、激光"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-174",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "几何光学与物理光学概念、现象大梳理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 9,
+        "part": "09：几何光学与物理光学概念、现象大梳理"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-175",
+      "subject": "物理",
+      "category": "第4章 光的折射和全反射",
+      "name": "双缝干涉实验的几个易错点、误差分析",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1VLNJzkEi8",
+        "page": 10,
+        "part": "10：双缝干涉实验的几个易错点、误差分析"
+      },
+      "book": "选择性必修第一册",
+      "chapter": "第4章 光的折射和全反射",
+      "section": 5
+    },
+    {
+      "id": "phy-176",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "安培力",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 148,
+        "part": "【磁场】12.4安培力"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 1
+    },
+    {
+      "id": "phy-177",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "安培力常见题型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 149,
+        "part": "【磁场】12.5安培力常见题型"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 1
+    },
+    {
+      "id": "phy-178",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "洛伦兹力",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 150,
+        "part": "【磁场】12.6洛伦兹力"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-179",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "无边界磁场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 151,
+        "part": "【磁场】12.7无边界磁场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-180",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "单边界磁场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 152,
+        "part": "【磁场】12.8单边界磁场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-181",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "多边界磁场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 153,
+        "part": "【磁场】12.9多边界磁场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-182",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "圆形磁场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 154,
+        "part": "【磁场】12.10圆形磁场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-183",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "缩放圆",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 155,
+        "part": "【磁场】12.11缩放圆"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-184",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "旋转圆",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 156,
+        "part": "【磁场】12.12旋转圆"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-185",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "拼接场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 157,
+        "part": "【磁场】12.13拼接场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-186",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "叠加场",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 158,
+        "part": "【磁场】12.14叠加场"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-187",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "配速法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 159,
+        "part": "【磁场】12.15配速法"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 2
+    },
+    {
+      "id": "phy-188",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "质谱仪",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 160,
+        "part": "【磁场】12.16质谱仪"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 3
+    },
+    {
+      "id": "phy-189",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "霍尔效应",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 161,
+        "part": "【磁场】12.17霍尔效应"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 3
+    },
+    {
+      "id": "phy-190",
+      "subject": "物理",
+      "category": "第1章 安培力与洛伦兹力",
+      "name": "回旋加速器",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 162,
+        "part": "【磁场】12.18回旋加速器"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第1章 安培力与洛伦兹力",
+      "section": 3
+    },
+    {
+      "id": "phy-191",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "楞次定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 164,
+        "part": "【电磁感应】13.2楞次定律"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 1
+    },
+    {
+      "id": "phy-192",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "感生电动势",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 165,
+        "part": "【电磁感应】13.3感生电动势"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-193",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "感生电动势-图像问题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 166,
+        "part": "【电磁感应】13.4感生电动势-图像问题"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-194",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "动生电动势",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 167,
+        "part": "【电磁感应】13.5动生电动势"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-195",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "旋转切割",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 168,
+        "part": "【电磁感应】13.6旋转切割"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-196",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "力与运动",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 169,
+        "part": "【电磁感应】13.7力与运动"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-197",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "与动量结合",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 170,
+        "part": "【电磁感应】13.8与动量结合"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-198",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "涉及电容充放电",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 171,
+        "part": "【电磁感应】13.9涉及电容充放电"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-199",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "双杆切割",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 172,
+        "part": "【电磁感应】13.10双杆切割"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-200",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "涡流和电磁驱动",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 173,
+        "part": "【电磁感应】13.11涡流和电磁驱动"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 3
+    },
+    {
+      "id": "phy-201",
+      "subject": "物理",
+      "category": "第2章 电磁感应及其应用",
+      "name": "自感互感",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 174,
+        "part": "【电磁感应】13.12自感互感"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第2章 电磁感应及其应用",
+      "section": 3
+    },
+    {
+      "id": "phy-202",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "交流电基础",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 175,
+        "part": "【交流电】14.1交流电基础"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 1
+    },
+    {
+      "id": "phy-203",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "电路中的电容电感",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 176,
+        "part": "【交流电】14.2电路中的电容电感"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 1
+    },
+    {
+      "id": "phy-204",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "交流电的产生",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 177,
+        "part": "【交流电】14.3交流电的产生"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 2
+    },
+    {
+      "id": "phy-205",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "交流电图像",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 178,
+        "part": "【交流电】14.4交流电图像"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 2
+    },
+    {
+      "id": "phy-206",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "变压器原理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 179,
+        "part": "【交流电】14.5变压器原理"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 3
+    },
+    {
+      "id": "phy-207",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "变压器复杂电路",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 180,
+        "part": "【交流电】14.6变压器复杂电路"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 3
+    },
+    {
+      "id": "phy-208",
+      "subject": "物理",
+      "category": "第3章 交变电流与远距离输电",
+      "name": "远距离输电",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1A3T46KEyH",
+        "page": 181,
+        "part": "【交流电】14.7远距离输电"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第3章 交变电流与远距离输电",
+      "section": 4
+    },
+    {
+      "id": "phy-209",
+      "subject": "物理",
+      "category": "第4章 电磁波",
+      "name": "电磁振荡与电磁波",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV192o7Y9Ejm",
+        "page": 1,
+        "part": "13.4 感抗与容抗、电磁振荡、电磁波"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第4章 电磁波",
+      "section": 1
+    },
+    {
+      "id": "phy-210",
+      "subject": "物理",
+      "category": "第5章 传感器及其应用",
+      "name": "传感器及其工作原理",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1jx411S71c",
+        "page": 19,
+        "part": "第1讲 传感器及其工作原理---1"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第5章 传感器及其应用",
+      "section": 1
+    },
+    {
+      "id": "phy-211",
+      "subject": "物理",
+      "category": "第5章 传感器及其应用",
+      "name": "传感器的应用（一）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1jx411S71c",
+        "page": 21,
+        "part": "第2讲 传感器的应用（一）---1"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第5章 传感器及其应用",
+      "section": 2
+    },
+    {
+      "id": "phy-212",
+      "subject": "物理",
+      "category": "第5章 传感器及其应用",
+      "name": "传感器的应用（二）",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1jx411S71c",
+        "page": 23,
+        "part": "第3讲 传感器的应用（二）---1"
+      },
+      "book": "选择性必修第二册",
+      "chapter": "第5章 传感器及其应用",
+      "section": 3
+    },
+    {
+      "id": "phy-213",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "分子动理论的基本内容",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 1,
+        "part": "001.第1讲 分子动理论的基本内容"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 1
+    },
+    {
+      "id": "phy-214",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "分子动能和分子势能",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 4,
+        "part": "004.第4讲 分子动能和分子势能"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 1
+    },
+    {
+      "id": "phy-215",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "实验：用油膜法估测油酸分子的大小",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 2,
+        "part": "002.第2讲 实验：用油膜法估测油酸分子的大小"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 2
+    },
+    {
+      "id": "phy-216",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "分子运动速率分布规律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 3,
+        "part": "003.第3讲 分子运动速率分布规律"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 3
+    },
+    {
+      "id": "phy-217",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "温度和温标",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 5,
+        "part": "005.第1讲 温度和温标"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 4
+    },
+    {
+      "id": "phy-218",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "气体的等温变化",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 6,
+        "part": "006.第2讲 气体的等温变化"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 5
+    },
+    {
+      "id": "phy-219",
+      "subject": "物理",
+      "category": "第1章 分子动理论与气体实验定律",
+      "name": "气体的等压变化和等容变化",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 7,
+        "part": "007.第3讲 气体的等压变化和等容变化"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第1章 分子动理论与气体实验定律",
+      "section": 5
+    },
+    {
+      "id": "phy-220",
+      "subject": "物理",
+      "category": "第2章 固体与液体",
+      "name": "固体",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 8,
+        "part": "008.第4讲 固体"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第2章 固体与液体",
+      "section": 1
+    },
+    {
+      "id": "phy-221",
+      "subject": "物理",
+      "category": "第2章 固体与液体",
+      "name": "液体",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 9,
+        "part": "009.第5讲 液体"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第2章 固体与液体",
+      "section": 2
+    },
+    {
+      "id": "phy-222",
+      "subject": "物理",
+      "category": "第3章 热力学定律",
+      "name": "功、热和内能的改变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 10,
+        "part": "010.第1讲 功、热和内能的改变"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第3章 热力学定律",
+      "section": 1
+    },
+    {
+      "id": "phy-223",
+      "subject": "物理",
+      "category": "第3章 热力学定律",
+      "name": "热力学第一定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 11,
+        "part": "011.第2讲 热力学第一定律"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第3章 热力学定律",
+      "section": 1
+    },
+    {
+      "id": "phy-224",
+      "subject": "物理",
+      "category": "第3章 热力学定律",
+      "name": "能量守恒定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 12,
+        "part": "012.第3讲 能量守恒定律"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第3章 热力学定律",
+      "section": 2
+    },
+    {
+      "id": "phy-225",
+      "subject": "物理",
+      "category": "第3章 热力学定律",
+      "name": "热力学第二定律",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 13,
+        "part": "013.第4讲 热力学第二定律"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第3章 热力学定律",
+      "section": 3
+    },
+    {
+      "id": "phy-226",
+      "subject": "物理",
+      "category": "第4章 原子结构",
+      "name": "原子的核式结构模型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 16,
+        "part": "016.第3讲 原子的核式结构模型"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第4章 原子结构",
+      "section": 2
+    },
+    {
+      "id": "phy-227",
+      "subject": "物理",
+      "category": "第4章 原子结构",
+      "name": "氢原子光谱和玻尔的原子模型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 17,
+        "part": "017.第4讲 氢原子光谱和玻尔的原子模型"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第4章 原子结构",
+      "section": 4
+    },
+    {
+      "id": "phy-228",
+      "subject": "物理",
+      "category": "第5章 原子核与核能",
+      "name": "原子核的组成",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 19,
+        "part": "019.第1讲 原子核的组成"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第5章 原子核与核能",
+      "section": 1
+    },
+    {
+      "id": "phy-229",
+      "subject": "物理",
+      "category": "第5章 原子核与核能",
+      "name": "放射性元素的衰变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 20,
+        "part": "020.第2讲 放射性元素的衰变"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第5章 原子核与核能",
+      "section": 2
+    },
+    {
+      "id": "phy-230",
+      "subject": "物理",
+      "category": "第5章 原子核与核能",
+      "name": "核力与结合能",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 21,
+        "part": "021.第3讲 核力与结合能"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第5章 原子核与核能",
+      "section": 3
+    },
+    {
+      "id": "phy-231",
+      "subject": "物理",
+      "category": "第5章 原子核与核能",
+      "name": "核裂变与核聚变",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 22,
+        "part": "022.第4讲 核裂变与核聚变"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第5章 原子核与核能",
+      "section": 4
+    },
+    {
+      "id": "phy-232",
+      "subject": "物理",
+      "category": "第6章 波粒二象性",
+      "name": "普朗克黑体辐射理论",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 14,
+        "part": "014.第1讲 普朗克黑体辐射理论"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第6章 波粒二象性",
+      "section": 1
+    },
+    {
+      "id": "phy-233",
+      "subject": "物理",
+      "category": "第6章 波粒二象性",
+      "name": "光电效应",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 15,
+        "part": "015.第2讲 光电效应"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第6章 波粒二象性",
+      "section": 1
+    },
+    {
+      "id": "phy-234",
+      "subject": "物理",
+      "category": "第6章 波粒二象性",
+      "name": "粒子的波动性和量子力学的建立",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1HJcZzUEwB",
+        "page": 18,
+        "part": "018.第5讲 粒子的波动性和量子力学的建立"
+      },
+      "book": "选择性必修第三册",
+      "chapter": "第6章 波粒二象性",
+      "section": 2
+    }
+  ],
+  "textbook": {
+    "edition": "鲁科版（2019）",
+    "press": "山东科学技术出版社",
+    "note": "节点按鲁科版教材册次、章节、节次重排；缺口章节由补充合集补齐",
+    "books": [
+      "必修第一册",
+      "必修第二册",
+      "必修第三册",
+      "选择性必修第一册",
+      "选择性必修第二册",
+      "选择性必修第三册"
+    ]
+  },
+  "gaps": [
+    "必修第三册 / 第6章 能源与可持续发展"
+  ],
+  "collections": {
+    "BV1A3T46KEyH": {
+      "title": "【新高一适用】高中物理基础与解法全集|持续更新ing|从零开始拯救所有学渣！",
+      "up": "一物儿",
+      "url": "https://www.bilibili.com/video/BV1A3T46KEyH",
+      "role": "主合集"
+    },
+    "BV13x411e7f3": {
+      "title": "【精华学校】高中物理选修3-4宋晓垒 内容：机械振动~相对论简介",
+      "up": "萌ちゃん桃",
+      "url": "https://www.bilibili.com/video/BV13x411e7f3",
+      "role": "补缺口合集"
+    },
+    "BV1bPNEzcEqt": {
+      "title": "【坤哥】物理选修一系统课 | 机械振动",
+      "up": "坤哥物理",
+      "url": "https://www.bilibili.com/video/BV1bPNEzcEqt",
+      "role": "补缺口合集"
+    },
+    "BV15YNEz3ETF": {
+      "title": "【坤哥】物理选修一系统课 | 机械波",
+      "up": "坤哥物理",
+      "url": "https://www.bilibili.com/video/BV15YNEz3ETF",
+      "role": "补缺口合集"
+    },
+    "BV1VLNJzkEi8": {
+      "title": "【坤哥】物理选修一系统课 | 光学",
+      "up": "坤哥物理",
+      "url": "https://www.bilibili.com/video/BV1VLNJzkEi8",
+      "role": "补缺口合集"
+    },
+    "BV192o7Y9Ejm": {
+      "title": "【高中物理一轮复习系统课】13.4 感抗与容抗、电磁振荡、电磁波",
+      "up": "北大学长跳跳",
+      "url": "https://www.bilibili.com/video/BV192o7Y9Ejm",
+      "role": "补缺口合集"
+    },
+    "BV1jx411S71c": {
+      "title": "【精华学校】高中物理选修3-2宋晓垒 内容：电磁感应~传感器",
+      "up": "萌ちゃん桃",
+      "url": "https://www.bilibili.com/video/BV1jx411S71c",
+      "role": "补缺口合集"
+    },
+    "BV1HJcZzUEwB": {
+      "title": "物理《选择性必修第三册》",
+      "up": "学海舟-倩倩",
+      "url": "https://www.bilibili.com/video/BV1HJcZzUEwB",
+      "role": "补缺口合集"
+    }
+  }
+}

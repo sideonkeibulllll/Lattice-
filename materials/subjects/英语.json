@@ -1,0 +1,520 @@
+{
+  "subject": "英语",
+  "code": "eng",
+  "source": {
+    "bvid": "BV1Q6TQ6HEFk",
+    "title": "【高中英语】【刘晓艳】高中英语语法精讲（2026年新版）",
+    "up": "晓艳英语四级",
+    "pages": 38,
+    "url": "https://www.bilibili.com/video/BV1Q6TQ6HEFk"
+  },
+  "stats": {
+    "nodes": 38,
+    "categories": 7
+  },
+  "categories": [
+    "句子成分与基础",
+    "动词与时态",
+    "并列句",
+    "名词性从句",
+    "定语从句",
+    "状语从句",
+    "特殊结构"
+  ],
+  "nodes": [
+    {
+      "id": "eng-001",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "简单句 中英文句子对比",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 1,
+        "part": "1.简单句 中英文句子对比"
+      }
+    },
+    {
+      "id": "eng-002",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "简单句的成分",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 2,
+        "part": "2.简单句的成分"
+      }
+    },
+    {
+      "id": "eng-003",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "非谓语动词",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 3,
+        "part": "3.非谓语动词"
+      }
+    },
+    {
+      "id": "eng-004",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "主语的成分",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 4,
+        "part": "4.主语的成分"
+      }
+    },
+    {
+      "id": "eng-005",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "主语的练习 宾语成分",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 5,
+        "part": "5.主语的练习 宾语成分"
+      }
+    },
+    {
+      "id": "eng-006",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "动词和动词的时态与语态",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 6,
+        "part": "6.动词和动词的时态与语态"
+      }
+    },
+    {
+      "id": "eng-007",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "英语中的16种时态",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 7,
+        "part": "7.英语中的16种时态"
+      }
+    },
+    {
+      "id": "eng-008",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "简单句在高考中的应用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 8,
+        "part": "8.简单句在高考中的应用"
+      }
+    },
+    {
+      "id": "eng-009",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 9,
+        "part": "9.并列句"
+      }
+    },
+    {
+      "id": "eng-010",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的关系",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 10,
+        "part": "10.并列句的关系"
+      }
+    },
+    {
+      "id": "eng-011",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的考点分析",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 11,
+        "part": "11.并列句的考点分析"
+      }
+    },
+    {
+      "id": "eng-012",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的读懂句子真题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 12,
+        "part": "12.并列句的读懂句子真题"
+      }
+    },
+    {
+      "id": "eng-013",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "名词和名词性从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 13,
+        "part": "13.名词和名词性从句"
+      }
+    },
+    {
+      "id": "eng-014",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "名词性从句的3类型",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 14,
+        "part": "14.名词性从句的3类型"
+      }
+    },
+    {
+      "id": "eng-015",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "主语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 15,
+        "part": "15.主语从句"
+      }
+    },
+    {
+      "id": "eng-016",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "宾语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 16,
+        "part": "16.宾语从句"
+      }
+    },
+    {
+      "id": "eng-017",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "同位语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 17,
+        "part": "17.同位语从句"
+      }
+    },
+    {
+      "id": "eng-018",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "单句改错 一",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 18,
+        "part": "18.单句改错 一"
+      }
+    },
+    {
+      "id": "eng-019",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "单句改错 二",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 19,
+        "part": "19.单句改错 二"
+      }
+    },
+    {
+      "id": "eng-020",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语和定语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 20,
+        "part": "20.定语和定语从句"
+      }
+    },
+    {
+      "id": "eng-021",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句的构成",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 21,
+        "part": "21.定语从句的构成"
+      }
+    },
+    {
+      "id": "eng-022",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句的特殊用法",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 22,
+        "part": "22.定语从句的特殊用法"
+      }
+    },
+    {
+      "id": "eng-023",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句和同位语从句的区别",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 23,
+        "part": "23.定语从句和同位语从句的区别"
+      }
+    },
+    {
+      "id": "eng-024",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句之写作",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 24,
+        "part": "24.定语从句之写作"
+      }
+    },
+    {
+      "id": "eng-025",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句之读懂句子真题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 25,
+        "part": "25.定语从句之读懂句子真题"
+      }
+    },
+    {
+      "id": "eng-026",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语和状语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 26,
+        "part": "26.状语和状语从句"
+      }
+    },
+    {
+      "id": "eng-027",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句的构成",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 27,
+        "part": "27.状语从句的构成"
+      }
+    },
+    {
+      "id": "eng-028",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句与定语从句的区别",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 28,
+        "part": "28.状语从句与定语从句的区别"
+      }
+    },
+    {
+      "id": "eng-029",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "让步状语从句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 29,
+        "part": "29.让步状语从句"
+      }
+    },
+    {
+      "id": "eng-030",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句转化成分词做状语",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 30,
+        "part": "30.状语从句转化成分词做状语"
+      }
+    },
+    {
+      "id": "eng-031",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语和状语从句考点使用",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 31,
+        "part": "31.状语和状语从句考点使用"
+      }
+    },
+    {
+      "id": "eng-032",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语之读懂句子真题",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 32,
+        "part": "32.状语之读懂句子真题"
+      }
+    },
+    {
+      "id": "eng-033",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "句子所有成分大总结",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 33,
+        "part": "33.句子所有成分大总结"
+      }
+    },
+    {
+      "id": "eng-034",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "英语中的特殊结构",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 34,
+        "part": "34.英语中的特殊结构"
+      }
+    },
+    {
+      "id": "eng-035",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "英语特殊结构之例句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 35,
+        "part": "35.英语特殊结构之例句"
+      }
+    },
+    {
+      "id": "eng-036",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "倒装句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 36,
+        "part": "36.倒装句"
+      }
+    },
+    {
+      "id": "eng-037",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "感叹句",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 37,
+        "part": "37.感叹句"
+      }
+    },
+    {
+      "id": "eng-038",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "特殊结构之读懂句子",
+      "level": "未标注",
+      "tier": "未标注",
+      "source": {
+        "bvid": "BV1Q6TQ6HEFk",
+        "page": 38,
+        "part": "38.特殊结构之读懂句子"
+      }
+    }
+  ]
+}

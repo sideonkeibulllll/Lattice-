@@ -1,0 +1,197 @@
+package com.yiyan.lattice.data
+
+import android.content.Context
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import org.json.JSONArray
+import org.json.JSONObject
+
+/** 诊断三档：黑域 / 微光 / 亮星 */
+enum class DiagLevel(val key: String, val label: String) {
+    Black("black", "没印象"),
+    Fog("fog", "只会选"),
+    Lit("lit", "能做大题");
+
+    companion object {
+        fun fromKey(key: String?): DiagLevel? = entries.firstOrNull { it.key == key }
+    }
+}
+
+/** 星图上的有效状态 */
+enum class StarState { Unknown, Black, Fog, Lit, Dim }
+
+/** 亲手点亮的一颗星的记录 */
+data class NodeRecord(
+    val note: String = "",
+    val litAt: Long = 0L,
+    val dueAt: Long = 0L,
+    val intervalDays: Int = 0,
+    val reviews: Int = 0,
+)
+
+/** 间隔重复：1 → 3 → 7 → 15 → 30 → 60 → 120 天 */
+object Review {
+    val STEPS = listOf(1, 3, 7, 15, 30, 60, 120)
+    const val DAY_MS = 24L * 60 * 60 * 1000
+
+    fun nextIntervalDays(currentDays: Int): Int {
+        return STEPS.firstOrNull { it > currentDays } ?: STEPS.last()
+    }
+}
+
+/**
+ * 学习进度存储：诊断结果（按分组）+ 点亮记录（按节点）+ 复习失败回到雾区的节点。
+ * 所有状态都是 Compose state，写入后界面自动重组。
+ */
+class ProgressStore(context: Context) {
+    private val prefs = context.getSharedPreferences("lattice_progress", Context.MODE_PRIVATE)
+
+    var groupDiag by mutableStateOf<Map<String, DiagLevel>>(emptyMap())
+        private set
+    var records by mutableStateOf<Map<String, NodeRecord>>(emptyMap())
+        private set
+    var fogged by mutableStateOf<Set<String>>(emptySet())
+        private set
+
+    init {
+        load()
+    }
+
+    private fun load() {
+        val raw = prefs.getString("data", null)
+        if (raw.isNullOrBlank()) return
+        try {
+            val root = JSONObject(raw)
+            val gd = mutableMapOf<String, DiagLevel>()
+            root.optJSONObject("groupDiag")?.let { gdObj ->
+                val keys = gdObj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    DiagLevel.fromKey(gdObj.optString(k))?.let { gd[k] = it }
+                }
+            }
+            val rec = mutableMapOf<String, NodeRecord>()
+            root.optJSONObject("records")?.let { recObj ->
+                val keys = recObj.keys()
+                while (keys.hasNext()) {
+                    val k = keys.next()
+                    val o = recObj.optJSONObject(k) ?: continue
+                    rec[k] = NodeRecord(
+                        note = o.optString("note"),
+                        litAt = o.optLong("litAt"),
+                        dueAt = o.optLong("dueAt"),
+                        intervalDays = o.optInt("intervalDays"),
+                        reviews = o.optInt("reviews"),
+                    )
+                }
+            }
+            val fog = mutableSetOf<String>()
+            root.optJSONArray("fogged")?.let { arr ->
+                for (i in 0 until arr.length()) fog.add(arr.optString(i))
+            }
+            groupDiag = gd
+            records = rec
+            fogged = fog
+        } catch (_: Exception) {
+            // 数据损坏时忽略，回到初始状态
+        }
+    }
+
+    private fun persist() {
+        val root = JSONObject()
+        val gdObj = JSONObject()
+        groupDiag.forEach { (k, v) -> gdObj.put(k, v.key) }
+        root.put("groupDiag", gdObj)
+        val recObj = JSONObject()
+        records.forEach { (k, r) ->
+            recObj.put(
+                k,
+                JSONObject().apply {
+                    put("note", r.note)
+                    put("litAt", r.litAt)
+                    put("dueAt", r.dueAt)
+                    put("intervalDays", r.intervalDays)
+                    put("reviews", r.reviews)
+                },
+            )
+        }
+        root.put("records", recObj)
+        root.put("fogged", JSONArray(fogged.toList()))
+        prefs.edit().putString("data", root.toString()).apply()
+    }
+
+    /** 一颗星此刻在星图上的状态 */
+    fun stateOf(node: KnowledgeNode, now: Long): StarState {
+        val rec = records[node.id]
+        if (rec != null && rec.litAt > 0L) {
+            return if (rec.dueAt > 0L && rec.dueAt <= now) StarState.Dim else StarState.Lit
+        }
+        if (node.id in fogged) return StarState.Fog
+        return when (groupDiag[node.groupKey]) {
+            DiagLevel.Black -> StarState.Black
+            DiagLevel.Fog -> StarState.Fog
+            DiagLevel.Lit -> StarState.Lit
+            null -> StarState.Unknown
+        }
+    }
+
+    fun setGroupDiag(groupKey: String, level: DiagLevel?) {
+        val next = groupDiag.toMutableMap()
+        if (level == null) next.remove(groupKey) else next[groupKey] = level
+        groupDiag = next
+        persist()
+    }
+
+    /** 用一句话点亮一颗星；1 天后会变暗，等主人回来复习 */
+    fun lightUp(node: KnowledgeNode, note: String, now: Long) {
+        val rec = NodeRecord(
+            note = note.trim(),
+            litAt = now,
+            dueAt = now + Review.STEPS.first() * Review.DAY_MS,
+            intervalDays = Review.STEPS.first(),
+            reviews = 0,
+        )
+        records = records + (node.id to rec)
+        fogged = fogged - node.id
+        persist()
+    }
+
+    /** 复习通过：间隔翻倍，星星重新变亮 */
+    fun reviewRemember(nodeId: String, now: Long) {
+        val rec = records[nodeId] ?: return
+        val nextInterval = Review.nextIntervalDays(rec.intervalDays)
+        records = records + (
+            nodeId to rec.copy(
+                dueAt = now + nextInterval * Review.DAY_MS,
+                intervalDays = nextInterval,
+                reviews = rec.reviews + 1,
+            )
+        )
+        persist()
+    }
+
+    /** 复习失败：回到雾区，需要重新学 */
+    fun reviewForget(nodeId: String) {
+        records = records - nodeId
+        fogged = fogged + nodeId
+        persist()
+    }
+
+    fun recordOf(nodeId: String): NodeRecord? = records[nodeId]
+
+    /** 到期需要复习的节点，按到期时间排序 */
+    fun dueNodeIds(now: Long): List<String> {
+        return records.filter { it.value.litAt > 0L && it.value.dueAt > 0L && it.value.dueAt <= now }
+            .entries.sortedBy { it.value.dueAt }.map { it.key }
+    }
+
+    fun isDiagnosedAny(): Boolean = groupDiag.isNotEmpty()
+
+    fun resetAll() {
+        groupDiag = emptyMap()
+        records = emptyMap()
+        fogged = emptySet()
+        prefs.edit().remove("data").apply()
+    }
+}
