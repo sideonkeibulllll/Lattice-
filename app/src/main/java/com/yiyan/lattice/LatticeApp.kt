@@ -126,7 +126,6 @@ fun LatticeApp() {
                             },
                             onOpenNode = { sheetNode = it },
                             onOpenDiagnose = { showDiagnose = true },
-                            bottomPadding = 0.dp,
                         )
                         1 -> ReviewScreen(
                             nodes = nodes,
