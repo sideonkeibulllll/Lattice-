@@ -69,11 +69,25 @@ import java.time.Instant
 import java.time.ZoneId
 
 /**
- * 打开 B 站原视频：统一用网页链接（https + BV 号）。
- * 不用 bilibili:// 深链——B 站 App 会忽略深链里的 ?p=，总是落到第 1 P 甚至合集首页。
- * 第 1 P 时链接就是纯 https + BV 号；多 P 视频才带 ?p=N 定位到具体那一集。
+ * 打开 B 站原视频：
+ * 1) 优先直接唤起 B 站 App —— 用 B 站官方唤端格式 bilibili://video/{avid}?page={分P下标，从 0 开始}；
+ *    （之前用 bilibili://video/{bvid}?p=N 会被 App 忽略分P，总落到第 1 P）
+ * 2) 没装 B 站或唤端失败，再回退 https 链接（系统交给浏览器或 App）。
  */
 fun openVideo(context: Context, node: KnowledgeNode) {
+    val appUri = node.appUri
+    if (appUri != null) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(appUri)).apply {
+                setPackage("tv.danmaku.bili")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+            return
+        } catch (_: Exception) {
+            // 没装 B 站或该链接不识别，回退网页链接
+        }
+    }
     try {
         context.startActivity(
             Intent(Intent.ACTION_VIEW, Uri.parse(node.videoUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

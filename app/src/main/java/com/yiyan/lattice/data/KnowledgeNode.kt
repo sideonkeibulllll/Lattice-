@@ -17,6 +17,7 @@ data class KnowledgeNode(
     val chapter: String,
     val section: Int,
     val bvid: String,
+    val aid: Long = 0,
     val page: Int,
     val part: String,
     val durationSec: Int = 0,
@@ -28,6 +29,10 @@ data class KnowledgeNode(
     /** B 站原视频链接：第 1 P 就是纯 https + BV 号，多 P 才带 ?p= */
     val videoUrl: String
         get() = if (page <= 1) "https://www.bilibili.com/video/$bvid" else "https://www.bilibili.com/video/$bvid?p=$page"
+
+    /** B 站 App 官方唤端深链：bilibili://video/{avid}?page={分P下标，从 0 开始}（取自 B 站移动网页 openapp 脚本） */
+    val appUri: String?
+        get() = if (aid > 0) "bilibili://video/$aid?page=${(page - 1).coerceAtLeast(0)}" else null
 
     /** 难度标签：优先 tier（基础/进阶/挑战），否则 level（易/中档/拔高），都没有则为空 */
     val difficulty: String
@@ -55,6 +60,7 @@ fun parseNodes(json: String): List<KnowledgeNode> {
                 chapter = o.optString("chapter"),
                 section = o.optInt("section"),
                 bvid = o.optString("bvid"),
+                aid = o.optLong("aid"),
                 page = o.optInt("page"),
                 part = o.optString("part"),
                 durationSec = o.optInt("durationSec"),

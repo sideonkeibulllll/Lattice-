@@ -36,7 +36,8 @@
         "page": 1,
         "part": "基础知识1.字音",
         "durationSec": 1506,
-        "duration": "25:06"
+        "duration": "25:06",
+        "aid": 21008171
       }
     },
     {
@@ -51,7 +52,8 @@
         "page": 2,
         "part": "基础知识2.字形",
         "durationSec": 1210,
-        "duration": "20:10"
+        "duration": "20:10",
+        "aid": 21008171
       }
     },
     {
@@ -66,7 +68,8 @@
         "page": 3,
         "part": "基础知识3.成语题",
         "durationSec": 1355,
-        "duration": "22:35"
+        "duration": "22:35",
+        "aid": 21008171
       }
     },
     {
@@ -81,7 +84,8 @@
         "page": 4,
         "part": "基础知识4.选词填空",
         "durationSec": 1350,
-        "duration": "22:30"
+        "duration": "22:30",
+        "aid": 21008171
       }
     },
     {
@@ -96,7 +100,8 @@
         "page": 5,
         "part": "基础知识5.病句类型1-5",
         "durationSec": 993,
-        "duration": "16:33"
+        "duration": "16:33",
+        "aid": 21008171
       }
     },
     {
@@ -111,7 +116,8 @@
         "page": 6,
         "part": "基础知识6.病句6-10",
         "durationSec": 1140,
-        "duration": "19:00"
+        "duration": "19:00",
+        "aid": 21008171
       }
     },
     {
@@ -126,7 +132,8 @@
         "page": 7,
         "part": "基础知识7.缩写与扩写语段",
         "durationSec": 1225,
-        "duration": "20:25"
+        "duration": "20:25",
+        "aid": 21008171
       }
     },
     {
@@ -141,7 +148,8 @@
         "page": 8,
         "part": "基础知识8.仿写与变换句式",
         "durationSec": 1279,
-        "duration": "21:19"
+        "duration": "21:19",
+        "aid": 21008171
       }
     },
     {
@@ -156,7 +164,8 @@
         "page": 9,
         "part": "现代文--科学类文本阅读1.客观题技巧",
         "durationSec": 1381,
-        "duration": "23:01"
+        "duration": "23:01",
+        "aid": 21008171
       }
     },
     {
@@ -171,7 +180,8 @@
         "page": 10,
         "part": "现代文--科学类文本阅读2.主观题技巧",
         "durationSec": 1099,
-        "duration": "18:19"
+        "duration": "18:19",
+        "aid": 21008171
       }
     },
     {
@@ -186,7 +196,8 @@
         "page": 11,
         "part": "现代文--散文1.含义题",
         "durationSec": 981,
-        "duration": "16:21"
+        "duration": "16:21",
+        "aid": 21008171
       }
     },
     {
@@ -201,7 +212,8 @@
         "page": 12,
         "part": "现代文--散文2.作用题",
         "durationSec": 934,
-        "duration": "15:34"
+        "duration": "15:34",
+        "aid": 21008171
       }
     },
     {
@@ -216,7 +228,8 @@
         "page": 13,
         "part": "现代文--散文3.手法题",
         "durationSec": 1003,
-        "duration": "16:43"
+        "duration": "16:43",
+        "aid": 21008171
       }
     },
     {
@@ -231,7 +244,8 @@
         "page": 14,
         "part": "现代文--散文4.多细节题",
         "durationSec": 1259,
-        "duration": "20:59"
+        "duration": "20:59",
+        "aid": 21008171
       }
     },
     {
@@ -246,7 +260,8 @@
         "page": 15,
         "part": "现代文--散文5.感情分析题",
         "durationSec": 1400,
-        "duration": "23:20"
+        "duration": "23:20",
+        "aid": 21008171
       }
     },
     {
@@ -261,7 +276,8 @@
         "page": 16,
         "part": "现代文--散文6.主旨评价题",
         "durationSec": 1128,
-        "duration": "18:48"
+        "duration": "18:48",
+        "aid": 21008171
       }
     },
     {
@@ -276,7 +292,8 @@
         "page": 17,
         "part": "现代文--小说1.人物题",
         "durationSec": 1654,
-        "duration": "27:34"
+        "duration": "27:34",
+        "aid": 21008171
       }
     },
     {
@@ -291,7 +308,8 @@
         "page": 18,
         "part": "现代文--小说2.情节题",
         "durationSec": 1625,
-        "duration": "27:05"
+        "duration": "27:05",
+        "aid": 21008171
       }
     },
     {
@@ -306,7 +324,8 @@
         "page": 19,
         "part": "现代文--小说3.环境题一",
         "durationSec": 1101,
-        "duration": "18:21"
+        "duration": "18:21",
+        "aid": 21008171
       }
     },
     {
@@ -321,7 +340,8 @@
         "page": 20,
         "part": "现代文--小说4.环境题二",
         "durationSec": 1171,
-        "duration": "19:31"
+        "duration": "19:31",
+        "aid": 21008171
       }
     },
     {
@@ -336,7 +356,8 @@
         "page": 21,
         "part": "现代文--小说5.主旨题",
         "durationSec": 954,
-        "duration": "15:54"
+        "duration": "15:54",
+        "aid": 21008171
       }
     },
     {
@@ -351,7 +372,8 @@
         "page": 22,
         "part": "现代文--小说6.写作特色鉴赏题",
         "durationSec": 1107,
-        "duration": "18:27"
+        "duration": "18:27",
+        "aid": 21008171
       }
     },
     {
@@ -366,7 +388,8 @@
         "page": 23,
         "part": "古诗词鉴赏1.比喻、夸张",
         "durationSec": 1300,
-        "duration": "21:40"
+        "duration": "21:40",
+        "aid": 21008171
       }
     },
     {
@@ -381,7 +404,8 @@
         "page": 24,
         "part": "古诗词鉴赏2.借代、比拟、对偶",
         "durationSec": 1244,
-        "duration": "20:44"
+        "duration": "20:44",
+        "aid": 21008171
       }
     },
     {
@@ -396,7 +420,8 @@
         "page": 25,
         "part": "古诗词鉴赏3.用典、对比、衬托",
         "durationSec": 1378,
-        "duration": "22:58"
+        "duration": "22:58",
+        "aid": 21008171
       }
     },
     {
@@ -411,7 +436,8 @@
         "page": 26,
         "part": "古诗词鉴赏4.象征、借景抒情、托物言志",
         "durationSec": 1276,
-        "duration": "21:16"
+        "duration": "21:16",
+        "aid": 21008171
       }
     },
     {
@@ -426,7 +452,8 @@
         "page": 27,
         "part": "古诗词鉴赏5.动静结合、正面描写、侧面描写、视听味嗅触",
         "durationSec": 1320,
-        "duration": "22:00"
+        "duration": "22:00",
+        "aid": 21008171
       }
     },
     {
@@ -441,7 +468,8 @@
         "page": 28,
         "part": "古诗词鉴赏6.景物形象及答题模板",
         "durationSec": 1465,
-        "duration": "24:25"
+        "duration": "24:25",
+        "aid": 21008171
       }
     },
     {
@@ -456,7 +484,8 @@
         "page": 29,
         "part": "古诗词鉴赏7.人物形象",
         "durationSec": 1615,
-        "duration": "26:55"
+        "duration": "26:55",
+        "aid": 21008171
       }
     },
     {
@@ -471,7 +500,8 @@
         "page": 30,
         "part": "古诗词鉴赏8.诗人写作风格介绍",
         "durationSec": 1287,
-        "duration": "21:27"
+        "duration": "21:27",
+        "aid": 21008171
       }
     },
     {
@@ -486,7 +516,8 @@
         "page": 31,
         "part": "古诗词鉴赏9.被贬、思乡、惜春",
         "durationSec": 1193,
-        "duration": "19:53"
+        "duration": "19:53",
+        "aid": 21008171
       }
     },
     {
@@ -501,7 +532,8 @@
         "page": 32,
         "part": "古诗词鉴赏10.战争",
         "durationSec": 1213,
-        "duration": "20:13"
+        "duration": "20:13",
+        "aid": 21008171
       }
     },
     {
@@ -516,7 +548,8 @@
         "page": 33,
         "part": "古诗词鉴赏11.山水、豁达、哲理",
         "durationSec": 1250,
-        "duration": "20:50"
+        "duration": "20:50",
+        "aid": 21008171
       }
     },
     {
@@ -531,7 +564,8 @@
         "page": 34,
         "part": "古诗词鉴赏12.炼字题答题模板",
         "durationSec": 1255,
-        "duration": "20:55"
+        "duration": "20:55",
+        "aid": 21008171
       }
     },
     {
@@ -546,7 +580,8 @@
         "page": 35,
         "part": "文言文1.古今异义",
         "durationSec": 1217,
-        "duration": "20:17"
+        "duration": "20:17",
+        "aid": 21008171
       }
     },
     {
@@ -561,7 +596,8 @@
         "page": 36,
         "part": "文言文2.词类活用",
         "durationSec": 1178,
-        "duration": "19:38"
+        "duration": "19:38",
+        "aid": 21008171
       }
     },
     {
@@ -576,7 +612,8 @@
         "page": 37,
         "part": "文言文3.实词解题技巧",
         "durationSec": 1085,
-        "duration": "18:05"
+        "duration": "18:05",
+        "aid": 21008171
       }
     },
     {
@@ -591,7 +628,8 @@
         "page": 38,
         "part": "文言文4.而、且、以",
         "durationSec": 1218,
-        "duration": "20:18"
+        "duration": "20:18",
+        "aid": 21008171
       }
     },
     {
@@ -606,7 +644,8 @@
         "page": 39,
         "part": "文言文5.乃、于、焉",
         "durationSec": 1032,
-        "duration": "17:12"
+        "duration": "17:12",
+        "aid": 21008171
       }
     },
     {
@@ -621,7 +660,8 @@
         "page": 40,
         "part": "文言文6.其、为、因",
         "durationSec": 1320,
-        "duration": "22:00"
+        "duration": "22:00",
+        "aid": 21008171
       }
     },
     {
@@ -636,7 +676,8 @@
         "page": 41,
         "part": "文言文7.之、所、则",
         "durationSec": 1204,
-        "duration": "20:04"
+        "duration": "20:04",
+        "aid": 21008171
       }
     },
     {
@@ -651,7 +692,8 @@
         "page": 42,
         "part": "文言文8.文言文断句方法技巧（一）",
         "durationSec": 1110,
-        "duration": "18:30"
+        "duration": "18:30",
+        "aid": 21008171
       }
     },
     {
@@ -666,7 +708,8 @@
         "page": 43,
         "part": "文言文9.文言文断句方法技巧（二）",
         "durationSec": 977,
-        "duration": "16:17"
+        "duration": "16:17",
+        "aid": 21008171
       }
     },
     {
@@ -681,7 +724,8 @@
         "page": 44,
         "part": "文言文10.文言文翻译技巧（一）",
         "durationSec": 942,
-        "duration": "15:42"
+        "duration": "15:42",
+        "aid": 21008171
       }
     },
     {
@@ -696,7 +740,8 @@
         "page": 45,
         "part": "文言文11.文言文翻译技巧（二）",
         "durationSec": 1034,
-        "duration": "17:14"
+        "duration": "17:14",
+        "aid": 21008171
       }
     },
     {
@@ -711,7 +756,8 @@
         "page": 46,
         "part": "作文1.描写与陈述",
         "durationSec": 1512,
-        "duration": "25:12"
+        "duration": "25:12",
+        "aid": 21008171
       }
     },
     {
@@ -726,7 +772,8 @@
         "page": 47,
         "part": "作文2.议论的三种方法",
         "durationSec": 1497,
-        "duration": "24:57"
+        "duration": "24:57",
+        "aid": 21008171
       }
     },
     {
@@ -741,7 +788,8 @@
         "page": 48,
         "part": "作文3.修辞技巧",
         "durationSec": 1232,
-        "duration": "20:32"
+        "duration": "20:32",
+        "aid": 21008171
       }
     },
     {
@@ -756,7 +804,8 @@
         "page": 49,
         "part": "作文4.开头与结尾",
         "durationSec": 1255,
-        "duration": "20:55"
+        "duration": "20:55",
+        "aid": 21008171
       }
     },
     {
@@ -771,7 +820,8 @@
         "page": 50,
         "part": "作文5.文章布局结构与例文",
         "durationSec": 1108,
-        "duration": "18:28"
+        "duration": "18:28",
+        "aid": 21008171
       }
     },
     {
@@ -786,7 +836,8 @@
         "page": 51,
         "part": "作文6.物对我的影响类文章写法",
         "durationSec": 1182,
-        "duration": "19:42"
+        "duration": "19:42",
+        "aid": 21008171
       }
     },
     {
@@ -801,7 +852,8 @@
         "page": 52,
         "part": "作文7.物对我的影响类文章结构",
         "durationSec": 1254,
-        "duration": "20:54"
+        "duration": "20:54",
+        "aid": 21008171
       }
     },
     {
@@ -816,7 +868,8 @@
         "page": 53,
         "part": "作文8.物的变化类文章",
         "durationSec": 1088,
-        "duration": "18:08"
+        "duration": "18:08",
+        "aid": 21008171
       }
     },
     {
@@ -831,7 +884,8 @@
         "page": 54,
         "part": "作文9.物的变化类文章写法",
         "durationSec": 1498,
-        "duration": "24:58"
+        "duration": "24:58",
+        "aid": 21008171
       }
     },
     {
@@ -846,7 +900,8 @@
         "page": 55,
         "part": "作文10.景物描写技巧",
         "durationSec": 1203,
-        "duration": "20:03"
+        "duration": "20:03",
+        "aid": 21008171
       }
     },
     {
@@ -861,7 +916,8 @@
         "page": 56,
         "part": "作文11.写人的文章布局结构与例文",
         "durationSec": 1362,
-        "duration": "22:42"
+        "duration": "22:42",
+        "aid": 21008171
       }
     },
     {
@@ -876,7 +932,8 @@
         "page": 57,
         "part": "作文12.人物描写的方法",
         "durationSec": 1322,
-        "duration": "22:02"
+        "duration": "22:02",
+        "aid": 21008171
       }
     },
     {
@@ -891,7 +948,8 @@
         "page": 58,
         "part": "作文13.人物描写技巧",
         "durationSec": 1581,
-        "duration": "26:21"
+        "duration": "26:21",
+        "aid": 21008171
       }
     },
     {
@@ -906,7 +964,8 @@
         "page": 59,
         "part": "作文14.议论文的文章布局结构与例文",
         "durationSec": 1116,
-        "duration": "18:36"
+        "duration": "18:36",
+        "aid": 21008171
       }
     },
     {
@@ -921,7 +980,8 @@
         "page": 60,
         "part": "特别：作文素材记忆法",
         "durationSec": 5837,
-        "duration": "1:37:17"
+        "duration": "1:37:17",
+        "aid": 21008171
       }
     }
   ]
