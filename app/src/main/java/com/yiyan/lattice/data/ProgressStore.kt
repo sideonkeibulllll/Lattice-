@@ -7,11 +7,11 @@ import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** 诊断三档：黑域 / 微光 / 亮星 */
+/** 诊断三档：黑域（没印象）/ 微光（有印象）/ 亮星（会做） */
 enum class DiagLevel(val key: String, val label: String) {
     Black("black", "没印象"),
-    Fog("fog", "只会选"),
-    Lit("lit", "能做大题");
+    Fog("fog", "有印象"),
+    Lit("lit", "会做");
 
     companion object {
         fun fromKey(key: String?): DiagLevel? = entries.firstOrNull { it.key == key }

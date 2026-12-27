@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.yiyan.lattice.data.DiagLevel
@@ -90,11 +91,19 @@ fun DiagnoseScreen(
 
         item(key = "lead") {
             Panel(padding = 14.dp, color = c.container) {
-                Text(
-                    "不用做题，凭直觉给每一章三档自评。选完会立刻变成星图上的颜色：黑域是没印象，微光是只会选，亮星是能做大题。",
-                    style = QType.small,
-                    color = c.onContainer,
-                )
+                Column {
+                    Text(
+                        "不用做题，凭直觉给每一章选一档，选完立刻变成星图上的颜色：",
+                        style = QType.small,
+                        color = c.onContainer,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "没印象 —— 完全没学过，或听都没听过\n有印象 —— 听过、见过，但自己做题没把握\n会做 —— 能自己做对题，或能讲给别人听",
+                        style = QType.small,
+                        color = c.onContainer.copy(alpha = 0.85f),
+                    )
+                }
             }
         }
 
@@ -138,9 +147,17 @@ private fun DiagnoseGroupCard(group: NodeGroup, store: ProgressStore) {
                 Spacer(Modifier.width(8.dp))
                 Text("${group.nodes.size} 个节点", style = QType.monoSmall, color = c.inkFaint)
             }
+            Spacer(Modifier.height(6.dp))
+            Text(
+                group.nodes.joinToString(" · ") { it.name },
+                style = QType.small,
+                color = c.inkFaint,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis,
+            )
             Spacer(Modifier.height(10.dp))
             Segmented(
-                options = listOf("没印象", "只会选", "能做大题"),
+                options = listOf("没印象", "有印象", "会做"),
                 selected = selectedIndex,
                 onSelect = { i -> store.setGroupDiag(group.key, DiagLevel.entries[i]) },
                 modifier = Modifier.fillMaxWidth(),

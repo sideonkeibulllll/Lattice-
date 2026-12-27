@@ -39,6 +39,7 @@ import com.yiyan.lattice.ui.MeScreen
 import com.yiyan.lattice.ui.NavItem
 import com.yiyan.lattice.ui.NodeSheet
 import com.yiyan.lattice.ui.ReviewScreen
+import com.yiyan.lattice.ui.SearchSheet
 import com.yiyan.lattice.ui.StarMapScreen
 
 @Composable
@@ -79,6 +80,7 @@ fun LatticeApp() {
     var subject by remember { mutableStateOf("数学") }
     var sheetNode by remember { mutableStateOf<KnowledgeNode?>(null) }
     var showDiagnose by remember { mutableStateOf(false) }
+    var showSearch by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
 
     // 切换页面或关闭弹层时刷新“现在”，让复习到期状态及时更新
@@ -126,6 +128,7 @@ fun LatticeApp() {
                             },
                             onOpenNode = { sheetNode = it },
                             onOpenDiagnose = { showDiagnose = true },
+                            onOpenSearch = { showSearch = true },
                         )
                         1 -> ReviewScreen(
                             nodes = nodes,
@@ -168,6 +171,17 @@ fun LatticeApp() {
                     store = store,
                     now = now,
                     onDismiss = { sheetNode = null },
+                )
+            }
+
+            if (showSearch) {
+                SearchSheet(
+                    nodes = nodes,
+                    onPick = { n ->
+                        showSearch = false
+                        sheetNode = n
+                    },
+                    onDismiss = { showSearch = false },
                 )
             }
         }

@@ -6,6 +6,7 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
@@ -267,7 +268,19 @@ fun StarGraphCanvas(
 
     LaunchedEffect(viewport, graph) {
         if (!didInit && viewport.width > 0 && viewport.height > 0) {
-            fit(false)
+            // 第一次打开先聚焦到推荐节点所在的分区（没有推荐就聚焦第一个分区），
+            // 让节点和连线清晰可见；想看全貌双击或点右下角按钮。
+            val target = graph.clusters.firstOrNull { cl -> cl.nodes.any { it.node.id == recommendId } }
+                ?: graph.clusters.firstOrNull()
+            if (target != null) {
+                val ts = (min(viewport.width / target.w, viewport.height / target.h) * 0.82f).coerceIn(0.35f, 2.4f)
+                val cx = target.x + target.w / 2f
+                val cy = target.y + target.h / 2f
+                scale = ts
+                offset = Offset(viewport.width / 2f - cx * ts, viewport.height / 2f - cy * ts)
+            } else {
+                fit(false)
+            }
             didInit = true
         }
     }
@@ -393,14 +406,14 @@ fun StarGraphCanvas(
                         val st = store.stateOf(gn.node, now)
                         val fill: Color = when (st) {
                             StarState.Unknown -> c.surfaceLow
-                            StarState.Black -> c.surfaceLow
+                            StarState.Black -> c.inkFaint.copy(alpha = 0.18f)
                             StarState.Fog -> c.warningContainer
                             StarState.Lit -> c.primary
                             StarState.Dim -> c.container
                         }
                         val stroke: Color? = when (st) {
                             StarState.Unknown -> c.line
-                            StarState.Black -> c.line
+                            StarState.Black -> c.inkFaint.copy(alpha = 0.40f)
                             StarState.Fog -> c.warning.copy(alpha = 0.55f)
                             StarState.Lit -> null
                             StarState.Dim -> c.primary
@@ -456,7 +469,7 @@ fun StarGraphCanvas(
             }
         }
 
-        // 左下角图例
+        // 左下角图例（Panel 内部是 Box，必须用 Column 才不会叠在一起）
         Panel(
             modifier = Modifier
                 .align(Alignment.BottomStart)
@@ -465,14 +478,16 @@ fun StarGraphCanvas(
             color = c.surface.copy(alpha = 0.92f),
             radius = 10.dp,
         ) {
-            WrapRow(h = 10.dp, v = 4.dp) {
-                LegendItem(c.surfaceLow, "黑域", ring = c.line)
-                LegendItem(c.warningContainer, "微光", ring = c.warning.copy(alpha = 0.55f))
-                LegendItem(c.primary, "亮星")
-                LegendItem(c.container, "变暗", ring = c.primary)
+            Column {
+                WrapRow(h = 10.dp, v = 4.dp) {
+                    LegendItem(c.inkFaint.copy(alpha = 0.18f), "黑域", ring = c.inkFaint.copy(alpha = 0.40f))
+                    LegendItem(c.warningContainer, "微光", ring = c.warning.copy(alpha = 0.55f))
+                    LegendItem(c.primary, "亮星")
+                    LegendItem(c.container, "变暗", ring = c.primary)
+                }
+                Spacer(Modifier.height(5.dp))
+                Text("拖动平移 · 双指缩放 · 点标题聚焦", style = QType.monoSmall, color = c.inkFaint)
             }
-            Spacer(Modifier.height(4.dp))
-            Text("拖动平移 · 双指缩放 · 点标题聚焦", style = QType.monoSmall, color = c.inkFaint)
         }
 
         // 右下角适应屏幕

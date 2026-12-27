@@ -44,10 +44,28 @@ import com.yiyan.lattice.theme.QType
 import java.time.Instant
 import java.time.ZoneId
 
-fun openVideo(context: Context, url: String) {
+/** 优先直接打开 B 站 App（tv.danmaku.bili），没装或打不开再回退浏览器 */
+fun openVideo(context: Context, node: KnowledgeNode) {
+    val pkg = "tv.danmaku.bili"
+    val deepLinks = listOf(
+        "bilibili://video/${node.bvid}?p=${node.page}",
+        "bilibili://video/${node.bvid}",
+    )
+    for (uri in deepLinks) {
+        try {
+            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
+                setPackage(pkg)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            context.startActivity(intent)
+            return
+        } catch (_: Exception) {
+            // 没装 B 站或该链接不识别，继续试下一个
+        }
+    }
     try {
         context.startActivity(
-            Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            Intent(Intent.ACTION_VIEW, Uri.parse(node.videoUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     } catch (_: Exception) {
         // 没有浏览器时静默忽略
@@ -129,7 +147,7 @@ fun NodeSheet(
             Spacer(Modifier.height(14.dp))
             QButton(
                 text = "去 B 站看原视频",
-                onClick = { openVideo(ctx, node.videoUrl) },
+                onClick = { openVideo(ctx, node) },
                 variant = BtnVariant.Tonal,
                 size = BtnSize.Md,
                 icon = QIcons.play,
@@ -164,7 +182,7 @@ fun NodeSheet(
                         )
                     }
                 } else {
-                    Text("这是你在摸底时自评「能做大题」的星。", style = QType.small, color = c.inkSoft)
+                    Text("这是你在摸底时自评「会做」的星。", style = QType.small, color = c.inkSoft)
                     Spacer(Modifier.height(12.dp))
                     Text("想让它真正亮起来？看一遍视频，用自己的话写一句。", style = QType.small, color = c.inkSoft)
                     Spacer(Modifier.height(12.dp))
