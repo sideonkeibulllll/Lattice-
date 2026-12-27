@@ -23,6 +23,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -59,6 +60,9 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
@@ -659,10 +663,29 @@ fun StarGraphCanvas(
         }
     }
 
+    fun saveCurrentViewport() {
+        if (restored) {
+            viewStore.saveViewport(effectiveViewKey, scale, offset.x, offset.y)
+        }
+    }
+
     LaunchedEffect(effectiveViewKey, scale, offset, restored) {
         if (!restored) return@LaunchedEffect
-        delay(350)
-        viewStore.saveViewport(effectiveViewKey, scale, offset.x, offset.y)
+        delay(120)
+        saveCurrentViewport()
+    }
+
+    // 切学科 / 切布局 / 切标签 / 退到后台时立刻落盘，避免防抖还没跑完就丢掉视角
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(effectiveViewKey, lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) saveCurrentViewport()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            saveCurrentViewport()
+        }
     }
 
     Box(modifier.fillMaxSize().clipToBounds()) {

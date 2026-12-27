@@ -46,6 +46,7 @@ import com.yiyan.lattice.ui.NodeSheet
 import com.yiyan.lattice.ui.ReviewScreen
 import com.yiyan.lattice.ui.SearchSheet
 import com.yiyan.lattice.ui.StarMapScreen
+import com.yiyan.lattice.ui.TaskCanvasScreen
 
 @Composable
 fun LatticeApp() {
@@ -175,6 +176,13 @@ fun LatticeApp() {
                             onOpenNode = { sheetNode = it },
                             bottomPadding = 0.dp,
                         )
+                        2 -> TaskCanvasScreen(
+                            nodes = nodes,
+                            store = store,
+                            now = now,
+                            onOpenNode = { sheetNode = it },
+                            bottomPadding = 0.dp,
+                        )
                         else -> MeScreen(
                             nodes = nodes,
                             store = store,
@@ -197,6 +205,7 @@ fun LatticeApp() {
                     items = listOf(
                         NavItem("星图", QIcons.star),
                         NavItem("复习", QIcons.clock, badge = dueCount),
+                        NavItem("清单", QIcons.bookmark),
                         NavItem("我的", QIcons.person),
                     ),
                     onSelect = { tab = it },

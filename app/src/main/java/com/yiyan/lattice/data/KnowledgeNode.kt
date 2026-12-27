@@ -25,8 +25,9 @@ data class KnowledgeNode(
     /** 分组键：学科 + 分组名 */
     val groupKey: String get() = "$subject|$category"
 
-    /** B 站原视频分 P 链接 */
-    val videoUrl: String get() = "https://www.bilibili.com/video/$bvid?p=$page"
+    /** B 站原视频链接：第 1 P 就是纯 https + BV 号，多 P 才带 ?p= */
+    val videoUrl: String
+        get() = if (page <= 1) "https://www.bilibili.com/video/$bvid" else "https://www.bilibili.com/video/$bvid?p=$page"
 
     /** 难度标签：优先 tier（基础/进阶/挑战），否则 level（易/中档/拔高），都没有则为空 */
     val difficulty: String

@@ -68,31 +68,18 @@ import java.io.File
 import java.time.Instant
 import java.time.ZoneId
 
-/** 优先直接打开 B 站 App（tv.danmaku.bili），没装或打不开再回退浏览器 */
+/**
+ * 打开 B 站原视频：统一用网页链接（https + BV 号）。
+ * 不用 bilibili:// 深链——B 站 App 会忽略深链里的 ?p=，总是落到第 1 P 甚至合集首页。
+ * 第 1 P 时链接就是纯 https + BV 号；多 P 视频才带 ?p=N 定位到具体那一集。
+ */
 fun openVideo(context: Context, node: KnowledgeNode) {
-    val pkg = "tv.danmaku.bili"
-    val deepLinks = listOf(
-        "bilibili://video/${node.bvid}?p=${node.page}",
-        "bilibili://video/${node.bvid}",
-    )
-    for (uri in deepLinks) {
-        try {
-            val intent = Intent(Intent.ACTION_VIEW, Uri.parse(uri)).apply {
-                setPackage(pkg)
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
-            context.startActivity(intent)
-            return
-        } catch (_: Exception) {
-            // 没装 B 站或该链接不识别，继续试下一个
-        }
-    }
     try {
         context.startActivity(
             Intent(Intent.ACTION_VIEW, Uri.parse(node.videoUrl)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         )
     } catch (_: Exception) {
-        // 没有浏览器时静默忽略
+        // 没有浏览器 / 可处理链接的应用时静默忽略
     }
 }
 
