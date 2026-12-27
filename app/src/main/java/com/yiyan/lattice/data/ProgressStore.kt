@@ -30,8 +30,8 @@ data class NodeRecord(
     val dueAt: Long = 0L,
     val intervalDays: Int = 0,
     val reviews: Int = 0,
-    /** 存在 filesDir/node_images 下的原图文件名，空串表示没配图 */
-    val imageFile: String = "",
+    /** 存在 filesDir/node_images 下的原图文件名列表，空列表表示没配图 */
+    val imageFiles: List<String> = emptyList(),
 )
 
 /** 艾宾浩斯遗忘曲线复习间隔：1 → 2 → 4 → 7 → 15 → 30 → 60 → 120 天 */
@@ -82,13 +82,25 @@ class ProgressStore(context: Context) {
                 while (keys.hasNext()) {
                     val k = keys.next()
                     val o = recObj.optJSONObject(k) ?: continue
+                    val files = ArrayList<String>()
+                    o.optJSONArray("imageFiles")?.let { arr ->
+                        for (i in 0 until arr.length()) {
+                            val name = arr.optString(i)
+                            if (name.isNotBlank()) files.add(name)
+                        }
+                    }
+                    // 兼容旧版本的单图字段
+                    if (files.isEmpty()) {
+                        val legacy = o.optString("imageFile")
+                        if (legacy.isNotBlank()) files.add(legacy)
+                    }
                     rec[k] = NodeRecord(
                         note = o.optString("note"),
                         litAt = o.optLong("litAt"),
                         dueAt = o.optLong("dueAt"),
                         intervalDays = o.optInt("intervalDays"),
                         reviews = o.optInt("reviews"),
-                        imageFile = o.optString("imageFile"),
+                        imageFiles = files,
                     )
                 }
             }
@@ -119,7 +131,7 @@ class ProgressStore(context: Context) {
                     put("dueAt", r.dueAt)
                     put("intervalDays", r.intervalDays)
                     put("reviews", r.reviews)
-                    put("imageFile", r.imageFile)
+                    put("imageFiles", JSONArray(r.imageFiles))
                 },
             )
         }
@@ -151,19 +163,17 @@ class ProgressStore(context: Context) {
     }
 
     /** 用一句话点亮一颗星；1 天后会变暗，等主人回来复习 */
-    fun lightUp(node: KnowledgeNode, note: String, now: Long, imageFile: String = "") {
+    fun lightUp(node: KnowledgeNode, note: String, now: Long, imageFiles: List<String> = emptyList()) {
         val old = records[node.id]
-        val newImage = imageFile.ifBlank { old?.imageFile ?: "" }
-        if (!old?.imageFile.isNullOrBlank() && old.imageFile != newImage) {
-            deleteImage(old.imageFile)
-        }
+        val newImages = imageFiles.ifEmpty { old?.imageFiles ?: emptyList() }
+        old?.imageFiles?.filter { it !in newImages }?.forEach { deleteImage(it) }
         val rec = NodeRecord(
             note = note.trim(),
             litAt = now,
             dueAt = now + Review.STEPS.first() * Review.DAY_MS,
             intervalDays = Review.STEPS.first(),
             reviews = 0,
-            imageFile = newImage,
+            imageFiles = newImages,
         )
         records = records + (node.id to rec)
         fogged = fogged - node.id
@@ -186,29 +196,30 @@ class ProgressStore(context: Context) {
 
     /** 复习失败：回到雾区，需要重新学 */
     fun reviewForget(nodeId: String) {
-        records[nodeId]?.imageFile?.takeIf { it.isNotBlank() }?.let { deleteImage(it) }
+        records[nodeId]?.imageFiles?.forEach { deleteImage(it) }
         records = records - nodeId
         fogged = fogged + nodeId
         persist()
     }
 
-    /** 配图目录与读写：原图直接拷贝字节，不压缩 */
+    /** 配图目录与读写：原图直接拷贝字节，不压缩；每个节点可存任意多张 */
     fun imagesDir(): File = File(appContext.filesDir, "node_images").apply {
         if (!exists()) mkdirs()
     }
 
     fun imageFile(name: String): File = File(imagesDir(), name)
 
-    fun imageFileOf(nodeId: String): String? = records[nodeId]?.imageFile?.takeIf { it.isNotBlank() }
+    fun imageFilesOf(nodeId: String): List<String> = records[nodeId]?.imageFiles.orEmpty()
 
     fun deleteImage(name: String) {
         runCatching { File(imagesDir(), name).delete() }
     }
 
-    /** 把相册选中的原图拷贝到应用私有目录，返回文件名；失败返回 null */
+    /** 把相册选中的一张原图拷贝到应用私有目录，返回唯一文件名；失败返回 null */
     fun importImage(nodeId: String, uri: Uri): String? {
         val dir = imagesDir()
-        val tmp = File(dir, "$nodeId.tmp")
+        val token = java.util.UUID.randomUUID().toString().take(8)
+        val tmp = File(dir, "${nodeId}_$token.tmp")
         return try {
             val resolver = appContext.contentResolver
             val mime = resolver.getType(uri) ?: "image/jpeg"
@@ -219,12 +230,10 @@ class ProgressStore(context: Context) {
                 mime.contains("heic") || mime.contains("heif") -> "heic"
                 else -> "jpg"
             }
-            val target = File(dir, "$nodeId.$ext")
+            val target = File(dir, "${nodeId}_$token.$ext")
             resolver.openInputStream(uri)?.use { input ->
                 tmp.outputStream().use { out -> input.copyTo(out) }
             } ?: return null
-            // 清掉同节点的旧图，再原子改名为正式文件
-            dir.listFiles()?.filter { it.name.startsWith("$nodeId.") && it.name != tmp.name }?.forEach { it.delete() }
             if (target.exists()) target.delete()
             if (!tmp.renameTo(target)) {
                 tmp.copyTo(target, overwrite = true)
@@ -237,12 +246,11 @@ class ProgressStore(context: Context) {
         }
     }
 
-    /** 更新已点亮节点的配图文件名（null 表示移除） */
-    fun updateImage(nodeId: String, filename: String?) {
+    /** 更新已点亮节点的配图文件名列表 */
+    fun updateImages(nodeId: String, files: List<String>) {
         val rec = records[nodeId] ?: return
-        val name = filename ?: ""
-        if (rec.imageFile == name) return
-        records = records + (nodeId to rec.copy(imageFile = name))
+        if (rec.imageFiles == files) return
+        records = records + (nodeId to rec.copy(imageFiles = files))
         persist()
     }
 

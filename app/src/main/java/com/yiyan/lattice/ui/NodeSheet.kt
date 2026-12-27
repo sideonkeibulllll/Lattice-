@@ -5,7 +5,6 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -22,11 +21,15 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
@@ -129,40 +132,37 @@ fun NodeSheet(
     val state = store.stateOf(node, now)
     val record = store.recordOf(node.id)
     var note by remember(node.id) { mutableStateOf(record?.note ?: "") }
-    var pickedUri by remember(node.id) { mutableStateOf<Uri?>(null) }
+    var pickedUris by remember(node.id) { mutableStateOf<List<Uri>>(emptyList()) }
     var imageBusy by remember(node.id) { mutableStateOf(false) }
     var imageError by remember(node.id) { mutableStateOf<String?>(null) }
-    val existingImage = record?.imageFile?.takeIf { it.isNotBlank() }
-    val hasRecord = record != null && record.litAt > 0L
+    val existingImages = record?.imageFiles.orEmpty()
     val readiness = prereqGraph.readiness(node.id, store, now)
     val timeCost = prereqGraph.timeCost(node.id, store, now)
     val prereqNodes = prereqGraph.prereqsOf(node.id).mapNotNull { prereqGraph.node(it) }
     val dependentNodes = prereqGraph.dependentsOf(node.id).mapNotNull { prereqGraph.node(it) }
 
-    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
-        if (uri == null) return@rememberLauncherForActivityResult
+    val imagePicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isEmpty()) return@rememberLauncherForActivityResult
         imageError = null
         val rec = store.recordOf(node.id)
         if (rec != null && rec.litAt > 0L) {
-            // 已经点亮的星：换图立即替换原图
+            // 已经点亮的星：多选后立即追加原图
             scope.launch {
                 imageBusy = true
-                val newName = withContext(Dispatchers.IO) { store.importImage(node.id, uri) }
-                if (newName != null) {
-                    val old = store.imageFileOf(node.id)
-                    store.updateImage(node.id, newName)
-                    if (old != null && old != newName) {
-                        withContext(Dispatchers.IO) { store.deleteImage(old) }
-                    }
-                    pickedUri = null
-                } else {
-                    imageError = "图片读取失败，请重试"
+                val imported = withContext(Dispatchers.IO) {
+                    uris.mapNotNull { uri -> store.importImage(node.id, uri) }
+                }
+                if (imported.isNotEmpty()) {
+                    store.updateImages(node.id, store.imageFilesOf(node.id) + imported)
+                }
+                if (imported.size < uris.size) {
+                    imageError = "有 ${uris.size - imported.size} 张图片读取失败"
                 }
                 imageBusy = false
             }
         } else {
-            // 还没点亮：先记住选择，点「点亮」时再拷贝原图
-            pickedUri = uri
+            // 还没点亮：先记住选择，点「点亮」时再统一拷贝原图
+            pickedUris = pickedUris + uris
         }
     }
 
@@ -171,19 +171,27 @@ fun NodeSheet(
         scope.launch {
             imageBusy = true
             imageError = null
-            val uri = pickedUri
-            val imported = if (uri != null) {
-                withContext(Dispatchers.IO) { store.importImage(node.id, uri) }
+            val uris = pickedUris
+            val imported = if (uris.isNotEmpty()) {
+                withContext(Dispatchers.IO) {
+                    uris.mapNotNull { uri -> store.importImage(node.id, uri) }
+                }
             } else {
-                null
+                emptyList()
             }
-            if (uri != null && imported == null) {
-                imageError = "图片读取失败，请重试"
+            if (uris.isNotEmpty() && imported.size < uris.size) {
+                imageError = if (imported.isEmpty()) {
+                    "图片读取失败，请重试"
+                } else {
+                    "有 ${uris.size - imported.size} 张图片读取失败"
+                }
+            }
+            if (uris.isNotEmpty() && imported.isEmpty()) {
                 imageBusy = false
                 return@launch
             }
-            store.lightUp(node, note, System.currentTimeMillis(), imported ?: "")
-            pickedUri = null
+            store.lightUp(node, note, System.currentTimeMillis(), imported)
+            pickedUris = emptyList()
             imageBusy = false
         }
     }
@@ -352,63 +360,97 @@ fun NodeSheet(
             }
 
             Spacer(Modifier.height(14.dp))
-            Text("配图（可选）", style = QType.over, color = c.inkFaint)
-            Spacer(Modifier.height(6.dp))
-            val previewUri = pickedUri
-            val previewFile = if (previewUri == null) existingImage?.let { store.imageFile(it) } else null
-            if (previewUri != null || previewFile != null) {
-                ImageAttachmentPreview(
-                    uri = previewUri,
-                    file = previewFile,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(160.dp),
-                )
-                Spacer(Modifier.height(8.dp))
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                QButton(
-                    text = if (previewUri != null || previewFile != null) "换一张" else "从相册选一张",
-                    onClick = {
-                        imagePicker.launch(
-                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                        )
-                    },
-                    variant = BtnVariant.Tonal,
-                    size = BtnSize.Sm,
-                    icon = QIcons.camera,
-                    enabled = !imageBusy,
-                    modifier = Modifier.weight(1f),
-                )
-                if (previewUri != null || previewFile != null) {
-                    QButton(
-                        text = if (hasRecord) "移除" else "取消选择",
-                        onClick = {
-                            if (hasRecord) {
-                                val old = store.imageFileOf(node.id)
-                                scope.launch {
-                                    imageBusy = true
-                                    if (old != null) withContext(Dispatchers.IO) { store.deleteImage(old) }
-                                    store.updateImage(node.id, null)
-                                    imageBusy = false
-                                }
-                            } else {
-                                pickedUri = null
-                            }
-                        },
-                        variant = BtnVariant.Outlined,
-                        size = BtnSize.Sm,
-                        enabled = !imageBusy,
-                        modifier = Modifier.weight(1f),
-                    )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text("配图（可选）", style = QType.over, color = c.inkFaint, modifier = Modifier.weight(1f))
+                val totalImages = existingImages.size + pickedUris.size
+                if (totalImages > 0) {
+                    Text("$totalImages 张", style = QType.monoSmall, color = c.inkFaint)
                 }
             }
+            Spacer(Modifier.height(6.dp))
+            if (existingImages.isNotEmpty() || pickedUris.isNotEmpty()) {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(existingImages, key = { "file_$it" }) { name ->
+                        Box(Modifier.size(104.dp)) {
+                            ImageAttachmentPreview(
+                                uri = null,
+                                file = store.imageFile(name),
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            Box(
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(4.dp)
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .background(c.surface.copy(alpha = 0.88f))
+                                    .clickable(enabled = !imageBusy) {
+                                        val old = store.imageFilesOf(node.id)
+                                        scope.launch {
+                                            imageBusy = true
+                                            withContext(Dispatchers.IO) { store.deleteImage(name) }
+                                            store.updateImages(node.id, old.filter { it != name })
+                                            imageBusy = false
+                                        }
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    QIcons.close,
+                                    contentDescription = "移除配图",
+                                    tint = c.ink,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                            }
+                        }
+                    }
+                    itemsIndexed(pickedUris, key = { idx, _ -> "picked_$idx" }) { idx, uri ->
+                        Box(Modifier.size(104.dp)) {
+                            ImageAttachmentPreview(
+                                uri = uri,
+                                file = null,
+                                modifier = Modifier.fillMaxSize(),
+                            )
+                            Box(
+                                Modifier
+                                    .align(Alignment.TopEnd)
+                                    .padding(4.dp)
+                                    .size(24.dp)
+                                    .clip(CircleShape)
+                                    .background(c.surface.copy(alpha = 0.88f))
+                                    .clickable(enabled = !imageBusy) {
+                                        pickedUris = pickedUris.filterIndexed { i, _ -> i != idx }
+                                    },
+                                contentAlignment = Alignment.Center,
+                            ) {
+                                Icon(
+                                    QIcons.close,
+                                    contentDescription = "取消选择",
+                                    tint = c.ink,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                            }
+                        }
+                    }
+                }
+                Spacer(Modifier.height(8.dp))
+            }
+            QButton(
+                text = if (existingImages.isNotEmpty() || pickedUris.isNotEmpty()) "添加图片（可多选）" else "从相册选图（可多选）",
+                onClick = { imagePicker.launch(arrayOf("image/*")) },
+                variant = BtnVariant.Tonal,
+                size = BtnSize.Sm,
+                icon = QIcons.camera,
+                enabled = !imageBusy,
+                loading = imageBusy,
+                modifier = Modifier.fillMaxWidth(),
+            )
             if (imageError != null) {
                 Spacer(Modifier.height(4.dp))
                 Text(imageError ?: "", style = QType.small, color = c.error)
             }
             Spacer(Modifier.height(4.dp))
-            Text("原图保存，不压缩", style = QType.monoSmall, color = c.inkFaint)
+            Text("可多选、不限张数；原图保存，不压缩", style = QType.monoSmall, color = c.inkFaint)
 
             Spacer(Modifier.height(16.dp))
             DividerLine()

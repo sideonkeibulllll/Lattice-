@@ -582,6 +582,10 @@ fun StarGraphCanvas(
     var offset by remember(effectiveViewKey) { mutableStateOf(Offset.Zero) }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var restored by remember(effectiveViewKey) { mutableStateOf(false) }
+    var selectedNodeId by remember(effectiveViewKey) { mutableStateOf<String?>(null) }
+    val selectedAncestors = remember(selectedNodeId, prereqGraph) {
+        selectedNodeId?.let { prereqGraph.ancestors(it) } ?: emptySet()
+    }
     val timeCosts = remember(activeGraph, prereqGraph, store.records, store.fogged, store.groupDiag, now) {
         activeGraph.nodes.associate { it.node.id to prereqGraph.timeCost(it.node.id, store, now) }
     }
@@ -673,7 +677,15 @@ fun StarGraphCanvas(
                         val hit = activeGraph.nodes.asReversed().firstOrNull { gn ->
                             wx >= gn.x && wx <= gn.x + gn.w && wy >= gn.y && wy <= gn.y + gn.h
                         }
-                        if (hit != null) onOpenNode(hit.node)
+                        if (hit != null) {
+                            if (selectedNodeId == hit.node.id) {
+                                onOpenNode(hit.node)
+                            } else {
+                                selectedNodeId = hit.node.id
+                            }
+                        } else {
+                            selectedNodeId = null
+                        }
                     }
                 }
                 .pointerInput(effectiveViewKey, activeGraph) {
@@ -751,11 +763,26 @@ fun StarGraphCanvas(
                 }
 
                 // 连线 + 箭头
+                val selectedId = selectedNodeId
                 for (e in activeGraph.edges) {
-                    val highlight = !e.structural &&
+                    val onPath = selectedId != null && !e.structural && (
+                        e.to.node.id == selectedId ||
+                            (e.from.node.id in selectedAncestors &&
+                                (e.to.node.id in selectedAncestors || e.to.node.id == selectedId))
+                        )
+                    val highlight = !e.structural && !onPath &&
                         ((focusTarget != null && e.to.node.id == focusTarget.id) || e.to.node.id == recommendId)
-                    val color = if (highlight) focusColor else edgeColor
-                    val strokeW = if (highlight) 2.0f * d else 1.4f * d
+                    val color = when {
+                        onPath -> c.primary.copy(alpha = 0.88f)
+                        highlight -> focusColor
+                        selectedId != null && !e.structural -> edgeColor.copy(alpha = edgeColor.alpha * 0.3f)
+                        else -> edgeColor
+                    }
+                    val strokeW = when {
+                        onPath -> 2.4f * d
+                        highlight -> 2.0f * d
+                        else -> 1.4f * d
+                    }
                     drawPath(e.path, color = color, style = Stroke(width = strokeW, cap = StrokeCap.Round))
                     if (!e.structural) {
                         val tipX = e.to.x - 1f * d
@@ -855,6 +882,25 @@ fun StarGraphCanvas(
                             check,
                             color = contrastOn(c.success),
                             style = Stroke(width = 1.8f * d, cap = StrokeCap.Round),
+                        )
+                    }
+
+                    if (selectedId != null && node.id in selectedAncestors) {
+                        drawRoundRect(
+                            color = c.primary.copy(alpha = 0.55f),
+                            topLeft = Offset(gn.x - 3f * d, gn.y - 3f * d),
+                            size = Size(gn.w + 6f * d, gn.h + 6f * d),
+                            cornerRadius = CornerRadius(13f * d, 13f * d),
+                            style = Stroke(width = 2.0f * d),
+                        )
+                    }
+                    if (selectedId == node.id) {
+                        drawRoundRect(
+                            color = c.primary,
+                            topLeft = Offset(gn.x - 5f * d, gn.y - 5f * d),
+                            size = Size(gn.w + 10f * d, gn.h + 10f * d),
+                            cornerRadius = CornerRadius(15f * d, 15f * d),
+                            style = Stroke(width = 3.0f * d),
                         )
                     }
 
@@ -1001,7 +1047,7 @@ fun StarGraphCanvas(
                         LegendItem(c.surfaceHigh, "待复习", ring = c.warning)
                     }
                     Spacer(Modifier.height(5.dp))
-                    Text("拖动/方向盘平移 · 双指缩放 · 长按复位切模块", style = QType.monoSmall, color = c.inkFaint)
+                    Text("点节点选中，再点看详情 · 长按复位切模块", style = QType.monoSmall, color = c.inkFaint)
                 }
             }
         }
