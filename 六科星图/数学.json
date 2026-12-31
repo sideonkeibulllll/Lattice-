@@ -1,0 +1,3655 @@
+{
+  "format": "lattice-map",
+  "version": 1,
+  "title": "高中数学星图",
+  "nodes": [
+    {
+      "id": "math-001",
+      "subject": "数学",
+      "category": "初高衔接",
+      "name": "等式变形方法回顾",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 2,
+      "part": "初高衔接】1等式变形方法回顾",
+      "durationSec": 2082,
+      "duration": "34:42",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=2"
+    },
+    {
+      "id": "math-002",
+      "subject": "数学",
+      "category": "初高衔接",
+      "name": "不等式解法梳理",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 3,
+      "part": "初高衔接】2不等式解法梳理",
+      "durationSec": 1753,
+      "duration": "29:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=3"
+    },
+    {
+      "id": "math-003",
+      "subject": "数学",
+      "category": "集合",
+      "name": "集合的概念",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 5,
+      "part": "集合】1集合的概念（易）",
+      "durationSec": 1509,
+      "duration": "25:09",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=5"
+    },
+    {
+      "id": "math-004",
+      "subject": "数学",
+      "category": "集合",
+      "name": "子集的概念",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 6,
+      "part": "集合】2子集的概念（易）",
+      "durationSec": 2390,
+      "duration": "39:50",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=6"
+    },
+    {
+      "id": "math-005",
+      "subject": "数学",
+      "category": "集合",
+      "name": "交并补运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 7,
+      "part": "集合】3交并补运算（易）",
+      "durationSec": 1409,
+      "duration": "23:29",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=7"
+    },
+    {
+      "id": "math-006",
+      "subject": "数学",
+      "category": "集合",
+      "name": "综合大题练习",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 8,
+      "part": "集合】4综合大题练习（中档）",
+      "durationSec": 788,
+      "duration": "13:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=8"
+    },
+    {
+      "id": "math-007",
+      "subject": "数学",
+      "category": "集合",
+      "name": "易错大盘点",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 9,
+      "part": "集合】5易错大盘点（中档）",
+      "durationSec": 1676,
+      "duration": "27:56",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=9"
+    },
+    {
+      "id": "math-008",
+      "subject": "数学",
+      "category": "集合",
+      "name": "新定义问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 10,
+      "part": "集合】6新定义问题（中档）",
+      "durationSec": 1002,
+      "duration": "16:42",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=10"
+    },
+    {
+      "id": "math-009",
+      "subject": "数学",
+      "category": "逻辑",
+      "name": "充分必要条件",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 11,
+      "part": "逻辑】1充分必要条件（易）",
+      "durationSec": 1803,
+      "duration": "30:03",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=11"
+    },
+    {
+      "id": "math-010",
+      "subject": "数学",
+      "category": "逻辑",
+      "name": "全称与存在量词",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 12,
+      "part": "逻辑】2全称与存在量词（易）",
+      "durationSec": 931,
+      "duration": "15:31",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=12"
+    },
+    {
+      "id": "math-011",
+      "subject": "数学",
+      "category": "不等式",
+      "name": "不等式的性质",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 13,
+      "part": "不等式】1不等式的性质（易）",
+      "durationSec": 1450,
+      "duration": "24:10",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=13"
+    },
+    {
+      "id": "math-012",
+      "subject": "数学",
+      "category": "不等式",
+      "name": "基本不等式",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 14,
+      "part": "不等式】2 基本不等式（易-中档）",
+      "durationSec": 2260,
+      "duration": "37:40",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=14"
+    },
+    {
+      "id": "math-013",
+      "subject": "数学",
+      "category": "不等式",
+      "name": "基本不等式进阶篇",
+      "level": "稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 15,
+      "part": "不等式】3基本不等式进阶篇（稍难）",
+      "durationSec": 3139,
+      "duration": "52:19",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=15"
+    },
+    {
+      "id": "math-014",
+      "subject": "数学",
+      "category": "二次",
+      "name": "二次函数中的a、b、c与不等式",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 16,
+      "part": "二次】1二次函数中的a、b、c与不等式（中档）",
+      "durationSec": 1604,
+      "duration": "26:44",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=16"
+    },
+    {
+      "id": "math-015",
+      "subject": "数学",
+      "category": "二次",
+      "name": "二次函数根分布问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 17,
+      "part": "二次】2二次函数根分布问题（中档）",
+      "durationSec": 1448,
+      "duration": "24:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=17"
+    },
+    {
+      "id": "math-016",
+      "subject": "数学",
+      "category": "函数",
+      "name": "引导课：高中为什么用f(x)",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 18,
+      "part": "函数】1引导课：高中为什么用f(x)",
+      "durationSec": 1473,
+      "duration": "24:33",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=18"
+    },
+    {
+      "id": "math-017",
+      "subject": "数学",
+      "category": "函数",
+      "name": "函数的定义域与解析式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 19,
+      "part": "函数】2函数的定义域与解析式（易）",
+      "durationSec": 2344,
+      "duration": "39:04",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=19"
+    },
+    {
+      "id": "math-018",
+      "subject": "数学",
+      "category": "函数",
+      "name": "分段函数与复合函数",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 20,
+      "part": "函数】3分段函数与复合函数（中档）",
+      "durationSec": 1426,
+      "duration": "23:46",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=20"
+    },
+    {
+      "id": "math-019",
+      "subject": "数学",
+      "category": "函数",
+      "name": "分式函数的值域",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 21,
+      "part": "函数】4分式函数的值域（易）",
+      "durationSec": 2299,
+      "duration": "38:19",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=21"
+    },
+    {
+      "id": "math-020",
+      "subject": "数学",
+      "category": "函数",
+      "name": "函数单调性",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 22,
+      "part": "函数】5函数单调性（易）",
+      "durationSec": 2632,
+      "duration": "43:52",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=22"
+    },
+    {
+      "id": "math-021",
+      "subject": "数学",
+      "category": "函数",
+      "name": "复合函数单调性：同增异减",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 23,
+      "part": "函数】6复合函数单调性：同增异减（易）",
+      "durationSec": 819,
+      "duration": "13:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=23"
+    },
+    {
+      "id": "math-022",
+      "subject": "数学",
+      "category": "函数",
+      "name": "恒成立问题！分类讨论+必要探路+分离参数！",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 24,
+      "part": "函数】7恒成立问题！分类讨论+必要探路+分离参数！（中档-拔高）",
+      "durationSec": 2430,
+      "duration": "40:30",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=24"
+    },
+    {
+      "id": "math-023",
+      "subject": "数学",
+      "category": "函数",
+      "name": "函数奇偶性",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 25,
+      "part": "函数】8函数奇偶性（易-中档）",
+      "durationSec": 2301,
+      "duration": "38:21",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=25"
+    },
+    {
+      "id": "math-024",
+      "subject": "数学",
+      "category": "函数",
+      "name": "单调奇偶考法复习",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 26,
+      "part": "函数】9单调奇偶考法复习（易）",
+      "durationSec": 1446,
+      "duration": "24:06",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=26"
+    },
+    {
+      "id": "math-025",
+      "subject": "数学",
+      "category": "函数",
+      "name": "单调奇偶综合拓展（中档）（承接上集）",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 27,
+      "part": "函数】10单调奇偶综合拓展（中档）（承接上集）",
+      "durationSec": 2353,
+      "duration": "39:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=27"
+    },
+    {
+      "id": "math-026",
+      "subject": "数学",
+      "category": "函数",
+      "name": "函数的对称性与周期性",
+      "level": "中档-进阶",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 28,
+      "part": "函数】11函数的对称性与周期性（中档-进阶）",
+      "durationSec": 2488,
+      "duration": "41:28",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=28"
+    },
+    {
+      "id": "math-027",
+      "subject": "数学",
+      "category": "函数",
+      "name": "「抽象函数」性质大综合问题！",
+      "level": "基础-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 29,
+      "part": "函数】12「抽象函数」性质大综合问题！（基础-中档）",
+      "durationSec": 2243,
+      "duration": "37:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=29"
+    },
+    {
+      "id": "math-028",
+      "subject": "数学",
+      "category": "函数",
+      "name": "抽象函数、恒成立、构造函数期中压轴复习",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 30,
+      "part": "函数】13抽象函数、恒成立、构造函数期中压轴复习（拔高）",
+      "durationSec": 2979,
+      "duration": "49:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=30"
+    },
+    {
+      "id": "math-029",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "幂函数",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 31,
+      "part": "初等函数】1幂函数（基础）",
+      "durationSec": 1175,
+      "duration": "19:35",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=31"
+    },
+    {
+      "id": "math-030",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "分数指数幂的计算",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 32,
+      "part": "初等函数】2分数指数幂的计算（基础）",
+      "durationSec": 972,
+      "duration": "16:12",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=32"
+    },
+    {
+      "id": "math-031",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "指数函数",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 33,
+      "part": "初等函数】3指数函数（基础）",
+      "durationSec": 1285,
+      "duration": "21:25",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=33"
+    },
+    {
+      "id": "math-032",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "指数函数+幂函数，重点难点全梳理！",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 34,
+      "part": "初等函数】4指数函数+幂函数，重点难点全梳理！",
+      "durationSec": 2869,
+      "duration": "47:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=34"
+    },
+    {
+      "id": "math-033",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "对数定义+基本运算规则",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 35,
+      "part": "初等函数】5对数定义+基本运算规则（基础）",
+      "durationSec": 1584,
+      "duration": "26:24",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=35"
+    },
+    {
+      "id": "math-034",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "对数换底公式+练习",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 36,
+      "part": "初等函数】6对数换底公式+练习（基础）",
+      "durationSec": 927,
+      "duration": "15:27",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=36"
+    },
+    {
+      "id": "math-035",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "对数函数",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 37,
+      "part": "初等函数】7对数函数（基础）",
+      "durationSec": 1330,
+      "duration": "22:10",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=37"
+    },
+    {
+      "id": "math-036",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "指对幂比大小问题",
+      "level": "基础-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 38,
+      "part": "初等函数】8指对幂比大小问题（基础-中档）",
+      "durationSec": 2737,
+      "duration": "45:37",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=38"
+    },
+    {
+      "id": "math-037",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "指数、对数的常见重要“丑函数”",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 39,
+      "part": "初等函数】9指数、对数的常见重要“丑函数”（拔高）",
+      "durationSec": 2440,
+      "duration": "40:40",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=39"
+    },
+    {
+      "id": "math-038",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "零点问题!存在定理+分段函数+复合函数",
+      "level": "基础-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 40,
+      "part": "初等函数】10零点问题!存在定理+分段函数+复合函数(基础-拔高)",
+      "durationSec": 1915,
+      "duration": "31:55",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=40"
+    },
+    {
+      "id": "math-039",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "函数问题的解题流程总结",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 41,
+      "part": "初等函数】11函数问题的解题流程总结（中档-拔高）",
+      "durationSec": 2939,
+      "duration": "48:59",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=41"
+    },
+    {
+      "id": "math-040",
+      "subject": "数学",
+      "category": "初等函数",
+      "name": "函数最后一课",
+      "level": "中档+拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 42,
+      "part": "初等函数】12函数最后一课（中档+拔高）",
+      "durationSec": 2773,
+      "duration": "46:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=42"
+    },
+    {
+      "id": "math-041",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "任意角的表示",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 43,
+      "part": "三角函数】1任意角的表示（易）",
+      "durationSec": 1197,
+      "duration": "19:57",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=43"
+    },
+    {
+      "id": "math-042",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "弧度制",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 44,
+      "part": "三角函数】2弧度制（易）",
+      "durationSec": 1059,
+      "duration": "17:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=44"
+    },
+    {
+      "id": "math-043",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "弧长与扇形面积公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 45,
+      "part": "三角函数】3弧长与扇形面积公式（易）",
+      "durationSec": 1025,
+      "duration": "17:05",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=45"
+    },
+    {
+      "id": "math-044",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "三角函数的定义",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 46,
+      "part": "三角函数】4三角函数的定义（易）",
+      "durationSec": 1680,
+      "duration": "28:00",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=46"
+    },
+    {
+      "id": "math-045",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "同角三角函数关系",
+      "level": "易+中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 47,
+      "part": "三角函数】5同角三角函数关系（易+中档）",
+      "durationSec": 985,
+      "duration": "16:25",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=47"
+    },
+    {
+      "id": "math-046",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "诱导公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 48,
+      "part": "三角函数】6诱导公式（易）",
+      "durationSec": 2074,
+      "duration": "34:34",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=48"
+    },
+    {
+      "id": "math-047",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "sinx的图像与性质",
+      "level": "易+中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 49,
+      "part": "三角函数】7sinx的图像与性质（易+中档）",
+      "durationSec": 1934,
+      "duration": "32:14",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=49"
+    },
+    {
+      "id": "math-048",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "cosx的图像与性质",
+      "level": "易+中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 50,
+      "part": "三角函数】8cosx的图像与性质（易+中档）",
+      "durationSec": 823,
+      "duration": "13:43",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=50"
+    },
+    {
+      "id": "math-049",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "tanx的图像与性质",
+      "level": "易+中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 51,
+      "part": "三角函数】9tanx的图像与性质（易+中档）",
+      "durationSec": 460,
+      "duration": "7:40",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=51"
+    },
+    {
+      "id": "math-050",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "三角4个解题妙招",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 52,
+      "part": "三角函数】10三角4个解题妙招（中档）",
+      "durationSec": 1653,
+      "duration": "27:33",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=52"
+    },
+    {
+      "id": "math-051",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "三角函数的平移伸缩",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 53,
+      "part": "三角函数】11三角函数的平移伸缩（易）",
+      "durationSec": 902,
+      "duration": "15:02",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=53"
+    },
+    {
+      "id": "math-052",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "三角函数一般形式的各参数含义",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 54,
+      "part": "三角函数】12三角函数一般形式的各参数含义（易）",
+      "durationSec": 649,
+      "duration": "10:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=54"
+    },
+    {
+      "id": "math-053",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "整体换元法",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 55,
+      "part": "三角函数】13整体换元法（中档）",
+      "durationSec": 1761,
+      "duration": "29:21",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=55"
+    },
+    {
+      "id": "math-054",
+      "subject": "数学",
+      "category": "三角函数",
+      "name": "三角函数取值范围大串讲！",
+      "level": "超级拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 56,
+      "part": "三角函数】14三角函数取值范围大串讲！（超级拔高）",
+      "durationSec": 2168,
+      "duration": "36:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=56"
+    },
+    {
+      "id": "math-055",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "sincos两角和差公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 57,
+      "part": "三角恒等变换】1 sincos两角和差公式（易）",
+      "durationSec": 1966,
+      "duration": "32:46",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=57"
+    },
+    {
+      "id": "math-056",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "tan两角和差公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 58,
+      "part": "三角恒等变换】2tan两角和差公式（易）",
+      "durationSec": 788,
+      "duration": "13:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=58"
+    },
+    {
+      "id": "math-057",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "两角和差公式进阶练习",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 59,
+      "part": "三角恒等变换】3两角和差公式进阶练习（中档）",
+      "durationSec": 1284,
+      "duration": "21:24",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=59"
+    },
+    {
+      "id": "math-058",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "二倍角公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 60,
+      "part": "三角恒等变换】4二倍角公式（易）",
+      "durationSec": 1421,
+      "duration": "23:41",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=60"
+    },
+    {
+      "id": "math-059",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "二倍角公式进阶变形",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 61,
+      "part": "三角恒等变换】5二倍角公式进阶变形（中档）",
+      "durationSec": 916,
+      "duration": "15:16",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=61"
+    },
+    {
+      "id": "math-060",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "二倍角与半角公式复习",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 62,
+      "part": "三角恒等变换】6二倍角与半角公式复习（中档）",
+      "durationSec": 1264,
+      "duration": "21:04",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=62"
+    },
+    {
+      "id": "math-061",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "辅助角公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 63,
+      "part": "三角恒等变换】7辅助角公式（易）",
+      "durationSec": 1663,
+      "duration": "27:43",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=63"
+    },
+    {
+      "id": "math-062",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "和差化积积化和差",
+      "level": "选学，拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 64,
+      "part": "三角恒等变换】8和差化积积化和差（选学，拔高）",
+      "durationSec": 1050,
+      "duration": "17:30",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=64"
+    },
+    {
+      "id": "math-063",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "恒等变换公式大梳理",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 65,
+      "part": "三角恒等变换】9恒等变换公式大梳理（中档）",
+      "durationSec": 2334,
+      "duration": "38:54",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=65"
+    },
+    {
+      "id": "math-064",
+      "subject": "数学",
+      "category": "三角恒等变换",
+      "name": "三角恒等变换做题思路总结",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 66,
+      "part": "三角恒等变换】10三角恒等变换做题思路总结（中档-拔高）",
+      "durationSec": 1632,
+      "duration": "27:12",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=66"
+    },
+    {
+      "id": "math-065",
+      "subject": "数学",
+      "category": "综合复习",
+      "name": "期末大复习",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 67,
+      "part": "【高一上】期末大复习（中档-拔高）",
+      "durationSec": 3108,
+      "duration": "51:48",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=67"
+    },
+    {
+      "id": "math-066",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "平面向量的概念",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 69,
+      "part": "平面向量】1平面向量的概念（易）",
+      "durationSec": 968,
+      "duration": "16:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=69"
+    },
+    {
+      "id": "math-067",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量的加减数乘运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 70,
+      "part": "平面向量】2向量的加减数乘运算（易）",
+      "durationSec": 1301,
+      "duration": "21:41",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=70"
+    },
+    {
+      "id": "math-068",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量技巧三点共线定理",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 71,
+      "part": "平面向量】3向量技巧三点共线定理（中档-拔高）",
+      "durationSec": 3280,
+      "duration": "54:40",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=71"
+    },
+    {
+      "id": "math-069",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量的数量积",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 72,
+      "part": "平面向量】4向量的数量积（易）",
+      "durationSec": 1566,
+      "duration": "26:06",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=72"
+    },
+    {
+      "id": "math-070",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量的数量积进阶",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 73,
+      "part": "平面向量】5向量的数量积进阶（中档-拔高）",
+      "durationSec": 3427,
+      "duration": "57:07",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=73"
+    },
+    {
+      "id": "math-071",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "平面向量基本定理",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 74,
+      "part": "平面向量】6平面向量基本定理（易）",
+      "durationSec": 804,
+      "duration": "13:24",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=74"
+    },
+    {
+      "id": "math-072",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量的坐标运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 75,
+      "part": "平面向量】7向量的坐标运算（易）",
+      "durationSec": 1405,
+      "duration": "23:25",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=75"
+    },
+    {
+      "id": "math-073",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "向量的坐标运算进阶",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 76,
+      "part": "平面向量】8向量的坐标运算进阶（中档-拔高）",
+      "durationSec": 2449,
+      "duration": "40:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=76"
+    },
+    {
+      "id": "math-074",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "平面向量必会十题 上",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 77,
+      "part": "平面向量】9 平面向量必会十题 上（中档-拔高）",
+      "durationSec": 2782,
+      "duration": "46:22",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=77"
+    },
+    {
+      "id": "math-075",
+      "subject": "数学",
+      "category": "平面向量",
+      "name": "平面向量必会十题 下",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 78,
+      "part": "平面向量】10 平面向量必会十题 下（中档-拔高）",
+      "durationSec": 1524,
+      "duration": "25:24",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=78"
+    },
+    {
+      "id": "math-076",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "正余弦定理基础",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 79,
+      "part": "解三角形】1正余弦定理基础（易）",
+      "durationSec": 1918,
+      "duration": "31:58",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=79"
+    },
+    {
+      "id": "math-077",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "角形解个数与测量",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 80,
+      "part": "解三角形】2角形解个数与测量（中档）",
+      "durationSec": 1500,
+      "duration": "25:00",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=80"
+    },
+    {
+      "id": "math-078",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "边角化简",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 81,
+      "part": "解三角形】3边角化简（中档）",
+      "durationSec": 2102,
+      "duration": "35:02",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=81"
+    },
+    {
+      "id": "math-079",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "最值范围问题",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 82,
+      "part": "解三角形】4最值范围问题（中档-拔高）",
+      "durationSec": 1451,
+      "duration": "24:11",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=82"
+    },
+    {
+      "id": "math-080",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "多三角形问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 83,
+      "part": "解三角形】5多三角形问题（拔高）",
+      "durationSec": 3018,
+      "duration": "50:18",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=83"
+    },
+    {
+      "id": "math-081",
+      "subject": "数学",
+      "category": "解三角形",
+      "name": "奔驰定理与四心最后最后一版",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 84,
+      "part": "解三角形】6奔驰定理与四心最后最后一版（拔高）",
+      "durationSec": 2068,
+      "duration": "34:28",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=84"
+    },
+    {
+      "id": "math-082",
+      "subject": "数学",
+      "category": "复数",
+      "name": "复数的概念",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 85,
+      "part": "复数】1复数的概念（易）",
+      "durationSec": 574,
+      "duration": "9:34",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=85"
+    },
+    {
+      "id": "math-083",
+      "subject": "数学",
+      "category": "复数",
+      "name": "复数的运算",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 86,
+      "part": "复数】2复数的运算（易-中档）",
+      "durationSec": 1441,
+      "duration": "24:01",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=86"
+    },
+    {
+      "id": "math-084",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "空间几何体",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 87,
+      "part": "立体几何】1空间几何体（基础）",
+      "durationSec": 2247,
+      "duration": "37:27",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=87"
+    },
+    {
+      "id": "math-085",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "斜二测画法",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 88,
+      "part": "立体几何】2斜二测画法（基础）",
+      "durationSec": 770,
+      "duration": "12:50",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=88"
+    },
+    {
+      "id": "math-086",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "柱体、锥体、台体的体积",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 89,
+      "part": "立体几何】3柱体、锥体、台体的体积（基础）",
+      "durationSec": 1583,
+      "duration": "26:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=89"
+    },
+    {
+      "id": "math-087",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "球的体积与表面积",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 90,
+      "part": "立体几何】4球的体积与表面积（基础）",
+      "durationSec": 1153,
+      "duration": "19:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=90"
+    },
+    {
+      "id": "math-088",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "空间中的点线面",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 91,
+      "part": "立体几何】5空间中的点线面（基础）",
+      "durationSec": 1775,
+      "duration": "29:35",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=91"
+    },
+    {
+      "id": "math-089",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "空间中的平行",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 92,
+      "part": "立体几何】6空间中的平行（基础）",
+      "durationSec": 3697,
+      "duration": "1:01:37",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=92"
+    },
+    {
+      "id": "math-090",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "平行证明辅助线套路总结",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 93,
+      "part": "立体几何】7平行证明辅助线套路总结（中档）",
+      "durationSec": 2061,
+      "duration": "34:21",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=93"
+    },
+    {
+      "id": "math-091",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "空间中的垂直",
+      "level": "基础",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 94,
+      "part": "立体几何】8空间中的垂直（基础）",
+      "durationSec": 2830,
+      "duration": "47:10",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=94"
+    },
+    {
+      "id": "math-092",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "垂直证明定理应用",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 95,
+      "part": "立体几何】9垂直证明定理应用（中档）",
+      "durationSec": 1677,
+      "duration": "27:57",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=95"
+    },
+    {
+      "id": "math-093",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "垂直辅助线技巧梳理",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 96,
+      "part": "立体几何】10垂直辅助线技巧梳理（中档-拔高）",
+      "durationSec": 2348,
+      "duration": "39:08",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=96"
+    },
+    {
+      "id": "math-094",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "空间中的角度",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 97,
+      "part": "立体几何】11空间中的角度（中档）",
+      "durationSec": 3296,
+      "duration": "54:56",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=97"
+    },
+    {
+      "id": "math-095",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "角度与动点问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 98,
+      "part": "立体几何】12角度与动点问题（拔高）",
+      "durationSec": 1549,
+      "duration": "25:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=98"
+    },
+    {
+      "id": "math-096",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "外接球问题 上",
+      "level": "基础-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 99,
+      "part": "立体几何】13外接球问题 上（基础-中档）",
+      "durationSec": 2019,
+      "duration": "33:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=99"
+    },
+    {
+      "id": "math-097",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "外接球问题 下",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 100,
+      "part": "立体几何】14外接球问题 下（中档-拔高）",
+      "durationSec": 1346,
+      "duration": "22:26",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=100"
+    },
+    {
+      "id": "math-098",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "内切球问题",
+      "level": "中档-进阶",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 101,
+      "part": "立体几何】15内切球问题（中档-进阶）",
+      "durationSec": 2897,
+      "duration": "48:17",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=101"
+    },
+    {
+      "id": "math-099",
+      "subject": "数学",
+      "category": "统计必修",
+      "name": "随机抽样&用样本估计总体",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 102,
+      "part": "统计必修】1随机抽样&用样本估计总体（易）",
+      "durationSec": 1872,
+      "duration": "31:12",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=102"
+    },
+    {
+      "id": "math-100",
+      "subject": "数学",
+      "category": "统计必修",
+      "name": "方差进阶问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 103,
+      "part": "统计必修】2方差进阶问题（中档）",
+      "durationSec": 1883,
+      "duration": "31:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=103"
+    },
+    {
+      "id": "math-101",
+      "subject": "数学",
+      "category": "统计必修",
+      "name": "频率分布直方图",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 104,
+      "part": "统计必修】3频率分布直方图（易-中档）",
+      "durationSec": 1782,
+      "duration": "29:42",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=104"
+    },
+    {
+      "id": "math-102",
+      "subject": "数学",
+      "category": "概率必修",
+      "name": "随机事件与概率",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 105,
+      "part": "概率必修】4随机事件与概率（易）",
+      "durationSec": 2091,
+      "duration": "34:51",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=105"
+    },
+    {
+      "id": "math-103",
+      "subject": "数学",
+      "category": "概率必修",
+      "name": "事件的独立性",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 106,
+      "part": "概率必修】5事件的独立性（中档）",
+      "durationSec": 2651,
+      "duration": "44:11",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=106"
+    },
+    {
+      "id": "math-104",
+      "subject": "数学",
+      "category": "概率必修",
+      "name": "概率常考大题串讲",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 107,
+      "part": "概率必修】6概率常考大题串讲（中档）",
+      "durationSec": 1675,
+      "duration": "27:55",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=107"
+    },
+    {
+      "id": "math-105",
+      "subject": "数学",
+      "category": "概率必修",
+      "name": "频率与概率",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 108,
+      "part": "概率必修】7频率与概率（易）",
+      "durationSec": 877,
+      "duration": "14:37",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=108"
+    },
+    {
+      "id": "math-106",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "空间向量及其运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 109,
+      "part": "空间向量】1空间向量及其运算（易）",
+      "durationSec": 1153,
+      "duration": "19:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=109"
+    },
+    {
+      "id": "math-107",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "建系与坐标运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 110,
+      "part": "空间向量】2建系与坐标运算（易）",
+      "durationSec": 1193,
+      "duration": "19:53",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=110"
+    },
+    {
+      "id": "math-108",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "证明平行垂直",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 111,
+      "part": "空间向量】3证明平行垂直（易-中档）",
+      "durationSec": 1583,
+      "duration": "26:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=111"
+    },
+    {
+      "id": "math-109",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "空间中的角度问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 112,
+      "part": "空间向量】4空间中的角度问题（中档）",
+      "durationSec": 2247,
+      "duration": "37:27",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=112"
+    },
+    {
+      "id": "math-110",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "空间中的距离问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 113,
+      "part": "空间向量】5空间中的距离问题（中档）",
+      "durationSec": 3102,
+      "duration": "51:42",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=113"
+    },
+    {
+      "id": "math-111",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "四点共面问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 114,
+      "part": "空间向量】四点共面问题（中档）",
+      "durationSec": 1167,
+      "duration": "19:27",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=114"
+    },
+    {
+      "id": "math-112",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "立体几何不好建系的处理策略",
+      "level": "中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 115,
+      "part": "空间向量】6立体几何不好建系的处理策略（中档-稍难）",
+      "durationSec": 2924,
+      "duration": "48:44",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=115"
+    },
+    {
+      "id": "math-113",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "三道题搞定建系",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 116,
+      "part": "三道题搞定建系",
+      "durationSec": 2683,
+      "duration": "44:43",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=116"
+    },
+    {
+      "id": "math-114",
+      "subject": "数学",
+      "category": "立体几何",
+      "name": "赛博刷题！",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 117,
+      "part": "立体几何大题】赛博刷题！（中档-拔高）",
+      "durationSec": 2370,
+      "duration": "39:30",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=117"
+    },
+    {
+      "id": "math-115",
+      "subject": "数学",
+      "category": "空间向量",
+      "name": "盘点高考历年最难立体几何大题",
+      "level": "稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 118,
+      "part": "空间向量】7盘点高考历年最难立体几何大题（稍难）",
+      "durationSec": 3184,
+      "duration": "53:04",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=118"
+    },
+    {
+      "id": "math-116",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "直线倾斜角与斜率",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 119,
+      "part": "直线与圆】1 直线倾斜角与斜率（易）",
+      "durationSec": 1710,
+      "duration": "28:30",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=119"
+    },
+    {
+      "id": "math-117",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "直线的方程",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 120,
+      "part": "直线与圆】2 直线的方程（易）",
+      "durationSec": 909,
+      "duration": "15:09",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=120"
+    },
+    {
+      "id": "math-118",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "交点坐标与距离公式",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 121,
+      "part": "直线与圆】3 交点坐标与距离公式（易-中档）",
+      "durationSec": 1959,
+      "duration": "32:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=121"
+    },
+    {
+      "id": "math-119",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "圆的标准方程",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 122,
+      "part": "直线与圆】4 圆的标准方程（易）",
+      "durationSec": 1445,
+      "duration": "24:05",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=122"
+    },
+    {
+      "id": "math-120",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "圆的一般方程",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 123,
+      "part": "直线与圆】5 圆的一般方程（易）",
+      "durationSec": 1676,
+      "duration": "27:56",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=123"
+    },
+    {
+      "id": "math-121",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "直线与圆位置关系",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 124,
+      "part": "直线与圆】6 直线与圆位置关系（易-中档）",
+      "durationSec": 2042,
+      "duration": "34:02",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=124"
+    },
+    {
+      "id": "math-122",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "圆与圆的位置关系",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 125,
+      "part": "直线与圆】7 圆与圆的位置关系（中档）",
+      "durationSec": 1540,
+      "duration": "25:40",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=125"
+    },
+    {
+      "id": "math-123",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "直线与圆的最值问题",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 126,
+      "part": "直线与圆】8 直线与圆的最值问题（中档）",
+      "durationSec": 1637,
+      "duration": "27:17",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=126"
+    },
+    {
+      "id": "math-124",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "数形结合+参数方程！",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 127,
+      "part": "直线和圆】9数形结合+参数方程！（中档-拔高）",
+      "durationSec": 1171,
+      "duration": "19:31",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=127"
+    },
+    {
+      "id": "math-125",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "切线问题+隐圆阿氏圆",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 128,
+      "part": "直线和圆】10切线问题+隐圆阿氏圆（中档-拔高）",
+      "durationSec": 4065,
+      "duration": "1:07:45",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=128"
+    },
+    {
+      "id": "math-126",
+      "subject": "数学",
+      "category": "直线与圆",
+      "name": "对称问题",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 129,
+      "part": "直线和圆】11对称问题（易-中档）",
+      "durationSec": 1239,
+      "duration": "20:39",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=129"
+    },
+    {
+      "id": "math-127",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "椭圆的标准方程",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 130,
+      "part": "圆锥曲线】1椭圆的标准方程（易）",
+      "durationSec": 1507,
+      "duration": "25:07",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=130"
+    },
+    {
+      "id": "math-128",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "椭圆核心题型",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 131,
+      "part": "圆锥曲线】2椭圆核心题型（中档）",
+      "durationSec": 2354,
+      "duration": "39:14",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=131"
+    },
+    {
+      "id": "math-129",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "椭圆离心率核心思路",
+      "level": "中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 132,
+      "part": "圆锥曲线】3椭圆离心率核心思路（中档-稍难）",
+      "durationSec": 1592,
+      "duration": "26:32",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=132"
+    },
+    {
+      "id": "math-130",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "椭圆离心率进阶技巧",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 133,
+      "part": "圆锥曲线】4椭圆离心率进阶技巧（拔高）",
+      "durationSec": 1876,
+      "duration": "31:16",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=133"
+    },
+    {
+      "id": "math-131",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "「椭圆大题」一小时零基础上手！",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 134,
+      "part": "圆锥曲线】5「椭圆大题」一小时零基础上手！（中档-拔高）",
+      "durationSec": 3793,
+      "duration": "1:03:13",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=134"
+    },
+    {
+      "id": "math-132",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "双曲线的标准方程",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 135,
+      "part": "圆锥曲线】6双曲线的标准方程（易）",
+      "durationSec": 1247,
+      "duration": "20:47",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=135"
+    },
+    {
+      "id": "math-133",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "双曲线的几何性质",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 136,
+      "part": "圆锥曲线】7双曲线的几何性质（易-中档）",
+      "durationSec": 1436,
+      "duration": "23:56",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=136"
+    },
+    {
+      "id": "math-134",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "双曲线与几何问题进阶",
+      "level": "中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 137,
+      "part": "圆锥曲线】8双曲线与几何问题进阶（中档-稍难）",
+      "durationSec": 2981,
+      "duration": "49:41",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=137"
+    },
+    {
+      "id": "math-135",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "直线与双曲线",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 138,
+      "part": "圆锥曲线】9直线与双曲线（中档）",
+      "durationSec": 1455,
+      "duration": "24:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=138"
+    },
+    {
+      "id": "math-136",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "抛物线的标准方程与常见题型",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 139,
+      "part": "圆锥曲线】10抛物线的标准方程与常见题型（易）",
+      "durationSec": 1606,
+      "duration": "26:46",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=139"
+    },
+    {
+      "id": "math-137",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "抛物线常见二级结论",
+      "level": "中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 140,
+      "part": "圆锥曲线】11抛物线常见二级结论（中档-稍难）",
+      "durationSec": 1609,
+      "duration": "26:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=140"
+    },
+    {
+      "id": "math-138",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "解析大题方法论",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 141,
+      "part": "圆锥曲线大题】12解析大题方法论（中档）",
+      "durationSec": 1935,
+      "duration": "32:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=141"
+    },
+    {
+      "id": "math-139",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "弦长、面积问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 142,
+      "part": "圆锥曲线大题】13弦长、面积问题（拔高）",
+      "durationSec": 3254,
+      "duration": "54:14",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=142"
+    },
+    {
+      "id": "math-140",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "定点问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 143,
+      "part": "圆锥曲线大题】14定点问题（拔高）",
+      "durationSec": 3622,
+      "duration": "1:00:22",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=143"
+    },
+    {
+      "id": "math-141",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "切线问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 144,
+      "part": "圆锥曲线大题】15切线问题（拔高）",
+      "durationSec": 3118,
+      "duration": "51:58",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=144"
+    },
+    {
+      "id": "math-142",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "条件翻译大总结",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 145,
+      "part": "圆锥曲线大题】16条件翻译大总结（拔高）",
+      "durationSec": 2216,
+      "duration": "36:56",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=145"
+    },
+    {
+      "id": "math-143",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "解析大题模型盘点",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 146,
+      "part": "圆锥曲线大题】17解析大题模型盘点（拔高）",
+      "durationSec": 2022,
+      "duration": "33:42",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=146"
+    },
+    {
+      "id": "math-144",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "阿基米德三角形问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 147,
+      "part": "圆锥曲线大题】18阿基米德三角形问题（拔高）",
+      "durationSec": 2809,
+      "duration": "46:49",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=147"
+    },
+    {
+      "id": "math-145",
+      "subject": "数学",
+      "category": "圆锥曲线",
+      "name": "常见二级结论汇总（补充）",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 148,
+      "part": "圆锥曲线】19常见二级结论汇总（补充）（拔高）",
+      "durationSec": 2715,
+      "duration": "45:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=148"
+    },
+    {
+      "id": "math-146",
+      "subject": "数学",
+      "category": "数列",
+      "name": "数列的基本概念",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 149,
+      "part": "数列】1数列的基本概念（易）",
+      "durationSec": 845,
+      "duration": "14:05",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=149"
+    },
+    {
+      "id": "math-147",
+      "subject": "数学",
+      "category": "数列",
+      "name": "等差数列定义",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 150,
+      "part": "数列】2等差数列定义（易）",
+      "durationSec": 1494,
+      "duration": "24:54",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=150"
+    },
+    {
+      "id": "math-148",
+      "subject": "数学",
+      "category": "数列",
+      "name": "公式+结论+变形",
+      "level": "易-中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 151,
+      "part": "数列】3公式+结论+变形（易-中档-稍难）",
+      "durationSec": 2575,
+      "duration": "42:55",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=151"
+    },
+    {
+      "id": "math-149",
+      "subject": "数学",
+      "category": "数列",
+      "name": "等比数列定义与公式",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 152,
+      "part": "数列】4等比数列定义与公式（易）",
+      "durationSec": 2282,
+      "duration": "38:02",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=152"
+    },
+    {
+      "id": "math-150",
+      "subject": "数学",
+      "category": "数列",
+      "name": "等比数列的常见结论",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 153,
+      "part": "数列】5等比数列的常见结论（中档）",
+      "durationSec": 813,
+      "duration": "13:33",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=153"
+    },
+    {
+      "id": "math-151",
+      "subject": "数学",
+      "category": "数列",
+      "name": "等差等比公式考点综合梳理",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 154,
+      "part": "数列】6等差等比公式考点综合梳理（中档）",
+      "durationSec": 2270,
+      "duration": "37:50",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=154"
+    },
+    {
+      "id": "math-152",
+      "subject": "数学",
+      "category": "数列",
+      "name": "数列求和：错位相减+裂项相消",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 155,
+      "part": "数列】7数列求和：错位相减+裂项相消（中档-拔高）",
+      "durationSec": 2383,
+      "duration": "39:43",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=155"
+    },
+    {
+      "id": "math-153",
+      "subject": "数学",
+      "category": "数列",
+      "name": "数列求和：分组求和+倒序相加",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 156,
+      "part": "数列】8数列求和：分组求和+倒序相加（易-中档）",
+      "durationSec": 915,
+      "duration": "15:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=156"
+    },
+    {
+      "id": "math-154",
+      "subject": "数学",
+      "category": "数列",
+      "name": "数列求通项重要方法总结",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 157,
+      "part": "数列】9数列求通项重要方法总结（中档）",
+      "durationSec": 2771,
+      "duration": "46:11",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=157"
+    },
+    {
+      "id": "math-155",
+      "subject": "数学",
+      "category": "数列",
+      "name": "奇偶数列问题全梳理",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 158,
+      "part": "数列】10奇偶数列问题全梳理（中档-拔高）",
+      "durationSec": 2429,
+      "duration": "40:29",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=158"
+    },
+    {
+      "id": "math-156",
+      "subject": "数学",
+      "category": "数列",
+      "name": "必做十题系列 上篇",
+      "level": "中档-稍难",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 159,
+      "part": "数列】11必做十题系列 上篇（中档-稍难）",
+      "durationSec": 3060,
+      "duration": "51:00",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=159"
+    },
+    {
+      "id": "math-157",
+      "subject": "数学",
+      "category": "数列",
+      "name": "必做十题系列 中篇",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 160,
+      "part": "数列】12必做十题系列 中篇（拔高）",
+      "durationSec": 2897,
+      "duration": "48:17",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=160"
+    },
+    {
+      "id": "math-158",
+      "subject": "数学",
+      "category": "数列",
+      "name": "必做十题系列 终篇",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 161,
+      "part": "数列】13必做十题系列 终篇（拔高）",
+      "durationSec": 3985,
+      "duration": "1:06:25",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=161"
+    },
+    {
+      "id": "math-159",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数的基本概念、常见函数的导数",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 162,
+      "part": "导数】1导数的基本概念、常见函数的导数（易）",
+      "durationSec": 1758,
+      "duration": "29:18",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=162"
+    },
+    {
+      "id": "math-160",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数的四则运算",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 163,
+      "part": "导数】2导数的四则运算（易）",
+      "durationSec": 986,
+      "duration": "16:26",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=163"
+    },
+    {
+      "id": "math-161",
+      "subject": "数学",
+      "category": "导数",
+      "name": "复合函数求导法则",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 164,
+      "part": "导数】3复合函数求导法则（中档）",
+      "durationSec": 771,
+      "duration": "12:51",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=164"
+    },
+    {
+      "id": "math-162",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数与切线问题汇总",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 165,
+      "part": "导数】4导数与切线问题汇总（易-中档）",
+      "durationSec": 1942,
+      "duration": "32:22",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=165"
+    },
+    {
+      "id": "math-163",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数的运用：单调性、极值",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 166,
+      "part": "导数】5导数的运用：单调性、极值（易-中档）",
+      "durationSec": 2005,
+      "duration": "33:25",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=166"
+    },
+    {
+      "id": "math-164",
+      "subject": "数学",
+      "category": "导数",
+      "name": "利用导数研究复杂函数",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 167,
+      "part": "导数】6利用导数研究复杂函数（中档）",
+      "durationSec": 3266,
+      "duration": "54:26",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=167"
+    },
+    {
+      "id": "math-165",
+      "subject": "数学",
+      "category": "导数",
+      "name": "高频问题：含参函数的单调性讨论",
+      "level": "中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 168,
+      "part": "导数】7高频问题：含参函数的单调性讨论（中档）",
+      "durationSec": 3396,
+      "duration": "56:36",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=168"
+    },
+    {
+      "id": "math-166",
+      "subject": "数学",
+      "category": "导数",
+      "name": "不等式证明！直接求导+变换主元！",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 169,
+      "part": "导数】8不等式证明！直接求导+变换主元！（易-中档）",
+      "durationSec": 2744,
+      "duration": "45:44",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=169"
+    },
+    {
+      "id": "math-167",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数恒成立问题！分离参数与分类讨论！",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 170,
+      "part": "导数】9导数恒成立问题！分离参数与分类讨论！（易-中档）",
+      "durationSec": 3367,
+      "duration": "56:07",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=170"
+    },
+    {
+      "id": "math-168",
+      "subject": "数学",
+      "category": "导数",
+      "name": "数形结合+双变量必会题型！",
+      "level": "中档-拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 171,
+      "part": "导数】10数形结合+双变量必会题型！（中档-拔高）",
+      "durationSec": 5317,
+      "duration": "1:28:37",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=171"
+    },
+    {
+      "id": "math-169",
+      "subject": "数学",
+      "category": "导数",
+      "name": "隐零点问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 172,
+      "part": "导数】11隐零点问题（拔高）",
+      "durationSec": 3323,
+      "duration": "55:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=172"
+    },
+    {
+      "id": "math-170",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数放缩 上",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 173,
+      "part": "导数】12导数放缩 上（拔高）",
+      "durationSec": 1937,
+      "duration": "32:17",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=173"
+    },
+    {
+      "id": "math-171",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数放缩 下",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 174,
+      "part": "导数】13导数放缩 下（拔高）",
+      "durationSec": 1883,
+      "duration": "31:23",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=174"
+    },
+    {
+      "id": "math-172",
+      "subject": "数学",
+      "category": "导数",
+      "name": "恒成立问题之“端点效应”",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 175,
+      "part": "导数】14恒成立问题之“端点效应”（拔高）",
+      "durationSec": 1379,
+      "duration": "22:59",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=175"
+    },
+    {
+      "id": "math-173",
+      "subject": "数学",
+      "category": "导数",
+      "name": "端点效应失效应对策略",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 176,
+      "part": "导数】15端点效应失效应对策略（拔高）",
+      "durationSec": 2075,
+      "duration": "34:35",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=176"
+    },
+    {
+      "id": "math-174",
+      "subject": "数学",
+      "category": "导数",
+      "name": "必要探路法！恒成立利器",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 177,
+      "part": "导数】16必要探路法！恒成立利器（拔高）",
+      "durationSec": 7605,
+      "duration": "2:06:45",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=177"
+    },
+    {
+      "id": "math-175",
+      "subject": "数学",
+      "category": "导数",
+      "name": "同构思想",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 178,
+      "part": "导数】17同构思想（拔高）",
+      "durationSec": 1340,
+      "duration": "22:20",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=178"
+    },
+    {
+      "id": "math-176",
+      "subject": "数学",
+      "category": "导数",
+      "name": "指对同构",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 179,
+      "part": "导数】18指对同构（拔高）",
+      "durationSec": 1953,
+      "duration": "32:33",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=179"
+    },
+    {
+      "id": "math-177",
+      "subject": "数学",
+      "category": "导数",
+      "name": "导数含参零点问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 180,
+      "part": "导数】19导数含参零点问题（拔高）",
+      "durationSec": 5621,
+      "duration": "1:33:41",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=180"
+    },
+    {
+      "id": "math-178",
+      "subject": "数学",
+      "category": "导数",
+      "name": "极值点偏移核心题型",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 181,
+      "part": "导数】20极值点偏移核心题型（拔高）",
+      "durationSec": 3680,
+      "duration": "1:01:20",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=181"
+    },
+    {
+      "id": "math-179",
+      "subject": "数学",
+      "category": "导数",
+      "name": "极值点偏移进阶思路",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 182,
+      "part": "导数】21极值点偏移进阶思路（拔高）",
+      "durationSec": 2165,
+      "duration": "36:05",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=182"
+    },
+    {
+      "id": "math-180",
+      "subject": "数学",
+      "category": "计数原理",
+      "name": "加法与乘法+排列与组合",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 183,
+      "part": "计数原理】1 加法与乘法+排列与组合（易-中档）",
+      "durationSec": 4734,
+      "duration": "1:18:54",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=183"
+    },
+    {
+      "id": "math-181",
+      "subject": "数学",
+      "category": "计数原理",
+      "name": "排列组合技巧",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 184,
+      "part": "计数原理】2排列组合技巧（易-中档）",
+      "durationSec": 5352,
+      "duration": "1:29:12",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=184"
+    },
+    {
+      "id": "math-182",
+      "subject": "数学",
+      "category": "计数原理",
+      "name": "排列组合常考题型",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 185,
+      "part": "计数原理】3排列组合常考题型（易-中档）",
+      "durationSec": 3059,
+      "duration": "50:59",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=185"
+    },
+    {
+      "id": "math-183",
+      "subject": "数学",
+      "category": "计数原理",
+      "name": "二项式定理",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 186,
+      "part": "计数原理】4二项式定理（易-中档）",
+      "durationSec": 5355,
+      "duration": "1:29:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=186"
+    },
+    {
+      "id": "math-184",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "条件概率",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 187,
+      "part": "概率选修】1条件概率（易）",
+      "durationSec": 3419,
+      "duration": "56:59",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=187"
+    },
+    {
+      "id": "math-185",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "全概率公式",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 188,
+      "part": "概率选修】2全概率公式（易-中档）",
+      "durationSec": 2772,
+      "duration": "46:12",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=188"
+    },
+    {
+      "id": "math-186",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "离散型随机变量分布列与数字特征",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 189,
+      "part": "概率选修】3离散型随机变量分布列与数字特征（易）",
+      "durationSec": 4623,
+      "duration": "1:17:03",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=189"
+    },
+    {
+      "id": "math-187",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "二项分布",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 190,
+      "part": "概率选修】4二项分布（易-中档）",
+      "durationSec": 3595,
+      "duration": "59:55",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=190"
+    },
+    {
+      "id": "math-188",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "超几何分布",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 191,
+      "part": "概率选修】5超几何分布（易-中档）",
+      "durationSec": 2871,
+      "duration": "47:51",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=191"
+    },
+    {
+      "id": "math-189",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "正态分布",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 192,
+      "part": "概率选修】6正态分布（易）",
+      "durationSec": 1815,
+      "duration": "30:15",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=192"
+    },
+    {
+      "id": "math-190",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "概率最值问题",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 193,
+      "part": "概率选修】7概率最值问题（拔高）",
+      "durationSec": 2737,
+      "duration": "45:37",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=193"
+    },
+    {
+      "id": "math-191",
+      "subject": "数学",
+      "category": "概率选修",
+      "name": "马尔可夫链",
+      "level": "拔高",
+      "tier": "挑战",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 194,
+      "part": "概率选修】8马尔可夫链（拔高）",
+      "durationSec": 1642,
+      "duration": "27:22",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=194"
+    },
+    {
+      "id": "math-192",
+      "subject": "数学",
+      "category": "统计选修",
+      "name": "成对数据的线性相关性",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 195,
+      "part": "统计选修】1成对数据的线性相关性（易）",
+      "durationSec": 2938,
+      "duration": "48:58",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=195"
+    },
+    {
+      "id": "math-193",
+      "subject": "数学",
+      "category": "统计选修",
+      "name": "一元线性回归",
+      "level": "易-中档",
+      "tier": "进阶",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 196,
+      "part": "统计选修】2一元线性回归（易-中档）",
+      "durationSec": 2632,
+      "duration": "43:52",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=196"
+    },
+    {
+      "id": "math-194",
+      "subject": "数学",
+      "category": "统计选修",
+      "name": "独立性检验",
+      "level": "易",
+      "tier": "基础",
+      "bvid": "BV147411K7xu",
+      "aid": 91849600,
+      "page": 197,
+      "part": "统计选修】3独立性检验（易）",
+      "durationSec": 1289,
+      "duration": "21:29",
+      "videoUrl": "https://www.bilibili.com/video/BV147411K7xu?p=197"
+    }
+  ],
+  "prereqs": {
+    "math-002": [
+      "math-001"
+    ],
+    "math-004": [
+      "math-003"
+    ],
+    "math-005": [
+      "math-003",
+      "math-004"
+    ],
+    "math-006": [
+      "math-002",
+      "math-003",
+      "math-004",
+      "math-005"
+    ],
+    "math-007": [
+      "math-003",
+      "math-004",
+      "math-005"
+    ],
+    "math-008": [
+      "math-003",
+      "math-004",
+      "math-005"
+    ],
+    "math-009": [
+      "math-003",
+      "math-004"
+    ],
+    "math-010": [
+      "math-003"
+    ],
+    "math-011": [
+      "math-001",
+      "math-002"
+    ],
+    "math-012": [
+      "math-011"
+    ],
+    "math-013": [
+      "math-011",
+      "math-012"
+    ],
+    "math-014": [
+      "math-002",
+      "math-011"
+    ],
+    "math-015": [
+      "math-014"
+    ],
+    "math-017": [
+      "math-002",
+      "math-016"
+    ],
+    "math-018": [
+      "math-016",
+      "math-017"
+    ],
+    "math-019": [
+      "math-002",
+      "math-012",
+      "math-017"
+    ],
+    "math-020": [
+      "math-016",
+      "math-017"
+    ],
+    "math-021": [
+      "math-018",
+      "math-020"
+    ],
+    "math-022": [
+      "math-002",
+      "math-012",
+      "math-014",
+      "math-020"
+    ],
+    "math-023": [
+      "math-016",
+      "math-017"
+    ],
+    "math-024": [
+      "math-020",
+      "math-023"
+    ],
+    "math-025": [
+      "math-020",
+      "math-023",
+      "math-024"
+    ],
+    "math-026": [
+      "math-017",
+      "math-020",
+      "math-023"
+    ],
+    "math-027": [
+      "math-020",
+      "math-023",
+      "math-026"
+    ],
+    "math-028": [
+      "math-022",
+      "math-025",
+      "math-027"
+    ],
+    "math-029": [
+      "math-016",
+      "math-017",
+      "math-020"
+    ],
+    "math-031": [
+      "math-016",
+      "math-017",
+      "math-020",
+      "math-030"
+    ],
+    "math-032": [
+      "math-020",
+      "math-029",
+      "math-031"
+    ],
+    "math-033": [
+      "math-030",
+      "math-031"
+    ],
+    "math-034": [
+      "math-033"
+    ],
+    "math-035": [
+      "math-016",
+      "math-017",
+      "math-020",
+      "math-033"
+    ],
+    "math-036": [
+      "math-020",
+      "math-029",
+      "math-031",
+      "math-035"
+    ],
+    "math-037": [
+      "math-020",
+      "math-031",
+      "math-035"
+    ],
+    "math-038": [
+      "math-018",
+      "math-020",
+      "math-031",
+      "math-035"
+    ],
+    "math-039": [
+      "math-020",
+      "math-023",
+      "math-031",
+      "math-035"
+    ],
+    "math-040": [
+      "math-028",
+      "math-038",
+      "math-039"
+    ],
+    "math-042": [
+      "math-041"
+    ],
+    "math-043": [
+      "math-042"
+    ],
+    "math-044": [
+      "math-041",
+      "math-042"
+    ],
+    "math-045": [
+      "math-044"
+    ],
+    "math-046": [
+      "math-044",
+      "math-045"
+    ],
+    "math-047": [
+      "math-020",
+      "math-044",
+      "math-046"
+    ],
+    "math-048": [
+      "math-044",
+      "math-047"
+    ],
+    "math-049": [
+      "math-044",
+      "math-045",
+      "math-047",
+      "math-048"
+    ],
+    "math-050": [
+      "math-045",
+      "math-046",
+      "math-047"
+    ],
+    "math-051": [
+      "math-047",
+      "math-048",
+      "math-049"
+    ],
+    "math-052": [
+      "math-047",
+      "math-048",
+      "math-049",
+      "math-051"
+    ],
+    "math-053": [
+      "math-047",
+      "math-048",
+      "math-052"
+    ],
+    "math-054": [
+      "math-047",
+      "math-048",
+      "math-052",
+      "math-053"
+    ],
+    "math-055": [
+      "math-044",
+      "math-045"
+    ],
+    "math-056": [
+      "math-045",
+      "math-055"
+    ],
+    "math-057": [
+      "math-055",
+      "math-056"
+    ],
+    "math-058": [
+      "math-055",
+      "math-056"
+    ],
+    "math-059": [
+      "math-055",
+      "math-058"
+    ],
+    "math-060": [
+      "math-045",
+      "math-058",
+      "math-059"
+    ],
+    "math-061": [
+      "math-045",
+      "math-055"
+    ],
+    "math-062": [
+      "math-055",
+      "math-056",
+      "math-058"
+    ],
+    "math-063": [
+      "math-055",
+      "math-056",
+      "math-058",
+      "math-061"
+    ],
+    "math-064": [
+      "math-057",
+      "math-059",
+      "math-061",
+      "math-063"
+    ],
+    "math-065": [
+      "math-028",
+      "math-040",
+      "math-054",
+      "math-064"
+    ],
+    "math-067": [
+      "math-066"
+    ],
+    "math-068": [
+      "math-067"
+    ],
+    "math-069": [
+      "math-044",
+      "math-067"
+    ],
+    "math-070": [
+      "math-069"
+    ],
+    "math-071": [
+      "math-067"
+    ],
+    "math-072": [
+      "math-067",
+      "math-071"
+    ],
+    "math-073": [
+      "math-069",
+      "math-072"
+    ],
+    "math-074": [
+      "math-068",
+      "math-070",
+      "math-071",
+      "math-072"
+    ],
+    "math-075": [
+      "math-073",
+      "math-074"
+    ],
+    "math-076": [
+      "math-044",
+      "math-069"
+    ],
+    "math-077": [
+      "math-076"
+    ],
+    "math-078": [
+      "math-055",
+      "math-058",
+      "math-076"
+    ],
+    "math-079": [
+      "math-012",
+      "math-061",
+      "math-078"
+    ],
+    "math-080": [
+      "math-076",
+      "math-078"
+    ],
+    "math-081": [
+      "math-067",
+      "math-069",
+      "math-071"
+    ],
+    "math-083": [
+      "math-082"
+    ],
+    "math-085": [
+      "math-084"
+    ],
+    "math-086": [
+      "math-084"
+    ],
+    "math-087": [
+      "math-084"
+    ],
+    "math-088": [
+      "math-084"
+    ],
+    "math-089": [
+      "math-088"
+    ],
+    "math-090": [
+      "math-089"
+    ],
+    "math-091": [
+      "math-088"
+    ],
+    "math-092": [
+      "math-091"
+    ],
+    "math-093": [
+      "math-092"
+    ],
+    "math-094": [
+      "math-091"
+    ],
+    "math-095": [
+      "math-094"
+    ],
+    "math-096": [
+      "math-087",
+      "math-091"
+    ],
+    "math-097": [
+      "math-096"
+    ],
+    "math-098": [
+      "math-086",
+      "math-087"
+    ],
+    "math-100": [
+      "math-099"
+    ],
+    "math-101": [
+      "math-099"
+    ],
+    "math-102": [
+      "math-005"
+    ],
+    "math-103": [
+      "math-102"
+    ],
+    "math-104": [
+      "math-101",
+      "math-102",
+      "math-103"
+    ],
+    "math-105": [
+      "math-102"
+    ],
+    "math-106": [
+      "math-067",
+      "math-069"
+    ],
+    "math-107": [
+      "math-072",
+      "math-091",
+      "math-106"
+    ],
+    "math-108": [
+      "math-089",
+      "math-091",
+      "math-107"
+    ],
+    "math-109": [
+      "math-094",
+      "math-107"
+    ],
+    "math-110": [
+      "math-107",
+      "math-108"
+    ],
+    "math-111": [
+      "math-071",
+      "math-106"
+    ],
+    "math-112": [
+      "math-089",
+      "math-091",
+      "math-107"
+    ],
+    "math-113": [
+      "math-107"
+    ],
+    "math-114": [
+      "math-089",
+      "math-091",
+      "math-094"
+    ],
+    "math-115": [
+      "math-108",
+      "math-109",
+      "math-110"
+    ],
+    "math-117": [
+      "math-116"
+    ],
+    "math-118": [
+      "math-117"
+    ],
+    "math-119": [
+      "math-118"
+    ],
+    "math-120": [
+      "math-119"
+    ],
+    "math-121": [
+      "math-117",
+      "math-118",
+      "math-119"
+    ],
+    "math-122": [
+      "math-118",
+      "math-119"
+    ],
+    "math-123": [
+      "math-118",
+      "math-121"
+    ],
+    "math-124": [
+      "math-117",
+      "math-119",
+      "math-121"
+    ],
+    "math-125": [
+      "math-118",
+      "math-119",
+      "math-121"
+    ],
+    "math-126": [
+      "math-117",
+      "math-118"
+    ],
+    "math-127": [
+      "math-118",
+      "math-119"
+    ],
+    "math-128": [
+      "math-127"
+    ],
+    "math-129": [
+      "math-127"
+    ],
+    "math-130": [
+      "math-129"
+    ],
+    "math-131": [
+      "math-117",
+      "math-118",
+      "math-127"
+    ],
+    "math-132": [
+      "math-118",
+      "math-127"
+    ],
+    "math-133": [
+      "math-132"
+    ],
+    "math-134": [
+      "math-133"
+    ],
+    "math-135": [
+      "math-131",
+      "math-132",
+      "math-133"
+    ],
+    "math-136": [
+      "math-118",
+      "math-127",
+      "math-132"
+    ],
+    "math-137": [
+      "math-136"
+    ],
+    "math-138": [
+      "math-131",
+      "math-135",
+      "math-136"
+    ],
+    "math-139": [
+      "math-118",
+      "math-138"
+    ],
+    "math-140": [
+      "math-138"
+    ],
+    "math-141": [
+      "math-125",
+      "math-138"
+    ],
+    "math-142": [
+      "math-138"
+    ],
+    "math-143": [
+      "math-139",
+      "math-140",
+      "math-141",
+      "math-142"
+    ],
+    "math-144": [
+      "math-136",
+      "math-137",
+      "math-141"
+    ],
+    "math-145": [
+      "math-128",
+      "math-133",
+      "math-137"
+    ],
+    "math-147": [
+      "math-146"
+    ],
+    "math-148": [
+      "math-147"
+    ],
+    "math-149": [
+      "math-146"
+    ],
+    "math-150": [
+      "math-149"
+    ],
+    "math-151": [
+      "math-148",
+      "math-150"
+    ],
+    "math-152": [
+      "math-148",
+      "math-150"
+    ],
+    "math-153": [
+      "math-148",
+      "math-149"
+    ],
+    "math-154": [
+      "math-147",
+      "math-149"
+    ],
+    "math-155": [
+      "math-153",
+      "math-154"
+    ],
+    "math-156": [
+      "math-152",
+      "math-153",
+      "math-154"
+    ],
+    "math-157": [
+      "math-155",
+      "math-156"
+    ],
+    "math-158": [
+      "math-157"
+    ],
+    "math-159": [
+      "math-017",
+      "math-031",
+      "math-035"
+    ],
+    "math-160": [
+      "math-159"
+    ],
+    "math-161": [
+      "math-018",
+      "math-160"
+    ],
+    "math-162": [
+      "math-117",
+      "math-159",
+      "math-160"
+    ],
+    "math-163": [
+      "math-020",
+      "math-159",
+      "math-160",
+      "math-161"
+    ],
+    "math-164": [
+      "math-161",
+      "math-163"
+    ],
+    "math-165": [
+      "math-163",
+      "math-164"
+    ],
+    "math-166": [
+      "math-163",
+      "math-164"
+    ],
+    "math-167": [
+      "math-022",
+      "math-163",
+      "math-164"
+    ],
+    "math-168": [
+      "math-163",
+      "math-167"
+    ],
+    "math-169": [
+      "math-164",
+      "math-167"
+    ],
+    "math-170": [
+      "math-164",
+      "math-166"
+    ],
+    "math-171": [
+      "math-170"
+    ],
+    "math-172": [
+      "math-164",
+      "math-167"
+    ],
+    "math-173": [
+      "math-172"
+    ],
+    "math-174": [
+      "math-167",
+      "math-172"
+    ],
+    "math-175": [
+      "math-164",
+      "math-167"
+    ],
+    "math-176": [
+      "math-035",
+      "math-175"
+    ],
+    "math-177": [
+      "math-164",
+      "math-165",
+      "math-169"
+    ],
+    "math-178": [
+      "math-163",
+      "math-164",
+      "math-169"
+    ],
+    "math-179": [
+      "math-178"
+    ],
+    "math-181": [
+      "math-180"
+    ],
+    "math-182": [
+      "math-180",
+      "math-181"
+    ],
+    "math-183": [
+      "math-180"
+    ],
+    "math-184": [
+      "math-102",
+      "math-103"
+    ],
+    "math-185": [
+      "math-184"
+    ],
+    "math-186": [
+      "math-099",
+      "math-102",
+      "math-103"
+    ],
+    "math-187": [
+      "math-103",
+      "math-180",
+      "math-186"
+    ],
+    "math-188": [
+      "math-180",
+      "math-186"
+    ],
+    "math-189": [
+      "math-101",
+      "math-186"
+    ],
+    "math-190": [
+      "math-185",
+      "math-186",
+      "math-187",
+      "math-188"
+    ],
+    "math-191": [
+      "math-184",
+      "math-185",
+      "math-186"
+    ],
+    "math-192": [
+      "math-099"
+    ],
+    "math-193": [
+      "math-099",
+      "math-192"
+    ],
+    "math-194": [
+      "math-099",
+      "math-103"
+    ]
+  }
+}

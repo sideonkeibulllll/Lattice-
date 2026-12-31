@@ -1,0 +1,1198 @@
+{
+  "format": "lattice-map",
+  "version": 1,
+  "title": "高中政治星图",
+  "nodes": [
+    {
+      "id": "pol-001",
+      "subject": "政治",
+      "category": "必修一·中国特色社会主义",
+      "name": "原始社会的解体和阶级社会的演进",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 1,
+      "part": "必修一中特第一课第1框 原始社会的解体和阶级社会的演进",
+      "durationSec": 801,
+      "duration": "13:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc"
+    },
+    {
+      "id": "pol-002",
+      "subject": "政治",
+      "category": "必修一·中国特色社会主义",
+      "name": "科学社会主义的理论和实践",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 2,
+      "part": "必修一中特第一课第二节 【科学社会主义的理论和实践】",
+      "durationSec": 957,
+      "duration": "15:57",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=2"
+    },
+    {
+      "id": "pol-003",
+      "subject": "政治",
+      "category": "必修二·经济与社会",
+      "name": "公有制为主体，多种所有制形式共同发展",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 3,
+      "part": "必修二经济与社会第一课第一节：公有制为主体，多种所有制形式共同发展",
+      "durationSec": 3501,
+      "duration": "58:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=3"
+    },
+    {
+      "id": "pol-004",
+      "subject": "政治",
+      "category": "必修二·经济与社会",
+      "name": "坚持“两个毫不动摇”",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 4,
+      "part": "必修二经济与社会第一课第二节：坚持“两个毫不动摇”",
+      "durationSec": 1686,
+      "duration": "28:06",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=4"
+    },
+    {
+      "id": "pol-005",
+      "subject": "政治",
+      "category": "必修三·政治与法治",
+      "name": "历史和人民的选择",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 5,
+      "part": "必修三政治与法治第一单元第1课：历史和人民的选择",
+      "durationSec": 1686,
+      "duration": "28:06",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=5"
+    },
+    {
+      "id": "pol-006",
+      "subject": "政治",
+      "category": "必修三·政治与法治",
+      "name": "中国共产党的先进性",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 6,
+      "part": "必修三政治与法治第一单元第2课：中国共产党的先进性",
+      "durationSec": 1601,
+      "duration": "26:41",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=6"
+    },
+    {
+      "id": "pol-007",
+      "subject": "政治",
+      "category": "必修三·政治与法治",
+      "name": "坚持和加强党的全面领导",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 7,
+      "part": "必修三政治与法治第一单元第3课：坚持和加强党的全面领导",
+      "durationSec": 1498,
+      "duration": "24:58",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=7"
+    },
+    {
+      "id": "pol-008",
+      "subject": "政治",
+      "category": "必修三·政治与法治",
+      "name": "人民民主专政的社会主义",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 8,
+      "part": "必修三政治与法治第一单元第4课：人民民主专政的社会主义",
+      "durationSec": 1397,
+      "duration": "23:17",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=8"
+    },
+    {
+      "id": "pol-009",
+      "subject": "政治",
+      "category": "必修三·政治与法治",
+      "name": "我国的根本政治制度",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 9,
+      "part": "必修三政治与法治第二单元第5课：我国的根本政治制度",
+      "durationSec": 1938,
+      "duration": "32:18",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=9"
+    },
+    {
+      "id": "pol-010",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "追求智慧的学问",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 10,
+      "part": "必修四《哲学与文化》第一单元第一课 【追求智慧的学问】",
+      "durationSec": 518,
+      "duration": "8:38",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=10"
+    },
+    {
+      "id": "pol-011",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "哲学的基本问题",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 11,
+      "part": "必修四《哲学与文化》第一单元第一课 【哲学的基本问题】",
+      "durationSec": 472,
+      "duration": "7:52",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=11"
+    },
+    {
+      "id": "pol-012",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "科学的世界观和方法论",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 12,
+      "part": "必修四《哲学与文化》第一单元第一课 【科学的世界观和方法论】",
+      "durationSec": 184,
+      "duration": "3:04",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=12"
+    },
+    {
+      "id": "pol-013",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "世界的物质性",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 13,
+      "part": "必修四《哲学与文化》第一单元第二课 【世界的物质性】",
+      "durationSec": 618,
+      "duration": "10:18",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=13"
+    },
+    {
+      "id": "pol-014",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "运动的规律性",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 14,
+      "part": "必修四《哲学与文化》第一单元第二课 【运动的规律性】",
+      "durationSec": 795,
+      "duration": "13:15",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=14"
+    },
+    {
+      "id": "pol-015",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "世界是普遍联系的",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 15,
+      "part": "必修四《哲学与文化》第一单元第三课 【世界是普遍联系的】",
+      "durationSec": 1067,
+      "duration": "17:47",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=15"
+    },
+    {
+      "id": "pol-016",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "世界是永恒发展的",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 16,
+      "part": "必修四《哲学与文化》第一单元第三课 【世界是永恒发展的】",
+      "durationSec": 869,
+      "duration": "14:29",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=16"
+    },
+    {
+      "id": "pol-017",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "唯物辩证法的实质与核心",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 17,
+      "part": "必修四《哲学与文化》第一单元第三课 【唯物辩证法的实质与核心】",
+      "durationSec": 2197,
+      "duration": "36:37",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=17"
+    },
+    {
+      "id": "pol-018",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "人的认识从何而来",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 18,
+      "part": "必修四《哲学与文化》第二单元第四课 【人的认识从何而来】",
+      "durationSec": 1541,
+      "duration": "25:41",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=18"
+    },
+    {
+      "id": "pol-019",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "在实践中追求和发展真理",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 19,
+      "part": "必修四《哲学与文化》第二单元第四课 【在实践中追求和发展真理】",
+      "durationSec": 825,
+      "duration": "13:45",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=19"
+    },
+    {
+      "id": "pol-020",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "社会历史的本质",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 20,
+      "part": "必修四《哲学与文化》第二单元第五课 【社会历史的本质】",
+      "durationSec": 783,
+      "duration": "13:03",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=20"
+    },
+    {
+      "id": "pol-021",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "社会历史的发展",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 21,
+      "part": "必修四《哲学与文化》第二单元第五课 【社会历史的发展】",
+      "durationSec": 1025,
+      "duration": "17:05",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=21"
+    },
+    {
+      "id": "pol-022",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "社会历史的主体",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 22,
+      "part": "必修四《哲学与文化》第二单元第五课 【社会历史的主体】",
+      "durationSec": 630,
+      "duration": "10:30",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=22"
+    },
+    {
+      "id": "pol-023",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "价值与价值观",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 23,
+      "part": "必修四《哲学与文化》第二单元第六课 【价值与价值观】",
+      "durationSec": 1281,
+      "duration": "21:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=23"
+    },
+    {
+      "id": "pol-024",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "价值判断与价值选择",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 24,
+      "part": "必修四《哲学与文化》第二单元第六课 【价值判断与价值选择】",
+      "durationSec": 393,
+      "duration": "6:33",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=24"
+    },
+    {
+      "id": "pol-025",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "价值的创造和实现",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 25,
+      "part": "必修四《哲学与文化》第二单元第六课 【价值的创造和实现】",
+      "durationSec": 157,
+      "duration": "2:37",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=25"
+    },
+    {
+      "id": "pol-026",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化的内涵与功能",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 26,
+      "part": "必修四《哲学与文化》第三单元第七课 【文化的内涵与功能】",
+      "durationSec": 1746,
+      "duration": "29:06",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=26"
+    },
+    {
+      "id": "pol-027",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "正确认识中华传统文化",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 27,
+      "part": "必修四《哲学与文化》第三单元第七课 【正确认识中华传统文化】",
+      "durationSec": 1545,
+      "duration": "25:45",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=27"
+    },
+    {
+      "id": "pol-028",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "弘扬中华优秀传统文化和民族精神",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 28,
+      "part": "必修四《哲学与文化》第三单元第七课 【弘扬中华优秀传统文化和民族精神】",
+      "durationSec": 1037,
+      "duration": "17:17",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=28"
+    },
+    {
+      "id": "pol-029",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化的民族性和多样性",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 29,
+      "part": "必修四《哲学与文化》第三单元第八课 【文化的民族性和多样性】",
+      "durationSec": 752,
+      "duration": "12:32",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=29"
+    },
+    {
+      "id": "pol-030",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化的交流与交融",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 30,
+      "part": "必修四《哲学与文化》第三单元第八课 【文化的交流与交融】",
+      "durationSec": 329,
+      "duration": "5:29",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=30"
+    },
+    {
+      "id": "pol-031",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "正确对待外来文化",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 31,
+      "part": "必修四《哲学与文化》第三单元第八课 【正确对待外来文化】",
+      "durationSec": 472,
+      "duration": "7:52",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=31"
+    },
+    {
+      "id": "pol-032",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化发展的必然选择",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 32,
+      "part": "必修四《哲学与文化》第三单元第九课 【文化发展的必然选择】",
+      "durationSec": 1261,
+      "duration": "21:01",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=32"
+    },
+    {
+      "id": "pol-033",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化发展的基本路径",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 33,
+      "part": "必修四《哲学与文化》第三单元第九课 【文化发展的基本路径】",
+      "durationSec": 1441,
+      "duration": "24:01",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=33"
+    },
+    {
+      "id": "pol-034",
+      "subject": "政治",
+      "category": "必修四·哲学与文化",
+      "name": "文化强国与文化自信",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 34,
+      "part": "必修四《哲学与文化》第三单元第九课 【文化强国与文化自信】",
+      "durationSec": 953,
+      "duration": "15:53",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=34"
+    },
+    {
+      "id": "pol-035",
+      "subject": "政治",
+      "category": "选必一·当代国际政治与经济",
+      "name": "国家是什么",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 35,
+      "part": "选必一国际第一课第一节：国家是什么",
+      "durationSec": 1853,
+      "duration": "30:53",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=35"
+    },
+    {
+      "id": "pol-036",
+      "subject": "政治",
+      "category": "选必一·当代国际政治与经济",
+      "name": "政党和利益集团",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 36,
+      "part": "选必一国际第一课第三节：政党和利益集团",
+      "durationSec": 474,
+      "duration": "7:54",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=36"
+    },
+    {
+      "id": "pol-037",
+      "subject": "政治",
+      "category": "选必一·当代国际政治与经济",
+      "name": "国家的政权组织形式",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 37,
+      "part": "选必一国际第一课第二节：国家的政权组织形式",
+      "durationSec": 1406,
+      "duration": "23:26",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=37"
+    },
+    {
+      "id": "pol-038",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "第一单元考点总览（34 个）",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 59,
+      "part": "选必二《法律与生活》第一单元 34个考点",
+      "durationSec": 778,
+      "duration": "12:58",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=59"
+    },
+    {
+      "id": "pol-039",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "认真对待民事权利与义务",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 60,
+      "part": "选必二《法律与生活》第一单元第一课【 认真对待民事权利与义务】",
+      "durationSec": 1256,
+      "duration": "20:56",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=60"
+    },
+    {
+      "id": "pol-040",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "积极维护人身权利（一）",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 61,
+      "part": "选必二《法律与生活》第一单元第一课【 积极维护人生权利1】",
+      "durationSec": 381,
+      "duration": "6:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=61"
+    },
+    {
+      "id": "pol-041",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "积极维护人身权利（二）",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 62,
+      "part": "选必二《法律与生活》第一单元第一课【 积极维护人生权利2】",
+      "durationSec": 1846,
+      "duration": "30:46",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=62"
+    },
+    {
+      "id": "pol-042",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "保障各类物权",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 63,
+      "part": "选必二《法律与生活》第一单元第二课【 保障各类物权】",
+      "durationSec": 1618,
+      "duration": "26:58",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=63"
+    },
+    {
+      "id": "pol-043",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "尊重知识产权",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 64,
+      "part": "选必二《法律与生活》第一单元第二课【 尊重知识产权】",
+      "durationSec": 2453,
+      "duration": "40:53",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=64"
+    },
+    {
+      "id": "pol-044",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "订立合同学问大",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 65,
+      "part": "选必二《法律与生活》第一单元第三课【订立合同学问大】",
+      "durationSec": 1127,
+      "duration": "18:47",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=65"
+    },
+    {
+      "id": "pol-045",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "有约必守 违约有责",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 66,
+      "part": "选必二《法律与生活》第一单元第三课【有约必守 违约有责】",
+      "durationSec": 1440,
+      "duration": "24:00",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=66"
+    },
+    {
+      "id": "pol-046",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "权利保障 于法有据",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 67,
+      "part": "选必二《法律与生活》第一单元第四课【权利保障 于法有据】",
+      "durationSec": 2816,
+      "duration": "46:56",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=67"
+    },
+    {
+      "id": "pol-047",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "家和万事兴",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 68,
+      "part": "选必二《法律与生活》第二单元第五课【家和万事兴】",
+      "durationSec": 1537,
+      "duration": "25:37",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=68"
+    },
+    {
+      "id": "pol-048",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "薪火相传有继承",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 69,
+      "part": "选必二《法律与生活》第二单元第五课【薪火相传有继承】",
+      "durationSec": 2264,
+      "duration": "37:44",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=69"
+    },
+    {
+      "id": "pol-049",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "法律保护下的婚姻",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 70,
+      "part": "选必二《法律与生活》第二单元第六课【法律保护下的婚姻】",
+      "durationSec": 1397,
+      "duration": "23:17",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=70"
+    },
+    {
+      "id": "pol-050",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "夫妻地位平等",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 71,
+      "part": "选必二《法律与生活》第二单元第六课【夫妻地位平等】",
+      "durationSec": 1693,
+      "duration": "28:13",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=71"
+    },
+    {
+      "id": "pol-051",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "立足职场有法宝",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 72,
+      "part": "选必二《法律与生活》第三单元第七课【立足职场有法宝】",
+      "durationSec": 2093,
+      "duration": "34:53",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=72"
+    },
+    {
+      "id": "pol-052",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "心中有数上职场",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 73,
+      "part": "选必二《法律与生活》第二单元第七课【心中有数上职场】",
+      "durationSec": 1967,
+      "duration": "32:47",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=73"
+    },
+    {
+      "id": "pol-053",
+      "subject": "政治",
+      "category": "选必二·法律与生活",
+      "name": "自主创业 公平竞争",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 74,
+      "part": "选必二《法律与生活》第三单元第八课【自主创业 公平竞争】",
+      "durationSec": 918,
+      "duration": "15:18",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=74"
+    },
+    {
+      "id": "pol-054",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "思维的含义与特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 38,
+      "part": "选必三《逻辑与思维》第一单元第一课 【思维的含义与特征】",
+      "durationSec": 594,
+      "duration": "9:54",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=38"
+    },
+    {
+      "id": "pol-055",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "思维形态及其特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 39,
+      "part": "选必三《逻辑与思维》第一单元第一课 【思维形态及其特征】",
+      "durationSec": 294,
+      "duration": "4:54",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=39"
+    },
+    {
+      "id": "pol-056",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "把握逻辑要义（三定律）",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 40,
+      "part": "选必三《逻辑与思维》第一单元第二课 【把握逻辑要义（三定律）】",
+      "durationSec": 2049,
+      "duration": "34:09",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=40"
+    },
+    {
+      "id": "pol-057",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "科学思维的含义与特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 41,
+      "part": "选必三《逻辑与思维》第一单元第三课 【科学思维的含义与特征】",
+      "durationSec": 229,
+      "duration": "3:49",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=41"
+    },
+    {
+      "id": "pol-058",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "学习科学思维的意义",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 42,
+      "part": "选必三《逻辑与思维》第一单元第三课 【学习科学思维的意义】",
+      "durationSec": 129,
+      "duration": "2:09",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=42"
+    },
+    {
+      "id": "pol-059",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "准确把握概念",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 43,
+      "part": "选必三《逻辑与思维》第二单元第四课 【准确把握概念】",
+      "durationSec": 1065,
+      "duration": "17:45",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=43"
+    },
+    {
+      "id": "pol-060",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "正确运用判断",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 44,
+      "part": "选必三《逻辑与思维》第二单元第五课 【正确运用判断】",
+      "durationSec": 3338,
+      "duration": "55:38",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=44"
+    },
+    {
+      "id": "pol-061",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "掌握演绎推理方法",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 45,
+      "part": "选必三《逻辑与思维》第二单元第六课 【掌握演绎推理方法】",
+      "durationSec": 4369,
+      "duration": "1:12:49",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=45"
+    },
+    {
+      "id": "pol-062",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "学会归纳与类比推理",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 46,
+      "part": "选必三《逻辑与思维》第二单元第七课 【学会归纳与类比推理】",
+      "durationSec": 1123,
+      "duration": "18:43",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=46"
+    },
+    {
+      "id": "pol-063",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "辩证思维的含义与特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 47,
+      "part": "选必三《逻辑与思维》第三单元第八课 【辩证思维的含义与特征】",
+      "durationSec": 717,
+      "duration": "11:57",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=47"
+    },
+    {
+      "id": "pol-064",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "分析与综合及其辩证关系",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 48,
+      "part": "选必三《逻辑与思维》第三单元第八课 【分析与综合及其辩证关系】",
+      "durationSec": 478,
+      "duration": "7:58",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=48"
+    },
+    {
+      "id": "pol-065",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "认识质量互变规律",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 49,
+      "part": "选必三《逻辑与思维》第三单元第九课 【认识质量互变规律】",
+      "durationSec": 317,
+      "duration": "5:17",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=49"
+    },
+    {
+      "id": "pol-066",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "把握适度原则",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 50,
+      "part": "选必三《逻辑与思维》第三单元第九课 【把握适度原则】",
+      "durationSec": 275,
+      "duration": "4:35",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=50"
+    },
+    {
+      "id": "pol-067",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "不作简单肯定或否定",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 51,
+      "part": "选必三《逻辑与思维》第三单元第十课 【不作简单肯定或否定】",
+      "durationSec": 516,
+      "duration": "8:36",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=51"
+    },
+    {
+      "id": "pol-068",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "体会认识发展的历程",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 52,
+      "part": "选必三《逻辑与思维》第三单元第十课 【体会认识发展的历程】",
+      "durationSec": 500,
+      "duration": "8:20",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=52"
+    },
+    {
+      "id": "pol-069",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "创新思维的含义与特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 53,
+      "part": "选必三《逻辑与思维》第四单元第十一课 【创新思维的含义与特征】",
+      "durationSec": 611,
+      "duration": "10:11",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=53"
+    },
+    {
+      "id": "pol-070",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "联想思维的含义与方法",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 54,
+      "part": "选必三《逻辑与思维》第四单元第十一课 【联想思维的含义与方法】",
+      "durationSec": 753,
+      "duration": "12:33",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=54"
+    },
+    {
+      "id": "pol-071",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "发散思维与聚合思维的方法",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 55,
+      "part": "选必三《逻辑与思维》第四单元第十二课 【发散思维与聚合思维的方法】",
+      "durationSec": 597,
+      "duration": "9:57",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=55"
+    },
+    {
+      "id": "pol-072",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "逆向思维的含义与作用",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 56,
+      "part": "选必三《逻辑与思维》第四单元第十二课 【逆向思维的含义与作用】",
+      "durationSec": 523,
+      "duration": "8:43",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=56"
+    },
+    {
+      "id": "pol-073",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "超前思维的含义与特征",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 57,
+      "part": "选必三《逻辑与思维》第四单元第十三课 【超前思维的含义与特征】",
+      "durationSec": 385,
+      "duration": "6:25",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=57"
+    },
+    {
+      "id": "pol-074",
+      "subject": "政治",
+      "category": "选必三·逻辑与思维",
+      "name": "超前思维的方法与意义",
+      "bvid": "BV1Nb42177tc",
+      "aid": 1806461952,
+      "page": 58,
+      "part": "选必三《逻辑与思维》第四单元第十三课 【超前思维的方法与意义】",
+      "durationSec": 310,
+      "duration": "5:10",
+      "videoUrl": "https://www.bilibili.com/video/BV1Nb42177tc?p=58"
+    }
+  ],
+  "prereqs": {
+    "pol-002": [
+      "pol-001"
+    ],
+    "pol-003": [
+      "pol-002"
+    ],
+    "pol-004": [
+      "pol-003"
+    ],
+    "pol-005": [
+      "pol-002"
+    ],
+    "pol-006": [
+      "pol-005"
+    ],
+    "pol-007": [
+      "pol-006"
+    ],
+    "pol-008": [
+      "pol-007"
+    ],
+    "pol-009": [
+      "pol-008"
+    ],
+    "pol-011": [
+      "pol-010"
+    ],
+    "pol-012": [
+      "pol-011"
+    ],
+    "pol-013": [
+      "pol-011"
+    ],
+    "pol-014": [
+      "pol-013"
+    ],
+    "pol-015": [
+      "pol-014"
+    ],
+    "pol-016": [
+      "pol-015"
+    ],
+    "pol-017": [
+      "pol-015",
+      "pol-016"
+    ],
+    "pol-018": [
+      "pol-013"
+    ],
+    "pol-019": [
+      "pol-018"
+    ],
+    "pol-020": [
+      "pol-013",
+      "pol-018"
+    ],
+    "pol-021": [
+      "pol-020"
+    ],
+    "pol-022": [
+      "pol-020"
+    ],
+    "pol-023": [
+      "pol-020"
+    ],
+    "pol-024": [
+      "pol-023"
+    ],
+    "pol-025": [
+      "pol-024"
+    ],
+    "pol-026": [
+      "pol-020"
+    ],
+    "pol-027": [
+      "pol-026"
+    ],
+    "pol-028": [
+      "pol-027"
+    ],
+    "pol-029": [
+      "pol-026"
+    ],
+    "pol-030": [
+      "pol-029"
+    ],
+    "pol-031": [
+      "pol-030"
+    ],
+    "pol-032": [
+      "pol-028",
+      "pol-031"
+    ],
+    "pol-033": [
+      "pol-032"
+    ],
+    "pol-034": [
+      "pol-033"
+    ],
+    "pol-035": [
+      "pol-008"
+    ],
+    "pol-036": [
+      "pol-035"
+    ],
+    "pol-037": [
+      "pol-009",
+      "pol-035"
+    ],
+    "pol-038": [
+      "pol-039",
+      "pol-042",
+      "pol-044",
+      "pol-046"
+    ],
+    "pol-040": [
+      "pol-039"
+    ],
+    "pol-041": [
+      "pol-040"
+    ],
+    "pol-042": [
+      "pol-039"
+    ],
+    "pol-043": [
+      "pol-039"
+    ],
+    "pol-044": [
+      "pol-039"
+    ],
+    "pol-045": [
+      "pol-044"
+    ],
+    "pol-046": [
+      "pol-039"
+    ],
+    "pol-047": [
+      "pol-039"
+    ],
+    "pol-048": [
+      "pol-047"
+    ],
+    "pol-049": [
+      "pol-039",
+      "pol-047"
+    ],
+    "pol-050": [
+      "pol-049"
+    ],
+    "pol-051": [
+      "pol-039",
+      "pol-044"
+    ],
+    "pol-052": [
+      "pol-051"
+    ],
+    "pol-053": [
+      "pol-039",
+      "pol-044"
+    ],
+    "pol-055": [
+      "pol-054"
+    ],
+    "pol-056": [
+      "pol-054"
+    ],
+    "pol-057": [
+      "pol-054",
+      "pol-056"
+    ],
+    "pol-058": [
+      "pol-057"
+    ],
+    "pol-059": [
+      "pol-056"
+    ],
+    "pol-060": [
+      "pol-059"
+    ],
+    "pol-061": [
+      "pol-059",
+      "pol-060"
+    ],
+    "pol-062": [
+      "pol-060"
+    ],
+    "pol-063": [
+      "pol-015",
+      "pol-016",
+      "pol-017"
+    ],
+    "pol-064": [
+      "pol-063"
+    ],
+    "pol-065": [
+      "pol-016",
+      "pol-063"
+    ],
+    "pol-066": [
+      "pol-065"
+    ],
+    "pol-067": [
+      "pol-016",
+      "pol-063"
+    ],
+    "pol-068": [
+      "pol-067"
+    ],
+    "pol-069": [
+      "pol-057",
+      "pol-063"
+    ],
+    "pol-070": [
+      "pol-069"
+    ],
+    "pol-071": [
+      "pol-069"
+    ],
+    "pol-072": [
+      "pol-069"
+    ],
+    "pol-073": [
+      "pol-069"
+    ],
+    "pol-074": [
+      "pol-073"
+    ]
+  }
+}

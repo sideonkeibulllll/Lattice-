@@ -982,7 +982,7 @@ fun MeScreen(
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.7.0", style = QType.mono, color = c.inkFaint)
+                Text("Lattice 1.7.1", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",

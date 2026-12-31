@@ -63,6 +63,7 @@ import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
@@ -152,6 +153,8 @@ fun TaskCanvasScreen(
     var selectedAnchorId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var editingTask by remember { mutableStateOf<TaskNode?>(null) }
+    var anchorEditTaskId by remember { mutableStateOf<String?>(null) }
+    var anchorEdit by remember { mutableStateOf<TaskAnchor?>(null) }
     var pendingDelete by remember { mutableStateOf<TaskNode?>(null) }
     val tasks = taskStore.nodes
 
@@ -262,18 +265,34 @@ fun TaskCanvasScreen(
                             IntOffset((task.x * density).roundToInt(), (task.y * density).roundToInt())
                         },
                         onTap = {
-                            selectedTaskId = task.id
-                            selectedAnchorId = null
+                            if (selectedTaskId == task.id) {
+                                taskStore.nodeById(task.id)?.let {
+                                    editingTask = it
+                                    showEditor = true
+                                }
+                            } else {
+                                selectedTaskId = task.id
+                                selectedAnchorId = null
+                            }
                         },
-                        onKnowledgeAnchorTap = { anchor ->
+                        onAnchorTap = { anchor ->
                             if (selectedAnchorId == anchor.id) {
-                                nodeById[anchor.nodeId]?.let { onOpenNode(it) }
+                                if (anchor.type == TaskAnchorType.Video) {
+                                    openAnchorUrl(ctx, anchor.url)
+                                } else {
+                                    nodeById[anchor.nodeId]?.let { onOpenNode(it) }
+                                }
                             } else {
                                 selectedAnchorId = anchor.id
                                 selectedTaskId = null
                             }
                         },
-                        onVideoAnchorTap = { anchor -> openAnchorUrl(ctx, anchor.url) },
+                        onAnchorLongPressEdit = { anchor ->
+                            anchorEditTaskId = task.id
+                            anchorEdit = anchor
+                        },
+                        onToggleTaskDone = { taskStore.toggleTaskDone(task.id) },
+                        onToggleAnchorDone = { anchor -> taskStore.toggleAnchorDone(task.id, anchor.id) },
                         onLongPressEdit = {
                             taskStore.nodeById(task.id)?.let {
                                 editingTask = it
@@ -297,7 +316,7 @@ fun TaskCanvasScreen(
                         Text("还没有任务节点", style = QType.sub, color = c.ink)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            "点右下角新建任务，或在星图节点详情点书签图标加入清单；一个任务可挂多个学科/视频锚点，长按卡片可编辑或拖动。",
+                            "点右下角新建任务，或在星图节点详情点书签图标加入清单；单击选中、再点打开，长按拖动、长按不动编辑。",
                             style = QType.small,
                             color = c.inkSoft,
                         )
@@ -328,7 +347,7 @@ fun TaskCanvasScreen(
                 showEditor = false
                 editingTask = null
             },
-            onSave = { title, note, anchors, color ->
+            onSave = { title, note, anchors, color, done ->
                 val existing = editingTask
                 if (existing == null) {
                     val vw = if (viewport.width > 0) viewport.width else 800
@@ -341,6 +360,7 @@ fun TaskCanvasScreen(
                         note = note,
                         anchors = anchors,
                         color = color,
+                        done = done,
                         dateKey = "",
                         x = baseX + cascade,
                         y = baseY + cascade,
@@ -354,6 +374,7 @@ fun TaskCanvasScreen(
                             note = note,
                             anchors = anchors,
                             color = color,
+                            done = done,
                         )
                     )
                 }
@@ -364,6 +385,38 @@ fun TaskCanvasScreen(
                 { editingTask?.let { pendingDelete = it } }
             } else {
                 null
+            },
+        )
+    }
+
+    val anchorBeingEdited = anchorEdit
+    val anchorParentTaskId = anchorEditTaskId
+    if (anchorBeingEdited != null && anchorParentTaskId != null) {
+        val parentTask = taskStore.nodeById(anchorParentTaskId)
+        val isVideoAnchor = anchorBeingEdited.type == TaskAnchorType.Video
+        val defaultLabel = if (isVideoAnchor) {
+            "B站视频"
+        } else {
+            nodeById[anchorBeingEdited.nodeId]?.name.orEmpty()
+        }
+        AnchorEditorSheet(
+            anchor = anchorBeingEdited,
+            taskColor = parentTask?.color.orEmpty(),
+            defaultLabel = defaultLabel,
+            onDismiss = {
+                anchorEdit = null
+                anchorEditTaskId = null
+            },
+            onSave = { updated ->
+                taskStore.updateAnchor(anchorParentTaskId, updated)
+                anchorEdit = null
+                anchorEditTaskId = null
+            },
+            onDelete = {
+                taskStore.deleteAnchor(anchorParentTaskId, anchorBeingEdited.id)
+                if (selectedAnchorId == anchorBeingEdited.id) selectedAnchorId = null
+                anchorEdit = null
+                anchorEditTaskId = null
             },
         )
     }
@@ -423,79 +476,33 @@ private fun AnchorLink(color: Color) {
 }
 
 @Composable
-private fun AnchorChip(
-    typeLabel: String,
-    title: String,
-    url: String,
-    color: Color?,
-    selected: Boolean,
-    isVideo: Boolean,
+private fun DoneBadge(
+    done: Boolean,
+    onToggle: () -> Unit,
     modifier: Modifier = Modifier,
-    onClick: () -> Unit,
 ) {
     val c = LocalQ.current
-    val shape = RoundedCornerShape(12.dp)
     Box(
         modifier
-            .width(134.dp)
-            .clip(shape)
-            .background(c.surfaceLow.copy(alpha = if (selected) 0.95f else 0.72f))
-            .drawBehind {
-                val inset = 1.dp.toPx()
-                val strokeColor = color ?: if (selected) c.primary else c.inkFaint.copy(alpha = 0.55f)
-                drawRoundRect(
-                    color = strokeColor,
-                    topLeft = Offset(inset, inset),
-                    size = Size(size.width - inset * 2, size.height - inset * 2),
-                    cornerRadius = CornerRadius(11.dp.toPx(), 11.dp.toPx()),
-                    style = Stroke(
-                        width = if (color != null || selected) 2.dp.toPx() else 1.4.dp.toPx(),
-                        pathEffect = if (color == null) {
-                            PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
-                        } else {
-                            null
-                        },
-                    ),
-                )
-            }
-            .pointerInput(title, url, color, selected) {
-                detectTapGestures { onClick() }
-            }
-            .padding(horizontal = 10.dp, vertical = 8.dp),
+            .size(24.dp)
+            .clip(CircleShape)
+            .clickable { onToggle() },
+        contentAlignment = Alignment.Center,
     ) {
-        Column {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                if (isVideo) {
-                    Icon(
-                        QIcons.play,
-                        contentDescription = null,
-                        tint = color ?: if (selected) c.primary else c.inkFaint,
-                        modifier = Modifier.size(11.dp),
-                    )
-                }
-                Text(
-                    typeLabel,
-                    style = QType.monoSmall,
-                    color = color ?: if (selected) c.primary else c.inkFaint,
-                )
-            }
-            Text(
-                title,
-                style = QType.small,
-                color = if (selected) c.ink else c.inkSoft,
-                maxLines = if (isVideo) 2 else 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-            if (isVideo && url.isNotBlank()) {
-                Text(
-                    url,
-                    style = QType.monoSmall,
-                    color = c.inkFaint,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
+        Box(
+            Modifier
+                .size(17.dp)
+                .clip(RoundedCornerShape(5.dp))
+                .background(if (done) c.success else c.surface.copy(alpha = 0.92f))
+                .border(1.4.dp, if (done) c.success else c.line, RoundedCornerShape(5.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (done) {
+                Icon(
+                    QIcons.check,
+                    contentDescription = "已完成",
+                    tint = Color.White,
+                    modifier = Modifier.size(12.dp),
                 )
             }
         }
@@ -503,41 +510,94 @@ private fun AnchorChip(
 }
 
 @Composable
-private fun TaskNodeView(
-    task: TaskNode,
-    nodeById: Map<String, KnowledgeNode>,
-    selectedAnchorId: String?,
+private fun CheckRow(
+    text: String,
+    checked: Boolean,
+    onToggle: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    val c = LocalQ.current
+    Row(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(QRadius.sm))
+            .clickable { onToggle() }
+            .padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(20.dp)
+                .clip(RoundedCornerShape(6.dp))
+                .background(if (checked) c.primary else c.surface)
+                .border(1.5.dp, if (checked) c.primary else c.line, RoundedCornerShape(6.dp)),
+            contentAlignment = Alignment.Center,
+        ) {
+            if (checked) {
+                Icon(
+                    QIcons.check,
+                    contentDescription = null,
+                    tint = c.onPrimary,
+                    modifier = Modifier.size(14.dp),
+                )
+            }
+        }
+        Spacer(Modifier.width(8.dp))
+        Text(text, style = QType.label, color = c.ink)
+    }
+}
+
+@Composable
+private fun AnchorChip(
+    anchorId: String,
+    typeLabel: String,
+    title: String,
+    note: String,
+    url: String,
+    color: Color?,
     selected: Boolean,
+    done: Boolean,
+    isVideo: Boolean,
     modifier: Modifier = Modifier,
     onTap: () -> Unit,
-    onKnowledgeAnchorTap: (TaskAnchor) -> Unit,
-    onVideoAnchorTap: (TaskAnchor) -> Unit,
     onLongPressEdit: () -> Unit,
     onDrag: (Float, Float) -> Unit,
     onDragEnd: () -> Unit,
+    onToggleDone: () -> Unit,
 ) {
     val c = LocalQ.current
     val haptics = LocalHapticFeedback.current
     val density = LocalDensity.current.density
-    val cardShape = RoundedCornerShape(14.dp)
-    val taskColor = parseTaskColor(task.color)
-
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+    val shape = RoundedCornerShape(12.dp)
+    Box(modifier.width(134.dp)) {
         Box(
             Modifier
-                .width(164.dp)
-                .clip(cardShape)
-                .background(c.surface)
-                .border(
-                    width = when {
-                        selected -> 2.4.dp
-                        taskColor != null -> 2.0.dp
-                        else -> 1.4.dp
-                    },
-                    color = taskColor ?: if (selected) c.primary else c.line,
-                    shape = cardShape,
+                .fillMaxWidth()
+                .clip(shape)
+                .background(
+                    c.surfaceLow.copy(
+                        alpha = if (done) 0.5f else if (selected) 0.95f else 0.72f
+                    )
                 )
-                .pointerInput(task.id) {
+                .drawBehind {
+                    val inset = 1.dp.toPx()
+                    val strokeColor = color ?: if (selected) c.primary else c.inkFaint.copy(alpha = 0.55f)
+                    drawRoundRect(
+                        color = strokeColor,
+                        topLeft = Offset(inset, inset),
+                        size = Size(size.width - inset * 2, size.height - inset * 2),
+                        cornerRadius = CornerRadius(11.dp.toPx(), 11.dp.toPx()),
+                        style = Stroke(
+                            width = if (color != null || selected) 2.dp.toPx() else 1.4.dp.toPx(),
+                            pathEffect = if (color == null) {
+                                PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+                            } else {
+                                null
+                            },
+                        ),
+                    )
+                }
+                .pointerInput(anchorId, title, url, color, selected) {
                     val slop = viewConfiguration.touchSlop
                     val longPressMs = viewConfiguration.longPressTimeoutMillis
                     awaitEachGesture {
@@ -583,93 +643,237 @@ private fun TaskNodeView(
                         }
                     }
                 }
-                .padding(12.dp)
+                .padding(horizontal = 10.dp, vertical = 8.dp),
         ) {
-            Column {
+            Column(Modifier.padding(end = 14.dp)) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
-                    if (taskColor != null) {
-                        Box(
-                            Modifier
-                                .size(7.dp)
-                                .clip(CircleShape)
-                                .background(taskColor)
+                    if (isVideo) {
+                        Icon(
+                            QIcons.play,
+                            contentDescription = null,
+                            tint = color ?: if (selected) c.primary else c.inkFaint,
+                            modifier = Modifier.size(11.dp),
                         )
                     }
                     Text(
-                        if (task.dateKey.isNotBlank()) "日期" else "任务",
-                        style = QType.over,
-                        color = taskColor ?: if (selected) c.primary else c.inkFaint,
+                        typeLabel,
+                        style = QType.monoSmall,
+                        color = color ?: if (selected) c.primary else c.inkFaint,
                     )
                 }
-                Spacer(Modifier.height(2.dp))
                 Text(
-                    task.title,
-                    style = QType.sub,
-                    color = c.ink,
-                    maxLines = 2,
+                    title,
+                    style = QType.small,
+                    color = if (done) c.inkFaint else if (selected) c.ink else c.inkSoft,
+                    textDecoration = if (done) TextDecoration.LineThrough else null,
+                    maxLines = if (isVideo) 2 else 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (task.note.isNotBlank()) {
-                    Spacer(Modifier.height(4.dp))
+                if (note.isNotBlank()) {
                     Text(
-                        task.note,
-                        style = QType.small,
-                        color = c.inkSoft,
-                        maxLines = 3,
+                        note,
+                        style = QType.monoSmall,
+                        color = c.inkFaint,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
-                if (selected) {
-                    Spacer(Modifier.height(6.dp))
+                if (isVideo && url.isNotBlank()) {
                     Text(
-                        "长按编辑 · 长按拖动",
+                        url,
                         style = QType.monoSmall,
                         color = c.inkFaint,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
+        }
+        DoneBadge(
+            done = done,
+            onToggle = onToggleDone,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(3.dp),
+        )
+    }
+}
+
+@Composable
+private fun TaskNodeView(
+    task: TaskNode,
+    nodeById: Map<String, KnowledgeNode>,
+    selectedAnchorId: String?,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    onTap: () -> Unit,
+    onAnchorTap: (TaskAnchor) -> Unit,
+    onAnchorLongPressEdit: (TaskAnchor) -> Unit,
+    onToggleTaskDone: () -> Unit,
+    onToggleAnchorDone: (TaskAnchor) -> Unit,
+    onLongPressEdit: () -> Unit,
+    onDrag: (Float, Float) -> Unit,
+    onDragEnd: () -> Unit,
+) {
+    val c = LocalQ.current
+    val haptics = LocalHapticFeedback.current
+    val density = LocalDensity.current.density
+    val cardShape = RoundedCornerShape(14.dp)
+    val taskColor = parseTaskColor(task.color)
+
+    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.width(164.dp)) {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(cardShape)
+                    .background(c.surface)
+                    .border(
+                        width = when {
+                            selected -> 2.4.dp
+                            taskColor != null -> 2.0.dp
+                            else -> 1.4.dp
+                        },
+                        color = taskColor ?: if (selected) c.primary else c.line,
+                        shape = cardShape,
+                    )
+                    .pointerInput(task.id) {
+                        val slop = viewConfiguration.touchSlop
+                        val longPressMs = viewConfiguration.longPressTimeoutMillis
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            down.consume()
+                            val start = down.position
+                            val early = withTimeoutOrNull(longPressMs) {
+                                var result = "up"
+                                while (true) {
+                                    val event = awaitPointerEvent()
+                                    val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                    if (!change.pressed) {
+                                        result = "up"
+                                        break
+                                    }
+                                    if ((change.position - start).getDistance() > slop) {
+                                        result = "move"
+                                        break
+                                    }
+                                    change.consume()
+                                }
+                                result
+                            }
+                            when (early) {
+                                "up" -> onTap()
+                                "move" -> Unit
+                                null -> {
+                                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                                    var dragged = false
+                                    while (true) {
+                                        val event = awaitPointerEvent()
+                                        val change = event.changes.firstOrNull { it.id == down.id } ?: break
+                                        if (!change.pressed) break
+                                        val delta = change.position - change.previousPosition
+                                        if (delta != Offset.Zero) {
+                                            dragged = true
+                                            onDrag(delta.x / density, delta.y / density)
+                                            change.consume()
+                                        }
+                                    }
+                                    if (dragged) onDragEnd() else onLongPressEdit()
+                                }
+                            }
+                        }
+                    }
+                    .padding(12.dp)
+            ) {
+                Column(Modifier.padding(end = 14.dp)) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(5.dp),
+                    ) {
+                        if (taskColor != null) {
+                            Box(
+                                Modifier
+                                    .size(7.dp)
+                                    .clip(CircleShape)
+                                    .background(taskColor)
+                            )
+                        }
+                        Text(
+                            if (task.dateKey.isNotBlank()) "日期" else "任务",
+                            style = QType.over,
+                            color = taskColor ?: if (selected) c.primary else c.inkFaint,
+                        )
+                    }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        task.title,
+                        style = QType.sub,
+                        color = if (task.done) c.inkFaint else c.ink,
+                        textDecoration = if (task.done) TextDecoration.LineThrough else null,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    if (task.note.isNotBlank()) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            task.note,
+                            style = QType.small,
+                            color = if (task.done) c.inkFaint else c.inkSoft,
+                            maxLines = 3,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                    if (selected) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "再点编辑 · 长按拖动",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
+                }
+            }
+            DoneBadge(
+                done = task.done,
+                onToggle = onToggleTaskDone,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(4.dp),
+            )
         }
 
         if (task.anchors.isNotEmpty()) {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 task.anchors.forEach { anchor ->
                     val knowledgeNode = nodeById[anchor.nodeId]
+                    val isVideo = anchor.type == TaskAnchorType.Video
                     val knowledgeLabel = anchor.label.ifBlank { knowledgeNode?.name.orEmpty() }
+                    if (!isVideo && knowledgeLabel.isBlank()) return@forEach
+                    val anchorSelected = selectedAnchorId == anchor.id
                     val effectiveColor = parseTaskColor(anchor.color) ?: taskColor
-                    if (anchor.type == TaskAnchorType.Video) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AnchorLink(
-                                effectiveColor ?: c.inkFaint.copy(alpha = 0.55f)
-                            )
-                            AnchorChip(
-                                typeLabel = "视频",
-                                title = anchor.label.ifBlank { "B站视频" },
-                                url = anchor.url,
-                                color = effectiveColor,
-                                selected = false,
-                                isVideo = true,
-                                onClick = { onVideoAnchorTap(anchor) },
-                            )
-                        }
-                    } else if (knowledgeLabel.isNotBlank()) {
-                        val anchorSelected = selectedAnchorId == anchor.id
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            AnchorLink(
-                                effectiveColor ?: if (anchorSelected) c.primary else c.inkFaint.copy(alpha = 0.55f)
-                            )
-                            AnchorChip(
-                                typeLabel = "锚点",
-                                title = knowledgeLabel,
-                                url = "",
-                                color = effectiveColor,
-                                selected = anchorSelected,
-                                isVideo = false,
-                                onClick = { onKnowledgeAnchorTap(anchor) },
-                            )
-                        }
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AnchorLink(
+                            effectiveColor ?: if (anchorSelected) c.primary else c.inkFaint.copy(alpha = 0.55f)
+                        )
+                        AnchorChip(
+                            anchorId = anchor.id,
+                            typeLabel = if (isVideo) "视频" else "锚点",
+                            title = if (isVideo) anchor.label.ifBlank { "B站视频" } else knowledgeLabel,
+                            note = anchor.note,
+                            url = if (isVideo) anchor.url else "",
+                            color = effectiveColor,
+                            selected = anchorSelected,
+                            done = anchor.done,
+                            isVideo = isVideo,
+                            onTap = { onAnchorTap(anchor) },
+                            onLongPressEdit = { onAnchorLongPressEdit(anchor) },
+                            onDrag = onDrag,
+                            onDragEnd = onDragEnd,
+                            onToggleDone = { onToggleAnchorDone(anchor) },
+                        )
                     }
                 }
             }
@@ -747,7 +951,7 @@ private fun TaskEditorSheet(
     task: TaskNode?,
     nodes: List<KnowledgeNode>,
     onDismiss: () -> Unit,
-    onSave: (title: String, note: String, anchors: List<TaskAnchor>, color: String) -> Unit,
+    onSave: (title: String, note: String, anchors: List<TaskAnchor>, color: String, done: Boolean) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
     val c = LocalQ.current
@@ -755,6 +959,7 @@ private fun TaskEditorSheet(
     var title by remember(task?.id) { mutableStateOf(task?.title ?: "") }
     var note by remember(task?.id) { mutableStateOf(task?.note ?: "") }
     var color by remember(task?.id) { mutableStateOf(task?.color ?: "") }
+    var done by remember(task?.id) { mutableStateOf(task?.done ?: false) }
     var anchors by remember(task?.id) { mutableStateOf(task?.anchors ?: emptyList()) }
     var query by remember(task?.id) { mutableStateOf("") }
     var videoInput by remember(task?.id) { mutableStateOf("") }
@@ -830,12 +1035,24 @@ private fun TaskEditorSheet(
                 onSelect = { color = it },
                 modifier = Modifier.fillMaxWidth(),
             )
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "锚点默认跟随主节点颜色；手动给锚点选色后会固定，主节点再改色不会覆盖它。",
+                style = QType.monoSmall,
+                color = c.inkFaint,
+            )
+            Spacer(Modifier.height(6.dp))
+            CheckRow(
+                text = "标记为已完成",
+                checked = done,
+                onToggle = { done = !done },
+            )
 
             Spacer(Modifier.height(16.dp))
             Text("锚点（${anchors.size}）", style = QType.over, color = c.inkFaint)
             Spacer(Modifier.height(2.dp))
             Text(
-                "锚点颜色默认跟随主节点，点色点可以单独改色。",
+                "锚点颜色默认跟随主节点，点色点可单独改色；长按卡片上的锚点可改描述、颜色和完成状态。",
                 style = QType.monoSmall,
                 color = c.inkFaint,
             )
@@ -1041,7 +1258,7 @@ private fun TaskEditorSheet(
             Spacer(Modifier.height(18.dp))
             QButton(
                 text = if (task == null) "创建任务" else "保存修改",
-                onClick = { onSave(title.trim(), note.trim(), anchors, color) },
+                onClick = { onSave(title.trim(), note.trim(), anchors, color, done) },
                 variant = BtnVariant.Filled,
                 size = BtnSize.Lg,
                 icon = QIcons.check,
@@ -1058,6 +1275,139 @@ private fun TaskEditorSheet(
                     modifier = Modifier.fillMaxWidth(),
                 )
             }
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AnchorEditorSheet(
+    anchor: TaskAnchor,
+    taskColor: String,
+    defaultLabel: String,
+    onDismiss: () -> Unit,
+    onSave: (TaskAnchor) -> Unit,
+    onDelete: () -> Unit,
+) {
+    val c = LocalQ.current
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val isVideo = anchor.type == TaskAnchorType.Video
+    var label by remember(anchor.id) {
+        mutableStateOf(anchor.label.ifBlank { if (isVideo) "B站视频" else defaultLabel })
+    }
+    var note by remember(anchor.id) { mutableStateOf(anchor.note) }
+    var url by remember(anchor.id) { mutableStateOf(anchor.url) }
+    var color by remember(anchor.id) { mutableStateOf(anchor.color) }
+    var done by remember(anchor.id) { mutableStateOf(anchor.done) }
+    val inheritedColor = parseTaskColor(taskColor)
+
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = c.surface,
+        contentColor = c.ink,
+        shape = RoundedCornerShape(topStart = QRadius.xl, topEnd = QRadius.xl),
+        scrimColor = Color.Black.copy(alpha = if (c.dark) 0.5f else 0.28f),
+    ) {
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .navigationBarsPadding()
+                .imePadding()
+                .verticalScroll(rememberScrollState())
+                .padding(horizontal = 20.dp)
+                .padding(bottom = 24.dp),
+        ) {
+            Text(if (isVideo) "编辑视频锚点" else "编辑学科锚点", style = QType.h2, color = c.ink)
+            Spacer(Modifier.height(6.dp))
+            Text(
+                if (isVideo) "选中后再点一次才会打开链接；长按不动可以改描述、颜色和完成状态。"
+                else "选中后再点一次打开知识点详情；长按不动可以改描述、颜色和完成状态。",
+                style = QType.small,
+                color = c.inkSoft,
+            )
+            Spacer(Modifier.height(14.dp))
+            Text(if (isVideo) "标题" else "显示名称", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(4.dp))
+            QTextField(
+                value = label,
+                onValueChange = { label = it },
+                placeholder = defaultLabel,
+                minLines = 1,
+                maxLength = 80,
+            )
+            if (isVideo) {
+                Spacer(Modifier.height(12.dp))
+                Text("链接", style = QType.over, color = c.inkFaint)
+                Spacer(Modifier.height(4.dp))
+                QTextField(
+                    value = url,
+                    onValueChange = { url = it },
+                    placeholder = "https://b23.tv/...",
+                    minLines = 1,
+                    maxLength = 300,
+                )
+            }
+            Spacer(Modifier.height(12.dp))
+            Text("描述（可选）", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(4.dp))
+            QTextField(
+                value = note,
+                onValueChange = { note = it },
+                placeholder = "给这个锚点补一句说明",
+                minLines = 2,
+                maxLength = 120,
+            )
+            Spacer(Modifier.height(12.dp))
+            Text("颜色标识", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(2.dp))
+            val colorHint = if (color.isBlank()) {
+                "当前跟随主节点颜色" + (if (inheritedColor != null) "（主节点已设色）" else "（主节点暂无颜色）")
+            } else {
+                "已手动固定颜色，主节点再改色不会覆盖它"
+            }
+            Text(colorHint, style = QType.monoSmall, color = c.inkFaint)
+            Spacer(Modifier.height(6.dp))
+            ColorPickerRow(
+                selected = color,
+                inheritLabel = "跟随主节点",
+                onSelect = { color = it },
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            CheckRow(
+                text = "标记为已完成",
+                checked = done,
+                onToggle = { done = !done },
+            )
+            Spacer(Modifier.height(18.dp))
+            QButton(
+                text = "保存锚点",
+                onClick = {
+                    onSave(
+                        anchor.copy(
+                            label = label.trim().ifBlank { defaultLabel },
+                            note = note.trim(),
+                            url = if (isVideo) url.trim() else anchor.url,
+                            color = color,
+                            done = done,
+                        )
+                    )
+                },
+                variant = BtnVariant.Filled,
+                size = BtnSize.Lg,
+                icon = QIcons.check,
+                enabled = !isVideo || url.trim().isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Spacer(Modifier.height(8.dp))
+            QButton(
+                text = "删除这个锚点",
+                onClick = onDelete,
+                variant = BtnVariant.Danger,
+                size = BtnSize.Md,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }

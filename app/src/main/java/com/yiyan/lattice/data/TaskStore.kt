@@ -29,7 +29,11 @@ data class TaskAnchor(
     val label: String = "",
     val url: String = "",
     val rawText: String = "",
+    /** 空表示跟随主节点颜色；手动选色后写入十六进制色值并固定 */
     val color: String = "",
+    /** 锚点的补充描述 */
+    val note: String = "",
+    val done: Boolean = false,
 )
 
 /** 任务清单画布里的临时节点，不进入学科星图，也不参与学科进度/前置计算 */
@@ -39,6 +43,7 @@ data class TaskNode(
     val note: String = "",
     val anchors: List<TaskAnchor> = emptyList(),
     val color: String = "",
+    val done: Boolean = false,
     /** 按日期自动建的主节点用它识别，如 2026-12-21 */
     val dateKey: String = "",
     /** 画布世界坐标（单位 dp），左上角 */
@@ -129,6 +134,8 @@ class TaskStore(context: Context) {
                                 url = ao.optString("url"),
                                 rawText = ao.optString("rawText"),
                                 color = ao.optString("color"),
+                                note = ao.optString("note"),
+                                done = ao.optBoolean("done", false),
                             )
                         )
                     }
@@ -151,6 +158,7 @@ class TaskStore(context: Context) {
                         note = o.optString("note"),
                         anchors = anchors,
                         color = o.optString("color"),
+                        done = o.optBoolean("done", false),
                         dateKey = o.optString("dateKey"),
                         x = o.optDouble("x", 0.0).toFloat(),
                         y = o.optDouble("y", 0.0).toFloat(),
@@ -177,6 +185,8 @@ class TaskStore(context: Context) {
                         put("url", a.url)
                         put("rawText", a.rawText)
                         put("color", a.color)
+                        put("note", a.note)
+                        put("done", a.done)
                     }
                 )
             }
@@ -187,6 +197,7 @@ class TaskStore(context: Context) {
                     put("note", n.note)
                     put("anchors", anchorsArr)
                     put("color", n.color)
+                    put("done", n.done)
                     put("dateKey", n.dateKey)
                     put("x", n.x.toDouble())
                     put("y", n.y.toDouble())
@@ -203,6 +214,7 @@ class TaskStore(context: Context) {
         note: String,
         anchors: List<TaskAnchor>,
         color: String = "",
+        done: Boolean = false,
         dateKey: String = "",
         x: Float,
         y: Float,
@@ -213,6 +225,7 @@ class TaskStore(context: Context) {
             note = note,
             anchors = anchors,
             color = color,
+            done = done,
             dateKey = dateKey,
             x = x,
             y = y,
@@ -224,6 +237,42 @@ class TaskStore(context: Context) {
 
     fun updateNode(node: TaskNode) {
         nodes = nodes.map { if (it.id == node.id) node else it }
+        save()
+    }
+
+    fun toggleTaskDone(id: String) {
+        nodes = nodes.map { if (it.id == id) it.copy(done = !it.done) else it }
+        save()
+    }
+
+    fun toggleAnchorDone(taskId: String, anchorId: String) {
+        nodes = nodes.map { n ->
+            if (n.id == taskId) {
+                n.copy(anchors = n.anchors.map {
+                    if (it.id == anchorId) it.copy(done = !it.done) else it
+                })
+            } else {
+                n
+            }
+        }
+        save()
+    }
+
+    fun updateAnchor(taskId: String, anchor: TaskAnchor) {
+        nodes = nodes.map { n ->
+            if (n.id == taskId) {
+                n.copy(anchors = n.anchors.map { if (it.id == anchor.id) anchor else it })
+            } else {
+                n
+            }
+        }
+        save()
+    }
+
+    fun deleteAnchor(taskId: String, anchorId: String) {
+        nodes = nodes.map { n ->
+            if (n.id == taskId) n.copy(anchors = n.anchors.filterNot { it.id == anchorId }) else n
+        }
         save()
     }
 

@@ -1,0 +1,643 @@
+{
+  "format": "lattice-map",
+  "version": 1,
+  "title": "高中英语星图",
+  "nodes": [
+    {
+      "id": "eng-001",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "简单句 中英文句子对比",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 1,
+      "part": "1.简单句 中英文句子对比",
+      "durationSec": 2913,
+      "duration": "48:33",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk"
+    },
+    {
+      "id": "eng-002",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "简单句的成分",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 2,
+      "part": "2.简单句的成分",
+      "durationSec": 1821,
+      "duration": "30:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=2"
+    },
+    {
+      "id": "eng-003",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "非谓语动词",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 3,
+      "part": "3.非谓语动词",
+      "durationSec": 2078,
+      "duration": "34:38",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=3"
+    },
+    {
+      "id": "eng-004",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "主语的成分",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 4,
+      "part": "4.主语的成分",
+      "durationSec": 1998,
+      "duration": "33:18",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=4"
+    },
+    {
+      "id": "eng-005",
+      "subject": "英语",
+      "category": "句子成分与基础",
+      "name": "主语的练习 宾语成分",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 5,
+      "part": "5.主语的练习 宾语成分",
+      "durationSec": 1765,
+      "duration": "29:25",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=5"
+    },
+    {
+      "id": "eng-006",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "动词和动词的时态与语态",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 6,
+      "part": "6.动词和动词的时态与语态",
+      "durationSec": 2563,
+      "duration": "42:43",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=6"
+    },
+    {
+      "id": "eng-007",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "英语中的16种时态",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 7,
+      "part": "7.英语中的16种时态",
+      "durationSec": 2832,
+      "duration": "47:12",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=7"
+    },
+    {
+      "id": "eng-008",
+      "subject": "英语",
+      "category": "动词与时态",
+      "name": "简单句在高考中的应用",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 8,
+      "part": "8.简单句在高考中的应用",
+      "durationSec": 3499,
+      "duration": "58:19",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=8"
+    },
+    {
+      "id": "eng-009",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 9,
+      "part": "9.并列句",
+      "durationSec": 2059,
+      "duration": "34:19",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=9"
+    },
+    {
+      "id": "eng-010",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的关系",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 10,
+      "part": "10.并列句的关系",
+      "durationSec": 1851,
+      "duration": "30:51",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=10"
+    },
+    {
+      "id": "eng-011",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的考点分析",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 11,
+      "part": "11.并列句的考点分析",
+      "durationSec": 2479,
+      "duration": "41:19",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=11"
+    },
+    {
+      "id": "eng-012",
+      "subject": "英语",
+      "category": "并列句",
+      "name": "并列句的读懂句子真题",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 12,
+      "part": "12.并列句的读懂句子真题",
+      "durationSec": 2239,
+      "duration": "37:19",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=12"
+    },
+    {
+      "id": "eng-013",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "名词和名词性从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 13,
+      "part": "13.名词和名词性从句",
+      "durationSec": 2150,
+      "duration": "35:50",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=13"
+    },
+    {
+      "id": "eng-014",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "名词性从句的3类型",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 14,
+      "part": "14.名词性从句的3类型",
+      "durationSec": 2156,
+      "duration": "35:56",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=14"
+    },
+    {
+      "id": "eng-015",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "主语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 15,
+      "part": "15.主语从句",
+      "durationSec": 2354,
+      "duration": "39:14",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=15"
+    },
+    {
+      "id": "eng-016",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "宾语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 16,
+      "part": "16.宾语从句",
+      "durationSec": 2510,
+      "duration": "41:50",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=16"
+    },
+    {
+      "id": "eng-017",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "同位语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 17,
+      "part": "17.同位语从句",
+      "durationSec": 2822,
+      "duration": "47:02",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=17"
+    },
+    {
+      "id": "eng-018",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "单句改错 一",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 18,
+      "part": "18.单句改错 一",
+      "durationSec": 1763,
+      "duration": "29:23",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=18"
+    },
+    {
+      "id": "eng-019",
+      "subject": "英语",
+      "category": "名词性从句",
+      "name": "单句改错 二",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 19,
+      "part": "19.单句改错 二",
+      "durationSec": 2064,
+      "duration": "34:24",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=19"
+    },
+    {
+      "id": "eng-020",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语和定语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 20,
+      "part": "20.定语和定语从句",
+      "durationSec": 2765,
+      "duration": "46:05",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=20"
+    },
+    {
+      "id": "eng-021",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句的构成",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 21,
+      "part": "21.定语从句的构成",
+      "durationSec": 3417,
+      "duration": "56:57",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=21"
+    },
+    {
+      "id": "eng-022",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句的特殊用法",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 22,
+      "part": "22.定语从句的特殊用法",
+      "durationSec": 3131,
+      "duration": "52:11",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=22"
+    },
+    {
+      "id": "eng-023",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句和同位语从句的区别",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 23,
+      "part": "23.定语从句和同位语从句的区别",
+      "durationSec": 2159,
+      "duration": "35:59",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=23"
+    },
+    {
+      "id": "eng-024",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句之写作",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 24,
+      "part": "24.定语从句之写作",
+      "durationSec": 1957,
+      "duration": "32:37",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=24"
+    },
+    {
+      "id": "eng-025",
+      "subject": "英语",
+      "category": "定语从句",
+      "name": "定语从句之读懂句子真题",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 25,
+      "part": "25.定语从句之读懂句子真题",
+      "durationSec": 2821,
+      "duration": "47:01",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=25"
+    },
+    {
+      "id": "eng-026",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语和状语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 26,
+      "part": "26.状语和状语从句",
+      "durationSec": 2239,
+      "duration": "37:19",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=26"
+    },
+    {
+      "id": "eng-027",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句的构成",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 27,
+      "part": "27.状语从句的构成",
+      "durationSec": 2398,
+      "duration": "39:58",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=27"
+    },
+    {
+      "id": "eng-028",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句与定语从句的区别",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 28,
+      "part": "28.状语从句与定语从句的区别",
+      "durationSec": 1658,
+      "duration": "27:38",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=28"
+    },
+    {
+      "id": "eng-029",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "让步状语从句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 29,
+      "part": "29.让步状语从句",
+      "durationSec": 2002,
+      "duration": "33:22",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=29"
+    },
+    {
+      "id": "eng-030",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语从句转化成分词做状语",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 30,
+      "part": "30.状语从句转化成分词做状语",
+      "durationSec": 2427,
+      "duration": "40:27",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=30"
+    },
+    {
+      "id": "eng-031",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语和状语从句考点使用",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 31,
+      "part": "31.状语和状语从句考点使用",
+      "durationSec": 1941,
+      "duration": "32:21",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=31"
+    },
+    {
+      "id": "eng-032",
+      "subject": "英语",
+      "category": "状语从句",
+      "name": "状语之读懂句子真题",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 32,
+      "part": "32.状语之读懂句子真题",
+      "durationSec": 3350,
+      "duration": "55:50",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=32"
+    },
+    {
+      "id": "eng-033",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "句子所有成分大总结",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 33,
+      "part": "33.句子所有成分大总结",
+      "durationSec": 3449,
+      "duration": "57:29",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=33"
+    },
+    {
+      "id": "eng-034",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "英语中的特殊结构",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 34,
+      "part": "34.英语中的特殊结构",
+      "durationSec": 2137,
+      "duration": "35:37",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=34"
+    },
+    {
+      "id": "eng-035",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "英语特殊结构之例句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 35,
+      "part": "35.英语特殊结构之例句",
+      "durationSec": 3421,
+      "duration": "57:01",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=35"
+    },
+    {
+      "id": "eng-036",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "倒装句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 36,
+      "part": "36.倒装句",
+      "durationSec": 2523,
+      "duration": "42:03",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=36"
+    },
+    {
+      "id": "eng-037",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "感叹句",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 37,
+      "part": "37.感叹句",
+      "durationSec": 2236,
+      "duration": "37:16",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=37"
+    },
+    {
+      "id": "eng-038",
+      "subject": "英语",
+      "category": "特殊结构",
+      "name": "特殊结构之读懂句子",
+      "bvid": "BV1Q6TQ6HEFk",
+      "aid": 116871965706418,
+      "page": 38,
+      "part": "38.特殊结构之读懂句子",
+      "durationSec": 2446,
+      "duration": "40:46",
+      "videoUrl": "https://www.bilibili.com/video/BV1Q6TQ6HEFk?p=38"
+    }
+  ],
+  "prereqs": {
+    "eng-002": [
+      "eng-001"
+    ],
+    "eng-003": [
+      "eng-002"
+    ],
+    "eng-004": [
+      "eng-002"
+    ],
+    "eng-005": [
+      "eng-002",
+      "eng-004"
+    ],
+    "eng-006": [
+      "eng-002"
+    ],
+    "eng-007": [
+      "eng-006"
+    ],
+    "eng-008": [
+      "eng-002",
+      "eng-006",
+      "eng-007"
+    ],
+    "eng-009": [
+      "eng-001",
+      "eng-002"
+    ],
+    "eng-010": [
+      "eng-009"
+    ],
+    "eng-011": [
+      "eng-010"
+    ],
+    "eng-012": [
+      "eng-011"
+    ],
+    "eng-013": [
+      "eng-002",
+      "eng-004",
+      "eng-005"
+    ],
+    "eng-014": [
+      "eng-013"
+    ],
+    "eng-015": [
+      "eng-004",
+      "eng-013",
+      "eng-014"
+    ],
+    "eng-016": [
+      "eng-005",
+      "eng-013",
+      "eng-014"
+    ],
+    "eng-017": [
+      "eng-013",
+      "eng-014"
+    ],
+    "eng-018": [
+      "eng-015",
+      "eng-016",
+      "eng-017"
+    ],
+    "eng-019": [
+      "eng-018"
+    ],
+    "eng-020": [
+      "eng-002"
+    ],
+    "eng-021": [
+      "eng-020"
+    ],
+    "eng-022": [
+      "eng-021"
+    ],
+    "eng-023": [
+      "eng-017",
+      "eng-021"
+    ],
+    "eng-024": [
+      "eng-021",
+      "eng-022"
+    ],
+    "eng-025": [
+      "eng-021",
+      "eng-022"
+    ],
+    "eng-026": [
+      "eng-002"
+    ],
+    "eng-027": [
+      "eng-026"
+    ],
+    "eng-028": [
+      "eng-021",
+      "eng-027"
+    ],
+    "eng-029": [
+      "eng-027"
+    ],
+    "eng-030": [
+      "eng-003",
+      "eng-027"
+    ],
+    "eng-031": [
+      "eng-027",
+      "eng-029"
+    ],
+    "eng-032": [
+      "eng-027",
+      "eng-031"
+    ],
+    "eng-033": [
+      "eng-002",
+      "eng-004",
+      "eng-005",
+      "eng-020",
+      "eng-026"
+    ],
+    "eng-034": [
+      "eng-003",
+      "eng-033"
+    ],
+    "eng-035": [
+      "eng-034"
+    ],
+    "eng-036": [
+      "eng-033",
+      "eng-034"
+    ],
+    "eng-037": [
+      "eng-002",
+      "eng-034"
+    ],
+    "eng-038": [
+      "eng-034",
+      "eng-035",
+      "eng-036"
+    ]
+  }
+}
