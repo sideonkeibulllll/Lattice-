@@ -2,14 +2,20 @@ package com.yiyan.lattice
 
 import android.app.Activity
 import android.content.Context
+import android.os.SystemClock
 import androidx.compose.foundation.background
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -18,6 +24,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -30,6 +37,7 @@ import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.ReviewNotifier
 import com.yiyan.lattice.data.StarMapStore
+import com.yiyan.lattice.data.StartupTrace
 import com.yiyan.lattice.data.TaskStore
 import com.yiyan.lattice.data.TeachingPlanStore
 import com.yiyan.lattice.data.ViewportStore
@@ -39,6 +47,7 @@ import com.yiyan.lattice.theme.GraphPalette
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.ModeSetting
 import com.yiyan.lattice.theme.QIcons
+import com.yiyan.lattice.theme.QType
 import com.yiyan.lattice.theme.QinglanTheme
 import com.yiyan.lattice.ui.BottomNav
 import com.yiyan.lattice.ui.DiagnoseScreen
@@ -50,6 +59,18 @@ import com.yiyan.lattice.ui.ReviewScreen
 import com.yiyan.lattice.ui.SearchSheet
 import com.yiyan.lattice.ui.StarMapScreen
 import com.yiyan.lattice.ui.TaskCanvasScreen
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
+
+private data class LoadedMap(
+    val nodes: List<KnowledgeNode>,
+    val prereqGraph: PrerequisiteGraph,
+    val store: ProgressStore,
+    val subjects: List<String>,
+    val categoryIndex: Map<String, Int>,
+    val isCustomMap: Boolean,
+    val mapTitle: String,
+)
 
 @Composable
 fun LatticeApp() {
@@ -86,49 +107,62 @@ fun LatticeApp() {
     val mapStore = remember { StarMapStore(ctx) }
     var mapMode by remember { mutableStateOf(mapStore.activeMode) }
     var mapVersion by remember { mutableIntStateOf(0) }
-    val nodes = remember(mapMode, mapVersion) { mapStore.loadNodes() }
-    val store = remember(mapMode, mapVersion) {
-        ProgressStore(ctx, if (mapMode == StarMapStore.MODE_CUSTOM) "custom" else "builtin")
-    }
-    val prereqGraph = remember(nodes, mapMode, mapVersion) { mapStore.loadPrerequisiteGraph(nodes) }
-    val subjects = remember(nodes) { NodeRepository.subjectsOf(nodes) }
-    val isCustomMap = mapMode == StarMapStore.MODE_CUSTOM
-    val mapTitle = remember(mapMode, mapVersion) { if (isCustomMap) mapStore.customTitle() else "内置六科" }
-    val categoryIndex = remember(nodes) { GraphPalette.buildCategoryIndex(nodes) }
+    var loaded by remember { mutableStateOf<LoadedMap?>(null) }
     val viewStore = remember { ViewportStore(ctx) }
     val planStore = remember { TeachingPlanStore(ctx) }
     val taskStore = remember { TaskStore(ctx) }
     var tab by remember { mutableStateOf(0) }
-    var subject by remember {
-        mutableStateOf(
-            viewStore.lastSubject?.takeIf { it in subjects }
-                ?: subjects.firstOrNull { it == "数学" }
-                ?: subjects.firstOrNull().orEmpty()
-        )
-    }
-    var focusNodeId by remember {
-        mutableStateOf(viewStore.focusNodeId?.takeIf { id -> nodes.any { it.id == id } })
-    }
+    var subject by remember { mutableStateOf(viewStore.lastSubject ?: "数学") }
+    var focusNodeId by remember { mutableStateOf<String?>(null) }
     var sheetNode by remember { mutableStateOf<KnowledgeNode?>(null) }
     var showDiagnose by remember { mutableStateOf(false) }
     var showSearch by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
+    var coldStartRecorded by remember { mutableStateOf(false) }
+
+    // 首帧打点：界面骨架画出来后记录
+    LaunchedEffect(Unit) {
+        withFrameNanos { }
+        StartupTrace.markFirstFrame()
+    }
+
+    // 节点、前置图、进度存储、章节配色放到后台线程加载，避免阻塞首帧
+    LaunchedEffect(mapMode, mapVersion) {
+        val t0 = SystemClock.elapsedRealtime()
+        val res = withContext(Dispatchers.Default) {
+            val custom = mapMode == StarMapStore.MODE_CUSTOM
+            val n = mapStore.loadNodes()
+            val g = mapStore.loadPrerequisiteGraph(n)
+            val s = ProgressStore(ctx, if (custom) "custom" else "builtin")
+            val subs = NodeRepository.subjectsOf(n)
+            val ci = GraphPalette.buildCategoryIndex(n)
+            val title = if (custom) mapStore.customTitle() else "内置六科"
+            LoadedMap(n, g, s, subs, ci, custom, title)
+        }
+        val loadMs = SystemClock.elapsedRealtime() - t0
+        loaded = res
+        if (!coldStartRecorded) {
+            coldStartRecorded = true
+            StartupTrace.markDataLoaded(loadMs)
+        }
+        val subs = res.subjects
+        val restoredSub = viewStore.lastSubject?.takeIf { it in subs }
+        val curSub = subject.takeIf { it in subs }
+            ?: restoredSub
+            ?: subs.firstOrNull { it == "数学" }
+            ?: subs.firstOrNull().orEmpty()
+        subject = curSub
+        if (viewStore.lastSubject != curSub) viewStore.rememberSubject(curSub)
+        val savedFocus = viewStore.focusNodeId
+        focusNodeId = if (savedFocus != null && res.nodes.any { it.id == savedFocus }) savedFocus else null
+        sheetNode = null
+        showDiagnose = false
+        showSearch = false
+    }
 
     // 切换页面或关闭弹层时刷新“现在”，让复习到期状态及时更新
     LaunchedEffect(tab, showDiagnose, sheetNode, focusNodeId) {
         now = System.currentTimeMillis()
-    }
-    LaunchedEffect(subject) {
-        viewStore.rememberSubject(subject)
-    }
-    LaunchedEffect(nodes) {
-        if (subject !in subjects) {
-            subject = subjects.firstOrNull { it == "数学" } ?: subjects.firstOrNull().orEmpty()
-        }
-        if (focusNodeId != null && nodes.none { it.id == focusNodeId }) {
-            focusNodeId = null
-            viewStore.rememberFocusNode(null)
-        }
     }
     LaunchedEffect(Unit) {
         ReviewNotifier.ensureChannel(ctx)
@@ -138,6 +172,7 @@ fun LatticeApp() {
     fun reloadMap() {
         mapMode = mapStore.activeMode
         mapVersion++
+        loaded = null
         sheetNode = null
         showDiagnose = false
         showSearch = false
@@ -145,6 +180,13 @@ fun LatticeApp() {
         viewStore.rememberFocusNode(null)
         ReviewNotifier.reschedule(ctx)
     }
+
+    fun navItems(badge: Int) = listOf(
+        NavItem("星图", QIcons.star),
+        NavItem("复习", QIcons.clock, badge = badge),
+        NavItem("清单", QIcons.bookmark),
+        NavItem("我的", QIcons.person),
+    )
 
     QinglanTheme(accent = accent, dark = dark) {
         val c = LocalQ.current
@@ -159,134 +201,161 @@ fun LatticeApp() {
 
         val navBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
         val navHeight = 64.dp
-        val dueCount = store.dueNodeIds(now).size
+        val data = loaded
+        val dueCount = data?.store?.dueNodeIds(now)?.size ?: 0
 
         Box(Modifier.fillMaxSize().background(c.bg)) {
             LatticeBackdrop(Modifier.fillMaxSize())
 
-            if (showDiagnose) {
-                DiagnoseScreen(
-                    nodes = nodes,
-                    store = store,
-                    onBack = { showDiagnose = false },
-                    bottomPadding = navBottom,
-                )
-            } else {
-                Box(Modifier.fillMaxSize().padding(bottom = navHeight + navBottom)) {
-                    when (tab) {
-                        0 -> StarMapScreen(
-                            nodes = nodes,
-                            subjects = subjects,
-                            isCustomMap = isCustomMap,
-                            mapTitle = mapTitle,
-                            subject = subject,
-                            onSubject = { s ->
-                                subject = s
-                                if (focusNodeId != null) {
-                                    focusNodeId = null
-                                    viewStore.rememberFocusNode(null)
-                                }
-                            },
-                            store = store,
-                            now = now,
-                            dark = dark,
-                            onToggleDark = {
-                                modeSetting = if (dark) ModeSetting.Light else ModeSetting.Dark
-                            },
-                            onOpenNode = { sheetNode = it },
-                            onOpenDiagnose = { showDiagnose = true },
-                            onOpenSearch = { showSearch = true },
-                            prereqGraph = prereqGraph,
-                            categoryIndex = categoryIndex,
-                            viewStore = viewStore,
-                            planStore = planStore,
-                            focusNodeId = focusNodeId,
-                            onExitFocus = {
-                                focusNodeId = null
-                                viewStore.rememberFocusNode(null)
-                            },
-                            eyeHidden = viewStore.eyeHidden,
-                            onToggleEye = { viewStore.rememberEyeHidden(!viewStore.eyeHidden) },
-                        )
-                        1 -> ReviewScreen(
-                            nodes = nodes,
-                            store = store,
-                            now = now,
-                            onOpenNode = { sheetNode = it },
-                            bottomPadding = 0.dp,
-                        )
-                        2 -> TaskCanvasScreen(
-                            nodes = nodes,
-                            store = store,
-                            taskStore = taskStore,
-                            now = now,
-                            onOpenNode = { sheetNode = it },
-                            bottomPadding = 0.dp,
-                        )
-                        else -> MeScreen(
-                            nodes = nodes,
-                            subjects = subjects,
-                            prereqGraph = prereqGraph,
-                            store = store,
-                            now = now,
-                            accentId = accentId,
-                            modeSetting = modeSetting,
-                            dark = dark,
-                            onAccent = { accentId = it },
-                            onMode = { modeSetting = it },
-                            onOpenDiagnose = { showDiagnose = true },
-                            bottomPadding = 0.dp,
-                            planStore = planStore,
-                            viewStore = viewStore,
-                            mapStore = mapStore,
-                            isCustomMap = isCustomMap,
-                            mapTitle = mapTitle,
-                            onMapChanged = { reloadMap() },
-                        )
-                    }
+            if (data == null) {
+                // 首帧骨架：先出背景、标题和底部导航，数据就绪后再画星图
+                val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+                Column(
+                    Modifier
+                        .fillMaxSize()
+                        .padding(start = 20.dp, end = 20.dp, top = statusTop + 12.dp),
+                ) {
+                    Text("知识星图", style = QType.h2, color = c.ink)
+                    Spacer(Modifier.height(2.dp))
+                    Text("正在载入星图…", style = QType.small, color = c.inkSoft)
                 }
-
                 BottomNav(
                     current = tab,
-                    items = listOf(
-                        NavItem("星图", QIcons.star),
-                        NavItem("复习", QIcons.clock, badge = dueCount),
-                        NavItem("清单", QIcons.bookmark),
-                        NavItem("我的", QIcons.person),
-                    ),
+                    items = navItems(0),
                     onSelect = { tab = it },
                     modifier = Modifier.align(Alignment.BottomCenter),
                 )
-            }
+            } else {
+                val nodes = data.nodes
+                val store = data.store
+                val prereqGraph = data.prereqGraph
+                val subjects = data.subjects
+                val categoryIndex = data.categoryIndex
+                val isCustomMap = data.isCustomMap
+                val mapTitle = data.mapTitle
+                val effectiveSubject = subject.takeIf { it in subjects } ?: subjects.firstOrNull().orEmpty()
+                val effectiveFocusId = focusNodeId?.takeIf { id -> nodes.any { it.id == id } }
 
-            val node = sheetNode
-            if (node != null) {
-                NodeSheet(
-                    node = node,
-                    store = store,
-                    taskStore = taskStore,
-                    now = now,
-                    onDismiss = { sheetNode = null },
-                    prereqGraph = prereqGraph,
-                    onOpenNode = { sheetNode = it },
-                    onFocus = {
-                        focusNodeId = node.id
-                        viewStore.rememberFocusNode(node.id)
-                        sheetNode = null
-                    },
-                    isFocused = focusNodeId == node.id,
-                )
-            }
+                if (showDiagnose) {
+                    DiagnoseScreen(
+                        nodes = nodes,
+                        store = store,
+                        onBack = { showDiagnose = false },
+                        bottomPadding = navBottom,
+                    )
+                } else {
+                    Box(Modifier.fillMaxSize().padding(bottom = navHeight + navBottom)) {
+                        when (tab) {
+                            0 -> StarMapScreen(
+                                nodes = nodes,
+                                subjects = subjects,
+                                isCustomMap = isCustomMap,
+                                mapTitle = mapTitle,
+                                subject = effectiveSubject,
+                                onSubject = { s ->
+                                    subject = s
+                                    viewStore.rememberSubject(s)
+                                    if (focusNodeId != null) {
+                                        focusNodeId = null
+                                        viewStore.rememberFocusNode(null)
+                                    }
+                                },
+                                store = store,
+                                now = now,
+                                dark = dark,
+                                onToggleDark = {
+                                    modeSetting = if (dark) ModeSetting.Light else ModeSetting.Dark
+                                },
+                                onOpenNode = { sheetNode = it },
+                                onOpenDiagnose = { showDiagnose = true },
+                                onOpenSearch = { showSearch = true },
+                                prereqGraph = prereqGraph,
+                                categoryIndex = categoryIndex,
+                                viewStore = viewStore,
+                                planStore = planStore,
+                                focusNodeId = effectiveFocusId,
+                                onExitFocus = {
+                                    focusNodeId = null
+                                    viewStore.rememberFocusNode(null)
+                                },
+                                eyeHidden = viewStore.eyeHidden,
+                                onToggleEye = { viewStore.rememberEyeHidden(!viewStore.eyeHidden) },
+                            )
+                            1 -> ReviewScreen(
+                                nodes = nodes,
+                                store = store,
+                                now = now,
+                                onOpenNode = { sheetNode = it },
+                                bottomPadding = 0.dp,
+                            )
+                            2 -> TaskCanvasScreen(
+                                nodes = nodes,
+                                store = store,
+                                taskStore = taskStore,
+                                now = now,
+                                onOpenNode = { sheetNode = it },
+                                bottomPadding = 0.dp,
+                            )
+                            else -> MeScreen(
+                                nodes = nodes,
+                                subjects = subjects,
+                                prereqGraph = prereqGraph,
+                                store = store,
+                                now = now,
+                                accentId = accentId,
+                                modeSetting = modeSetting,
+                                dark = dark,
+                                onAccent = { accentId = it },
+                                onMode = { modeSetting = it },
+                                onOpenDiagnose = { showDiagnose = true },
+                                bottomPadding = 0.dp,
+                                planStore = planStore,
+                                viewStore = viewStore,
+                                mapStore = mapStore,
+                                isCustomMap = isCustomMap,
+                                mapTitle = mapTitle,
+                                onMapChanged = { reloadMap() },
+                            )
+                        }
+                    }
 
-            if (showSearch) {
-                SearchSheet(
-                    nodes = nodes,
-                    onPick = { n ->
-                        showSearch = false
-                        sheetNode = n
-                    },
-                    onDismiss = { showSearch = false },
-                )
+                    BottomNav(
+                        current = tab,
+                        items = navItems(dueCount),
+                        onSelect = { tab = it },
+                        modifier = Modifier.align(Alignment.BottomCenter),
+                    )
+                }
+
+                val node = sheetNode
+                if (node != null) {
+                    NodeSheet(
+                        node = node,
+                        store = store,
+                        taskStore = taskStore,
+                        now = now,
+                        onDismiss = { sheetNode = null },
+                        prereqGraph = prereqGraph,
+                        onOpenNode = { sheetNode = it },
+                        onFocus = {
+                            focusNodeId = node.id
+                            viewStore.rememberFocusNode(node.id)
+                            sheetNode = null
+                        },
+                        isFocused = effectiveFocusId == node.id,
+                    )
+                }
+
+                if (showSearch) {
+                    SearchSheet(
+                        nodes = nodes,
+                        onPick = { n ->
+                            showSearch = false
+                            sheetNode = n
+                        },
+                        onDismiss = { showSearch = false },
+                    )
+                }
             }
         }
     }

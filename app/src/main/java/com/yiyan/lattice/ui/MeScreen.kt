@@ -69,6 +69,7 @@ import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.ReviewNotifySettings
 import com.yiyan.lattice.data.StarMapStore
 import com.yiyan.lattice.data.StarState
+import com.yiyan.lattice.data.StartupTrace
 import com.yiyan.lattice.data.TeachingPlan
 import com.yiyan.lattice.data.TeachingPlanStore
 import com.yiyan.lattice.data.ViewportStore
@@ -142,6 +143,7 @@ fun MeScreen(
     val mapImportScope = rememberCoroutineScope()
     val customExists = remember(mapTick, isCustomMap) { mapStore.hasCustomMap() }
     val customInfo = remember(mapTick, isCustomMap) { mapStore.customSummary() }
+    val libraryCount = remember(mapTick, isCustomMap) { mapStore.libraryCount() }
     val mapPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         importBusy = true
@@ -511,6 +513,12 @@ fun MeScreen(
                             color = c.inkFaint,
                         )
                     }
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        "节点库 $libraryCount 个节点 · 每次导入本地定义会自动累积，新星图可用 ref 引用内置六科或节点库节点",
+                        style = QType.monoSmall,
+                        color = c.inkFaint,
+                    )
                     Spacer(Modifier.height(10.dp))
                     QButton(
                         text = if (importBusy) "正在读取…" else "导入星图 JSON",
@@ -976,19 +984,28 @@ fun MeScreen(
         }
 
         item(key = "about") {
+            val startup = remember { StartupTrace.last(ctx) }
             Column(
                 Modifier
                     .fillMaxWidth()
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.7.1", style = QType.mono, color = c.inkFaint)
+                Text("Lattice 1.7.2", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",
                     style = QType.small,
                     color = c.inkFaint,
                 )
+                if (startup != null) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        "上次冷启动：首帧 ${startup.firstFrameMs} ms · 数据 ${startup.dataMs} ms · 就绪 ${startup.readyMs} ms",
+                        style = QType.monoSmall,
+                        color = c.inkFaint,
+                    )
+                }
             }
         }
     }
@@ -1007,6 +1024,15 @@ fun MeScreen(
                         style = QType.small,
                         color = c.ink,
                     )
+                    if (s.localCount > 0 || s.builtinRefCount > 0 || s.libraryRefCount > 0 || s.unresolvedRefCount > 0) {
+                        Spacer(Modifier.height(4.dp))
+                        Text(
+                            "本地定义 ${s.localCount} · 引用内置 ${s.builtinRefCount} · 引用节点库 ${s.libraryRefCount}" +
+                                if (s.unresolvedRefCount > 0) " · 未解析 ${s.unresolvedRefCount}" else "",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
                     if (s.warnings.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
                         Text("提示", style = QType.label, color = c.warning)
@@ -1082,6 +1108,9 @@ fun MeScreen(
                         "· prereqs 表示「后继: [前置...]」，也支持 [{\"from\":\"p-001\",\"to\":\"p-002\"}] 写法\n" +
                             "· 未知 id、重复 id、自环会自动清洗，成环会自动断开\n" +
                             "· videoUrl 可选，支持 B 站链接；duration 可写 \"20:10\" 或 durationSec 秒数\n" +
+                            "· 引用其他节点：nodes 里直接写 \"math-035\"，或写 { \"ref\": \"lib:p-001\", \"subject\": \"计划\", \"category\": \"12月\", \"id\": \"别名\" } 覆盖分组/别名\n" +
+                            "· 引用来源顺序：本文件本地定义 → 本文件 library → 节点库 → 内置六科；找不到的引用会警告并跳过\n" +
+                            "· 引用不继承原前置，也不会把引用节点写回节点库；本地定义和 library 会自动累积进节点库\n" +
                             "· 完整字段说明和给 AI 的提示词模板见项目根目录《星图开发指南.md》",
                         style = QType.monoSmall,
                         color = c.inkSoft,

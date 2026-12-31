@@ -140,7 +140,6 @@ fun StarMapScreen(
             nodes.filter { it.subject == subject }
         }
     }
-    val moduleGraph = remember(moduleBaseNodes, density) { buildModuleGraph(moduleBaseNodes, density) }
 
     Column(Modifier.fillMaxSize()) {
         if (!eyeHidden) {
@@ -215,7 +214,7 @@ fun StarMapScreen(
         }
         StarGraphCanvas(
             graph = graph,
-            moduleGraph = moduleGraph,
+            moduleBaseNodes = moduleBaseNodes,
             viewKey = viewKey,
             focusTarget = focusNode,
             prereqGraph = prereqGraph,

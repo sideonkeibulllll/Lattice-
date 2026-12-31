@@ -559,7 +559,7 @@ fun buildFocusGraph(
 @Composable
 fun StarGraphCanvas(
     graph: DrawableGraph,
-    moduleGraph: DrawableGraph,
+    moduleBaseNodes: List<KnowledgeNode>,
     viewKey: String,
     focusTarget: KnowledgeNode?,
     prereqGraph: PrerequisiteGraph,
@@ -580,6 +580,11 @@ fun StarGraphCanvas(
     val scope = rememberCoroutineScope()
 
     var moduleMode by remember(viewKey) { mutableStateOf(false) }
+    // 模块图只在真正切到模块模式时才构建，启动时不白算
+    val moduleGraph = remember(moduleMode, moduleBaseNodes, density) {
+        if (moduleMode) buildModuleGraph(moduleBaseNodes, density)
+        else DrawableGraph(emptyList(), emptyList(), 1f, 1f)
+    }
     val activeGraph = if (moduleMode) moduleGraph else graph
     val effectiveViewKey = "$viewKey:${if (moduleMode) "module" else "net"}"
     var scale by remember(effectiveViewKey) { mutableFloatStateOf(1f) }
@@ -590,8 +595,9 @@ fun StarGraphCanvas(
     val selectedAncestors = remember(selectedNodeId, prereqGraph) {
         selectedNodeId?.let { prereqGraph.ancestors(it) } ?: emptySet()
     }
-    val timeCosts = remember(activeGraph, prereqGraph, store.records, store.fogged, store.groupDiag, now) {
-        activeGraph.nodes.associate { it.node.id to prereqGraph.timeCost(it.node.id, store, now) }
+    // 时间成本只在节点可见且缩放够大时按需计算并缓存，且不依赖 now（点亮/变暗都算已学）
+    val timeCostCache = remember(activeGraph, prereqGraph, store.records, store.fogged, store.groupDiag) {
+        HashMap<String, Int>()
     }
     val focusTimeCost = remember(focusTarget?.id, prereqGraph, store.records, store.fogged, store.groupDiag, now) {
         focusTarget?.let { prereqGraph.timeCost(it.id, store, now) }
@@ -942,7 +948,11 @@ fun StarGraphCanvas(
                             constraints = Constraints(maxWidth = maxW),
                         )
                         if (showSub) {
-                            val timeText = timeCosts[node.id]?.totalSec?.let { formatDurationShort(it) }.orEmpty()
+                            val timeText = formatDurationShort(
+                                timeCostCache.getOrPut(node.id) {
+                                    prereqGraph.timeCost(node.id, store, now).totalSec
+                                }
+                            )
                             val subText = when {
                                 st == StarState.Lit -> "已点亮"
                                 st == StarState.Dim -> "待复习"
