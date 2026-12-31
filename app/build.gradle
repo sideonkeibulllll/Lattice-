@@ -4,6 +4,71 @@ plugins {
     id 'org.jetbrains.kotlin.plugin.compose'
 }
 
+// 预置星图：根目录「预置星图/」下的 *.json 会复制为 assets/preset_maps/*.json 并生成 index.json，随 APK 打包带上
+def presetMapSrcDir = rootProject.layout.projectDirectory.dir('预置星图').asFile
+def presetMapsGenRoot = layout.buildDirectory.dir('generated/presetMaps').get().asFile
+def presetMapsOutDir = new File(presetMapsGenRoot, 'preset_maps')
+
+tasks.register('syncPresetMaps') {
+    group = 'build'
+    description = 'Sync map JSON files in 预置星图/ to assets/preset_maps/ with index.json'
+    def srcDir = presetMapSrcDir
+    def outDir = presetMapsOutDir
+    // 文件都很小，每次构建重新同步，避免目录内容变了不生效
+    outputs.upToDateWhen { false }
+    doLast {
+        if (outDir.exists()) outDir.deleteDir()
+        outDir.mkdirs()
+        def files = []
+        if (srcDir.isDirectory()) {
+            files = (srcDir.listFiles() ?: new File[0]).findAll {
+                it.isFile() && it.name.toLowerCase().endsWith('.json') && !it.name.startsWith('.')
+            }.sort { it.name }
+        }
+        if (files.isEmpty()) return
+        def md = java.security.MessageDigest.getInstance('SHA-256')
+        def maps = []
+        def seen = [:]
+        files.eachWithIndex { f, i ->
+            def bytes = f.bytes
+            def text = new String(bytes, 'UTF-8')
+            if (text.startsWith('\uFEFF')) text = text.substring(1)
+            def json
+            try {
+                json = new groovy.json.JsonSlurper().parseText(text)
+            } catch (Exception e) {
+                throw new GradleException("预置星图/${f.name} 不是合法的 JSON：${e.message}")
+            }
+            if (!(json instanceof Map)) {
+                throw new GradleException("预置星图/${f.name} 顶层必须是对象（lattice-map 格式）")
+            }
+            def topId = (json.id instanceof String) ? json.id.trim() : ''
+            def baseName = f.name.substring(0, f.name.length() - 5)
+            def key = topId ?: baseName
+            if (seen.containsKey(key)) {
+                throw new GradleException("预置星图/ 里有重复的星图标识「${key}」：${seen[key]} 和 ${f.name}；请改文件名或在 JSON 顶层写不同的 id")
+            }
+            seen[key] = f.name
+            def title = ''
+            if (json.title instanceof String && json.title.trim()) title = json.title.trim()
+            else if (json.name instanceof String && json.name.trim()) title = json.name.trim()
+            else title = key
+            def outName = "${i}.json"
+            new File(outDir, outName).bytes = bytes
+            def hash = md.digest(bytes).collect { String.format('%02x', it & 0xff) }.join()
+            maps << [key: key, title: title, file: outName, hash: hash]
+        }
+        def index = [version: 1, maps: maps]
+        new File(outDir, 'index.json').setText(groovy.json.JsonOutput.toJson(index), 'UTF-8')
+    }
+}
+
+tasks.configureEach { task ->
+    if (task.name.startsWith('merge') && task.name.endsWith('Assets')) {
+        task.dependsOn('syncPresetMaps')
+    }
+}
+
 android {
     namespace 'com.yiyan.lattice'
     compileSdk 36
@@ -12,8 +77,14 @@ android {
         applicationId "com.yiyan.lattice"
         minSdk 26
         targetSdk 36
-        versionCode 17
-        versionName "1.7.2"
+        versionCode 18
+        versionName "1.8.0"
+    }
+
+    sourceSets {
+        main {
+            assets.srcDirs += presetMapsGenRoot
+        }
     }
 
     signingConfigs {

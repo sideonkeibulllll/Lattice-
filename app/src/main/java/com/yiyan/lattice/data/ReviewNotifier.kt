@@ -83,7 +83,7 @@ object ReviewNotifier {
     fun showDueNotification(ctx: Context) {
         ensureChannel(ctx)
         val nodes = StarMapStore.activeNodes(ctx)
-        val namespace = if (StarMapStore.activeModeOf(ctx) == StarMapStore.MODE_CUSTOM) "custom" else "builtin"
+        val namespace = StarMapStore.activeNamespaceOf(ctx)
         val store = ProgressStore(ctx, namespace)
         val dueIds = store.dueNodeIds(System.currentTimeMillis())
         if (dueIds.isEmpty()) return

@@ -107,6 +107,7 @@ fun LatticeApp() {
     val mapStore = remember { StarMapStore(ctx) }
     var mapMode by remember { mutableStateOf(mapStore.activeMode) }
     var mapVersion by remember { mutableIntStateOf(0) }
+    var presetReady by remember { mutableStateOf(false) }
     var loaded by remember { mutableStateOf<LoadedMap?>(null) }
     val viewStore = remember { ViewportStore(ctx) }
     val planStore = remember { TeachingPlanStore(ctx) }
@@ -126,14 +127,25 @@ fun LatticeApp() {
         StartupTrace.markFirstFrame()
     }
 
+    // 预置星图：APK 带 assets/preset_maps/ 时，首次启动/预置更新自动同步进「我的星图」列表；完成后再加载数据
+    LaunchedEffect(Unit) {
+        val changed = withContext(Dispatchers.IO) { mapStore.syncPresetMaps() }
+        if (changed) {
+            mapMode = mapStore.activeMode
+            mapVersion++
+        }
+        presetReady = true
+    }
+
     // 节点、前置图、进度存储、章节配色放到后台线程加载，避免阻塞首帧
-    LaunchedEffect(mapMode, mapVersion) {
+    LaunchedEffect(mapMode, mapVersion, presetReady) {
+        if (!presetReady) return@LaunchedEffect
         val t0 = SystemClock.elapsedRealtime()
         val res = withContext(Dispatchers.Default) {
             val custom = mapMode == StarMapStore.MODE_CUSTOM
             val n = mapStore.loadNodes()
             val g = mapStore.loadPrerequisiteGraph(n)
-            val s = ProgressStore(ctx, if (custom) "custom" else "builtin")
+            val s = ProgressStore(ctx, if (custom) mapStore.activeNamespace() else "builtin")
             val subs = NodeRepository.subjectsOf(n)
             val ci = GraphPalette.buildCategoryIndex(n)
             val title = if (custom) mapStore.customTitle() else "内置六科"

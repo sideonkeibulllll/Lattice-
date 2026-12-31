@@ -9,6 +9,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.net.Uri
 import android.os.Build
+import android.provider.OpenableColumns
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -60,6 +61,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
+import com.yiyan.lattice.data.CustomMapInfo
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.MapImportResult
 import com.yiyan.lattice.data.MapImportSummary
@@ -139,10 +141,9 @@ fun MeScreen(
     var importSummary by remember { mutableStateOf<MapImportSummary?>(null) }
     var importError by remember { mutableStateOf<String?>(null) }
     var showGuide by remember { mutableStateOf(false) }
-    var confirmDeleteCustom by remember { mutableStateOf(false) }
+    var deleteTarget by remember { mutableStateOf<CustomMapInfo?>(null) }
     val mapImportScope = rememberCoroutineScope()
-    val customExists = remember(mapTick, isCustomMap) { mapStore.hasCustomMap() }
-    val customInfo = remember(mapTick, isCustomMap) { mapStore.customSummary() }
+    val customMaps = remember(mapTick, isCustomMap, mapTitle) { mapStore.listCustomMaps() }
     val libraryCount = remember(mapTick, isCustomMap) { mapStore.libraryCount() }
     val mapPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
@@ -155,7 +156,7 @@ fun MeScreen(
                     ctx.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 }.getOrNull()
                 if (raw == null) MapImportResult(error = "读取文件失败，请重试")
-                else mapStore.importJson(raw)
+                else mapStore.importJson(raw, keyHint = queryMapFileKey(ctx, uri))
             }
             importBusy = false
             if (result.error != null) {
@@ -483,14 +484,16 @@ fun MeScreen(
                                 style = QType.sub,
                                 color = c.ink,
                             )
-                            val mapLine = if (isCustomMap) {
-                                listOfNotNull(
-                                    mapTitle.takeIf { it.isNotBlank() },
-                                    customInfo?.let { "${it.nodeCount} 节点" },
-                                    customInfo?.let { "${it.edgeCount} 条前置" },
-                                ).joinToString(" · ")
-                            } else {
-                                "六科 ${nodes.size} 节点"
+                            val activeInfo = customMaps.firstOrNull { it.active }
+                            val mapLine = when {
+                                isCustomMap && activeInfo != null ->
+                                    listOf(
+                                        activeInfo.title,
+                                        "${activeInfo.nodeCount} 节点",
+                                        "${activeInfo.edgeCount} 条前置",
+                                    ).joinToString(" · ")
+                                isCustomMap -> mapTitle
+                                else -> "六科 ${nodes.size} 节点"
                             }
                             Text(mapLine, style = QType.monoSmall, color = c.inkFaint)
                         }
@@ -501,19 +504,73 @@ fun MeScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "导入自己的计划星图会和内置六科完全隔离：节点、前置、学习进度、备份各自独立，随时可以切回。",
+                        "我的星图可以存多份，各自独立：节点、前置、学习进度、配图、备份互不影响，也和内置六科完全隔离，随时可切换。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
-                    if (customInfo != null) {
-                        Spacer(Modifier.height(6.dp))
+                    if (isCustomMap) {
+                        Spacer(Modifier.height(10.dp))
+                        QButton(
+                            text = "切回内置六科",
+                            onClick = {
+                                mapStore.switchToBuiltin()
+                                mapTick++
+                                onMapChanged()
+                            },
+                            variant = BtnVariant.Filled,
+                            size = BtnSize.Sm,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    if (customMaps.isEmpty()) {
                         Text(
-                            "已保存：${customInfo.title} · ${customInfo.nodeCount} 节点 · ${customInfo.subjectCount} 学科 · ${customInfo.categoryCount} 分组 · ${customInfo.edgeCount} 条前置",
+                            "还没有自定义星图。点下面「导入星图 JSON」；打包在「预置星图/」里的星图会自动出现在这里。",
                             style = QType.monoSmall,
                             color = c.inkFaint,
                         )
+                    } else {
+                        Text("我的星图（${customMaps.size}）", style = QType.label, color = c.inkSoft)
+                        Spacer(Modifier.height(4.dp))
+                        customMaps.forEach { info ->
+                            Row(
+                                modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    Text(info.title, style = QType.sub, color = c.ink)
+                                    Text(
+                                        "${info.nodeCount} 节点 · ${info.edgeCount} 条前置 · " +
+                                            if (info.source == StarMapStore.SOURCE_PRESET) "预置" else "手动导入",
+                                        style = QType.monoSmall,
+                                        color = c.inkFaint,
+                                    )
+                                }
+                                if (info.active) {
+                                    QTag(text = "使用中", color = c.primary)
+                                } else {
+                                    QButton(
+                                        text = "切换",
+                                        onClick = {
+                                            mapStore.switchToCustom(info.key)
+                                            mapTick++
+                                            onMapChanged()
+                                        },
+                                        variant = BtnVariant.Tonal,
+                                        size = BtnSize.Sm,
+                                    )
+                                }
+                                Spacer(Modifier.width(6.dp))
+                                QButton(
+                                    text = "删除",
+                                    onClick = { deleteTarget = info },
+                                    variant = BtnVariant.Outlined,
+                                    size = BtnSize.Sm,
+                                )
+                            }
+                        }
                     }
-                    Spacer(Modifier.height(2.dp))
+                    Spacer(Modifier.height(8.dp))
                     Text(
                         "节点库 $libraryCount 个节点 · 每次导入本地定义会自动累积，新星图可用 ref 引用内置六科或节点库节点",
                         style = QType.monoSmall,
@@ -530,31 +587,6 @@ fun MeScreen(
                         loading = importBusy,
                         modifier = Modifier.fillMaxWidth(),
                     )
-                    if (customExists) {
-                        Spacer(Modifier.height(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            QButton(
-                                text = if (isCustomMap) "切回内置六科" else "切换到我的星图",
-                                onClick = {
-                                    mapStore.switchTo(
-                                        if (isCustomMap) StarMapStore.MODE_BUILTIN else StarMapStore.MODE_CUSTOM
-                                    )
-                                    mapTick++
-                                    onMapChanged()
-                                },
-                                variant = BtnVariant.Filled,
-                                size = BtnSize.Sm,
-                                modifier = Modifier.weight(1f),
-                            )
-                            QButton(
-                                text = "删除我的星图",
-                                onClick = { confirmDeleteCustom = true },
-                                variant = BtnVariant.Outlined,
-                                size = BtnSize.Sm,
-                                modifier = Modifier.weight(1f),
-                            )
-                        }
-                    }
                     if (importError != null) {
                         Spacer(Modifier.height(6.dp))
                         Text(importError ?: "", style = QType.monoSmall, color = c.error)
@@ -1043,7 +1075,7 @@ fun MeScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "确认后切换到「我的星图」，与内置六科的进度互不影响，之后可随时切回。",
+                        "确认后切换到「${s.title}」，它会有独立的进度和配图，与内置六科和其他星图互不影响；同名（同一标识）星图会原地更新并保留进度。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
@@ -1053,8 +1085,9 @@ fun MeScreen(
                 QButton(
                     text = "导入并切换",
                     onClick = {
+                        val targetKey = s.key
                         importSummary = null
-                        mapStore.switchTo(StarMapStore.MODE_CUSTOM)
+                        mapStore.switchToCustom(targetKey)
                         mapTick++
                         onMapChanged()
                     },
@@ -1128,16 +1161,16 @@ fun MeScreen(
         )
     }
 
-    if (confirmDeleteCustom) {
+    deleteTarget?.let { target ->
         AlertDialog(
-            onDismissRequest = { confirmDeleteCustom = false },
+            onDismissRequest = { deleteTarget = null },
             containerColor = c.surface,
             titleContentColor = c.ink,
             textContentColor = c.inkSoft,
-            title = { Text("删除我的星图？", style = QType.h3, color = c.ink) },
+            title = { Text("删除星图「${target.title}」？", style = QType.h3, color = c.ink) },
             text = {
                 Text(
-                    "会删除导入的星图文件和它的独立学习进度，内置六科的数据不受影响。",
+                    "会删除这份星图的文件、独立学习进度、配图与备份；内置六科和其他星图不受影响。",
                     style = QType.small,
                     color = c.inkSoft,
                 )
@@ -1146,8 +1179,8 @@ fun MeScreen(
                 QButton(
                     text = "删除",
                     onClick = {
-                        mapStore.deleteCustom()
-                        confirmDeleteCustom = false
+                        mapStore.deleteCustom(target.key)
+                        deleteTarget = null
                         mapTick++
                         onMapChanged()
                     },
@@ -1158,7 +1191,7 @@ fun MeScreen(
             dismissButton = {
                 QButton(
                     text = "取消",
-                    onClick = { confirmDeleteCustom = false },
+                    onClick = { deleteTarget = null },
                     variant = BtnVariant.Ghost,
                     size = BtnSize.Sm,
                 )
@@ -1289,6 +1322,18 @@ private fun minimalExportSet(
         }
     }
     return exportNodes.filter { it.id in included }
+}
+
+/** 手动导入星图时取文件名（去扩展名）作为星图标识的兜底：JSON 顶层 id > 文件名 > 标题 */
+private fun queryMapFileKey(ctx: Context, uri: Uri): String? {
+    val name = runCatching {
+        ctx.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(0) else null
+        }
+    }.getOrNull() ?: uri.lastPathSegment?.substringAfterLast('/')
+    val trimmed = name?.trim().orEmpty()
+    val base = if (trimmed.endsWith(".json", ignoreCase = true)) trimmed.dropLast(5) else trimmed
+    return base.takeIf { it.isNotBlank() }
 }
 
 @Composable

@@ -7,6 +7,7 @@ import androidx.compose.runtime.setValue
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.security.MessageDigest
 
 /** 导入星图后的概况，给设置页确认弹窗展示 */
 data class MapImportSummary(
@@ -20,6 +21,8 @@ data class MapImportSummary(
     val builtinRefCount: Int = 0,
     val libraryRefCount: Int = 0,
     val unresolvedRefCount: Int = 0,
+    /** 这份星图在「我的星图」列表里的标识，导入后确认切换时用 */
+    val key: String = "",
 )
 
 data class MapImportResult(
@@ -40,34 +43,359 @@ private data class ParsedCustomMap(
     val localCount: Int = 0,
 )
 
+/** 一份自定义星图的列表信息（来自索引，不用解析整份星图） */
+data class CustomMapInfo(
+    val key: String,
+    val title: String,
+    val source: String,
+    val nodeCount: Int,
+    val edgeCount: Int,
+    val subjectCount: Int,
+    val categoryCount: Int,
+    val active: Boolean,
+)
+
+private data class PresetMapAsset(
+    val key: String,
+    val file: String,
+    val hash: String,
+)
+
+private data class MapEntry(
+    val key: String,
+    val title: String,
+    val source: String,
+    /** 这份星图独立的进度/配图/备份命名空间；旧版单槽迁移来的沿用 "custom" */
+    val ns: String,
+    val file: String,
+    val presetHash: String?,
+    val nodeCount: Int,
+    val edgeCount: Int,
+    val subjectCount: Int,
+    val categoryCount: Int,
+    val addedAt: Long,
+) {
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("key", key)
+        put("title", title)
+        put("source", source)
+        put("ns", ns)
+        put("file", file)
+        if (presetHash != null) put("presetHash", presetHash)
+        put("nodeCount", nodeCount)
+        put("edgeCount", edgeCount)
+        put("subjectCount", subjectCount)
+        put("categoryCount", categoryCount)
+        put("addedAt", addedAt)
+    }
+
+    companion object {
+        fun fromJson(o: JSONObject): MapEntry? {
+            val key = o.optString("key").trim()
+            val ns = o.optString("ns").trim()
+            val file = o.optString("file").trim()
+            if (key.isEmpty() || ns.isEmpty() || file.isEmpty()) return null
+            return MapEntry(
+                key = key,
+                title = o.optString("title").ifBlank { "我的星图" },
+                source = o.optString("source").ifBlank { StarMapStore.SOURCE_MANUAL },
+                ns = ns,
+                file = file,
+                presetHash = o.optString("presetHash").takeIf { it.isNotBlank() },
+                nodeCount = o.optInt("nodeCount", 0),
+                edgeCount = o.optInt("edgeCount", 0),
+                subjectCount = o.optInt("subjectCount", 0),
+                categoryCount = o.optInt("categoryCount", 0),
+                addedAt = o.optLong("addedAt", 0L),
+            )
+        }
+    }
+}
+
+private class MapIndex {
+    val maps = ArrayList<MapEntry>()
+    val dismissedPresets = HashSet<String>()
+}
+
+private const val CUSTOM_DIR = "custom_maps"
+private const val INDEX_FILE = "index.json"
+private const val LEGACY_CUSTOM_FILE = "custom_map.json"
+private const val LEGACY_KEY = "legacy"
+private const val LEGACY_NAMESPACE = "custom"
+private const val PRESET_DIR = "preset_maps"
+private const val PRESET_INDEX_ASSET = "preset_maps/index.json"
+
+private fun parseIndexFile(filesDir: File): MapIndex {
+    val idx = MapIndex()
+    val f = File(File(filesDir, CUSTOM_DIR), INDEX_FILE)
+    if (!f.exists() || f.length() <= 0L) return idx
+    val raw = runCatching { f.readText() }.getOrNull() ?: return idx
+    return runCatching {
+        val root = JSONObject(raw)
+        root.optJSONArray("maps")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                arr.optJSONObject(i)?.let { o -> MapEntry.fromJson(o)?.let { idx.maps.add(it) } }
+            }
+        }
+        root.optJSONArray("dismissedPresets")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                arr.optString(i).takeIf { it.isNotBlank() }?.let { idx.dismissedPresets.add(it) }
+            }
+        }
+        idx
+    }.getOrDefault(MapIndex())
+}
+
 /**
  * 星图模式与自定义星图存储。
  * - builtin：内置六科星图（assets/nodes.json + prereqs.json）
- * - custom：用户导入的「我的星图」，节点/前置/进度/备份与内置六科完全隔离
- * - 节点库：每次导入自定义星图时自动累积本地定义的节点，供以后的新星图引用（引用不代表复制）
+ * - custom：多份「我的星图」，每份独立文件、独立进度/配图/备份（ns），全部与内置六科隔离，可随时切换
+ * - 预置：打包在 assets/preset_maps/ 里的星图（来自 预置星图/），首次启动或内容更新时自动进列表
+ * - 节点库：每次导入/更新星图时自动累积本地定义的节点，供以后的新星图引用（引用不代表复制）
  */
 class StarMapStore(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
 
-    var activeMode by mutableStateOf(prefs.getString(KEY_ACTIVE, MODE_BUILTIN) ?: MODE_BUILTIN)
+    private val initialActiveRef: String = prefs.getString(KEY_ACTIVE, MODE_BUILTIN) ?: MODE_BUILTIN
+
+    /** 当前是否「我的星图」模式（builtin / custom） */
+    var activeMode by mutableStateOf(
+        if (initialActiveRef == MODE_CUSTOM || initialActiveRef.startsWith("custom:")) MODE_CUSTOM else MODE_BUILTIN
+    )
+        private set
+
+    /** 当前激活的自定义星图 key（builtin 模式为 null） */
+    var activeKey by mutableStateOf(
+        when {
+            initialActiveRef.startsWith("custom:") -> initialActiveRef.removePrefix("custom:")
+            initialActiveRef == MODE_CUSTOM -> LEGACY_KEY
+            else -> null
+        }
+    )
         private set
 
     val isCustom: Boolean get() = activeMode == MODE_CUSTOM
 
-    private val customFile: File get() = File(appContext.filesDir, CUSTOM_FILE)
+    private val customDir: File get() = File(appContext.filesDir, CUSTOM_DIR)
+    private val indexFile: File get() = File(customDir, INDEX_FILE)
     private val libraryFile: File get() = File(appContext.filesDir, LIBRARY_FILE)
 
-    fun hasCustomMap(): Boolean = customFile.exists() && customFile.length() > 0L
+    private fun readIndex(): MapIndex = parseIndexFile(appContext.filesDir)
+
+    private fun writeIndex(idx: MapIndex) {
+        val root = JSONObject().apply {
+            put("format", "lattice-custom-maps")
+            put("version", 1)
+            put("maps", JSONArray().also { arr -> idx.maps.forEach { arr.put(it.toJson()) } })
+            put("dismissedPresets", JSONArray().also { arr -> idx.dismissedPresets.forEach { arr.put(it) } })
+        }
+        writeAtomic(indexFile, root.toString())
+    }
+
+    /** 我的星图列表（按加入顺序；预置星图在前，手动导入的追加在后） */
+    fun listCustomMaps(): List<CustomMapInfo> {
+        val activeNow = if (activeMode == MODE_CUSTOM) activeKey else null
+        return readIndex().maps.map {
+            CustomMapInfo(
+                key = it.key,
+                title = it.title,
+                source = it.source,
+                nodeCount = it.nodeCount,
+                edgeCount = it.edgeCount,
+                subjectCount = it.subjectCount,
+                categoryCount = it.categoryCount,
+                active = it.key == activeNow,
+            )
+        }
+    }
+
+    fun hasCustomMap(): Boolean = readIndex().maps.isNotEmpty()
+
+    /** 当前自定义星图独立存储用的 namespace（进度/配图/备份都按它隔离）；内置六科返回 "builtin" */
+    fun activeNamespace(): String {
+        if (activeMode != MODE_CUSTOM) return "builtin"
+        return activeEntry()?.ns ?: "builtin"
+    }
+
+    private fun activeEntry(): MapEntry? {
+        if (activeMode != MODE_CUSTOM) return null
+        val key = activeKey ?: return null
+        return readIndex().maps.firstOrNull { it.key == key }
+    }
 
     fun customTitle(): String {
-        val raw = runCatching { customFile.readText() }.getOrNull() ?: return "我的星图"
-        return runCatching { JSONObject(raw).optString("title").ifBlank { "我的星图" } }
-            .getOrDefault("我的星图")
+        val entry = activeEntry() ?: return "我的星图"
+        return entry.title.ifBlank { "我的星图" }
     }
 
     fun customSummary(): MapImportSummary? {
-        val parsed = readCustom() ?: return null
+        val parsed = readActiveCustom() ?: return null
+        return summaryOf(parsed, activeKey.orEmpty())
+    }
+
+    /** 节点库里的节点数量，设置页展示用 */
+    fun libraryCount(): Int = readLibraryNodes().size
+
+    fun loadNodes(): List<KnowledgeNode> {
+        if (activeMode == MODE_CUSTOM) {
+            readActiveCustom()?.let { return it.nodes }
+        }
+        return NodeRepository.load(appContext)
+    }
+
+    fun loadPrerequisiteGraph(nodes: List<KnowledgeNode>): PrerequisiteGraph {
+        if (activeMode == MODE_CUSTOM) {
+            val parsed = readActiveCustom()
+            if (parsed != null) return PrerequisiteGraph.fromMap(nodes, parsed.prereqs)
+        }
+        return PrerequisiteGraph.load(appContext, nodes)
+    }
+
+    /**
+     * 解析并保存一份自定义星图（手动导入）。标识规则：JSON 顶层 id → 文件名（keyHint）→ 标题；
+     * 同一标识已存在时更新那一份并保留它的独立进度，否则新增一份。不自动切换模式（由设置页确认后调用 switchToCustom）。
+     * 支持 nodes 里的完整节点、字符串引用、"ref" 对象引用与覆盖字段、同文件 library 区块。
+     */
+    fun importJson(raw: String, keyHint: String? = null): MapImportResult {
+        return try {
+            val parsed = parseForImport(raw)
+            val key = resolveKey(raw, keyHint, parsed.title)
+            val idx = readIndex()
+            val existing = idx.maps.firstOrNull { it.key == key }
+            saveIntoIndex(idx, parsed, key, SOURCE_MANUAL, null, existing)
+            writeIndex(idx)
+            MapImportResult(summary = summaryOf(parsed, key))
+        } catch (e: IllegalArgumentException) {
+            MapImportResult(error = e.message ?: "导入失败")
+        } catch (e: Exception) {
+            MapImportResult(error = "读取或保存失败：${e.message ?: "未知错误"}")
+        }
+    }
+
+    fun switchToCustom(key: String) {
+        val entry = readIndex().maps.firstOrNull { it.key == key } ?: return
+        activeMode = MODE_CUSTOM
+        activeKey = entry.key
+        prefs.edit().putString(KEY_ACTIVE, "custom:${entry.key}").apply()
+    }
+
+    fun switchToBuiltin() {
+        activeMode = MODE_BUILTIN
+        activeKey = null
+        prefs.edit().putString(KEY_ACTIVE, MODE_BUILTIN).apply()
+    }
+
+    /**
+     * 预置星图：APK 里的 assets/preset_maps/（打包时从 预置星图/ 同步）会在启动时自动进「我的星图」列表。
+     * - 缺的预置星图自动新增；预置来源且内容 hash 变了的自动覆盖更新（进度按 namespace 保留）；
+     * - 用户手动导入/接管过的同名星图、手动删掉的预置星图不再自动覆盖/加回；
+     * - 全新安装（没有 active 记录）且同步出了预置星图时，自动切到第一份；老用户保持原来的选择。
+     * 返回 true 表示星图列表或当前模式有变化，调用方需要重新加载。
+     */
+    fun syncPresetMaps(): Boolean {
+        var changed = migrateLegacyIfNeeded()
+        val firstRun = !prefs.contains(KEY_ACTIVE)
+        val presets = readPresetAssets()
+        if (presets.isNotEmpty()) {
+            val idx = readIndex()
+            var idxChanged = false
+            for (p in presets) {
+                if (p.key in idx.dismissedPresets) continue
+                val existing = idx.maps.firstOrNull { it.key == p.key }
+                if (existing != null && existing.source != SOURCE_PRESET) continue
+                if (existing != null && existing.presetHash == p.hash) continue
+                val raw = readAssetText("$PRESET_DIR/${p.file}") ?: continue
+                val parsed = runCatching { parseForImport(raw) }.getOrNull() ?: continue
+                saveIntoIndex(idx, parsed, p.key, SOURCE_PRESET, p.hash, existing)
+                idxChanged = true
+                changed = true
+            }
+            if (idxChanged) writeIndex(idx)
+            if (firstRun && idx.maps.isNotEmpty()) {
+                switchToCustom(idx.maps.first().key)
+                changed = true
+            }
+        }
+        if (activeMode == MODE_CUSTOM && activeEntry() == null) {
+            switchToBuiltin()
+            changed = true
+        }
+        return changed
+    }
+
+    /** 删除一份我的星图：连同它独立的进度、配图、备份一起清掉；删除的是预置星图则不再自动加回 */
+    fun deleteCustom(key: String) {
+        val idx = readIndex()
+        val entry = idx.maps.firstOrNull { it.key == key } ?: return
+        idx.maps.removeAll { it.key == key }
+        if (entry.source == SOURCE_PRESET) idx.dismissedPresets.add(key)
+        writeIndex(idx)
+        runCatching { File(customDir, entry.file).delete() }
+        cleanupNamespace(entry.ns)
+        if (activeMode == MODE_CUSTOM && activeKey == key) switchToBuiltin()
+    }
+
+    private fun cleanupNamespace(ns: String) {
+        if (ns.isBlank() || ns == "builtin") return
+        runCatching {
+            appContext.getSharedPreferences("lattice_progress_$ns", Context.MODE_PRIVATE).edit().clear().apply()
+        }
+        runCatching { File(appContext.filesDir, "node_images_$ns").deleteRecursively() }
+        runCatching { File(appContext.filesDir, "backup_$ns").deleteRecursively() }
+    }
+
+    /** 旧版单槽 custom_map.json 迁移成多份列表里的一份（namespace 沿用 "custom"，旧进度不丢） */
+    private fun migrateLegacyIfNeeded(): Boolean {
+        var changed = false
+        val legacy = File(appContext.filesDir, LEGACY_CUSTOM_FILE)
+        if (legacy.exists() && legacy.length() > 0L) {
+            val raw = runCatching { legacy.readText() }.getOrNull()
+            if (!raw.isNullOrBlank()) {
+                val idx = readIndex()
+                if (idx.maps.none { it.key == LEGACY_KEY }) {
+                    val parsed = runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
+                    if (parsed != null) {
+                        saveIntoIndex(idx, parsed, LEGACY_KEY, SOURCE_MANUAL, null, null, nsOverride = LEGACY_NAMESPACE)
+                        writeIndex(idx)
+                    }
+                }
+                runCatching { legacy.delete() }
+                changed = true
+            }
+        }
+        if (prefs.getString(KEY_ACTIVE, null) == MODE_CUSTOM) {
+            val idx = readIndex()
+            if (idx.maps.any { it.key == LEGACY_KEY }) {
+                activeMode = MODE_CUSTOM
+                activeKey = LEGACY_KEY
+                prefs.edit().putString(KEY_ACTIVE, "custom:$LEGACY_KEY").apply()
+            } else {
+                switchToBuiltin()
+            }
+            changed = true
+        }
+        return changed
+    }
+
+    private fun parseForImport(raw: String): ParsedCustomMap {
+        val builtin = runCatching { NodeRepository.load(appContext) }
+            .getOrNull().orEmpty().associateBy { it.id }
+        val library = readLibraryNodes()
+        return parseCustomMap(raw, library, builtin)
+    }
+
+    private fun resolveKey(raw: String, keyHint: String?, title: String): String {
+        return topLevelId(raw) ?: keyHint?.trim()?.takeIf { it.isNotEmpty() } ?: title.trim().ifBlank { "我的星图" }
+    }
+
+    private fun topLevelId(raw: String): String? {
+        val text = raw.trim().removePrefix("\uFEFF")
+        if (!text.startsWith("{")) return null
+        return runCatching { JSONObject(text).optString("id").trim().takeIf { it.isNotEmpty() } }.getOrNull()
+    }
+
+    private fun summaryOf(parsed: ParsedCustomMap, key: String): MapImportSummary {
         val graph = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs)
         return MapImportSummary(
             title = parsed.title,
@@ -77,77 +405,90 @@ class StarMapStore(context: Context) {
             edgeCount = graph.edgeCount,
             warnings = parsed.warnings,
             localCount = parsed.localCount,
+            builtinRefCount = parsed.builtinRefCount,
+            libraryRefCount = parsed.libraryRefCount,
+            unresolvedRefCount = parsed.unresolvedRefCount,
+            key = key,
         )
     }
 
-    /** 节点库里的节点数量，设置页展示用 */
-    fun libraryCount(): Int = readLibraryNodes().size
+    private fun saveIntoIndex(
+        idx: MapIndex,
+        parsed: ParsedCustomMap,
+        key: String,
+        source: String,
+        presetHash: String?,
+        existing: MapEntry?,
+        nsOverride: String? = null,
+    ): MapEntry {
+        val file = existing?.file ?: (sha256Hex(key).take(16) + ".json")
+        val ns = existing?.ns?.takeIf { it.isNotBlank() } ?: nsOverride ?: newNamespace(key, idx)
+        writeAtomic(File(customDir, file), serializeCustomMap(parsed))
+        // 本地定义与 library 区块进入持久节点库；引用来的节点不改写节点库
+        mergeLibrary(parsed.seedNodes)
+        val graph = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs)
+        val entry = MapEntry(
+            key = key,
+            title = parsed.title.ifBlank { "我的星图" },
+            source = source,
+            ns = ns,
+            file = file,
+            presetHash = if (source == SOURCE_PRESET) presetHash else null,
+            nodeCount = parsed.nodes.size,
+            edgeCount = graph.edgeCount,
+            subjectCount = parsed.nodes.map { it.subject }.distinct().size,
+            categoryCount = parsed.nodes.map { it.groupKey }.distinct().size,
+            addedAt = existing?.addedAt ?: System.currentTimeMillis(),
+        )
+        val at = idx.maps.indexOfFirst { it.key == key }
+        if (at >= 0) idx.maps[at] = entry else idx.maps.add(entry)
+        return entry
+    }
 
-    fun loadNodes(): List<KnowledgeNode> {
-        if (activeMode == MODE_CUSTOM) {
-            readCustom()?.let { return it.nodes }
+    private fun newNamespace(key: String, idx: MapIndex): String {
+        val used = idx.maps.map { it.ns }.toSet()
+        var n = 8
+        var ns = "custom_" + sha256Hex(key).take(n)
+        while (ns in used && n < 40) {
+            n += 4
+            ns = "custom_" + sha256Hex(key).take(n)
         }
-        return NodeRepository.load(appContext)
+        return ns
     }
 
-    fun loadPrerequisiteGraph(nodes: List<KnowledgeNode>): PrerequisiteGraph {
-        if (activeMode == MODE_CUSTOM) {
-            val parsed = readCustom()
-            if (parsed != null) return PrerequisiteGraph.fromMap(nodes, parsed.prereqs)
-        }
-        return PrerequisiteGraph.load(appContext, nodes)
+    private fun readPresetAssets(): List<PresetMapAsset> {
+        val raw = readAssetText(PRESET_INDEX_ASSET) ?: return emptyList()
+        return runCatching {
+            val arr = JSONObject(raw).optJSONArray("maps") ?: JSONArray()
+            val out = ArrayList<PresetMapAsset>()
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                val key = o.optString("key").trim()
+                val file = o.optString("file").trim()
+                val hash = o.optString("hash").trim()
+                if (key.isEmpty() || file.isEmpty() || hash.isEmpty()) continue
+                out.add(PresetMapAsset(key, file, hash))
+            }
+            out
+        }.getOrDefault(emptyList())
     }
 
-    /**
-     * 解析并保存自定义星图，不自动切换模式（由设置页确认后调用 switchTo）。
-     * 支持 nodes 里的完整节点、字符串引用、"ref" 对象引用与覆盖字段、同文件 library 区块。
-     */
-    fun importJson(raw: String): MapImportResult {
-        return try {
-            val builtin = runCatching { NodeRepository.load(appContext) }
-                .getOrNull().orEmpty().associateBy { it.id }
-            val library = readLibraryNodes()
-            val parsed = parseCustomMap(raw, library, builtin)
-            val text = serializeCustomMap(parsed)
-            writeAtomic(customFile, text)
-            // 本地定义与 library 区块进入持久节点库；引用来的节点不改写节点库
-            mergeLibrary(parsed.seedNodes)
-            val graph = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs)
-            MapImportResult(
-                summary = MapImportSummary(
-                    title = parsed.title,
-                    nodeCount = parsed.nodes.size,
-                    subjectCount = parsed.nodes.map { it.subject }.distinct().size,
-                    categoryCount = parsed.nodes.map { it.groupKey }.distinct().size,
-                    edgeCount = graph.edgeCount,
-                    warnings = parsed.warnings,
-                    localCount = parsed.localCount,
-                    builtinRefCount = parsed.builtinRefCount,
-                    libraryRefCount = parsed.libraryRefCount,
-                    unresolvedRefCount = parsed.unresolvedRefCount,
-                )
-            )
-        } catch (e: IllegalArgumentException) {
-            MapImportResult(error = e.message ?: "导入失败")
-        } catch (e: Exception) {
-            MapImportResult(error = "读取或保存失败：${e.message ?: "未知错误"}")
-        }
+    private fun readAssetText(path: String): String? {
+        return runCatching {
+            appContext.assets.open(path).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }.getOrNull()
     }
 
-    fun switchTo(mode: String) {
-        if (mode == MODE_CUSTOM && !hasCustomMap()) return
-        activeMode = mode
-        prefs.edit().putString(KEY_ACTIVE, mode).apply()
-    }
-
-    fun deleteCustom() {
-        runCatching { if (customFile.exists()) customFile.delete() }
-        if (activeMode == MODE_CUSTOM) switchTo(MODE_BUILTIN)
-    }
-
-    private fun readCustom(): ParsedCustomMap? {
-        val raw = runCatching { customFile.readText() }.getOrNull() ?: return null
+    private fun readActiveCustom(): ParsedCustomMap? {
+        val entry = activeEntry() ?: return null
+        val f = File(customDir, entry.file)
+        val raw = runCatching { f.readText() }.getOrNull() ?: return null
         return runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
+    }
+
+    private fun sha256Hex(text: String): String {
+        val digest = MessageDigest.getInstance("SHA-256").digest(text.toByteArray(Charsets.UTF_8))
+        return digest.joinToString("") { "%02x".format(it) }
     }
 
     private fun readLibraryNodes(): Map<String, KnowledgeNode> {
@@ -189,38 +530,46 @@ class StarMapStore(context: Context) {
         const val KEY_ACTIVE = "active"
         const val MODE_BUILTIN = "builtin"
         const val MODE_CUSTOM = "custom"
-        const val CUSTOM_FILE = "custom_map.json"
         const val LIBRARY_FILE = "node_library.json"
+        const val SOURCE_MANUAL = "manual"
+        const val SOURCE_PRESET = "preset"
 
-        fun activeModeOf(context: Context): String {
+        private fun activeEntryOf(app: Context): MapEntry? {
+            val ref = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+                .getString(KEY_ACTIVE, MODE_BUILTIN) ?: MODE_BUILTIN
+            val key = when {
+                ref.startsWith("custom:") -> ref.removePrefix("custom:")
+                ref == MODE_CUSTOM -> LEGACY_KEY
+                else -> return null
+            }
+            return parseIndexFile(app.filesDir).maps.firstOrNull { it.key == key }
+        }
+
+        /** 当前激活星图的独立 namespace（内置六科为 "builtin"），通知等静态入口用 */
+        fun activeNamespaceOf(context: Context): String {
             val app = context.applicationContext
-            val p = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            return p.getString(KEY_ACTIVE, MODE_BUILTIN) ?: MODE_BUILTIN
+            return activeEntryOf(app)?.ns ?: "builtin"
         }
 
         fun activeNodes(context: Context): List<KnowledgeNode> {
             val app = context.applicationContext
-            if (activeModeOf(app) == MODE_CUSTOM) {
-                val f = File(app.filesDir, CUSTOM_FILE)
-                val raw = runCatching { f.readText() }.getOrNull()
-                if (!raw.isNullOrBlank()) {
-                    runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()?.let { return it.nodes }
-                }
+            val entry = activeEntryOf(app) ?: return NodeRepository.load(app)
+            val f = File(File(app.filesDir, CUSTOM_DIR), entry.file)
+            val raw = runCatching { f.readText() }.getOrNull()
+            if (!raw.isNullOrBlank()) {
+                runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()?.let { return it.nodes }
             }
             return NodeRepository.load(app)
         }
 
         fun activePrereqGraph(context: Context, nodes: List<KnowledgeNode>): PrerequisiteGraph {
             val app = context.applicationContext
-            if (activeModeOf(app) == MODE_CUSTOM) {
-                val f = File(app.filesDir, CUSTOM_FILE)
-                val raw = runCatching { f.readText() }.getOrNull()
-                if (!raw.isNullOrBlank()) {
-                    val parsed = runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
-                    if (parsed != null) {
-                        return PrerequisiteGraph.fromMap(nodes, parsed.prereqs)
-                    }
-                }
+            val entry = activeEntryOf(app) ?: return PrerequisiteGraph.load(app, nodes)
+            val f = File(File(app.filesDir, CUSTOM_DIR), entry.file)
+            val raw = runCatching { f.readText() }.getOrNull()
+            if (!raw.isNullOrBlank()) {
+                val parsed = runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
+                if (parsed != null) return PrerequisiteGraph.fromMap(nodes, parsed.prereqs)
             }
             return PrerequisiteGraph.load(app, nodes)
         }
