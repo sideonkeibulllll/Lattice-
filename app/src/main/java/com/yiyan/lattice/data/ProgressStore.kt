@@ -52,12 +52,21 @@ class ProgressStore(context: Context) {
     private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("lattice_progress", Context.MODE_PRIVATE)
 
+    /** 索引式备份：只在首次创建时复制完整数据和配图，之后按操作增量同步 */
+    val backup = BackupStore(appContext)
+
     var groupDiag by mutableStateOf<Map<String, DiagLevel>>(emptyMap())
         private set
     var records by mutableStateOf<Map<String, NodeRecord>>(emptyMap())
         private set
     var fogged by mutableStateOf<Set<String>>(emptySet())
         private set
+
+    private data class ParsedState(
+        val groupDiag: Map<String, DiagLevel>,
+        val records: Map<String, NodeRecord>,
+        val fogged: Set<String>,
+    )
 
     init {
         load()
@@ -66,7 +75,14 @@ class ProgressStore(context: Context) {
     private fun load() {
         val raw = prefs.getString("data", null)
         if (raw.isNullOrBlank()) return
-        try {
+        val parsed = parseState(raw) ?: return
+        groupDiag = parsed.groupDiag
+        records = parsed.records
+        fogged = parsed.fogged
+    }
+
+    private fun parseState(raw: String): ParsedState? {
+        return try {
             val root = JSONObject(raw)
             val gd = mutableMapOf<String, DiagLevel>()
             root.optJSONObject("groupDiag")?.let { gdObj ->
@@ -108,15 +124,13 @@ class ProgressStore(context: Context) {
             root.optJSONArray("fogged")?.let { arr ->
                 for (i in 0 until arr.length()) fog.add(arr.optString(i))
             }
-            groupDiag = gd
-            records = rec
-            fogged = fog
+            ParsedState(gd, rec, fog)
         } catch (_: Exception) {
-            // 数据损坏时忽略，回到初始状态
+            null
         }
     }
 
-    private fun persist() {
+    private fun buildRoot(): JSONObject {
         val root = JSONObject()
         val gdObj = JSONObject()
         groupDiag.forEach { (k, v) -> gdObj.put(k, v.key) }
@@ -137,7 +151,24 @@ class ProgressStore(context: Context) {
         }
         root.put("records", recObj)
         root.put("fogged", JSONArray(fogged.toList()))
-        prefs.edit().putString("data", root.toString()).apply()
+        return root
+    }
+
+    private fun persist() {
+        prefs.edit().putString("data", buildRoot().toString()).apply()
+    }
+
+    /** 拍一份当前学习数据快照，供首次创建备份使用 */
+    fun exportJson(): String = buildRoot().toString()
+
+    /** 把备份里的 data.json 应用到当前状态（配图由 BackupStore 同步）；返回是否解析成功 */
+    fun restoreFromBackupRaw(raw: String): Boolean {
+        val parsed = parseState(raw) ?: return false
+        groupDiag = parsed.groupDiag
+        records = parsed.records
+        fogged = parsed.fogged
+        persist()
+        return true
     }
 
     /** 一颗星此刻在星图上的状态 */
@@ -160,6 +191,7 @@ class ProgressStore(context: Context) {
         if (level == null) next.remove(groupKey) else next[groupKey] = level
         groupDiag = next
         persist()
+        backup.recordSetGroupDiag(groupKey, level)
     }
 
     /** 用一句话点亮一颗星；1 天后会变暗，等主人回来复习 */
@@ -178,6 +210,7 @@ class ProgressStore(context: Context) {
         records = records + (node.id to rec)
         fogged = fogged - node.id
         persist()
+        backup.recordLightUp(node.id, note.trim(), now, newImages)
     }
 
     /** 复习通过：间隔翻倍，星星重新变亮 */
@@ -192,6 +225,7 @@ class ProgressStore(context: Context) {
             )
         )
         persist()
+        backup.recordReviewRemember(nodeId, now)
     }
 
     /** 复习失败：回到雾区，需要重新学 */
@@ -200,6 +234,7 @@ class ProgressStore(context: Context) {
         records = records - nodeId
         fogged = fogged + nodeId
         persist()
+        backup.recordReviewForget(nodeId)
     }
 
     /** 配图目录与读写：原图直接拷贝字节，不压缩；每个节点可存任意多张 */
@@ -252,6 +287,7 @@ class ProgressStore(context: Context) {
         if (rec.imageFiles == files) return
         records = records + (nodeId to rec.copy(imageFiles = files))
         persist()
+        backup.recordUpdateImages(nodeId, files)
     }
 
     fun recordOf(nodeId: String): NodeRecord? = records[nodeId]

@@ -5,6 +5,7 @@ import android.app.TimePickerDialog
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -42,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -53,6 +55,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
+import androidx.core.content.FileProvider
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.NodeRepository
 import com.yiyan.lattice.data.ProgressStore
@@ -67,9 +70,16 @@ import com.yiyan.lattice.theme.ModeSetting
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QType
 import com.yiyan.lattice.theme.buildPalette
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
+import java.text.SimpleDateFormat
 import java.time.OffsetDateTime
+import java.util.Date
+import java.util.Locale
 import kotlin.math.roundToInt
 
 @Composable
@@ -105,6 +115,18 @@ fun MeScreen(
     var exportSubject by remember { mutableStateOf("数学") }
     var exportCategory by remember { mutableStateOf("") }
     var exportCopied by remember { mutableStateOf(false) }
+    var exportShared by remember { mutableStateOf(false) }
+    var exportError by remember { mutableStateOf<String?>(null) }
+    val backupStore = store.backup
+    val backupScope = rememberCoroutineScope()
+    var backupTick by remember { mutableIntStateOf(0) }
+    var backupBusy by remember { mutableStateOf(false) }
+    var backupMessage by remember { mutableStateOf<String?>(null) }
+    var backupError by remember { mutableStateOf<String?>(null) }
+    var confirmRestore by remember { mutableStateOf(false) }
+    val backupInfo = remember(store.records, store.groupDiag, store.fogged, backupTick) {
+        backupStore.summary()
+    }
     val exportCategories = remember(nodes, exportSubject) {
         nodes.filter { it.subject == exportSubject }.map { it.category }.distinct()
     }
@@ -117,8 +139,37 @@ fun MeScreen(
             else -> nodes
         }
     }
+    fun buildExportRoot(): JSONObject {
+        val arr = JSONArray()
+        exportNodes.forEach { n ->
+            arr.put(
+                JSONObject().apply {
+                    put("id", n.id)
+                    put("subject", n.subject)
+                    put("category", n.category)
+                    put("name", n.name)
+                    put("state", store.stateOf(n, now).label())
+                }
+            )
+        }
+        val scopeText = when (exportScope) {
+            1 -> "$exportSubject · 单科"
+            2 -> "$exportSubject · $effectiveExportCategory · 模块"
+            else -> "全部六科"
+        }
+        return JSONObject().apply {
+            put("schemaVersion", 1)
+            put("app", "Lattice")
+            put("exportedAt", OffsetDateTime.now().toString())
+            put("scope", scopeText)
+            put("count", exportNodes.size)
+            put("states", arr)
+        }
+    }
     LaunchedEffect(exportScope, exportSubject, exportCategory) {
         exportCopied = false
+        exportShared = false
+        exportError = null
     }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -534,31 +585,7 @@ fun MeScreen(
                     QButton(
                         text = if (exportCopied) "已复制到剪贴板" else "复制星星状态 JSON",
                         onClick = {
-                            val arr = JSONArray()
-                            exportNodes.forEach { n ->
-                                arr.put(
-                                    JSONObject().apply {
-                                        put("id", n.id)
-                                        put("subject", n.subject)
-                                        put("category", n.category)
-                                        put("name", n.name)
-                                        put("state", store.stateOf(n, now).label())
-                                    }
-                                )
-                            }
-                            val scopeText = when (exportScope) {
-                                1 -> "$exportSubject · 单科"
-                                2 -> "$exportSubject · $effectiveExportCategory · 模块"
-                                else -> "全部六科"
-                            }
-                            val root = JSONObject().apply {
-                                put("schemaVersion", 1)
-                                put("app", "Lattice")
-                                put("exportedAt", OffsetDateTime.now().toString())
-                                put("scope", scopeText)
-                                put("count", exportNodes.size)
-                                put("states", arr)
-                            }
+                            val root = buildExportRoot()
                             val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
                             clipboard.setPrimaryClip(
                                 ClipData.newPlainText("Lattice 星星状态", root.toString(2))
@@ -570,6 +597,53 @@ fun MeScreen(
                         icon = QIcons.copy,
                         modifier = Modifier.fillMaxWidth(),
                     )
+                    Spacer(Modifier.height(8.dp))
+                    QButton(
+                        text = "导出为文件并分享",
+                        onClick = {
+                            try {
+                                val root = buildExportRoot()
+                                val dir = File(ctx.cacheDir, "exports").apply { if (!exists()) mkdirs() }
+                                // 只保留最近一份导出文件，避免缓存堆积
+                                dir.listFiles()?.forEach { it.delete() }
+                                val file = File(dir, "lattice-stars-${System.currentTimeMillis()}.json")
+                                file.writeText(root.toString(2), Charsets.UTF_8)
+                                val uri = FileProvider.getUriForFile(
+                                    ctx,
+                                    "${ctx.packageName}.fileprovider",
+                                    file,
+                                )
+                                val send = Intent(Intent.ACTION_SEND).apply {
+                                    type = "application/json"
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    putExtra(Intent.EXTRA_SUBJECT, "Lattice 星星状态")
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                ctx.startActivity(Intent.createChooser(send, "分享星星状态 JSON"))
+                                exportShared = true
+                                exportError = null
+                            } catch (_: Exception) {
+                                exportShared = false
+                                exportError = "导出文件失败，请重试"
+                            }
+                        },
+                        variant = BtnVariant.Outlined,
+                        size = BtnSize.Sm,
+                        icon = QIcons.share,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (exportShared) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "已生成 JSON 文件，在分享面板里选个应用保存或发送即可。",
+                            style = QType.monoSmall,
+                            color = c.success,
+                        )
+                    }
+                    if (exportError != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(exportError ?: "", style = QType.monoSmall, color = c.error)
+                    }
                 }
             }
         }
@@ -586,7 +660,85 @@ fun MeScreen(
                         style = QType.small,
                         color = c.inkSoft,
                     )
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(14.dp))
+                    Text("索引式备份", style = QType.sub, color = c.ink)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "第一次创建备份时才完整复制一份原数据和配图；之后每次操作只写进索引并增量同步，已有配图不会反复复制。",
+                        style = QType.small,
+                        color = c.inkSoft,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    if (backupInfo.exists) {
+                        Text(
+                            "已备份 · 节点 ${backupInfo.recordCount} · 配图 ${backupInfo.imageCount} · 索引 ${backupInfo.indexCount} 条",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "创建于 ${formatBackupTime(backupInfo.createdAt)} · 最近同步 ${formatBackupTime(backupInfo.lastBackupAt)}",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    } else {
+                        Text("还没有备份", style = QType.monoSmall, color = c.inkFaint)
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        QButton(
+                            text = if (backupInfo.exists) "立即备份（增量）" else "创建备份",
+                            onClick = {
+                                if (!backupBusy) {
+                                    backupBusy = true
+                                    backupError = null
+                                    backupMessage = null
+                                    val snapshot = store.exportJson()
+                                    backupScope.launch {
+                                        val result = withContext(Dispatchers.IO) {
+                                            runCatching { backupStore.createOrUpdateBackup(snapshot) }
+                                        }
+                                        backupBusy = false
+                                        result.onSuccess { created ->
+                                            backupTick++
+                                            backupMessage = if (created) {
+                                                "已创建备份：首次复制了一份原数据和配图"
+                                            } else {
+                                                "已记录增量备份：只追加了索引，没有重复复制图片"
+                                            }
+                                        }.onFailure {
+                                            backupError = "备份失败，请重试"
+                                        }
+                                    }
+                                }
+                            },
+                            variant = BtnVariant.Tonal,
+                            size = BtnSize.Sm,
+                            icon = QIcons.download,
+                            enabled = !backupBusy,
+                            loading = backupBusy,
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (backupInfo.exists) {
+                            QButton(
+                                text = "恢复备份",
+                                onClick = { confirmRestore = true },
+                                variant = BtnVariant.Outlined,
+                                size = BtnSize.Sm,
+                                enabled = !backupBusy,
+                                modifier = Modifier.weight(1f),
+                            )
+                        }
+                    }
+                    if (backupMessage != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(backupMessage ?: "", style = QType.monoSmall, color = c.success)
+                    }
+                    if (backupError != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(backupError ?: "", style = QType.monoSmall, color = c.error)
+                    }
+                    Spacer(Modifier.height(14.dp))
                     QButton(
                         text = "清空学习记录",
                         onClick = { confirmReset = true },
@@ -605,7 +757,7 @@ fun MeScreen(
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.5.3", style = QType.mono, color = c.inkFaint)
+                Text("Lattice 1.6.0", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",
@@ -625,7 +777,7 @@ fun MeScreen(
             title = { Text("清空学习记录？", style = QType.h3, color = c.ink) },
             text = {
                 Text(
-                    "诊断结果、点亮的星、写下的一句话和配图都会消失，无法恢复。",
+                    "诊断结果、点亮的星、写下的一句话和配图都会消失；备份不会被清空，之后可以点「恢复备份」找回。",
                     style = QType.small,
                     color = c.inkSoft,
                 )
@@ -651,6 +803,67 @@ fun MeScreen(
             },
         )
     }
+
+    if (confirmRestore) {
+        AlertDialog(
+            onDismissRequest = { if (!backupBusy) confirmRestore = false },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("恢复备份？", style = QType.h3, color = c.ink) },
+            text = {
+                Text(
+                    "会用备份里的学习记录、笔记和配图覆盖当前数据，当前还没进备份的改动会丢失。",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            },
+            confirmButton = {
+                QButton(
+                    text = "恢复",
+                    onClick = {
+                        if (!backupBusy) {
+                            backupBusy = true
+                            backupError = null
+                            backupMessage = null
+                            backupScope.launch {
+                                val raw = withContext(Dispatchers.IO) {
+                                    runCatching { backupStore.restoreToLive() }.getOrNull()
+                                }
+                                val ok = raw != null && store.restoreFromBackupRaw(raw)
+                                backupBusy = false
+                                confirmRestore = false
+                                backupTick++
+                                if (ok) {
+                                    backupMessage = "已从备份恢复学习记录和配图"
+                                } else {
+                                    backupError = "恢复失败，备份文件可能损坏"
+                                }
+                            }
+                        }
+                    },
+                    variant = BtnVariant.Tonal,
+                    size = BtnSize.Sm,
+                    enabled = !backupBusy,
+                    loading = backupBusy,
+                )
+            },
+            dismissButton = {
+                QButton(
+                    text = "取消",
+                    onClick = { confirmRestore = false },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                    enabled = !backupBusy,
+                )
+            },
+        )
+    }
+}
+
+private fun formatBackupTime(ms: Long): String {
+    if (ms <= 0L) return "—"
+    return SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
 }
 
 @Composable
