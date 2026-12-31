@@ -36,7 +36,7 @@ object GraphPalette {
     /** 按学科内分组顺序给每个章节一个稳定色相索引 */
     fun buildCategoryIndex(nodes: List<KnowledgeNode>): Map<String, Int> {
         val out = LinkedHashMap<String, Int>()
-        for (subject in NodeRepository.SUBJECTS) {
+        for (subject in NodeRepository.subjectsOf(nodes)) {
             nodes.filter { it.subject == subject }
                 .map { it.category }
                 .distinct()

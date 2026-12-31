@@ -14,6 +14,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -28,6 +29,8 @@ import com.yiyan.lattice.data.NodeRepository
 import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.ReviewNotifier
+import com.yiyan.lattice.data.StarMapStore
+import com.yiyan.lattice.data.TaskStore
 import com.yiyan.lattice.data.TeachingPlanStore
 import com.yiyan.lattice.data.ViewportStore
 import com.yiyan.lattice.theme.ACCENTS
@@ -80,15 +83,28 @@ fun LatticeApp() {
         prefs.edit().putString("accent", accentId).putString("mode", modeKey).apply()
     }
 
-    val nodes = remember { NodeRepository.load(ctx) }
-    val store = remember { ProgressStore(ctx) }
-    val prereqGraph = remember { PrerequisiteGraph.load(ctx, nodes) }
+    val mapStore = remember { StarMapStore(ctx) }
+    var mapMode by remember { mutableStateOf(mapStore.activeMode) }
+    var mapVersion by remember { mutableIntStateOf(0) }
+    val nodes = remember(mapMode, mapVersion) { mapStore.loadNodes() }
+    val store = remember(mapMode, mapVersion) {
+        ProgressStore(ctx, if (mapMode == StarMapStore.MODE_CUSTOM) "custom" else "builtin")
+    }
+    val prereqGraph = remember(nodes, mapMode, mapVersion) { mapStore.loadPrerequisiteGraph(nodes) }
+    val subjects = remember(nodes) { NodeRepository.subjectsOf(nodes) }
+    val isCustomMap = mapMode == StarMapStore.MODE_CUSTOM
+    val mapTitle = remember(mapMode, mapVersion) { if (isCustomMap) mapStore.customTitle() else "内置六科" }
     val categoryIndex = remember(nodes) { GraphPalette.buildCategoryIndex(nodes) }
     val viewStore = remember { ViewportStore(ctx) }
     val planStore = remember { TeachingPlanStore(ctx) }
+    val taskStore = remember { TaskStore(ctx) }
     var tab by remember { mutableStateOf(0) }
     var subject by remember {
-        mutableStateOf(viewStore.lastSubject?.takeIf { it in NodeRepository.SUBJECTS } ?: "数学")
+        mutableStateOf(
+            viewStore.lastSubject?.takeIf { it in subjects }
+                ?: subjects.firstOrNull { it == "数学" }
+                ?: subjects.firstOrNull().orEmpty()
+        )
     }
     var focusNodeId by remember {
         mutableStateOf(viewStore.focusNodeId?.takeIf { id -> nodes.any { it.id == id } })
@@ -105,8 +121,28 @@ fun LatticeApp() {
     LaunchedEffect(subject) {
         viewStore.rememberSubject(subject)
     }
+    LaunchedEffect(nodes) {
+        if (subject !in subjects) {
+            subject = subjects.firstOrNull { it == "数学" } ?: subjects.firstOrNull().orEmpty()
+        }
+        if (focusNodeId != null && nodes.none { it.id == focusNodeId }) {
+            focusNodeId = null
+            viewStore.rememberFocusNode(null)
+        }
+    }
     LaunchedEffect(Unit) {
         ReviewNotifier.ensureChannel(ctx)
+        ReviewNotifier.reschedule(ctx)
+    }
+
+    fun reloadMap() {
+        mapMode = mapStore.activeMode
+        mapVersion++
+        sheetNode = null
+        showDiagnose = false
+        showSearch = false
+        focusNodeId = null
+        viewStore.rememberFocusNode(null)
         ReviewNotifier.reschedule(ctx)
     }
 
@@ -140,6 +176,9 @@ fun LatticeApp() {
                     when (tab) {
                         0 -> StarMapScreen(
                             nodes = nodes,
+                            subjects = subjects,
+                            isCustomMap = isCustomMap,
+                            mapTitle = mapTitle,
                             subject = subject,
                             onSubject = { s ->
                                 subject = s
@@ -179,12 +218,15 @@ fun LatticeApp() {
                         2 -> TaskCanvasScreen(
                             nodes = nodes,
                             store = store,
+                            taskStore = taskStore,
                             now = now,
                             onOpenNode = { sheetNode = it },
                             bottomPadding = 0.dp,
                         )
                         else -> MeScreen(
                             nodes = nodes,
+                            subjects = subjects,
+                            prereqGraph = prereqGraph,
                             store = store,
                             now = now,
                             accentId = accentId,
@@ -196,6 +238,10 @@ fun LatticeApp() {
                             bottomPadding = 0.dp,
                             planStore = planStore,
                             viewStore = viewStore,
+                            mapStore = mapStore,
+                            isCustomMap = isCustomMap,
+                            mapTitle = mapTitle,
+                            onMapChanged = { reloadMap() },
                         )
                     }
                 }
@@ -218,6 +264,7 @@ fun LatticeApp() {
                 NodeSheet(
                     node = node,
                     store = store,
+                    taskStore = taskStore,
                     now = now,
                     onDismiss = { sheetNode = null },
                     prereqGraph = prereqGraph,

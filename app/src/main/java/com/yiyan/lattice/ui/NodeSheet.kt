@@ -50,11 +50,13 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.yiyan.lattice.data.AddToTaskResult
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.Review
 import com.yiyan.lattice.data.StarState
+import com.yiyan.lattice.data.TaskStore
 import com.yiyan.lattice.data.formatDurationShort
 import com.yiyan.lattice.data.formatDurationZh
 import com.yiyan.lattice.theme.LocalQ
@@ -119,6 +121,7 @@ fun stateColor(state: StarState): Color {
 fun NodeSheet(
     node: KnowledgeNode,
     store: ProgressStore,
+    taskStore: TaskStore,
     now: Long,
     onDismiss: () -> Unit,
     prereqGraph: PrerequisiteGraph,
@@ -132,7 +135,9 @@ fun NodeSheet(
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val state = store.stateOf(node, now)
     val record = store.recordOf(node.id)
+    val hasVideo = node.customVideoUrl.isNotBlank() || node.bvid.isNotBlank()
     var note by remember(node.id) { mutableStateOf(record?.note ?: "") }
+    var addResult by remember(node.id) { mutableStateOf<AddToTaskResult?>(null) }
     var pickedUris by remember(node.id) { mutableStateOf<List<Uri>>(emptyList()) }
     var imageBusy by remember(node.id) { mutableStateOf(false) }
     var imageError by remember(node.id) { mutableStateOf<String?>(null) }
@@ -235,10 +240,12 @@ fun NodeSheet(
                 if (node.book.isNotBlank()) QTag(node.book, color = c.inkSoft)
             }
             Spacer(Modifier.height(14.dp))
-            Text("来源视频 · 第 ${node.page} P", style = QType.over, color = c.inkFaint)
-            Spacer(Modifier.height(3.dp))
-            Text(node.part.ifBlank { node.name }, style = QType.small, color = c.inkSoft)
-            Spacer(Modifier.height(14.dp))
+            if (hasVideo) {
+                Text("来源视频 · 第 ${node.page} P", style = QType.over, color = c.inkFaint)
+                Spacer(Modifier.height(3.dp))
+                Text(node.part.ifBlank { node.name }, style = QType.small, color = c.inkSoft)
+                Spacer(Modifier.height(14.dp))
+            }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 QButton(
                     text = if (isFocused) "正在只看ta" else "只看ta",
@@ -249,13 +256,36 @@ fun NodeSheet(
                     enabled = onFocus != null && !isFocused,
                     modifier = Modifier.weight(1f),
                 )
-                QButton(
-                    text = "看原视频",
-                    onClick = { openVideo(ctx, node) },
-                    variant = BtnVariant.Filled,
-                    size = BtnSize.Md,
-                    icon = QIcons.play,
-                    modifier = Modifier.weight(1f),
+                if (hasVideo) {
+                    QButton(
+                        text = "看原视频",
+                        onClick = { openVideo(ctx, node) },
+                        variant = BtnVariant.Filled,
+                        size = BtnSize.Md,
+                        icon = QIcons.play,
+                        modifier = Modifier.weight(1f),
+                    )
+                }
+                QIconButton(
+                    icon = QIcons.bookmark,
+                    onClick = { addResult = taskStore.addKnowledgeAnchorToday(node) },
+                    filled = true,
+                    tint = c.primary,
+                    contentDescription = "添加到清单",
+                )
+            }
+            addResult?.let { res ->
+                Spacer(Modifier.height(8.dp))
+                val msg = when (res) {
+                    is AddToTaskResult.Added ->
+                        if (res.createdDateNode) "已新建「${res.dateTitle}」并加入清单"
+                        else "已加入「${res.dateTitle}」清单"
+                    is AddToTaskResult.AlreadyExists -> "今天清单里已有这颗星"
+                }
+                Text(
+                    msg,
+                    style = QType.small,
+                    color = if (res is AddToTaskResult.AlreadyExists) c.inkFaint else c.success,
                 )
             }
             Spacer(Modifier.height(18.dp))

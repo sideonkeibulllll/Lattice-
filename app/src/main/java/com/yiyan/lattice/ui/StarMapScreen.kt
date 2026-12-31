@@ -85,6 +85,9 @@ fun recommendNode(
 @Composable
 fun StarMapScreen(
     nodes: List<KnowledgeNode>,
+    subjects: List<String>,
+    isCustomMap: Boolean,
+    mapTitle: String,
     subject: String,
     onSubject: (String) -> Unit,
     store: ProgressStore,
@@ -151,7 +154,8 @@ fun StarMapScreen(
                         Text("知识星图", style = QType.h2, color = c.ink)
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            "六科 · $totalAll 颗星 · 已点亮 $litTotal",
+                            if (isCustomMap) "$mapTitle · $totalAll 颗星 · 已点亮 $litTotal"
+                            else "六科 · $totalAll 颗星 · 已点亮 $litTotal",
                             style = QType.small,
                             color = c.inkSoft,
                         )
@@ -173,7 +177,7 @@ fun StarMapScreen(
                 }
                 Spacer(Modifier.height(8.dp))
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    items(NodeRepository.SUBJECTS) { s ->
+                    items(subjects) { s ->
                         QChip(
                             text = s,
                             selected = s == subject,
@@ -184,12 +188,14 @@ fun StarMapScreen(
                 Spacer(Modifier.height(8.dp))
                 ProgressPanel(
                     nodes = nodes,
+                    subjects = subjects,
                     subject = subject,
                     groups = groups,
                     store = store,
                     now = now,
                     recommend = recommend,
                     planStore = planStore,
+                    showPlan = !isCustomMap,
                     mode = viewStore.progressMode,
                     onCycle = { viewStore.rememberProgressMode((viewStore.progressMode + 1) % 3) },
                 )
@@ -237,19 +243,22 @@ fun StarMapScreen(
 @Composable
 private fun ProgressPanel(
     nodes: List<KnowledgeNode>,
+    subjects: List<String>,
     subject: String,
     groups: List<NodeGroup>,
     store: ProgressStore,
     now: Long,
     recommend: KnowledgeNode?,
     planStore: TeachingPlanStore,
+    showPlan: Boolean,
     mode: Int,
     onCycle: () -> Unit,
 ) {
     val c = LocalQ.current
     if (groups.isEmpty()) return
-    val expected = planStore.expectedFraction(subject)
+    val expected = if (showPlan) planStore.expectedFraction(subject) else 0f
     val phase = planStore.phase(subject)
+    val subjectLabelWidth = ((subjects.maxOfOrNull { it.length } ?: 2).coerceIn(2, 6) * 14 + 6).dp
     val panelModifier = Modifier
         .clip(RoundedCornerShape(20.dp))
         .clickable { onCycle() }
@@ -280,7 +289,7 @@ private fun ProgressPanel(
                         )
                     }
                     Spacer(Modifier.height(8.dp))
-                    NodeRepository.SUBJECTS.forEach { s ->
+                    subjects.forEach { s ->
                         val subNodes = nodes.filter { it.subject == s }
                         val lit = subNodes.count {
                             val st = store.stateOf(it, now)
@@ -292,12 +301,14 @@ private fun ProgressPanel(
                                 s,
                                 style = QType.monoSmall,
                                 color = c.inkSoft,
-                                modifier = Modifier.width(28.dp),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.width(subjectLabelWidth),
                             )
                             Spacer(Modifier.width(6.dp))
                             ExpectedBar(
                                 actual = actual,
-                                expected = planStore.expectedFraction(s),
+                                expected = if (showPlan) planStore.expectedFraction(s) else null,
                                 modifier = Modifier.weight(1f),
                             )
                             Spacer(Modifier.width(8.dp))
@@ -315,10 +326,15 @@ private fun ProgressPanel(
                         Box(Modifier.size(8.dp).clip(CircleShape).background(c.primary))
                         Spacer(Modifier.width(5.dp))
                         Text("已点亮", style = QType.monoSmall, color = c.inkFaint)
-                        Spacer(Modifier.width(10.dp))
-                        Box(Modifier.size(2.dp).height(10.dp).background(c.warning))
-                        Spacer(Modifier.width(5.dp))
-                        Text("预期位置 · 点击切换本学期", style = QType.monoSmall, color = c.inkFaint)
+                        if (showPlan) {
+                            Spacer(Modifier.width(10.dp))
+                            Box(Modifier.size(2.dp).height(10.dp).background(c.warning))
+                            Spacer(Modifier.width(5.dp))
+                            Text("预期位置 · 点击切换本学期", style = QType.monoSmall, color = c.inkFaint)
+                        } else {
+                            Spacer(Modifier.width(10.dp))
+                            Text("点击切换本星域", style = QType.monoSmall, color = c.inkFaint)
+                        }
                     }
                 }
             }
@@ -335,7 +351,11 @@ private fun ProgressPanel(
             Panel(modifier = panelModifier, padding = 12.dp) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("进度 · 本学期", style = QType.over, color = c.inkFaint)
+                        Text(
+                            if (showPlan) "进度 · 本学期" else "进度 · 本星域",
+                            style = QType.over,
+                            color = c.inkFaint,
+                        )
                         Spacer(Modifier.weight(1f))
                         Text(
                             "$totalLit / $total",
@@ -344,15 +364,21 @@ private fun ProgressPanel(
                         )
                     }
                     Spacer(Modifier.height(8.dp))
-                    SegmentTrack(groups = groups, litByGroup = litByGroup, expected = expected)
-                    Spacer(Modifier.height(6.dp))
-                    Text(
-                        "预期 ${(expected * 100).roundToInt()}% · ${phase.title}（${phase.approxText}）",
-                        style = QType.monoSmall,
-                        color = c.warning,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                    SegmentTrack(
+                        groups = groups,
+                        litByGroup = litByGroup,
+                        expected = if (showPlan) expected else null,
                     )
+                    Spacer(Modifier.height(6.dp))
+                    if (showPlan) {
+                        Text(
+                            "预期 ${(expected * 100).roundToInt()}% · ${phase.title}（${phase.approxText}）",
+                            style = QType.monoSmall,
+                            color = c.warning,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
                     Spacer(Modifier.height(6.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(6.dp).clip(CircleShape).background(c.primary))
@@ -429,14 +455,15 @@ private fun ProgressPanel(
                     Spacer(Modifier.height(8.dp))
                     ExpectedBar(
                         actual = if (cur.nodes.isEmpty()) 0f else litInModule.toFloat() / cur.nodes.size,
-                        expected = moduleExpected,
+                        expected = if (showPlan) moduleExpected else null,
                         modifier = Modifier.fillMaxWidth(),
                     )
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "本模块预期 ${(moduleExpected * 100).roundToInt()}% · ${phase.title} · 点击回到全局",
+                        if (showPlan) "本模块预期 ${(moduleExpected * 100).roundToInt()}% · ${phase.title} · 点击回到全局"
+                        else "点击回到全局",
                         style = QType.monoSmall,
-                        color = c.warning,
+                        color = if (showPlan) c.warning else c.inkFaint,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                     )
@@ -450,7 +477,7 @@ private fun ProgressPanel(
 @Composable
 private fun ExpectedBar(
     actual: Float,
-    expected: Float,
+    expected: Float?,
     modifier: Modifier = Modifier,
 ) {
     val c = LocalQ.current
@@ -473,15 +500,17 @@ private fun ExpectedBar(
                 cornerRadius = radius,
             )
         }
-        val ex = size.width * expected.coerceIn(0f, 1f)
-        drawLine(
-            color = c.warning,
-            start = Offset(ex, 1f),
-            end = Offset(ex, size.height - 1f),
-            strokeWidth = 2.dp.toPx(),
-            cap = StrokeCap.Round,
-        )
-        drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
+        if (expected != null) {
+            val ex = size.width * expected.coerceIn(0f, 1f)
+            drawLine(
+                color = c.warning,
+                start = Offset(ex, 1f),
+                end = Offset(ex, size.height - 1f),
+                strokeWidth = 2.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
+        }
     }
 }
 
@@ -490,7 +519,7 @@ private fun ExpectedBar(
 private fun SegmentTrack(
     groups: List<NodeGroup>,
     litByGroup: List<Int>,
-    expected: Float,
+    expected: Float?,
 ) {
     val c = LocalQ.current
     Canvas(Modifier.fillMaxWidth().height(14.dp)) {
@@ -520,15 +549,17 @@ private fun SegmentTrack(
             }
             x += w + gap
         }
-        val ex = size.width * expected.coerceIn(0f, 1f)
-        drawLine(
-            color = c.warning,
-            start = Offset(ex, 1f),
-            end = Offset(ex, size.height - 1f),
-            strokeWidth = 2.dp.toPx(),
-            cap = StrokeCap.Round,
-        )
-        drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
+        if (expected != null) {
+            val ex = size.width * expected.coerceIn(0f, 1f)
+            drawLine(
+                color = c.warning,
+                start = Offset(ex, 1f),
+                end = Offset(ex, size.height - 1f),
+                strokeWidth = 2.dp.toPx(),
+                cap = StrokeCap.Round,
+            )
+            drawCircle(color = c.warning, radius = 2.5.dp.toPx(), center = Offset(ex, size.height / 2f))
+        }
     }
 }
 

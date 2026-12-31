@@ -1,5 +1,8 @@
 package com.yiyan.lattice.ui
 
+import android.content.Context
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -8,6 +11,7 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +29,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -65,24 +70,72 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.ProgressStore
+import com.yiyan.lattice.data.TaskAnchor
+import com.yiyan.lattice.data.TaskAnchorType
 import com.yiyan.lattice.data.TaskNode
 import com.yiyan.lattice.data.TaskStore
+import com.yiyan.lattice.data.parseBilibiliShare
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QRadius
 import com.yiyan.lattice.theme.QType
 import kotlinx.coroutines.withTimeoutOrNull
+import java.util.UUID
 import kotlin.math.roundToInt
 
+private val TASK_COLOR_PALETTE = listOf(
+    "#E57373", // 朱红
+    "#F2A65A", // 橙
+    "#E8C547", // 明黄
+    "#6FBF73", // 翠绿
+    "#4FB6C6", // 青
+    "#5B8DEF", // 蓝
+    "#9B7EDE", // 紫
+    "#D97AA8", // 粉
+)
+
+private fun parseTaskColor(hex: String): Color? {
+    if (hex.isBlank()) return null
+    return runCatching { Color(android.graphics.Color.parseColor(hex)) }.getOrNull()
+}
+
+/** 打开锚点链接：B 站链接优先唤起 B 站 App，失败回退系统浏览器 */
+private fun openAnchorUrl(ctx: Context, url: String) {
+    val trimmed = url.trim()
+    if (trimmed.isEmpty()) return
+    val isBili = trimmed.contains("bilibili.com") || trimmed.contains("b23.tv")
+    if (isBili) {
+        try {
+            ctx.startActivity(
+                Intent(Intent.ACTION_VIEW, Uri.parse(trimmed)).apply {
+                    setPackage("tv.danmaku.bili")
+                    addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                }
+            )
+            return
+        } catch (_: Exception) {
+            // 没装 B 站或链接不被识别，回退浏览器
+        }
+    }
+    try {
+        ctx.startActivity(
+            Intent(Intent.ACTION_VIEW, Uri.parse(trimmed)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        )
+    } catch (_: Exception) {
+        // 没有浏览器时静默忽略
+    }
+}
+
 /**
- * 任务清单画布：临时任务节点独立存在，不进入六科星图。
+ * 任务清单画布：临时任务节点独立存在，不进入学科星图。
  * 点「新建任务」创建；长按卡片不动进入编辑，长按拖动移动节点；
- * 关联学科锚点后旁边出现虚影，点一下高亮，再点打开该学科节点详情。
+ * 一个任务节点可挂多个学科/视频锚点；锚点颜色默认跟随主节点，也可单独改色。
  */
 @Composable
 fun TaskCanvasScreen(
     nodes: List<KnowledgeNode>,
     store: ProgressStore,
+    taskStore: TaskStore,
     now: Long,
     onOpenNode: (KnowledgeNode) -> Unit,
     bottomPadding: Dp,
@@ -90,31 +143,68 @@ fun TaskCanvasScreen(
     val c = LocalQ.current
     val ctx = LocalContext.current
     val density = LocalDensity.current.density
-    val taskStore = remember { TaskStore(ctx) }
     val nodeById = remember(nodes) { nodes.associateBy { it.id } }
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
     var panOffset by remember { mutableStateOf(Offset.Zero) }
     var scale by remember { mutableFloatStateOf(1f) }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var selectedTaskId by remember { mutableStateOf<String?>(null) }
-    var selectedGhostTaskId by remember { mutableStateOf<String?>(null) }
+    var selectedAnchorId by remember { mutableStateOf<String?>(null) }
     var showEditor by remember { mutableStateOf(false) }
     var editingTask by remember { mutableStateOf<TaskNode?>(null) }
     var pendingDelete by remember { mutableStateOf<TaskNode?>(null) }
     val tasks = taskStore.nodes
 
+    fun fitAllTasks() {
+        val list = taskStore.nodes
+        if (list.isEmpty() || viewport.width == 0 || viewport.height == 0) return
+        var minX = Float.MAX_VALUE
+        var minY = Float.MAX_VALUE
+        var maxX = -Float.MAX_VALUE
+        var maxY = -Float.MAX_VALUE
+        for (t in list) {
+            val w = if (t.anchors.isNotEmpty()) 316f else 164f
+            val h = maxOf(96f, 30f + t.anchors.size * 46f)
+            minX = minOf(minX, t.x)
+            minY = minOf(minY, t.y)
+            maxX = maxOf(maxX, t.x + w)
+            maxY = maxOf(maxY, t.y + h)
+        }
+        val pad = 24f
+        val wPx = (maxX - minX + pad * 2) * density
+        val hPx = (maxY - minY + pad * 2) * density
+        val newScale = minOf(viewport.width / wPx, viewport.height / hPx).coerceIn(0.35f, 1.4f)
+        val cx = (minX + maxX) / 2f * density
+        val cy = (minY + maxY) / 2f * density
+        scale = newScale
+        panOffset = Offset(viewport.width / 2f - cx * newScale, viewport.height / 2f - cy * newScale)
+    }
+
     Column(Modifier.fillMaxSize()) {
-        Column(
+        Row(
             Modifier
                 .fillMaxWidth()
                 .padding(start = 20.dp, end = 20.dp, top = statusTop + 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text("任务清单", style = QType.h2, color = c.ink)
-            Spacer(Modifier.height(2.dp))
-            Text(
-                "临时画布 · 不占学科进度 · ${tasks.size} 个任务",
-                style = QType.small,
-                color = c.inkSoft,
+            Column(Modifier.weight(1f)) {
+                Text("任务清单", style = QType.h2, color = c.ink)
+                Spacer(Modifier.height(2.dp))
+                Text(
+                    "临时画布 · 不占学科进度 · ${tasks.size} 个任务",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            }
+            QButton(
+                text = "自动排版",
+                onClick = {
+                    taskStore.autoLayout()
+                    fitAllTasks()
+                },
+                variant = BtnVariant.Outlined,
+                size = BtnSize.Sm,
+                icon = QIcons.grid,
             )
         }
         Spacer(Modifier.height(8.dp))
@@ -163,29 +253,27 @@ fun TaskCanvasScreen(
                     }
             ) {
                 tasks.forEach { task ->
-                    val anchor = nodeById[task.anchorId]
                     TaskNodeView(
                         task = task,
-                        anchor = anchor,
-                        anchorSelected = selectedGhostTaskId == task.id,
+                        nodeById = nodeById,
+                        selectedAnchorId = selectedAnchorId,
                         selected = selectedTaskId == task.id,
                         modifier = Modifier.offset {
                             IntOffset((task.x * density).roundToInt(), (task.y * density).roundToInt())
                         },
                         onTap = {
                             selectedTaskId = task.id
-                            selectedGhostTaskId = null
+                            selectedAnchorId = null
                         },
-                        onGhostTap = {
-                            if (anchor != null) {
-                                if (selectedGhostTaskId == task.id) {
-                                    onOpenNode(anchor)
-                                } else {
-                                    selectedGhostTaskId = task.id
-                                    selectedTaskId = null
-                                }
+                        onKnowledgeAnchorTap = { anchor ->
+                            if (selectedAnchorId == anchor.id) {
+                                nodeById[anchor.nodeId]?.let { onOpenNode(it) }
+                            } else {
+                                selectedAnchorId = anchor.id
+                                selectedTaskId = null
                             }
                         },
+                        onVideoAnchorTap = { anchor -> openAnchorUrl(ctx, anchor.url) },
                         onLongPressEdit = {
                             taskStore.nodeById(task.id)?.let {
                                 editingTask = it
@@ -209,7 +297,7 @@ fun TaskCanvasScreen(
                         Text("还没有任务节点", style = QType.sub, color = c.ink)
                         Spacer(Modifier.height(4.dp))
                         Text(
-                            "点右下角新建一条临时任务，可以关联一个学科锚点当虚影提示；长按卡片可编辑或拖动。",
+                            "点右下角新建任务，或在星图节点详情点书签图标加入清单；一个任务可挂多个学科/视频锚点，长按卡片可编辑或拖动。",
                             style = QType.small,
                             color = c.inkSoft,
                         )
@@ -240,7 +328,7 @@ fun TaskCanvasScreen(
                 showEditor = false
                 editingTask = null
             },
-            onSave = { title, note, anchorId ->
+            onSave = { title, note, anchors, color ->
                 val existing = editingTask
                 if (existing == null) {
                     val vw = if (viewport.width > 0) viewport.width else 800
@@ -248,11 +336,26 @@ fun TaskCanvasScreen(
                     val baseX = (vw / 2f - panOffset.x) / scale / density - 82f
                     val baseY = (vh / 2f - panOffset.y) / scale / density - 28f
                     val cascade = (taskStore.nodes.size % 5) * 16f
-                    val created = taskStore.addNode(title, note, anchorId, baseX + cascade, baseY + cascade)
+                    val created = taskStore.addNode(
+                        title = title,
+                        note = note,
+                        anchors = anchors,
+                        color = color,
+                        dateKey = "",
+                        x = baseX + cascade,
+                        y = baseY + cascade,
+                    )
                     selectedTaskId = created.id
-                    selectedGhostTaskId = null
+                    selectedAnchorId = null
                 } else {
-                    taskStore.updateNode(existing.copy(title = title, note = note, anchorId = anchorId))
+                    taskStore.updateNode(
+                        existing.copy(
+                            title = title,
+                            note = note,
+                            anchors = anchors,
+                            color = color,
+                        )
+                    )
                 }
                 showEditor = false
                 editingTask = null
@@ -285,7 +388,7 @@ fun TaskCanvasScreen(
                     onClick = {
                         taskStore.deleteNode(task.id)
                         if (selectedTaskId == task.id) selectedTaskId = null
-                        if (selectedGhostTaskId == task.id) selectedGhostTaskId = null
+                        if (task.anchors.any { it.id == selectedAnchorId }) selectedAnchorId = null
                         pendingDelete = null
                         showEditor = false
                         editingTask = null
@@ -307,14 +410,108 @@ fun TaskCanvasScreen(
 }
 
 @Composable
+private fun AnchorLink(color: Color) {
+    Canvas(Modifier.width(18.dp).height(2.dp)) {
+        drawLine(
+            color = color,
+            start = Offset(0f, size.height / 2f),
+            end = Offset(size.width, size.height / 2f),
+            strokeWidth = 1.4.dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())),
+        )
+    }
+}
+
+@Composable
+private fun AnchorChip(
+    typeLabel: String,
+    title: String,
+    url: String,
+    color: Color?,
+    selected: Boolean,
+    isVideo: Boolean,
+    modifier: Modifier = Modifier,
+    onClick: () -> Unit,
+) {
+    val c = LocalQ.current
+    val shape = RoundedCornerShape(12.dp)
+    Box(
+        modifier
+            .width(134.dp)
+            .clip(shape)
+            .background(c.surfaceLow.copy(alpha = if (selected) 0.95f else 0.72f))
+            .drawBehind {
+                val inset = 1.dp.toPx()
+                val strokeColor = color ?: if (selected) c.primary else c.inkFaint.copy(alpha = 0.55f)
+                drawRoundRect(
+                    color = strokeColor,
+                    topLeft = Offset(inset, inset),
+                    size = Size(size.width - inset * 2, size.height - inset * 2),
+                    cornerRadius = CornerRadius(11.dp.toPx(), 11.dp.toPx()),
+                    style = Stroke(
+                        width = if (color != null || selected) 2.dp.toPx() else 1.4.dp.toPx(),
+                        pathEffect = if (color == null) {
+                            PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx()))
+                        } else {
+                            null
+                        },
+                    ),
+                )
+            }
+            .pointerInput(title, url, color, selected) {
+                detectTapGestures { onClick() }
+            }
+            .padding(horizontal = 10.dp, vertical = 8.dp),
+    ) {
+        Column {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                if (isVideo) {
+                    Icon(
+                        QIcons.play,
+                        contentDescription = null,
+                        tint = color ?: if (selected) c.primary else c.inkFaint,
+                        modifier = Modifier.size(11.dp),
+                    )
+                }
+                Text(
+                    typeLabel,
+                    style = QType.monoSmall,
+                    color = color ?: if (selected) c.primary else c.inkFaint,
+                )
+            }
+            Text(
+                title,
+                style = QType.small,
+                color = if (selected) c.ink else c.inkSoft,
+                maxLines = if (isVideo) 2 else 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (isVideo && url.isNotBlank()) {
+                Text(
+                    url,
+                    style = QType.monoSmall,
+                    color = c.inkFaint,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun TaskNodeView(
     task: TaskNode,
-    anchor: KnowledgeNode?,
-    anchorSelected: Boolean,
+    nodeById: Map<String, KnowledgeNode>,
+    selectedAnchorId: String?,
     selected: Boolean,
     modifier: Modifier = Modifier,
     onTap: () -> Unit,
-    onGhostTap: () -> Unit,
+    onKnowledgeAnchorTap: (TaskAnchor) -> Unit,
+    onVideoAnchorTap: (TaskAnchor) -> Unit,
     onLongPressEdit: () -> Unit,
     onDrag: (Float, Float) -> Unit,
     onDragEnd: () -> Unit,
@@ -323,6 +520,7 @@ private fun TaskNodeView(
     val haptics = LocalHapticFeedback.current
     val density = LocalDensity.current.density
     val cardShape = RoundedCornerShape(14.dp)
+    val taskColor = parseTaskColor(task.color)
 
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
         Box(
@@ -331,8 +529,12 @@ private fun TaskNodeView(
                 .clip(cardShape)
                 .background(c.surface)
                 .border(
-                    width = if (selected) 2.4.dp else 1.4.dp,
-                    color = if (selected) c.primary else c.line,
+                    width = when {
+                        selected -> 2.4.dp
+                        taskColor != null -> 2.0.dp
+                        else -> 1.4.dp
+                    },
+                    color = taskColor ?: if (selected) c.primary else c.line,
                     shape = cardShape,
                 )
                 .pointerInput(task.id) {
@@ -384,11 +586,24 @@ private fun TaskNodeView(
                 .padding(12.dp)
         ) {
             Column {
-                Text(
-                    "任务",
-                    style = QType.over,
-                    color = if (selected) c.primary else c.inkFaint,
-                )
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                ) {
+                    if (taskColor != null) {
+                        Box(
+                            Modifier
+                                .size(7.dp)
+                                .clip(CircleShape)
+                                .background(taskColor)
+                        )
+                    }
+                    Text(
+                        if (task.dateKey.isNotBlank()) "日期" else "任务",
+                        style = QType.over,
+                        color = taskColor ?: if (selected) c.primary else c.inkFaint,
+                    )
+                }
                 Spacer(Modifier.height(2.dp))
                 Text(
                     task.title,
@@ -418,51 +633,107 @@ private fun TaskNodeView(
             }
         }
 
-        if (anchor != null) {
-            Canvas(Modifier.width(18.dp).height(2.dp)) {
-                drawLine(
-                    color = if (anchorSelected) c.primary else c.inkFaint.copy(alpha = 0.55f),
-                    start = Offset(0f, size.height / 2f),
-                    end = Offset(size.width, size.height / 2f),
-                    strokeWidth = 1.4.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 3.dp.toPx())),
+        if (task.anchors.isNotEmpty()) {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                task.anchors.forEach { anchor ->
+                    val knowledgeNode = nodeById[anchor.nodeId]
+                    val knowledgeLabel = anchor.label.ifBlank { knowledgeNode?.name.orEmpty() }
+                    val effectiveColor = parseTaskColor(anchor.color) ?: taskColor
+                    if (anchor.type == TaskAnchorType.Video) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            AnchorLink(
+                                effectiveColor ?: c.inkFaint.copy(alpha = 0.55f)
+                            )
+                            AnchorChip(
+                                typeLabel = "视频",
+                                title = anchor.label.ifBlank { "B站视频" },
+                                url = anchor.url,
+                                color = effectiveColor,
+                                selected = false,
+                                isVideo = true,
+                                onClick = { onVideoAnchorTap(anchor) },
+                            )
+                        }
+                    } else if (knowledgeLabel.isNotBlank()) {
+                        val anchorSelected = selectedAnchorId == anchor.id
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            AnchorLink(
+                                effectiveColor ?: if (anchorSelected) c.primary else c.inkFaint.copy(alpha = 0.55f)
+                            )
+                            AnchorChip(
+                                typeLabel = "锚点",
+                                title = knowledgeLabel,
+                                url = "",
+                                color = effectiveColor,
+                                selected = anchorSelected,
+                                isVideo = false,
+                                onClick = { onKnowledgeAnchorTap(anchor) },
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ColorPickerRow(
+    selected: String,
+    onSelect: (String) -> Unit,
+    modifier: Modifier = Modifier,
+    inheritLabel: String? = null,
+) {
+    val c = LocalQ.current
+    WrapRow(modifier, h = 8.dp, v = 8.dp) {
+        val noneOn = selected.isBlank()
+        if (inheritLabel != null) {
+            Row(
+                Modifier
+                    .clip(CircleShape)
+                    .background(if (noneOn) c.container else c.surface)
+                    .border(1.dp, if (noneOn) c.primary else c.line, CircleShape)
+                    .clickable { onSelect("") }
+                    .padding(horizontal = 10.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    inheritLabel,
+                    style = QType.label,
+                    color = if (noneOn) c.primary else c.inkSoft,
                 )
             }
+        } else {
             Box(
                 Modifier
-                    .width(134.dp)
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(c.surfaceLow.copy(alpha = if (anchorSelected) 0.95f else 0.72f))
-                    .drawBehind {
-                        val inset = 1.dp.toPx()
-                        drawRoundRect(
-                            color = if (anchorSelected) c.primary else c.inkFaint.copy(alpha = 0.55f),
-                            topLeft = Offset(inset, inset),
-                            size = Size(size.width - inset * 2, size.height - inset * 2),
-                            cornerRadius = CornerRadius(11.dp.toPx(), 11.dp.toPx()),
-                            style = Stroke(
-                                width = if (anchorSelected) 2.dp.toPx() else 1.4.dp.toPx(),
-                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())),
-                            ),
-                        )
-                    }
-                    .pointerInput(task.id, anchor.id) {
-                        detectTapGestures { onGhostTap() }
-                    }
-                    .padding(horizontal = 10.dp, vertical = 8.dp)
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(c.surface)
+                    .border(if (noneOn) 2.dp else 1.dp, if (noneOn) c.primary else c.line, CircleShape)
+                    .clickable { onSelect("") },
+                contentAlignment = Alignment.Center,
             ) {
-                Column {
-                    Text(
-                        "锚点",
-                        style = QType.monoSmall,
-                        color = if (anchorSelected) c.primary else c.inkFaint,
-                    )
-                    Text(
-                        anchor.name,
-                        style = QType.small,
-                        color = if (anchorSelected) c.ink else c.inkSoft,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                Text("无", style = QType.monoSmall, color = if (noneOn) c.primary else c.inkFaint)
+            }
+        }
+        TASK_COLOR_PALETTE.forEach { hex ->
+            val col = parseTaskColor(hex) ?: return@forEach
+            val on = selected.equals(hex, ignoreCase = true)
+            Box(
+                Modifier
+                    .size(28.dp)
+                    .clip(CircleShape)
+                    .background(col)
+                    .border(if (on) 2.5.dp else 1.dp, if (on) c.ink else Color.Transparent, CircleShape)
+                    .clickable { onSelect(hex) },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (on) {
+                    Icon(
+                        QIcons.check,
+                        contentDescription = null,
+                        tint = Color.White,
+                        modifier = Modifier.size(14.dp),
                     )
                 }
             }
@@ -476,16 +747,19 @@ private fun TaskEditorSheet(
     task: TaskNode?,
     nodes: List<KnowledgeNode>,
     onDismiss: () -> Unit,
-    onSave: (title: String, note: String, anchorId: String) -> Unit,
+    onSave: (title: String, note: String, anchors: List<TaskAnchor>, color: String) -> Unit,
     onDelete: (() -> Unit)?,
 ) {
     val c = LocalQ.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var title by remember(task?.id) { mutableStateOf(task?.title ?: "") }
     var note by remember(task?.id) { mutableStateOf(task?.note ?: "") }
-    var anchorId by remember(task?.id) { mutableStateOf(task?.anchorId ?: "") }
+    var color by remember(task?.id) { mutableStateOf(task?.color ?: "") }
+    var anchors by remember(task?.id) { mutableStateOf(task?.anchors ?: emptyList()) }
     var query by remember(task?.id) { mutableStateOf("") }
-    val anchorNode = remember(nodes, anchorId) { nodes.firstOrNull { it.id == anchorId } }
+    var videoInput by remember(task?.id) { mutableStateOf("") }
+    var videoError by remember(task?.id) { mutableStateOf<String?>(null) }
+    var colorAnchorId by remember(task?.id) { mutableStateOf<String?>(null) }
     val trimmedQuery = query.trim()
     val results = remember(trimmedQuery, nodes) {
         if (trimmedQuery.isEmpty()) {
@@ -524,7 +798,7 @@ private fun TaskEditorSheet(
             Text(if (task == null) "新建任务" else "编辑任务", style = QType.h2, color = c.ink)
             Spacer(Modifier.height(6.dp))
             Text(
-                "临时节点只存在这张任务画布里，不会计入六科星图。",
+                "临时节点只存在这张任务画布里，不会计入学科星图。",
                 style = QType.small,
                 color = c.inkSoft,
             )
@@ -549,47 +823,164 @@ private fun TaskEditorSheet(
                 maxLength = 160,
             )
             Spacer(Modifier.height(12.dp))
-            Text("关联学科锚点（可选）", style = QType.over, color = c.inkFaint)
-            Spacer(Modifier.height(4.dp))
-            if (anchorNode != null) {
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(QRadius.md))
-                        .background(c.surfaceLow)
-                        .padding(10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            anchorNode.name,
-                            style = QType.sub,
-                            color = c.ink,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                        Text(
-                            "${anchorNode.subject} · ${anchorNode.category}",
-                            style = QType.monoSmall,
-                            color = c.inkFaint,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
+            Text("颜色标识（默认无色）", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(6.dp))
+            ColorPickerRow(
+                selected = color,
+                onSelect = { color = it },
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Spacer(Modifier.height(16.dp))
+            Text("锚点（${anchors.size}）", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(2.dp))
+            Text(
+                "锚点颜色默认跟随主节点，点色点可以单独改色。",
+                style = QType.monoSmall,
+                color = c.inkFaint,
+            )
+            Spacer(Modifier.height(6.dp))
+            if (anchors.isEmpty()) {
+                Text("还没有锚点，可以在下面添加学科锚点或视频锚点。", style = QType.small, color = c.inkFaint)
+            } else {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    anchors.forEach { anchor ->
+                        val effectiveColor = parseTaskColor(anchor.color) ?: parseTaskColor(color)
+                        Column(
+                            Modifier
+                                .fillMaxWidth()
+                                .clip(RoundedCornerShape(QRadius.md))
+                                .background(c.surfaceLow)
+                                .padding(10.dp),
+                        ) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(
+                                    Modifier
+                                        .size(26.dp)
+                                        .clip(CircleShape)
+                                        .background(effectiveColor ?: Color.Transparent)
+                                        .border(
+                                            1.5.dp,
+                                            effectiveColor ?: c.line,
+                                            CircleShape,
+                                        )
+                                        .clickable {
+                                            colorAnchorId = if (colorAnchorId == anchor.id) null else anchor.id
+                                        },
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    if (effectiveColor == null) {
+                                        Box(Modifier.size(8.dp).clip(CircleShape).background(c.line))
+                                    }
+                                }
+                                Spacer(Modifier.width(10.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(
+                                        if (anchor.type == TaskAnchorType.Video) "视频锚点" else "学科锚点",
+                                        style = QType.monoSmall,
+                                        color = c.inkFaint,
+                                    )
+                                    Text(
+                                        anchor.label.ifBlank {
+                                            if (anchor.type == TaskAnchorType.Video) anchor.url
+                                            else nodes.firstOrNull { it.id == anchor.nodeId }?.name.orEmpty()
+                                        }.ifBlank { "（已移除）" },
+                                        style = QType.small,
+                                        color = c.ink,
+                                        maxLines = 2,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    if (anchor.type == TaskAnchorType.Video && anchor.url.isNotBlank()) {
+                                        Text(
+                                            anchor.url,
+                                            style = QType.monoSmall,
+                                            color = c.inkFaint,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                }
+                                Spacer(Modifier.width(6.dp))
+                                QIconButton(
+                                    icon = QIcons.close,
+                                    onClick = {
+                                        anchors = anchors.filterNot { it.id == anchor.id }
+                                        if (colorAnchorId == anchor.id) colorAnchorId = null
+                                    },
+                                    size = 32.dp,
+                                    iconSize = 15.dp,
+                                    tint = c.inkFaint,
+                                    contentDescription = "移除锚点",
+                                )
+                            }
+                            if (colorAnchorId == anchor.id) {
+                                Spacer(Modifier.height(8.dp))
+                                ColorPickerRow(
+                                    selected = anchor.color,
+                                    inheritLabel = "跟随主节点",
+                                    onSelect = { picked ->
+                                        anchors = anchors.map {
+                                            if (it.id == anchor.id) it.copy(color = picked) else it
+                                        }
+                                    },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+                        }
                     }
-                    Spacer(Modifier.width(8.dp))
-                    QButton(
-                        text = "清除",
-                        onClick = { anchorId = "" },
-                        variant = BtnVariant.Outlined,
-                        size = BtnSize.Sm,
-                    )
                 }
-                Spacer(Modifier.height(8.dp))
             }
+
+            Spacer(Modifier.height(14.dp))
+            Text("添加视频锚点", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(4.dp))
+            QTextField(
+                value = videoInput,
+                onValueChange = {
+                    videoInput = it
+                    videoError = null
+                },
+                placeholder = "粘贴 B 站分享文本，比如：【标题】 https://b23.tv/xxx",
+                minLines = 2,
+                maxLength = 400,
+            )
+            if (videoError != null) {
+                Spacer(Modifier.height(4.dp))
+                Text(videoError ?: "", style = QType.small, color = c.error)
+            }
+            Spacer(Modifier.height(6.dp))
+            QButton(
+                text = "添加视频锚点",
+                onClick = {
+                    val parsed = parseBilibiliShare(videoInput)
+                    if (parsed == null) {
+                        videoError = "没找到链接，请粘贴包含 https://b23.tv/... 的分享文本"
+                    } else {
+                        anchors = anchors + TaskAnchor(
+                            id = UUID.randomUUID().toString(),
+                            type = TaskAnchorType.Video,
+                            label = parsed.title,
+                            url = parsed.url,
+                            rawText = parsed.rawText,
+                        )
+                        videoInput = ""
+                        videoError = null
+                    }
+                },
+                variant = BtnVariant.Tonal,
+                size = BtnSize.Sm,
+                icon = QIcons.play,
+                enabled = videoInput.trim().isNotEmpty(),
+                modifier = Modifier.fillMaxWidth(),
+            )
+
+            Spacer(Modifier.height(14.dp))
+            Text("添加学科锚点", style = QType.over, color = c.inkFaint)
+            Spacer(Modifier.height(4.dp))
             QTextField(
                 value = query,
                 onValueChange = { query = it },
-                placeholder = if (anchorNode == null) "搜索知识点，比如：对数函数" else "搜索并替换锚点",
+                placeholder = "搜索知识点，比如：对数函数",
                 minLines = 1,
                 maxLength = 30,
             )
@@ -599,12 +990,20 @@ private fun TaskEditorSheet(
                     Text("没有找到，换个词试试", style = QType.small, color = c.inkFaint)
                 } else {
                     results.forEach { n ->
+                        val added = anchors.any { it.type == TaskAnchorType.Knowledge && it.nodeId == n.id }
                         Row(
                             Modifier
                                 .fillMaxWidth()
                                 .clip(RoundedCornerShape(QRadius.sm))
                                 .clickable {
-                                    anchorId = n.id
+                                    if (!added) {
+                                        anchors = anchors + TaskAnchor(
+                                            id = UUID.randomUUID().toString(),
+                                            type = TaskAnchorType.Knowledge,
+                                            nodeId = n.id,
+                                            label = n.name,
+                                        )
+                                    }
                                     query = ""
                                 }
                                 .padding(horizontal = 6.dp, vertical = 8.dp),
@@ -626,7 +1025,7 @@ private fun TaskEditorSheet(
                                     overflow = TextOverflow.Ellipsis,
                                 )
                             }
-                            if (n.id == anchorId) {
+                            if (added) {
                                 Icon(
                                     QIcons.check,
                                     contentDescription = null,
@@ -638,10 +1037,11 @@ private fun TaskEditorSheet(
                     }
                 }
             }
+
             Spacer(Modifier.height(18.dp))
             QButton(
                 text = if (task == null) "创建任务" else "保存修改",
-                onClick = { onSave(title.trim(), note.trim(), anchorId) },
+                onClick = { onSave(title.trim(), note.trim(), anchors, color) },
                 variant = BtnVariant.Filled,
                 size = BtnSize.Lg,
                 icon = QIcons.check,

@@ -910,11 +910,11 @@ fun StarGraphCanvas(
 
                     if (selectedId != null && node.id in selectedAncestors) {
                         drawRoundRect(
-                            color = c.primary.copy(alpha = 0.55f),
+                            color = c.primary.copy(alpha = 0.9f),
                             topLeft = Offset(gn.x - 3f * d, gn.y - 3f * d),
                             size = Size(gn.w + 6f * d, gn.h + 6f * d),
                             cornerRadius = CornerRadius(13f * d, 13f * d),
-                            style = Stroke(width = 2.0f * d),
+                            style = Stroke(width = 2.6f * d),
                         )
                     }
                     if (selectedId == node.id) {

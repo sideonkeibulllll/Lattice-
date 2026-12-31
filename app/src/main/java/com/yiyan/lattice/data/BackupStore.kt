@@ -24,10 +24,16 @@ data class BackupSummary(
  *   已有配图不会反复复制，只有新出现的配图才拷贝一次。
  * - 备份数据放在 filesDir/backup：data.json（一份备份数据）、images/、index.json（操作索引）。
  */
-class BackupStore(context: Context) {
+class BackupStore(context: Context, namespace: String = "builtin") {
     private val appContext = context.applicationContext
-    private val liveImagesDir = File(appContext.filesDir, "node_images")
-    private val backupDir = File(appContext.filesDir, "backup")
+    private val liveImagesDir = File(
+        appContext.filesDir,
+        if (namespace == "builtin") "node_images" else "node_images_$namespace",
+    )
+    private val backupDir = File(
+        appContext.filesDir,
+        if (namespace == "builtin") "backup" else "backup_$namespace",
+    )
     private val backupDataFile = File(backupDir, "data.json")
     private val backupIndexFile = File(backupDir, "index.json")
     private val backupImagesDir = File(backupDir, "images")

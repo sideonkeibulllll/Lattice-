@@ -48,12 +48,16 @@ object Review {
  * 学习进度存储：诊断结果（按分组）+ 点亮记录（按节点）+ 复习失败回到雾区的节点。
  * 所有状态都是 Compose state，写入后界面自动重组。
  */
-class ProgressStore(context: Context) {
+class ProgressStore(context: Context, namespace: String = "builtin") {
     private val appContext = context.applicationContext
-    private val prefs = context.getSharedPreferences("lattice_progress", Context.MODE_PRIVATE)
+    private val prefs = context.getSharedPreferences(
+        if (namespace == "builtin") "lattice_progress" else "lattice_progress_$namespace",
+        Context.MODE_PRIVATE,
+    )
+    private val imagesDirName = if (namespace == "builtin") "node_images" else "node_images_$namespace"
 
     /** 索引式备份：只在首次创建时复制完整数据和配图，之后按操作增量同步 */
-    val backup = BackupStore(appContext)
+    val backup = BackupStore(appContext, namespace)
 
     var groupDiag by mutableStateOf<Map<String, DiagLevel>>(emptyMap())
         private set
@@ -238,7 +242,7 @@ class ProgressStore(context: Context) {
     }
 
     /** 配图目录与读写：原图直接拷贝字节，不压缩；每个节点可存任意多张 */
-    fun imagesDir(): File = File(appContext.filesDir, "node_images").apply {
+    fun imagesDir(): File = File(appContext.filesDir, imagesDirName).apply {
         if (!exists()) mkdirs()
     }
 
@@ -304,7 +308,7 @@ class ProgressStore(context: Context) {
         groupDiag = emptyMap()
         records = emptyMap()
         fogged = emptySet()
-        runCatching { File(appContext.filesDir, "node_images").deleteRecursively() }
+        runCatching { File(appContext.filesDir, imagesDirName).deleteRecursively() }
         prefs.edit().remove("data").apply()
     }
 }

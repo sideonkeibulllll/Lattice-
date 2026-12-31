@@ -22,13 +22,19 @@ data class KnowledgeNode(
     val part: String,
     val durationSec: Int = 0,
     val duration: String = "",
+    /** 自定义星图里直接填的视频链接（如 https://b23.tv/xxx），非空时优先使用 */
+    val customVideoUrl: String = "",
 ) {
     /** 分组键：学科 + 分组名 */
     val groupKey: String get() = "$subject|$category"
 
-    /** B 站原视频链接：第 1 P 就是纯 https + BV 号，多 P 才带 ?p= */
+    /** 视频链接：自定义星图用导入的链接；内置六科第 1 P 是纯 https + BV 号，多 P 带 ?p= */
     val videoUrl: String
-        get() = if (page <= 1) "https://www.bilibili.com/video/$bvid" else "https://www.bilibili.com/video/$bvid?p=$page"
+        get() = when {
+            customVideoUrl.isNotBlank() -> customVideoUrl
+            page <= 1 -> "https://www.bilibili.com/video/$bvid"
+            else -> "https://www.bilibili.com/video/$bvid?p=$page"
+        }
 
     /** B 站 App 官方唤端深链：bilibili://video/{avid}?page={分P下标，从 0 开始}（取自 B 站移动网页 openapp 脚本） */
     val appUri: String?
@@ -78,6 +84,10 @@ object NodeRepository {
         val json = context.assets.open("nodes.json").bufferedReader().use { it.readText() }
         return parseNodes(json)
     }
+
+    /** 按当前节点集合动态取学科顺序（自定义星图不一定是六科） */
+    fun subjectsOf(nodes: List<KnowledgeNode>): List<String> =
+        nodes.map { it.subject }.distinct()
 }
 
 /** 一个分组（教材章节 / 专题） */

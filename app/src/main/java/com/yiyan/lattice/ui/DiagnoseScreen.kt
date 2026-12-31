@@ -46,10 +46,11 @@ fun DiagnoseScreen(
 ) {
     val c = LocalQ.current
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    var subject by remember { mutableStateOf(NodeRepository.SUBJECTS.first()) }
+    val subjects = remember(nodes) { NodeRepository.subjectsOf(nodes) }
+    var subject by remember(subjects) { mutableStateOf(subjects.firstOrNull().orEmpty()) }
     val groups = remember(nodes, subject) { buildGroups(nodes, subject) }
-    val allGroups = remember(nodes) {
-        NodeRepository.SUBJECTS.flatMap { buildGroups(nodes, it) }
+    val allGroups = remember(nodes, subjects) {
+        subjects.flatMap { buildGroups(nodes, it) }
     }
     val done = allGroups.count { store.groupDiag.containsKey(it.key) }
 
@@ -109,7 +110,7 @@ fun DiagnoseScreen(
 
         item(key = "subjects") {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                items(NodeRepository.SUBJECTS) { s ->
+                items(subjects) { s ->
                     QChip(
                         text = s,
                         selected = s == subject,

@@ -7,6 +7,7 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -32,7 +33,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -57,9 +61,13 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.yiyan.lattice.data.KnowledgeNode
+import com.yiyan.lattice.data.MapImportResult
+import com.yiyan.lattice.data.MapImportSummary
 import com.yiyan.lattice.data.NodeRepository
+import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.ReviewNotifySettings
+import com.yiyan.lattice.data.StarMapStore
 import com.yiyan.lattice.data.StarState
 import com.yiyan.lattice.data.TeachingPlan
 import com.yiyan.lattice.data.TeachingPlanStore
@@ -68,6 +76,7 @@ import com.yiyan.lattice.theme.ACCENTS
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.ModeSetting
 import com.yiyan.lattice.theme.QIcons
+import com.yiyan.lattice.theme.QRadius
 import com.yiyan.lattice.theme.QType
 import com.yiyan.lattice.theme.buildPalette
 import kotlinx.coroutines.Dispatchers
@@ -85,6 +94,8 @@ import kotlin.math.roundToInt
 @Composable
 fun MeScreen(
     nodes: List<KnowledgeNode>,
+    subjects: List<String>,
+    prereqGraph: PrerequisiteGraph,
     store: ProgressStore,
     now: Long,
     accentId: String,
@@ -96,6 +107,10 @@ fun MeScreen(
     bottomPadding: Dp,
     planStore: TeachingPlanStore,
     viewStore: ViewportStore,
+    mapStore: StarMapStore,
+    isCustomMap: Boolean,
+    mapTitle: String,
+    onMapChanged: () -> Unit,
 ) {
     val c = LocalQ.current
     val ctx = LocalContext.current
@@ -112,11 +127,43 @@ fun MeScreen(
     var notifyHour by remember { mutableIntStateOf(ReviewNotifySettings.hour(ctx)) }
     var notifyMinute by remember { mutableIntStateOf(ReviewNotifySettings.minute(ctx)) }
     var exportScope by remember { mutableStateOf(1) } // 0 全部 / 1 单科 / 2 模块
-    var exportSubject by remember { mutableStateOf("数学") }
+    var exportSubject by remember { mutableStateOf(subjects.firstOrNull { it == "数学" } ?: subjects.firstOrNull().orEmpty()) }
     var exportCategory by remember { mutableStateOf("") }
     var exportCopied by remember { mutableStateOf(false) }
     var exportShared by remember { mutableStateOf(false) }
     var exportError by remember { mutableStateOf<String?>(null) }
+    var minimalMode by remember { mutableStateOf(false) }
+    var mapTick by remember { mutableIntStateOf(0) }
+    var importBusy by remember { mutableStateOf(false) }
+    var importSummary by remember { mutableStateOf<MapImportSummary?>(null) }
+    var importError by remember { mutableStateOf<String?>(null) }
+    var showGuide by remember { mutableStateOf(false) }
+    var confirmDeleteCustom by remember { mutableStateOf(false) }
+    val mapImportScope = rememberCoroutineScope()
+    val customExists = remember(mapTick, isCustomMap) { mapStore.hasCustomMap() }
+    val customInfo = remember(mapTick, isCustomMap) { mapStore.customSummary() }
+    val mapPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        importBusy = true
+        importError = null
+        importSummary = null
+        mapImportScope.launch {
+            val result = withContext(Dispatchers.IO) {
+                val raw = runCatching {
+                    ctx.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
+                }.getOrNull()
+                if (raw == null) MapImportResult(error = "读取文件失败，请重试")
+                else mapStore.importJson(raw)
+            }
+            importBusy = false
+            if (result.error != null) {
+                importError = result.error
+            } else {
+                mapTick++
+                importSummary = result.summary
+            }
+        }
+    }
     val backupStore = store.backup
     val backupScope = rememberCoroutineScope()
     var backupTick by remember { mutableIntStateOf(0) }
@@ -139,7 +186,45 @@ fun MeScreen(
             else -> nodes
         }
     }
+    val minimalExportNodes = remember(
+        exportNodes, minimalMode, store.records, store.fogged, store.groupDiag, now, prereqGraph,
+    ) {
+        if (!minimalMode) exportNodes else minimalExportSet(exportNodes, store, now, prereqGraph)
+    }
     fun buildExportRoot(): JSONObject {
+        val scopeText = when (exportScope) {
+            1 -> "$exportSubject · 单科"
+            2 -> "$exportSubject · $effectiveExportCategory · 模块"
+            else -> if (isCustomMap) "全部 · $mapTitle" else "全部六科"
+        }
+        if (minimalMode) {
+            val groups = LinkedHashMap<String, JSONObject>()
+            minimalExportNodes.forEach { n ->
+                val g = groups.getOrPut(n.groupKey) {
+                    JSONObject().apply {
+                        put("subject", n.subject)
+                        put("category", n.category)
+                        put("nodes", JSONArray())
+                    }
+                }
+                g.getJSONArray("nodes").put(
+                    JSONObject().apply {
+                        put("name", n.name)
+                        put("state", store.stateOf(n, now).label())
+                    }
+                )
+            }
+            val groupsArr = JSONArray()
+            groups.values.forEach { groupsArr.put(it) }
+            return JSONObject().apply {
+                put("app", "Lattice")
+                put("mode", "minimal")
+                put("exportedAt", OffsetDateTime.now().toString())
+                put("scope", scopeText)
+                put("count", minimalExportNodes.size)
+                put("groups", groupsArr)
+            }
+        }
         val arr = JSONArray()
         exportNodes.forEach { n ->
             arr.put(
@@ -152,11 +237,6 @@ fun MeScreen(
                 }
             )
         }
-        val scopeText = when (exportScope) {
-            1 -> "$exportSubject · 单科"
-            2 -> "$exportSubject · $effectiveExportCategory · 模块"
-            else -> "全部六科"
-        }
         return JSONObject().apply {
             put("schemaVersion", 1)
             put("app", "Lattice")
@@ -166,10 +246,16 @@ fun MeScreen(
             put("states", arr)
         }
     }
-    LaunchedEffect(exportScope, exportSubject, exportCategory) {
+    LaunchedEffect(exportScope, exportSubject, exportCategory, minimalMode) {
         exportCopied = false
         exportShared = false
         exportError = null
+    }
+    LaunchedEffect(subjects) {
+        if (exportSubject !in subjects) {
+            exportSubject = subjects.firstOrNull().orEmpty()
+        }
+        exportCategory = ""
     }
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission(),
@@ -216,11 +302,11 @@ fun MeScreen(
         }
 
         item(key = "subject-title") {
-            SubHead(title = "六科星域", note = "LIT / TOTAL")
+            SubHead(title = if (isCustomMap) "星域" else "六科星域", note = "LIT / TOTAL")
         }
 
-        items(NodeRepository.SUBJECTS.size, key = { "sub-$it" }) { idx ->
-            val s = NodeRepository.SUBJECTS[idx]
+        items(subjects.size, key = { "sub-$it" }) { idx ->
+            val s = subjects[idx]
             val subNodes = nodes.filter { it.subject == s }
             val subLit = subNodes.count {
                 val st = store.stateOf(it, now)
@@ -381,74 +467,172 @@ fun MeScreen(
             }
         }
 
-        item(key = "plan-title") {
-            SubHead(title = "教学进度", note = "PLAN")
+        item(key = "map-title") {
+            SubHead(title = "星图模式", note = "MAP")
         }
 
-        item(key = "plan") {
-            val idx = planStore.phaseOf(planSubject)
-            val phase = TeachingPlan.phase(idx)
-            val expected = TeachingPlan.expectedFraction(idx)
+        item(key = "map") {
             Panel(padding = 14.dp) {
                 Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                if (isCustomMap) "我的星图" else "内置六科",
+                                style = QType.sub,
+                                color = c.ink,
+                            )
+                            val mapLine = if (isCustomMap) {
+                                listOfNotNull(
+                                    mapTitle.takeIf { it.isNotBlank() },
+                                    customInfo?.let { "${it.nodeCount} 节点" },
+                                    customInfo?.let { "${it.edgeCount} 条前置" },
+                                ).joinToString(" · ")
+                            } else {
+                                "六科 ${nodes.size} 节点"
+                            }
+                            Text(mapLine, style = QType.monoSmall, color = c.inkFaint)
+                        }
+                        QTag(
+                            text = if (isCustomMap) "使用中" else "当前",
+                            color = if (isCustomMap) c.primary else c.inkSoft,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
                     Text(
-                        "给每个学科选一个当前教学阶段，主页进度条会用琥珀线标出预期位置。",
+                        "导入自己的计划星图会和内置六科完全隔离：节点、前置、学习进度、备份各自独立，随时可以切回。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
+                    if (customInfo != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "已保存：${customInfo.title} · ${customInfo.nodeCount} 节点 · ${customInfo.subjectCount} 学科 · ${customInfo.categoryCount} 分组 · ${customInfo.edgeCount} 条前置",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
                     Spacer(Modifier.height(10.dp))
-                    WrapRow(h = 6.dp, v = 6.dp) {
-                        NodeRepository.SUBJECTS.forEach { s ->
-                            QChip(
-                                text = s,
-                                selected = s == planSubject,
-                                onClick = { planSubject = s },
+                    QButton(
+                        text = if (importBusy) "正在读取…" else "导入星图 JSON",
+                        onClick = { mapPicker.launch(arrayOf("*/*")) },
+                        variant = BtnVariant.Tonal,
+                        size = BtnSize.Sm,
+                        icon = QIcons.download,
+                        enabled = !importBusy,
+                        loading = importBusy,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (customExists) {
+                        Spacer(Modifier.height(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            QButton(
+                                text = if (isCustomMap) "切回内置六科" else "切换到我的星图",
+                                onClick = {
+                                    mapStore.switchTo(
+                                        if (isCustomMap) StarMapStore.MODE_BUILTIN else StarMapStore.MODE_CUSTOM
+                                    )
+                                    mapTick++
+                                    onMapChanged()
+                                },
+                                variant = BtnVariant.Filled,
+                                size = BtnSize.Sm,
+                                modifier = Modifier.weight(1f),
+                            )
+                            QButton(
+                                text = "删除我的星图",
+                                onClick = { confirmDeleteCustom = true },
+                                variant = BtnVariant.Outlined,
+                                size = BtnSize.Sm,
+                                modifier = Modifier.weight(1f),
                             )
                         }
                     }
-                    Spacer(Modifier.height(12.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        QIconButton(
-                            icon = QIcons.minus,
-                            onClick = { planStore.setPhase(planSubject, idx - 1) },
-                            filled = true,
-                            enabled = idx > 0,
-                            contentDescription = "上一阶段",
-                        )
-                        Column(
-                            Modifier.weight(1f),
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                        ) {
-                            Text(
-                                phase.title,
-                                style = QType.sub,
-                                color = c.ink,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Spacer(Modifier.height(2.dp))
-                            Text(phase.approxText, style = QType.small, color = c.inkFaint)
-                            Spacer(Modifier.height(2.dp))
-                            Text(
-                                "预期进度 ${(expected * 100).roundToInt()}%",
-                                style = QType.monoSmall,
-                                color = c.warning,
-                            )
-                        }
-                        QIconButton(
-                            icon = QIcons.plus,
-                            onClick = { planStore.setPhase(planSubject, idx + 1) },
-                            filled = true,
-                            enabled = idx < TeachingPlan.lastIndex,
-                            contentDescription = "下一阶段",
-                        )
+                    if (importError != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(importError ?: "", style = QType.monoSmall, color = c.error)
                     }
                     Spacer(Modifier.height(6.dp))
-                    Text(
-                        "阶段按月分，包含期中/期末；主页点进度面板可在 全局 / 本学期 / 本模块 之间切换。",
-                        style = QType.monoSmall,
-                        color = c.inkFaint,
+                    QButton(
+                        text = "查看格式说明",
+                        onClick = { showGuide = true },
+                        variant = BtnVariant.Ghost,
+                        size = BtnSize.Sm,
+                        icon = QIcons.info,
                     )
+                }
+            }
+        }
+
+        if (!isCustomMap) {
+            item(key = "plan-title") {
+                SubHead(title = "教学进度", note = "PLAN")
+            }
+
+            item(key = "plan") {
+                val idx = planStore.phaseOf(planSubject)
+                val phase = TeachingPlan.phase(idx)
+                val expected = TeachingPlan.expectedFraction(idx)
+                Panel(padding = 14.dp) {
+                    Column {
+                        Text(
+                            "给每个学科选一个当前教学阶段，主页进度条会用琥珀线标出预期位置。",
+                            style = QType.small,
+                            color = c.inkSoft,
+                        )
+                        Spacer(Modifier.height(10.dp))
+                        WrapRow(h = 6.dp, v = 6.dp) {
+                            subjects.forEach { s ->
+                                QChip(
+                                    text = s,
+                                    selected = s == planSubject,
+                                    onClick = { planSubject = s },
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(12.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            QIconButton(
+                                icon = QIcons.minus,
+                                onClick = { planStore.setPhase(planSubject, idx - 1) },
+                                filled = true,
+                                enabled = idx > 0,
+                                contentDescription = "上一阶段",
+                            )
+                            Column(
+                                Modifier.weight(1f),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                            ) {
+                                Text(
+                                    phase.title,
+                                    style = QType.sub,
+                                    color = c.ink,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Spacer(Modifier.height(2.dp))
+                                Text(phase.approxText, style = QType.small, color = c.inkFaint)
+                                Spacer(Modifier.height(2.dp))
+                                Text(
+                                    "预期进度 ${(expected * 100).roundToInt()}%",
+                                    style = QType.monoSmall,
+                                    color = c.warning,
+                                )
+                            }
+                            QIconButton(
+                                icon = QIcons.plus,
+                                onClick = { planStore.setPhase(planSubject, idx + 1) },
+                                filled = true,
+                                enabled = idx < TeachingPlan.lastIndex,
+                                contentDescription = "下一阶段",
+                            )
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "阶段按月分，包含期中/期末；主页点进度面板可在 全局 / 本学期 / 本模块 之间切换。",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
                 }
             }
         }
@@ -537,7 +721,7 @@ fun MeScreen(
             Panel(padding = 14.dp) {
                 Column {
                     Text(
-                        "只导出星星状态快照（id、学科、分组、名称、状态），不含笔记、配图和行为记录。先选范围再复制。",
+                        "只导出星星状态快照（id、学科、分组、名称、状态），不含笔记、配图和行为记录。先选范围再复制；勾选极简模式只保留有进度的节点和一层后继。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
@@ -551,7 +735,7 @@ fun MeScreen(
                     if (exportScope >= 1) {
                         Spacer(Modifier.height(8.dp))
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            items(NodeRepository.SUBJECTS) { s ->
+                            items(subjects) { s ->
                                 QChip(
                                     text = s,
                                     selected = s == exportSubject,
@@ -576,8 +760,49 @@ fun MeScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    Row(
+                        Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(QRadius.sm))
+                            .clickable { minimalMode = !minimalMode }
+                            .padding(vertical = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Box(
+                            Modifier
+                                .size(20.dp)
+                                .clip(RoundedCornerShape(6.dp))
+                                .background(if (minimalMode) c.primary else c.surface)
+                                .border(
+                                    1.5.dp,
+                                    if (minimalMode) c.primary else c.line,
+                                    RoundedCornerShape(6.dp),
+                                ),
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (minimalMode) {
+                                Icon(
+                                    QIcons.check,
+                                    contentDescription = null,
+                                    tint = c.onPrimary,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                            }
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Column(Modifier.weight(1f)) {
+                            Text("极简模式", style = QType.label, color = c.ink)
+                            Text(
+                                "只导出有进度的节点（有印象/会做/点亮/变暗），并向下多带一层直接后继；只留分组、名称和状态。",
+                                style = QType.monoSmall,
+                                color = c.inkFaint,
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(4.dp))
                     Text(
-                        "已选 ${exportNodes.size} 颗星",
+                        if (minimalMode) "已选 ${exportNodes.size} 颗星 · 极简后 ${minimalExportNodes.size} 颗"
+                        else "已选 ${exportNodes.size} 颗星",
                         style = QType.monoSmall,
                         color = c.inkFaint,
                     )
@@ -757,7 +982,7 @@ fun MeScreen(
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.6.0", style = QType.mono, color = c.inkFaint)
+                Text("Lattice 1.7.0", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",
@@ -766,6 +991,150 @@ fun MeScreen(
                 )
             }
         }
+    }
+
+    importSummary?.let { s ->
+        AlertDialog(
+            onDismissRequest = { importSummary = null },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("导入星图", style = QType.h3, color = c.ink) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "「${s.title}」解析成功：${s.nodeCount} 个节点、${s.subjectCount} 个学科、${s.categoryCount} 个分组、${s.edgeCount} 条前置连线。",
+                        style = QType.small,
+                        color = c.ink,
+                    )
+                    if (s.warnings.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text("提示", style = QType.label, color = c.warning)
+                        Spacer(Modifier.height(2.dp))
+                        s.warnings.forEach { w ->
+                            Text("· $w", style = QType.monoSmall, color = c.inkSoft)
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "确认后切换到「我的星图」，与内置六科的进度互不影响，之后可随时切回。",
+                        style = QType.small,
+                        color = c.inkSoft,
+                    )
+                }
+            },
+            confirmButton = {
+                QButton(
+                    text = "导入并切换",
+                    onClick = {
+                        importSummary = null
+                        mapStore.switchTo(StarMapStore.MODE_CUSTOM)
+                        mapTick++
+                        onMapChanged()
+                    },
+                    variant = BtnVariant.Filled,
+                    size = BtnSize.Sm,
+                )
+            },
+            dismissButton = {
+                QButton(
+                    text = "取消",
+                    onClick = { importSummary = null },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
+    }
+
+    if (showGuide) {
+        AlertDialog(
+            onDismissRequest = { showGuide = false },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("星图 JSON 格式说明", style = QType.h3, color = c.ink) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "一个 JSON 文件就能导入，最少只需要 nodes；节点 name 必填，其余字段可省略。",
+                        style = QType.small,
+                        color = c.inkSoft,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "{\n" +
+                            "  \"format\": \"lattice-map\",\n" +
+                            "  \"version\": 1,\n" +
+                            "  \"title\": \"我的计划星图\",\n" +
+                            "  \"nodes\": [\n" +
+                            "    { \"id\": \"p-001\", \"subject\": \"计划\",\n" +
+                            "      \"category\": \"12月\", \"name\": \"英语语法精讲\",\n" +
+                            "      \"videoUrl\": \"https://b23.tv/2TrXSEO\" }\n" +
+                            "  ],\n" +
+                            "  \"prereqs\": { \"p-002\": [\"p-001\"] }\n" +
+                            "}",
+                        style = QType.monoSmall,
+                        color = c.ink,
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        "· prereqs 表示「后继: [前置...]」，也支持 [{\"from\":\"p-001\",\"to\":\"p-002\"}] 写法\n" +
+                            "· 未知 id、重复 id、自环会自动清洗，成环会自动断开\n" +
+                            "· videoUrl 可选，支持 B 站链接；duration 可写 \"20:10\" 或 durationSec 秒数\n" +
+                            "· 完整字段说明和给 AI 的提示词模板见项目根目录《星图开发指南.md》",
+                        style = QType.monoSmall,
+                        color = c.inkSoft,
+                    )
+                }
+            },
+            confirmButton = {
+                QButton(
+                    text = "知道了",
+                    onClick = { showGuide = false },
+                    variant = BtnVariant.Tonal,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
+    }
+
+    if (confirmDeleteCustom) {
+        AlertDialog(
+            onDismissRequest = { confirmDeleteCustom = false },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("删除我的星图？", style = QType.h3, color = c.ink) },
+            text = {
+                Text(
+                    "会删除导入的星图文件和它的独立学习进度，内置六科的数据不受影响。",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            },
+            confirmButton = {
+                QButton(
+                    text = "删除",
+                    onClick = {
+                        mapStore.deleteCustom()
+                        confirmDeleteCustom = false
+                        mapTick++
+                        onMapChanged()
+                    },
+                    variant = BtnVariant.Danger,
+                    size = BtnSize.Sm,
+                )
+            },
+            dismissButton = {
+                QButton(
+                    text = "取消",
+                    onClick = { confirmDeleteCustom = false },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
     }
 
     if (confirmReset) {
@@ -864,6 +1233,33 @@ fun MeScreen(
 private fun formatBackupTime(ms: Long): String {
     if (ms <= 0L) return "—"
     return SimpleDateFormat("MM-dd HH:mm", Locale.getDefault()).format(Date(ms))
+}
+
+/**
+ * 极简导出集合：当前选中范围里有进度的节点（有印象/会做/点亮/变暗），
+ * 再往下多带一层直接后继；未探索和没印象不算有进度。
+ */
+private fun minimalExportSet(
+    exportNodes: List<KnowledgeNode>,
+    store: ProgressStore,
+    now: Long,
+    prereqGraph: PrerequisiteGraph,
+): List<KnowledgeNode> {
+    val scopeIds = exportNodes.map { it.id }.toHashSet()
+    val seeds = exportNodes.filter {
+        when (store.stateOf(it, now)) {
+            StarState.Fog, StarState.Lit, StarState.Dim -> true
+            else -> false
+        }
+    }
+    val included = LinkedHashSet<String>()
+    seeds.forEach { included.add(it.id) }
+    seeds.forEach { n ->
+        prereqGraph.dependentsOf(n.id).forEach { dep ->
+            if (dep in scopeIds) included.add(dep)
+        }
+    }
+    return exportNodes.filter { it.id in included }
 }
 
 @Composable
