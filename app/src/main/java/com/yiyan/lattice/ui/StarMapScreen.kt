@@ -94,6 +94,8 @@ fun StarMapScreen(
     now: Long,
     dark: Boolean,
     onToggleDark: () -> Unit,
+    canSwitchMap: Boolean,
+    onToggleMap: () -> Unit,
     onOpenNode: (KnowledgeNode) -> Unit,
     onOpenDiagnose: () -> Unit,
     onOpenSearch: () -> Unit,
@@ -157,7 +159,19 @@ fun StarMapScreen(
                             else "六科 · $totalAll 颗星 · 已点亮 $litTotal",
                             style = QType.small,
                             color = c.inkSoft,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
+                    }
+                    if (canSwitchMap) {
+                        QIconButton(
+                            icon = QIcons.swap,
+                            onClick = onToggleMap,
+                            filled = true,
+                            tint = if (isCustomMap) c.primary else c.ink,
+                            contentDescription = if (isCustomMap) "切换到内置六科" else "切换到我的星图",
+                        )
+                        Spacer(Modifier.width(8.dp))
                     }
                     QIconButton(
                         icon = QIcons.search,

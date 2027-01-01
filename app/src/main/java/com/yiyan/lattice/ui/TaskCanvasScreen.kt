@@ -39,6 +39,8 @@ import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -69,20 +71,27 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.TaskAnchor
 import com.yiyan.lattice.data.TaskAnchorType
 import com.yiyan.lattice.data.TaskNode
 import com.yiyan.lattice.data.TaskStore
+import com.yiyan.lattice.data.ViewportStore
 import com.yiyan.lattice.data.parseBilibiliShare
 import com.yiyan.lattice.theme.LocalQ
 import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QRadius
 import com.yiyan.lattice.theme.QType
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeoutOrNull
 import java.util.UUID
 import kotlin.math.roundToInt
+
+private const val TASK_VIEW_KEY = "tasks"
 
 private val TASK_COLOR_PALETTE = listOf(
     "#E57373", // 朱红
@@ -137,6 +146,7 @@ fun TaskCanvasScreen(
     nodes: List<KnowledgeNode>,
     store: ProgressStore,
     taskStore: TaskStore,
+    viewStore: ViewportStore,
     now: Long,
     onOpenNode: (KnowledgeNode) -> Unit,
     bottomPadding: Dp,
@@ -146,8 +156,9 @@ fun TaskCanvasScreen(
     val density = LocalDensity.current.density
     val nodeById = remember(nodes) { nodes.associateBy { it.id } }
     val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    var panOffset by remember { mutableStateOf(Offset.Zero) }
-    var scale by remember { mutableFloatStateOf(1f) }
+    val savedViewport = remember { viewStore.viewportOf(TASK_VIEW_KEY) }
+    var panOffset by remember { mutableStateOf(savedViewport?.let { Offset(it.x, it.y) } ?: Offset.Zero) }
+    var scale by remember { mutableFloatStateOf(savedViewport?.scale?.coerceIn(0.35f, 2.2f) ?: 1f) }
     var viewport by remember { mutableStateOf(IntSize.Zero) }
     var selectedTaskId by remember { mutableStateOf<String?>(null) }
     var selectedAnchorId by remember { mutableStateOf<String?>(null) }
@@ -181,6 +192,27 @@ fun TaskCanvasScreen(
         val cy = (minY + maxY) / 2f * density
         scale = newScale
         panOffset = Offset(viewport.width / 2f - cx * newScale, viewport.height / 2f - cy * newScale)
+    }
+
+    fun saveTaskViewport() {
+        viewStore.saveViewport(TASK_VIEW_KEY, scale, panOffset.x, panOffset.y)
+    }
+
+    // 画布平移/缩放后防抖落盘，切页面或退后台时立刻保存
+    LaunchedEffect(scale, panOffset) {
+        delay(120)
+        saveTaskViewport()
+    }
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_STOP) saveTaskViewport()
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            saveTaskViewport()
+        }
     }
 
     Column(Modifier.fillMaxSize()) {

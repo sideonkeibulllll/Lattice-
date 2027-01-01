@@ -277,13 +277,30 @@ class StarMapStore(context: Context) {
         val entry = readIndex().maps.firstOrNull { it.key == key } ?: return
         activeMode = MODE_CUSTOM
         activeKey = entry.key
-        prefs.edit().putString(KEY_ACTIVE, "custom:${entry.key}").apply()
+        prefs.edit()
+            .putString(KEY_ACTIVE, "custom:${entry.key}")
+            .putString(KEY_LAST_CUSTOM, entry.key)
+            .apply()
     }
 
     fun switchToBuiltin() {
         activeMode = MODE_BUILTIN
         activeKey = null
         prefs.edit().putString(KEY_ACTIVE, MODE_BUILTIN).apply()
+    }
+
+    /** 星图页顶部快速切换：内置六科 ↔ 上次使用的「我的星图」；没有自定义星图时返回 false */
+    fun toggleMapMode(): Boolean {
+        if (activeMode == MODE_CUSTOM) {
+            switchToBuiltin()
+            return true
+        }
+        val maps = readIndex().maps
+        if (maps.isEmpty()) return false
+        val last = prefs.getString(KEY_LAST_CUSTOM, null)
+        val target = maps.firstOrNull { it.key == last } ?: maps.first()
+        switchToCustom(target.key)
+        return true
     }
 
     /**
@@ -528,6 +545,7 @@ class StarMapStore(context: Context) {
     companion object {
         const val PREFS_NAME = "lattice_map_mode"
         const val KEY_ACTIVE = "active"
+        private const val KEY_LAST_CUSTOM = "lastCustom"
         const val MODE_BUILTIN = "builtin"
         const val MODE_CUSTOM = "custom"
         const val LIBRARY_FILE = "node_library.json"

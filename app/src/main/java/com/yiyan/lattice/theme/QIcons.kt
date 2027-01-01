@@ -108,6 +108,13 @@ object QIcons {
     val layers: ImageVector by lazy {
         qIcon("layers", "M12,3.5 L21,8.5 L12,13.5 L3,8.5 Z", "M4,12.5 L12,17 L20,12.5", "M4,16 L12,20.5 L20,16")
     }
+    val swap: ImageVector by lazy {
+        qIcon(
+            "swap",
+            "M4,9 H18", "M14,5 L18,9 L14,13",
+            "M20,15 H6", "M10,11 L6,15 L10,19",
+        )
+    }
     val clock: ImageVector by lazy { qIcon("clock", "M12,3.5 A8.5,8.5 0 1,0 12,20.5 A8.5,8.5 0 1,0 12,3.5 Z", "M12,7.5 V12 L15.5,14") }
     val camera: ImageVector by lazy {
         qIcon(

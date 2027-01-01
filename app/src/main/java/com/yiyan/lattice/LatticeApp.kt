@@ -245,6 +245,9 @@ fun LatticeApp() {
                 val categoryIndex = data.categoryIndex
                 val isCustomMap = data.isCustomMap
                 val mapTitle = data.mapTitle
+                val canSwitchMap = remember(mapVersion, isCustomMap, mapTitle) {
+                    isCustomMap || mapStore.hasCustomMap()
+                }
                 val effectiveSubject = subject.takeIf { it in subjects } ?: subjects.firstOrNull().orEmpty()
                 val effectiveFocusId = focusNodeId?.takeIf { id -> nodes.any { it.id == id } }
 
@@ -278,6 +281,8 @@ fun LatticeApp() {
                                 onToggleDark = {
                                     modeSetting = if (dark) ModeSetting.Light else ModeSetting.Dark
                                 },
+                                canSwitchMap = canSwitchMap,
+                                onToggleMap = { if (mapStore.toggleMapMode()) reloadMap() },
                                 onOpenNode = { sheetNode = it },
                                 onOpenDiagnose = { showDiagnose = true },
                                 onOpenSearch = { showSearch = true },
@@ -304,6 +309,7 @@ fun LatticeApp() {
                                 nodes = nodes,
                                 store = store,
                                 taskStore = taskStore,
+                                viewStore = viewStore,
                                 now = now,
                                 onOpenNode = { sheetNode = it },
                                 bottomPadding = 0.dp,
