@@ -277,6 +277,21 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         return true
     }
 
+    /**
+     * 用一份同 schema 的进度数据原样替换当前状态（保留各单元格时间戳），
+     * 供星域结构调整（改名/合并/移出）后的迁移使用；写入排在本实例的串行写盘队列里。
+     */
+    fun replaceFromRaw(raw: String): Boolean {
+        val parsed = parseState(raw) ?: return false
+        groupDiag = parsed.groupDiag
+        records = parsed.records
+        fogged = parsed.fogged
+        diagMeta = parsed.diagMeta
+        nodeMeta = parsed.nodeMeta
+        persist()
+        return true
+    }
+
     /** 一颗星此刻在星图上的状态 */
     fun stateOf(node: KnowledgeNode, now: Long): StarState {
         val rec = records[node.id]

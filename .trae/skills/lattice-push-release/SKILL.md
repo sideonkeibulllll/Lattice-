@@ -22,15 +22,18 @@ description: Lattice（知识星图）项目的提交、推送与发布流程。
 4. 提交信息用中文，说明本次改动
 5. APK 改名 `lattice-v<versionName>.apk` 并移动到工作区 `release/` 文件夹方便查找
 6. 用户要求且 adb 已连接时，用 `adb -s <serial> install -r <apk>` 直接装机
+7. 提交用白名单 `git add <具体文件>`，不要 `git add -A`：排除 `.workbuddy/`（会话日志）、`qa/fuzz/out/`（测试夹具）、`build/`、`local.properties` 等本地目录
+8. **在 WorkBuddy 里发版时**：构建并归档后，必须用 `present_files` 把 `release/lattice-v<versionName>.apk` 作为产物展示给主人（只展示这一个 release APK；日志、截图、release notes 一律不作为产物），回复正文里带版本号、标签名、提交哈希和 APK 本地路径
 
 ## 操作步骤
 1. 修改 `app/build.gradle`：更新 `versionName` 与 `versionCode`
 2. 构建 release：`.\gradlew.bat assembleRelease`，确认产物生成在 `app/build/outputs/apk/release/app-release.apk`，改名并移动到 `release/` 文件夹
 3. 检查改动：`git status`、`git diff --stat`，确认没有误提交 build 产物或 `local.properties`
-4. 提交：`git add -A` 后 `git commit -m "<中文说明>"`
+4. 提交：`git add <具体文件>` 后 `git commit -m "<中文说明>"`
 5. 打标签：`git tag v<versionName>`
 6. 推送代码与标签：`git push origin master`，再 `git push origin v<versionName>`
-7. 汇报：版本号、标签名、提交哈希、APK 本地路径（不上传）
+7. （WorkBuddy）`present_files` 展示 `release/lattice-v<versionName>.apk`
+8. 汇报：版本号、标签名、提交哈希、APK 本地路径（不上传）
 
 ## 实测经验
 

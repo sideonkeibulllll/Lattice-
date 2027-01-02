@@ -91,6 +91,11 @@ class ViewportStore(context: Context) {
         }
     }
 
+    /** 星图改名后让上次看的位置跟着改，避免切回该星域时回落到第一张星图 */
+    fun renameRememberedSubject(old: String, new: String) {
+        if (lastSubject == old) rememberSubject(new)
+    }
+
     fun rememberFocusNode(id: String?) {
         if (focusNodeId != id) {
             focusNodeId = id

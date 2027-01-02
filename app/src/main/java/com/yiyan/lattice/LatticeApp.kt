@@ -134,7 +134,7 @@ fun LatticeApp() {
         StartupTrace.markFirstFrame()
     }
 
-    // 预置星图：APK 带 assets/preset_maps/ 时，首次启动/预置更新自动同步进「我的星图」列表；完成后再加载数据
+    // 预置星图：APK 带 assets/preset_maps/ 时，首次启动/预置更新自动同步进「我的星域」列表；完成后再加载数据
     LaunchedEffect(Unit) {
         val changed = withContext(Dispatchers.IO) { mapStore.syncPresetMaps() }
         if (changed) {

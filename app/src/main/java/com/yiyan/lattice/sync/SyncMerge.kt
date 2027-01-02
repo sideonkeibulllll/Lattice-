@@ -213,7 +213,7 @@ object SyncMerge {
 
     /**
      * 从一份（合并后的）状态里提取需要同步的配图引用。
-     * 内置六科配图只在 IMAGES 选中时算；自定义星图配图随 CUSTOM 一起算。
+     * 内置六科配图只在 IMAGES 选中时算；我的星域配图随 CUSTOM 一起算。
      */
     fun referencedImages(state: SyncState, categories: Set<SyncCategory>): Map<String, Set<String>> {
         val builtinOk = SyncCategory.IMAGES in categories

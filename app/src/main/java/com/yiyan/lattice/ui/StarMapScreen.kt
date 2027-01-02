@@ -169,7 +169,7 @@ fun StarMapScreen(
                             onClick = onToggleMap,
                             filled = true,
                             tint = if (isCustomMap) c.primary else c.ink,
-                            contentDescription = if (isCustomMap) "切换到内置六科" else "切换到我的星图",
+                            contentDescription = if (isCustomMap) "切换到内置六科" else "切换到我的星域",
                         )
                         Spacer(Modifier.width(8.dp))
                     }
@@ -346,7 +346,7 @@ private fun ProgressPanel(
                             Text("预期位置 · 点击切换本学期", style = QType.monoSmall, color = c.inkFaint)
                         } else {
                             Spacer(Modifier.width(10.dp))
-                            Text("点击切换本星域", style = QType.monoSmall, color = c.inkFaint)
+                            Text("点击切换星图", style = QType.monoSmall, color = c.inkFaint)
                         }
                     }
                 }
@@ -365,7 +365,7 @@ private fun ProgressPanel(
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(
-                            if (showPlan) "进度 · 本学期" else "进度 · 本星域",
+                            if (showPlan) "进度 · 本学期" else "进度 · 本星图",
                             style = QType.over,
                             color = c.inkFaint,
                         )
@@ -664,7 +664,7 @@ private fun RecommendBar(
     } else {
         Panel(padding = 12.dp, color = c.container) {
             Text(
-                "$subject 这片星域已经全亮了，去别的星系看看",
+                "$subject 这张星图已经全亮了，去别的星图看看",
                 style = QType.sub,
                 color = c.onContainer,
             )

@@ -1,13 +1,1207 @@
 {
  "format": "lattice-map",
  "version": 1,
- "id": "taoge-free-169",
- "title": "涛哥免费169期 · 高二效益比路径",
+ "id": "mind-methods",
+ "title": "思维方法",
+ "retires": [
+  "memory-palace",
+  "taoge-free-169"
+ ],
  "nodes": [
+  {
+   "id": "mem-001",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "记忆的三阶段：编码·存储·提取",
+   "tier": "基础",
+   "section": 1,
+   "book": "感觉→工作→长时记忆模型",
+   "description": "从认知心理学拆解记忆三阶段：编码把信息转成可存储的表征，存储维持痕迹，提取再把信息取回；本集先讲感觉记忆到工作记忆、长时记忆的整体模型。",
+   "videoUrl": "https://www.bilibili.com/video/BV11K4y1Z7Xd",
+   "bvid": "BV11K4y1Z7Xd",
+   "aid": 927773871,
+   "page": 1,
+   "part": "记忆模型 感觉记忆 工作记忆",
+   "duration": "6:01",
+   "durationSec": 361
+  },
+  {
+   "id": "mem-003",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "组块化：零散打包成一块",
+   "tier": "基础",
+   "section": 2,
+   "book": "组块化的收益与前提",
+   "description": "YJango 讲清组块化为什么能扩容记忆：先有已掌握的底层模块，才能把零散信息打包成一块调用；同时点出前提与代价，避免盲目套用。",
+   "videoUrl": "https://www.bilibili.com/video/BV19t421E7bb",
+   "bvid": "BV19t421E7bb",
+   "aid": 1802804031,
+   "page": 1,
+   "part": "【渐构】组块化是记忆力神器？那，代价是什么呢？揭秘必知前提与潜在局限",
+   "duration": "5:50",
+   "durationSec": 350
+  },
+  {
+   "id": "mem-004",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "艾宾浩斯遗忘曲线",
+   "tier": "基础",
+   "section": 3,
+   "book": "遗忘曲线真实、记忆法存疑",
+   "description": "蜡笔和小勋考据艾宾浩斯：遗忘曲线是实验成果，但后世衍生出的「固定间隔记忆法」并非艾宾浩斯本人提出，学复习节律要先分清事实与包装。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Qv411h7KZ",
+   "bvid": "BV1Qv411h7KZ",
+   "aid": 247051447,
+   "page": 1,
+   "part": "艾宾浩斯5.0",
+   "duration": "6:33",
+   "durationSec": 393
+  },
+  {
+   "id": "mem-005",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "编码特异性与提取线索",
+   "tier": "基础",
+   "section": 4,
+   "book": "编码与提取的匹配线索",
+   "description": "对应「编码特异性」：当初怎么编码、带着什么情境与线索，提取时就更容易复原；本集用编码与提取的对应关系讲怎么学才记得牢。",
+   "videoUrl": "https://www.bilibili.com/video/BV11K4y1Z7Xd?p=3",
+   "bvid": "BV11K4y1Z7Xd",
+   "aid": 927773871,
+   "page": 3,
+   "part": "编码和提取 学习方法",
+   "duration": "9:09",
+   "durationSec": 549
+  },
+  {
+   "id": "mem-007",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "双重编码：文字配图像",
+   "tier": "基础",
+   "section": 5,
+   "book": "文字配图的双重编码",
+   "description": "以 Maki 的考试方法为例讲图像记忆法：文字与画面两条通道互相加固，把抽象表述转成可回忆的图像，比单纯默念文字更稳。",
+   "videoUrl": "https://www.bilibili.com/video/BV1rUeNz9EP4",
+   "bvid": "BV1rUeNz9EP4",
+   "aid": 115057560128713,
+   "page": 1,
+   "part": "lv_0_20250820060042",
+   "duration": "7:26",
+   "durationSec": 446
+  },
+  {
+   "id": "mem-002",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "工作记忆容量约 4~7 块",
+   "tier": "基础",
+   "section": 6,
+   "book": "工作记忆容量与组块上限",
+   "description": "解析工作记忆不是无限仓库：一次能同时操作的组块约 4±1 个，靠组块化才能把零散信息压进有限容量，并回应「练记忆能不能变聪明」。",
+   "videoUrl": "https://www.bilibili.com/video/BV14X4n6rEaK",
+   "bvid": "BV14X4n6rEaK",
+   "aid": 117574813615999,
+   "page": 1,
+   "part": "记忆力到底能不能练？练记忆真能让人变聪明吗？｜工作记忆解析",
+   "duration": "10:43",
+   "durationSec": 643
+  },
+  {
+   "id": "mem-009",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "注意力：专注才进得了记忆",
+   "tier": "基础",
+   "section": 7,
+   "book": "500 人实验拆解专注秘诀",
+   "description": "何同学团队找 500 人做专注实验，检验写下杂念、环境切换等做法是否真能减少分心；注意力是信息进入记忆的第一道闸门。",
+   "videoUrl": "https://www.bilibili.com/video/BV1fu411G7e3",
+   "bvid": "BV1fu411G7e3",
+   "aid": 531599394,
+   "page": 1,
+   "part": "【何同学】 为了找到专注的秘诀，我们找500人做了个实验...",
+   "duration": "10:25",
+   "durationSec": 625
+  },
+  {
+   "id": "mem-010",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "睡眠与记忆巩固",
+   "tier": "基础",
+   "section": 8,
+   "book": "睡眠参与记忆巩固",
+   "description": "大学认知心理学第 29 讲：睡眠不只是休息，海马体与新皮层在夜间重放白天编码的内容，把短时痕迹巩固成更稳定的长时记忆。",
+   "videoUrl": "https://www.bilibili.com/video/BV1We2nzYErH?p=29",
+   "bvid": "BV1We2nzYErH",
+   "aid": 117859321649898,
+   "page": 29,
+   "part": "29 记忆的生物学基础：睡眠与记忆巩固",
+   "duration": "26:33",
+   "durationSec": 1593
+  },
+  {
+   "id": "mem-006",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "前摄干扰与倒摄干扰",
+   "tier": "基础",
+   "section": 9,
+   "book": "短时记忆为何遗忘：衰退还是干扰",
+   "description": "大学认知心理学第 23 讲：前后学的内容会互相抢占通道，对应前摄干扰（旧压新）与倒摄干扰（新盖旧），并比较衰退说与干扰说的证据。",
+   "videoUrl": "https://www.bilibili.com/video/BV1We2nzYErH?p=23",
+   "bvid": "BV1We2nzYErH",
+   "aid": 117859321649898,
+   "page": 23,
+   "part": "23 短时记忆能保持多久：衰退还是干扰",
+   "duration": "33:51",
+   "durationSec": 2031
+  },
+  {
+   "id": "mem-008",
+   "subject": "思维宫殿",
+   "category": "认知地基",
+   "name": "元记忆：知道感会骗人",
+   "tier": "基础",
+   "section": 10,
+   "book": "记忆是建构的，错误记忆会发生",
+   "description": "大学认知心理学第 31 讲：记忆不是录像回放，而是每次提取时重新拼装；错误记忆与目击证人实验说明「我明明记得」的确定感并不可靠。",
+   "videoUrl": "https://www.bilibili.com/video/BV1We2nzYErH?p=31",
+   "bvid": "BV1We2nzYErH",
+   "aid": 117859321649898,
+   "page": 31,
+   "part": "31 记忆是建构的：错误记忆与目击证人",
+   "duration": "31:40",
+   "durationSec": 1900
+  },
+  {
+   "id": "mem-012",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "夸张化：放大、变形、离谱",
+   "tier": "基础",
+   "section": 1,
+   "book": "夸张变形让画面更抓眼",
+   "description": "同一套记忆技巧总览中的夸张化原则：放大、变形、离谱的画面比平淡日常更不易被遗忘，因为情绪与反常会提高编码强度。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-013",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "动态化：让画面动起来",
+   "tier": "基础",
+   "section": 2,
+   "book": "让画面动起来而非静物",
+   "description": "记忆技巧总览中的动态化原则：给画面加动作和情节，比静止图片多一层时间线索，回忆时能顺着动作把信息串出来。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-014",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "多感官化：声音·气味·触感",
+   "tier": "基础",
+   "section": 3,
+   "book": "多感官一起给编码加线索",
+   "description": "记忆技巧总览中的多感官化：除了视觉，还主动补进声音、气味、触感甚至动作，提取时任意一条感官线索都能把整段记忆带出来。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-016",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "谐音法：用同音字替换",
+   "tier": "基础",
+   "section": 4,
+   "book": "谐音替换降低编码难度",
+   "description": "记忆技巧总览中的谐音法：用读音相近的熟悉词替换生硬材料，把无意义音节接到已有语义上，适合人名、术语和外语词的初记。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-022",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "精细加工：补细节举例子",
+   "tier": "基础",
+   "section": 5,
+   "book": "用案例和细节加深理解",
+   "description": "北大博士后学习方法课第 16 集：用一个具体案例把抽象知识讲给自己听，补细节、举例子，属于精细加工，让新信息接上已有经验网。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=16",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 16,
+   "part": "13.用案例加强理解：用案例说明一个知识",
+   "duration": "16:05",
+   "durationSec": 965
+  },
+  {
+   "id": "mem-011",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "图像化：把词变成画面",
+   "tier": "基础",
+   "section": 6,
+   "book": "8 种基本记忆技巧总览",
+   "description": "系统梳理超级记忆术的 8 种基本技巧与 3 大核心体系，其中图像化是第一步：把抽象词句转成具体、可看见的画面，后续技巧都建立在这上面。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-018",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "字头口诀：首字母缩写",
+   "tier": "进阶",
+   "section": 7,
+   "book": "口诀与缩写的压缩编码",
+   "description": "记忆技巧总览中的缩写/口诀思路：把并列条目压成字头或顺口溜，先靠节奏降低回忆门槛，再逐条展开补全原来的内容。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-019",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "故事链：清单串成剧情",
+   "tier": "进阶",
+   "section": 8,
+   "book": "锁链法与故事记忆法演示",
+   "description": "《疯狂大脑》第 1 集详解并演示锁链法与故事链：把清单条目两两挂钩或串成一段有因果的剧情，回忆时顺着一个点就能拉出整串。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 1,
+   "part": "01锁链记忆法与故事记忆法详解及演示_",
+   "duration": "18:50",
+   "durationSec": 1130
+  },
+  {
+   "id": "mem-021",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "关键词法：外语词挂钩",
+   "tier": "进阶",
+   "section": 9,
+   "book": "英语单词的图像挂钩法",
+   "description": "《疯狂大脑》第 9 集讲英语单词记忆：把陌生词拆成熟悉的音、形、义片段，再与具体画面挂钩，是关键词法在外语词上的落地。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G?p=9",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 9,
+   "part": "《疯狂大脑》09记忆魔法师英语单词记忆方法_高清",
+   "duration": "11:51",
+   "durationSec": 711
+  },
+  {
+   "id": "mem-015",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "联想法：两个画面撞在一起",
+   "tier": "基础",
+   "section": 10,
+   "book": "联想记忆法的强化训练",
+   "description": "记忆训练合集第 15 集专门练联想：把两个本来无关的画面强行发生关系、撞在一起，形成「见到 A 就想到 B」的可控挂钩。",
+   "videoUrl": "https://www.bilibili.com/video/BV1T4411a7yv?p=15",
+   "bvid": "BV1T4411a7yv",
+   "aid": 52236687,
+   "page": 15,
+   "part": "第04课-联想记忆法的强化训练",
+   "duration": "33:52",
+   "durationSec": 2032
+  },
+  {
+   "id": "mem-017",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "代替法：抽象词找代言",
+   "tier": "基础",
+   "section": 11,
+   "book": "抽象词转化成具体代言",
+   "description": "实用记忆宫殿系统课第四部「转化技巧」：抽象概念不好成像，先找一个能代表它的具体人、物或动作，再拿这个代言去参与联想和定桩。",
+   "videoUrl": "https://www.bilibili.com/video/BV1gb411x7ic?p=5",
+   "bvid": "BV1gb411x7ic",
+   "aid": 47493924,
+   "page": 5,
+   "part": "第四部 记忆宫殿实践入门课之转化技巧",
+   "duration": "46:44",
+   "durationSec": 2804
+  },
+  {
+   "id": "mem-020",
+   "subject": "思维宫殿",
+   "category": "图像编码",
+   "name": "数字编码表 1~99",
+   "tier": "进阶",
+   "section": 12,
+   "book": "数字编码系统详解上集",
+   "description": "《疯狂大脑》第 3 集讲记忆魔法师的数字编码系统：给 00~99 各配一个固定、具体、不重复的图像，是数字桩和长串数字记忆的地基。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G?p=3",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 3,
+   "part": "《疯狂大脑》03记忆魔法师数字编码系统详解上集_高清",
+   "duration": "21:27",
+   "durationSec": 1287
+  },
+  {
+   "id": "mem-024",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "身体桩：从头到脚 10 桩",
+   "tier": "进阶",
+   "section": 1,
+   "book": "身体桩：从头到脚的固定顺序",
+   "description": "定桩法入门演示的身体桩思路：以头顶、眼睛、耳朵、肩膀到脚的顺序设 10 个桩位，随时随地可用，不必先搭房间。",
+   "videoUrl": "https://www.bilibili.com/video/BV15W411s7YX",
+   "bvid": "BV15W411s7YX",
+   "aid": 20616256,
+   "page": 1,
+   "part": "【脑袋一分钟】90%的人都不知道的记忆技巧——《定桩法》  你还在抱怨自己记忆力不好？记忆并不枯燥！",
+   "duration": "5:09",
+   "durationSec": 309
+  },
+  {
+   "id": "mem-023",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "桩：有序又熟悉的挂钩",
+   "tier": "进阶",
+   "section": 2,
+   "book": "定桩法：有序熟悉的挂钩",
+   "description": "用 5 分钟讲清定桩法的核心：桩必须是顺序固定、自己又极其熟悉的清单，新内容挂上去后就能按序随机提取，不会丢项。",
+   "videoUrl": "https://www.bilibili.com/video/BV15W411s7YX",
+   "bvid": "BV15W411s7YX",
+   "aid": 20616256,
+   "page": 1,
+   "part": "【脑袋一分钟】90%的人都不知道的记忆技巧——《定桩法》  你还在抱怨自己记忆力不好？记忆并不枯燥！",
+   "duration": "5:09",
+   "durationSec": 309
+  },
+  {
+   "id": "mem-025",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "数字桩：1 到 100 固定图",
+   "tier": "进阶",
+   "section": 3,
+   "book": "数字定桩记忆中文信息",
+   "description": "《疯狂大脑》第 7 集演示数字定桩：用事先背熟的数字图像当挂钩，把中文要点逐条挂上去，兼顾顺序与随机访问。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G?p=7",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 7,
+   "part": "《疯狂大脑》07数字定桩记忆中文信息讲解及演示_高清",
+   "duration": "9:32",
+   "durationSec": 572
+  },
+  {
+   "id": "mem-028",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "词语桩与古诗桩",
+   "tier": "进阶",
+   "section": 4,
+   "book": "记忆宫殿法古文速记",
+   "description": "用现成桩位承接古诗文与词语材料：把诗句逐句挂进熟悉场景，比机械反复朗读更容易保住顺序，对应词语桩与古诗桩的用法。",
+   "videoUrl": "https://www.bilibili.com/video/BV1T4411a7yv?p=33",
+   "bvid": "BV1T4411a7yv",
+   "aid": 52236687,
+   "page": 33,
+   "part": "记忆宫殿法古文速记",
+   "duration": "14:13",
+   "durationSec": 853
+  },
+  {
+   "id": "mem-029",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "定桩三步：提取·出图·挂钩",
+   "tier": "进阶",
+   "section": 5,
+   "book": "地点定桩法完整演示",
+   "description": "《疯狂大脑》第 8 集按「选熟悉地点→按顺序出图→把材料与桩位互动挂钩」走一遍地点定桩，正是定桩三步的实操示范。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G?p=8",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 8,
+   "part": "《疯狂大脑》08地点定桩法记忆中文信息讲解及演示_标清",
+   "duration": "7:04",
+   "durationSec": 424
+  },
+  {
+   "id": "mem-030",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "随机访问：问第几就答第几",
+   "tier": "挑战",
+   "section": 6,
+   "book": "随机词汇与随机提取训练",
+   "description": "《疯狂大脑》第 12 集讲随机词汇训练系统：不只顺着背，还能被随口问到第几个就答第几个，检验桩位是否真的独立可访问。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cs411672G?p=12",
+   "bvid": "BV1cs411672G",
+   "aid": 4442401,
+   "page": 12,
+   "part": "《疯狂大脑》12世界脑力锦标赛之随机词汇训练系统_高清",
+   "duration": "9:23",
+   "durationSec": 563
+  },
+  {
+   "id": "mem-031",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "桩冲突：别让同一套桩串味",
+   "tier": "进阶",
+   "section": 7,
+   "book": "记忆宫殿三大坑与串味风险",
+   "description": "UP 主用 8 年经验复盘记忆宫殿的 3 个坑：套桩重叠、图像互相干扰会串味，以及把有逻辑的知识硬拆成碎片带来的额外维护成本。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Yw4m127kN",
+   "bvid": "BV1Yw4m127kN",
+   "aid": 1103546860,
+   "page": 1,
+   "part": "8年血泪史，记忆宫殿3大坑|为什么别学记忆宫殿？",
+   "duration": "5:41",
+   "durationSec": 341
+  },
+  {
+   "id": "mem-026",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "字母桩：A 到 Z 各一图",
+   "tier": "进阶",
+   "section": 8,
+   "book": "字母桩等固定顺序体系",
+   "description": "记忆术体系中的字母桩思路：把 A~Z 各自绑定一个固定图像，与数字桩、身体桩同属「有序挂钩」，适合按字母顺序记忆清单。",
+   "videoUrl": "https://www.bilibili.com/video/BV1VbiFe6Efq",
+   "bvid": "BV1VbiFe6Efq",
+   "aid": 112903516587041,
+   "page": 1,
+   "part": "终身受用的“超级记忆术”：8种基本技巧与3大核心体系",
+   "duration": "18:08",
+   "durationSec": 1088
+  },
+  {
+   "id": "mem-027",
+   "subject": "思维宫殿",
+   "category": "桩与顺序",
+   "name": "人物桩：熟人当桩",
+   "tier": "进阶",
+   "section": 9,
+   "book": "人名面孔与人物挂钩",
+   "description": "记忆训练合集第 12 课讲人名面孔记忆：用特征夸张化与熟人代言把陌生人的脸和名字绑在一起，对应人物桩的选桩原则。",
+   "videoUrl": "https://www.bilibili.com/video/BV1T4411a7yv?p=23",
+   "bvid": "BV1T4411a7yv",
+   "aid": 52236687,
+   "page": 23,
+   "part": "第12课-人名面孔过目不忘",
+   "duration": "44:26",
+   "durationSec": 2666
+  },
+  {
+   "id": "mem-033",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "选宫：熟悉的地点或路线",
+   "tier": "进阶",
+   "section": 1,
+   "book": "5 种创造记忆宫殿的方法",
+   "description": "记忆大师 Nelson 给出 5 种可选宫殿来源：自家房间、上下学路线、熟悉建筑等，选宫标准是足够熟悉、方位稳定、桩位不重复。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Nz4y1r7gj",
+   "bvid": "BV1Nz4y1r7gj",
+   "aid": 585671379,
+   "page": 1,
+   "part": "5种可以创造“记忆宫殿”的方法",
+   "duration": "7:47",
+   "durationSec": 467
+  },
+  {
+   "id": "mem-035",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "放图像：跟位置发生互动",
+   "tier": "进阶",
+   "section": 2,
+   "book": "10 分钟实战：图像与位置互动",
+   "description": "中英字幕实战演示：把信息转成夸张画面后，让画面与具体桩位发生碰撞或互动，而不是把图静静摆在位置上，互动越强越好提。",
+   "videoUrl": "https://www.bilibili.com/video/BV1W5NtzLE5y",
+   "bvid": "BV1W5NtzLE5y",
+   "aid": 114708996756528,
+   "page": 1,
+   "part": "【中英字幕】记忆宫殿实战｜10分钟背整副牌，考试再也不怕忘！提升专注力！",
+   "duration": "10:14",
+   "durationSec": 614
+  },
+  {
+   "id": "mem-040",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "记忆宫殿的边界",
+   "tier": "挑战",
+   "section": 3,
+   "book": "为什么不建议盲目学记忆宫殿",
+   "description": "以 8 年实践复盘记忆宫殿的适用边界：前期搭桩成本高、对有逻辑的知识反而不如理解，纯记忆术远远盖不住学科学习本身。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Yw4m127kN",
+   "bvid": "BV1Yw4m127kN",
+   "aid": 1103546860,
+   "page": 1,
+   "part": "8年血泪史，记忆宫殿3大坑|为什么别学记忆宫殿？",
+   "duration": "5:41",
+   "durationSec": 341
+  },
+  {
+   "id": "mem-032",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "记忆宫殿原理（位置记忆法）",
+   "tier": "进阶",
+   "section": 4,
+   "book": "古典与现代记忆宫殿之别",
+   "description": "实用记忆宫殿系统课第二部：区分古典竞技记忆宫殿和现代实用记忆系统，讲清位置记忆法为什么靠「空间顺序 + 互动图像」工作。",
+   "videoUrl": "https://www.bilibili.com/video/BV1gb411x7ic?p=3",
+   "bvid": "BV1gb411x7ic",
+   "aid": 47493924,
+   "page": 3,
+   "part": "第二部 了解古典记忆宫殿和现代记忆宫殿",
+   "duration": "34:27",
+   "durationSec": 2067
+  },
+  {
+   "id": "mem-034",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "定路线：10 个固定桩位",
+   "tier": "进阶",
+   "section": 5,
+   "book": "地点桩与固定路线精讲",
+   "description": "世界记忆大师柯梓矜讲地点桩精讲：如何沿一条熟悉路线切出约 10 个边界清晰、顺序固定的桩位，是「定路线」的关键操作。",
+   "videoUrl": "https://www.bilibili.com/video/BV1CW411p7LD",
+   "bvid": "BV1CW411p7LD",
+   "aid": 20847748,
+   "page": 1,
+   "part": "P1",
+   "duration": "37:25",
+   "durationSec": 2245
+  },
+  {
+   "id": "mem-036",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "走查回忆：闭眼走一遍",
+   "tier": "进阶",
+   "section": 6,
+   "book": "系统训练里的走查与复现",
+   "description": "柯梓矜实用记忆训练系统方法：放完图像后闭眼沿路线走查一遍，检查每个桩位是否清晰、有没有漏挂或串位，并及时补强。",
+   "videoUrl": "https://www.bilibili.com/video/BV1rW411p7Ex?p=2",
+   "bvid": "BV1rW411p7Ex",
+   "aid": 20871798,
+   "page": 2,
+   "part": "实用记忆训练系统方法——世界记忆大师柯梓矜",
+   "duration": "42:13",
+   "durationSec": 2533
+  },
+  {
+   "id": "mem-037",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "多宫殿：分区不串味",
+   "tier": "进阶",
+   "section": 7,
+   "book": "四大记忆宫殿分区使用",
+   "description": "记忆训练合集第 6 课：建多座宫殿并按类别分区，例如单词、古诗、公式各占一宫，避免出现不同科目互相占用桩位。",
+   "videoUrl": "https://www.bilibili.com/video/BV1T4411a7yv?p=17",
+   "bvid": "BV1T4411a7yv",
+   "aid": 52236687,
+   "page": 17,
+   "part": "第06课：熟练掌握四大记忆宫殿",
+   "duration": "47:55",
+   "durationSec": 2875
+  },
+  {
+   "id": "mem-039",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "宫殿复习节律",
+   "tier": "进阶",
+   "section": 8,
+   "book": "记忆宫殿初学者计划书",
+   "description": "柯梓矜给初学者的训练计划： how 安排建宫、练习与复习的节奏，强调先小步稳定再扩容，避免一开始铺太大导致维护崩盘。",
+   "videoUrl": "https://www.bilibili.com/video/BV1rW411p7Ex",
+   "bvid": "BV1rW411p7Ex",
+   "aid": 20871798,
+   "page": 1,
+   "part": "记忆宫殿初学者计划书——世界记忆大师柯梓矜",
+   "duration": "33:25",
+   "durationSec": 2005
+  },
+  {
+   "id": "mem-041",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "实战：把一份提纲放进宫",
+   "tier": "挑战",
+   "section": 9,
+   "book": "用记忆宫殿背完整本书的实操",
+   "description": "UP 主分享把整本书的内容拆成提纲再逐段入宫的完整流程，展示材料整理、图像转化与复盘，是「提纲入宫」的一线案例。",
+   "videoUrl": "https://www.bilibili.com/video/BV1ky4y127Dt",
+   "bvid": "BV1ky4y127Dt",
+   "aid": 798578890,
+   "page": 1,
+   "part": "背一本书",
+   "duration": "12:05",
+   "durationSec": 725
+  },
+  {
+   "id": "mem-038",
+   "subject": "思维宫殿",
+   "category": "记忆宫殿",
+   "name": "宫殿扩展：房间→抽屉→物件",
+   "tier": "挑战",
+   "section": 10,
+   "book": "地点桩扩容到 101~200",
+   "description": "地点桩扩容实操：把已有的房间继续细分成抽屉、柜格、物件，演示如何把桩位从 100 扩到 200，对应宫殿的层级扩展。",
+   "videoUrl": "https://www.bilibili.com/video/BV1oY4y1n7R5",
+   "bvid": "BV1oY4y1n7R5",
+   "aid": 643015575,
+   "page": 1,
+   "part": "记忆宫殿千桩   ！！45分钟搞定第 101—200 个地点桩！",
+   "duration": "49:52",
+   "durationSec": 2992
+  },
+  {
+   "id": "mem-042",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "主动回忆（测试效应）",
+   "tier": "基础",
+   "section": 1,
+   "book": "主动回忆：合上书自己提取",
+   "description": "用 4 分钟讲透主动回忆：与其反复重看，不如合上材料主动把答案取出来，提取本身会强化记忆痕迹，也就是测试效应。",
+   "videoUrl": "https://www.bilibili.com/video/BV1RBpE6BEvi",
+   "bvid": "BV1RBpE6BEvi",
+   "aid": 117421469862264,
+   "page": 1,
+   "part": "主动回忆",
+   "duration": "4:17",
+   "durationSec": 257
+  },
+  {
+   "id": "mem-044",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "复习序列：1/2/4/7/15 天",
+   "tier": "基础",
+   "section": 2,
+   "book": "遗忘曲线背书排期实操",
+   "description": "晴天学姐用艾宾浩斯遗忘曲线示范背书复习表：按天安排回顾节点，把「什么时候复习」变成可执行日程，而不是凭感觉。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Pf4y1X7cx",
+   "bvid": "BV1Pf4y1X7cx",
+   "aid": 286931472,
+   "page": 1,
+   "part": "0827.h265",
+   "duration": "7:21",
+   "durationSec": 441
+  },
+  {
+   "id": "mem-050",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "闪卡与 Anki",
+   "tier": "进阶",
+   "section": 3,
+   "book": "Anki 从入门到精通：认知篇",
+   "description": "AnkiChina 系列开篇讲清间隔重复卡片为什么有效，以及什么该做成卡、什么不该做，后面分 P 覆盖安装、制卡与同步。",
+   "videoUrl": "https://www.bilibili.com/video/BV1xW411n7Rg",
+   "bvid": "BV1xW411n7Rg",
+   "aid": 19384827,
+   "page": 1,
+   "part": "入门到精通：这才是正在的Anki",
+   "duration": "7:19",
+   "durationSec": 439
+  },
+  {
+   "id": "mem-043",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "间隔重复",
+   "tier": "基础",
+   "section": 4,
+   "book": "间隔重复与长期记忆",
+   "description": "围绕「关于长期记忆的一切」讲间隔重复：把复习分散到多个时间点，每次在快要忘时提一次，比集中一晚刷多遍更耐用。",
+   "videoUrl": "https://www.bilibili.com/video/BV1reBPYSE2N",
+   "bvid": "BV1reBPYSE2N",
+   "aid": 113660437463804,
+   "page": 1,
+   "part": "间隔重复 Pro： 关于长期记忆的一切！",
+   "duration": "21:48",
+   "durationSec": 1308
+  },
+  {
+   "id": "mem-047",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "合意困难",
+   "tier": "进阶",
+   "section": 5,
+   "book": "合意困难：适度费力才长记性",
+   "description": "同一期解释「合意困难」：刻意制造一点提取难度、延迟与交错，让大脑真正加工而不是流畅地滑过去，换来更结实的长期记忆。",
+   "videoUrl": "https://www.bilibili.com/video/BV1SseM6oEV5",
+   "bvid": "BV1SseM6oEV5",
+   "aid": 117284299347011,
+   "page": 1,
+   "part": "horizontal_ok",
+   "duration": "14:26",
+   "durationSec": 866
+  },
+  {
+   "id": "mem-049",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "自我解释与生成效应",
+   "tier": "进阶",
+   "section": 6,
+   "book": "费曼的学习心智模型",
+   "description": "中英双语文稿版讲费曼的心智模型：主动解释、自我发问、把未知点记下来再重建，对应自我解释与生成效应的学习机制。",
+   "videoUrl": "https://www.bilibili.com/video/BV122xWzbERa",
+   "bvid": "BV122xWzbERa",
+   "aid": 115313882439326,
+   "page": 1,
+   "part": "【中英+文稿】费曼的学习心智模型 | 强迫你的大脑学习任何你想学的东西",
+   "duration": "13:45",
+   "durationSec": 825
+  },
+  {
+   "id": "mem-045",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "过度学习",
+   "tier": "进阶",
+   "section": 7,
+   "book": "记住任何知识的超强记忆力",
+   "description": "北大博士后学习方法课第 11 集：讲学会后适度多过几遍、直到能稳定复现的过度学习思路，并给出记忆任何知识的做法。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=11",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 11,
+   "part": "8.记忆任何知识：打造学霸的超强记忆力",
+   "duration": "21:15",
+   "durationSec": 1275
+  },
+  {
+   "id": "mem-046",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "交错练习",
+   "tier": "进阶",
+   "section": 8,
+   "book": "越难反而越记得牢",
+   "description": "从心理学实验讲交错与难度：把不同题型、不同科目穿插着练，看起来更费劲，却比一路刷同类型题更利于长期保持与辨别。",
+   "videoUrl": "https://www.bilibili.com/video/BV1SseM6oEV5",
+   "bvid": "BV1SseM6oEV5",
+   "aid": 117284299347011,
+   "page": 1,
+   "part": "horizontal_ok",
+   "duration": "14:26",
+   "durationSec": 866
+  },
+  {
+   "id": "mem-048",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "费曼技巧",
+   "tier": "进阶",
+   "section": 9,
+   "book": "费曼：记忆是输出不是输入",
+   "description": "拆解费曼学习法：用「讲给 12 岁孩子听」的方式逼自己输出，卡住的地方就是没懂的地方，回到源头补上再重讲。",
+   "videoUrl": "https://www.bilibili.com/video/BV1HtVB61Eqf",
+   "bvid": "BV1HtVB61Eqf",
+   "aid": 116678323213342,
+   "page": 1,
+   "part": "别再假装努力学习！费曼：真正的记忆，从来不是输入而是输出",
+   "duration": "17:29",
+   "durationSec": 1049
+  },
+  {
+   "id": "mem-051",
+   "subject": "思维宫殿",
+   "category": "记忆保持",
+   "name": "复习计划怎么排",
+   "tier": "进阶",
+   "section": 10,
+   "book": "构建学习方案与复习排期",
+   "description": "学习方法课第 8 集：把目标拆成可执行的学习方案，安排回顾节奏与反馈回路，让复习计划能按进度滚动调整而不是一纸空表。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=8",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 8,
+   "part": "5.构建学习方案：增幅学习效果，指数增长",
+   "duration": "18:41",
+   "durationSec": 1121
+  },
+  {
+   "id": "mem-054",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背古诗文：画面＋口诀",
+   "tier": "挑战",
+   "section": 1,
+   "book": "文言文实词的联想速记",
+   "description": "高中语文课堂用 3 分钟示范文言实词的联想记忆：把一词多义、古今异义挂到具体句子和画面上，适合古诗文日常积累。",
+   "videoUrl": "https://www.bilibili.com/video/BV1xBeBecEYu",
+   "bvid": "BV1xBeBecEYu",
+   "aid": 112852195083518,
+   "page": 1,
+   "part": "文言文实词速记，联想记忆法",
+   "duration": "2:55",
+   "durationSec": 175
+  },
+  {
+   "id": "mem-056",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背时间线：故事链",
+   "tier": "挑战",
+   "section": 2,
+   "book": "史地政背书与时间线梳理",
+   "description": "面向文科生的背书技巧：把历史年代、事件因果编进有序线索或故事里，解决时间线记混、答题漏点的问题。",
+   "videoUrl": "https://www.bilibili.com/video/BV1rZyTzQEU4",
+   "bvid": "BV1rZyTzQEU4",
+   "aid": 117776492533771,
+   "page": 1,
+   "part": "1797126317179",
+   "duration": "6:30",
+   "durationSec": 390
+  },
+  {
+   "id": "mem-058",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背概念定义：打比方",
+   "tier": "挑战",
+   "section": 3,
+   "book": "记忆的核心不是重复而是整合",
+   "description": "背诵心得：先用自己的话给概念打比方、接上已有知识，再谈重复次数；理解后的整合能让定义不容易背串。",
+   "videoUrl": "https://www.bilibili.com/video/BV1QEWsegE6d",
+   "bvid": "BV1QEWsegE6d",
+   "aid": 112994935636703,
+   "page": 1,
+   "part": "背诵心得：记忆的核心不是重复，而是整合逻辑",
+   "duration": "10:10",
+   "durationSec": 610
+  },
+  {
+   "id": "mem-059",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "考前 30 天怎么排",
+   "tier": "挑战",
+   "section": 4,
+   "book": "初高中生可实践的大考复习",
+   "description": "UP 主用一年实验总结的大考复习流程：按优先级分批过考点、自测查漏，适合考前一个月直接照着排，而非盲目从头翻书。",
+   "videoUrl": "https://www.bilibili.com/video/BV1TTvQBVEXY",
+   "bvid": "BV1TTvQBVEXY",
+   "aid": 115819447130041,
+   "page": 1,
+   "part": "包有用的！初高中生真正能实践的大考复习教程！这期视频真的是我自己做了一整年实验总结出来的！一定要三连收藏多看几遍！！祝福大家期末考都能考出自己理想的成绩！！🫶",
+   "duration": "5:49",
+   "durationSec": 349
+  },
+  {
+   "id": "mem-060",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "考试提取：稳住别慌",
+   "tier": "挑战",
+   "section": 5,
+   "book": "预防考场降智的提效技巧",
+   "description": "用 4 分钟讲考场上常见的大脑空白与慌乱，给出考前准备和开卷后的稳定提取顺序，帮助把平时记住的内容正常取出来。",
+   "videoUrl": "https://www.bilibili.com/video/BV1cBqhBEEMV",
+   "bvid": "BV1cBqhBEEMV",
+   "aid": 115728179004858,
+   "page": 1,
+   "part": "提升考试效率小技巧-预防考场降智",
+   "duration": "4:24",
+   "durationSec": 264
+  },
+  {
+   "id": "mem-061",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "记忆错误排查",
+   "tier": "挑战",
+   "section": 6,
+   "book": "专治背得慢、记不住",
+   "description": "针对「明明背过却想不起来」的常见原因（没提取、没分段、没复现）给出更省力的背书动作，用来逐项排查记忆失效点。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Rn9QBMEao",
+   "bvid": "BV1Rn9QBMEao",
+   "aid": 116487247365674,
+   "page": 1,
+   "part": "一个超牛的背书方法，专治背的慢记不住，无痛高效学习，带你轻松拿下所有知识点！！",
+   "duration": "3:20",
+   "durationSec": 200
+  },
+  {
+   "id": "mem-062",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "精力管理：别在累的时候背",
+   "tier": "挑战",
+   "section": 7,
+   "book": "高中生晚自习后的精力分配",
+   "description": "具体到晚自习后 2 小时怎么排：手机隔离、两个 40 分钟专注块、白纸默写、睡前轻复习，避开疲劳时段硬背。",
+   "videoUrl": "https://www.bilibili.com/video/BV1pTSszEEEN",
+   "bvid": "BV1pTSszEEEN",
+   "aid": 117839625193386,
+   "page": 1,
+   "part": "高中生晚自习后2小时怎么用：手机放客厅、两个40分钟掐表块、白纸默写、睡前20分钟过错题",
+   "duration": "5:28",
+   "durationSec": 328
+  },
+  {
+   "id": "mem-052",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "什么值得背：取舍标准",
+   "tier": "挑战",
+   "section": 8,
+   "book": "应试中哪些地方值得背",
+   "description": "应试技术系列第 4 期：区分该背的基础事实与只需理解/查阅的内容，并讲怎么提高背诵意愿，先做取舍再投入时间。",
+   "videoUrl": "https://www.bilibili.com/video/BV1bXW4zNEjQ",
+   "bvid": "BV1bXW4zNEjQ",
+   "aid": 115394362744673,
+   "page": 1,
+   "part": "[应试技术04]应试中的背书——那些地方需要背，如何提高背书积极性，应试中背书的技巧",
+   "duration": "18:48",
+   "durationSec": 1128
+  },
+  {
+   "id": "mem-053",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背单词：谐音＋词根",
+   "tier": "挑战",
+   "section": 9,
+   "book": "英语构词法：词根词缀背单词",
+   "description": "英语兔 6 集合集讲派生、合成、混合、截短、缩写与转化，用词根词缀把陌生单词拆成可理解的部件，比硬背字母串省力。",
+   "videoUrl": "https://www.bilibili.com/video/BV1r5411w7TY",
+   "bvid": "BV1r5411w7TY",
+   "aid": 459857757,
+   "page": 1,
+   "part": "派生",
+   "duration": "13:02",
+   "durationSec": 782
+  },
+  {
+   "id": "mem-055",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背公式：先懂再记",
+   "tier": "挑战",
+   "section": 10,
+   "book": "数学概念的长期记忆法",
+   "description": "Maki 第 55 讲：公式与定理先弄清定义和推导逻辑，再用少量关键线索挂住长期记忆，避免把数学当成纯背诵材料。",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ny421i7GW",
+   "bvid": "BV1Ny421i7GW",
+   "aid": 1551864976,
+   "page": 1,
+   "part": "第55讲 数学概念的长期记忆法",
+   "duration": "21:51",
+   "durationSec": 1311
+  },
+  {
+   "id": "mem-057",
+   "subject": "思维宫殿",
+   "category": "实战应用",
+   "name": "背框架：提纲入宫",
+   "tier": "挑战",
+   "section": 11,
+   "book": "在大脑中形成知识框架",
+   "description": "学习方法课第 15 集「复现所学内容」：不看资料把一章的框架完整默写/复述出来，用提纲和层级把零散笔记收进同一结构。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=15",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 15,
+   "part": "12.复现所学内容：如何在大脑中形成知识框架",
+   "duration": "28:57",
+   "durationSec": 1737
+  },
+  {
+   "id": "mem-063",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "第一性原理：回到本质",
+   "tier": "进阶",
+   "section": 1,
+   "book": "第一性原理：拆到不能再拆",
+   "description": "从「火箭宽度与马屁股」的案例讲第一性原理：不停追问到无法再拆的基本事实，再从事实重新推导，而不是照搬别人的做法。",
+   "videoUrl": "https://www.bilibili.com/video/BV1muUKBnEQj",
+   "bvid": "BV1muUKBnEQj",
+   "aid": 115598289799767,
+   "page": 1,
+   "part": "决定火箭尺寸的，竟然是两千年前的马屁股？聊聊“第一性原理”",
+   "duration": "10:29",
+   "durationSec": 629
+  },
+  {
+   "id": "mem-064",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "类比思维：熟悉解释陌生",
+   "tier": "进阶",
+   "section": 2,
+   "book": "联想思维：连成知识之网",
+   "description": "学习方法课第 18 集：把新知识点与已经熟悉的事物做类比和联想，让陌生概念借旧经验落地，逐步连出可迁移的知识网络。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=18",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 18,
+   "part": "15.联想思维：从知识点到思维之网",
+   "duration": "21:02",
+   "durationSec": 1262
+  },
+  {
+   "id": "mem-067",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "模型边界：锤子眼里的钉子",
+   "tier": "挑战",
+   "section": 3,
+   "book": "「刻意练习」真能改变人生吗",
+   "description": "对流行方法论做一次边界审计：方法生效有前提与适用范围，别把任何模型当万能锤子，与「模型边界」的反思互为对照。",
+   "videoUrl": "https://www.bilibili.com/video/BV1jX4y1K7fx",
+   "bvid": "BV1jX4y1K7fx",
+   "aid": 713643288,
+   "page": 1,
+   "part": "“刻意练习”真能改变人生吗？看完这期视频......你能颠覆认知！",
+   "duration": "6:46",
+   "durationSec": 406
+  },
+  {
+   "id": "mem-068",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "刻意练习",
+   "tier": "挑战",
+   "section": 4,
+   "book": "《刻意练习》如何训练学习力",
+   "description": "蜡笔和小勋用 6 分钟讲《刻意练习》的核心：明确目标、跳出舒适区、及时反馈并反复修正，把重复变成有效进步。",
+   "videoUrl": "https://www.bilibili.com/video/BV1hx411Z7rL",
+   "bvid": "BV1hx411Z7rL",
+   "aid": 58460028,
+   "page": 1,
+   "part": "正片3.0",
+   "duration": "6:13",
+   "durationSec": 373
+  },
+  {
+   "id": "mem-069",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "学习迁移的边界",
+   "tier": "挑战",
+   "section": 5,
+   "book": "费曼学习法与考试能力迁移",
+   "description": "学习方法课第 14 集「考试能力的镜像迁移」：把在一个情境里练出的复现与讲解能力，迁移到新题型和新学科，同时点出迁移不是自动发生的。",
+   "videoUrl": "https://www.bilibili.com/video/BV1E7411a7gm?p=14",
+   "bvid": "BV1E7411a7gm",
+   "aid": 87268409,
+   "page": 14,
+   "part": "11.费曼终极学习法：考试能力的镜像迁移",
+   "duration": "19:41",
+   "durationSec": 1181
+  },
+  {
+   "id": "mem-070",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "个人知识系统：外挂大脑",
+   "tier": "挑战",
+   "section": 6,
+   "book": "Obsidian 第二大脑搭建",
+   "description": "以 Obsidian 为例搭个人知识库：把收藏的零散资料转成可检索的文字笔记并互相链接，让外挂大脑承担存储、大脑专注思考。",
+   "videoUrl": "https://www.bilibili.com/video/BV16mpb6VEzr",
+   "bvid": "BV16mpb6VEzr",
+   "aid": 117410514470003,
+   "page": 1,
+   "part": "如何让系统读完所有平台的收藏？小红书、知乎、YouTube、B 站的内容怎么入到我的知识库",
+   "duration": "8:58",
+   "durationSec": 538
+  },
+  {
+   "id": "mem-065",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "结构化思维：框架先于细节",
+   "tier": "进阶",
+   "section": 7,
+   "book": "结构化思考：元素＋逻辑组合",
+   "description": "檀东东用 39 分钟拆解结构化思考：先认清关键元素，再选对它们的组合逻辑与模型，把零散信息变成可复用的框架。",
+   "videoUrl": "https://www.bilibili.com/video/BV16c411U77h",
+   "bvid": "BV16c411U77h",
+   "aid": 279575303,
+   "page": 1,
+   "part": "【结构化思考】因为平庸，我才努力点满这项奇技。",
+   "duration": "39:33",
+   "durationSec": 2373
+  },
+  {
+   "id": "mem-066",
+   "subject": "思维宫殿",
+   "category": "思维模型",
+   "name": "金字塔原理：结论先行",
+   "tier": "进阶",
+   "section": 8,
+   "book": "金字塔原理：结论先行",
+   "description": "庞颖结合《金字塔原理》讲表达与思考：先给结论、以上统下，再逐层展开理由，解决说话绕圈、抓不住重点的问题。",
+   "videoUrl": "https://www.bilibili.com/video/BV1DM4y177Yq",
+   "bvid": "BV1DM4y177Yq",
+   "aid": 912932619,
+   "page": 1,
+   "part": "【庞颖】专治嘴笨，帮你更高效地思考、表达和解决问题 ｜奇葩说辩手庞颖 x 《金字塔原理》",
+   "duration": "33:28",
+   "durationSec": 2008
+  },
   {
    "id": "p-001",
    "name": "【高能分享】如何用B站看清世界？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1QM4y1m77D",
    "bvid": "BV1QM4y1m77D",
@@ -21,7 +1215,7 @@
   {
    "id": "p-002",
    "name": "表达能力拉满是种什么体验？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1gG4y1K7pf",
    "bvid": "BV1gG4y1K7pf",
@@ -35,7 +1229,7 @@
   {
    "id": "p-003",
    "name": "如何炼就人间清醒？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1XG411G7rE",
    "bvid": "BV1XG411G7rE",
@@ -49,7 +1243,7 @@
   {
    "id": "p-004",
    "name": "为什么阅人无数>行万里路>读万卷书？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1YG411o7sx",
    "bvid": "BV1YG411o7sx",
@@ -63,7 +1257,7 @@
   {
    "id": "p-005",
    "name": "你想摆脱弱者的宿命吗？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1o6421c7rp",
    "bvid": "BV1o6421c7rp",
@@ -77,7 +1271,7 @@
   {
    "id": "p-006",
    "name": "书读傻了是什么后果？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1QN411u7hH",
    "bvid": "BV1QN411u7hH",
@@ -91,7 +1285,7 @@
   {
    "id": "p-007",
    "name": "为什么学好语文，才能避免思想肤浅？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1uv4y1r7pT",
    "bvid": "BV1uv4y1r7pT",
@@ -105,7 +1299,7 @@
   {
    "id": "p-008",
    "name": "为什么一切人生迷茫，本质上都是吃饱了撑的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1VCoNBmEf9",
    "bvid": "BV1VCoNBmEf9",
@@ -119,7 +1313,7 @@
   {
    "id": "p-009",
    "name": "网民是如何被媒体愚弄的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1cW4y1m7vh",
    "bvid": "BV1cW4y1m7vh",
@@ -133,7 +1327,7 @@
   {
    "id": "p-010",
    "name": "如何驾驭多重人格？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1US4y1W7kK",
    "bvid": "BV1US4y1W7kK",
@@ -147,7 +1341,7 @@
   {
    "id": "p-011",
    "name": "聪明人都懂的关于命运的真相",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1uB4y1Z7nL",
    "bvid": "BV1uB4y1Z7nL",
@@ -161,7 +1355,7 @@
   {
    "id": "p-012",
    "name": "看透世界最快捷径，一次性教会你",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1Ew411X7zg",
    "bvid": "BV1Ew411X7zg",
@@ -175,7 +1369,7 @@
   {
    "id": "p-013",
    "name": "别让生命凝固在20岁之前",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1vd4y1c7nr",
    "bvid": "BV1vd4y1c7nr",
@@ -189,7 +1383,7 @@
   {
    "id": "p-014",
    "name": "如何在信息爆炸时代保持清醒？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1u34y1c7io",
    "bvid": "BV1u34y1c7io",
@@ -203,7 +1397,7 @@
   {
    "id": "p-015",
    "name": "【融会贯通】是种什么状态？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1A841177UC",
    "bvid": "BV1A841177UC",
@@ -217,7 +1411,7 @@
   {
    "id": "p-016",
    "name": "你找到了今生使命吗？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1QM4m1X7z9",
    "bvid": "BV1QM4m1X7z9",
@@ -231,7 +1425,7 @@
   {
    "id": "p-017",
    "name": "毕业后如何快速长大成人？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1fG411875M",
    "bvid": "BV1fG411875M",
@@ -245,7 +1439,7 @@
   {
    "id": "p-018",
    "name": "游戏+短视频是如何一步步让我变成“弱智”的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1kicfzdEuP",
    "bvid": "BV1kicfzdEuP",
@@ -259,7 +1453,7 @@
   {
    "id": "p-019",
    "name": "洞悉万物的基础——重新认识【人】",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1iM4y1w7eV",
    "bvid": "BV1iM4y1w7eV",
@@ -273,7 +1467,7 @@
   {
    "id": "p-020",
    "name": "挣脱权力，通往自由之路",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1bF41137nu",
    "bvid": "BV1bF41137nu",
@@ -287,7 +1481,7 @@
   {
    "id": "p-021",
    "name": "人的四重境界，你在哪层？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1FP411g7pr",
    "bvid": "BV1FP411g7pr",
@@ -301,7 +1495,7 @@
   {
    "id": "p-022",
    "name": "【底层世界观】我居然把科学和人文打通了？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1mc41157zd",
    "bvid": "BV1mc41157zd",
@@ -315,7 +1509,7 @@
   {
    "id": "p-023",
    "name": "为什么人必须有文化？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1Pj411y7wE",
    "bvid": "BV1Pj411y7wE",
@@ -329,7 +1523,7 @@
   {
    "id": "p-024",
    "name": "人人都要警惕的互联网之恶",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1Hr4y1Z7WV",
    "bvid": "BV1Hr4y1Z7WV",
@@ -343,7 +1537,7 @@
   {
    "id": "p-025",
    "name": "脑子是个好东西，希望人人都有",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV14G4y1v7d2",
    "bvid": "BV14G4y1v7d2",
@@ -357,7 +1551,7 @@
   {
    "id": "p-026",
    "name": "为什么没人能欺骗涛哥？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1Ee4y1v7vY",
    "bvid": "BV1Ee4y1v7vY",
@@ -371,7 +1565,7 @@
   {
    "id": "p-027",
    "name": "为啥初中语文/数学拉胯的人，就是混不起来？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV18nTD6jExF",
    "bvid": "BV18nTD6jExF",
@@ -385,7 +1579,7 @@
   {
    "id": "p-028",
    "name": "为什么我们根本不用害怕AI？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1pu1fBnE9f",
    "bvid": "BV1pu1fBnE9f",
@@ -399,7 +1593,7 @@
   {
    "id": "p-029",
    "name": "如何避免成为电子宠物？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1KW4y1Q719",
    "bvid": "BV1KW4y1Q719",
@@ -413,7 +1607,7 @@
   {
    "id": "p-030",
    "name": "做了5年up，才发现关注我的都是社会精英！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S1 装工具",
    "videoUrl": "https://www.bilibili.com/video/BV1KTVF61Esp",
    "bvid": "BV1KTVF61Esp",
@@ -427,7 +1621,7 @@
   {
    "id": "p-031",
    "name": "失去面子失去很多，失去里子失去一切",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Tw4m1Y7rH",
    "bvid": "BV1Tw4m1Y7rH",
@@ -441,7 +1635,7 @@
   {
    "id": "p-032",
    "name": "学会反复横跳，人生从此开挂！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1aS4y1e7pm",
    "bvid": "BV1aS4y1e7pm",
@@ -455,7 +1649,7 @@
   {
    "id": "p-033",
    "name": "为什么没有目标的人生，才是最好的人生？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1t1421y7rD",
    "bvid": "BV1t1421y7rD",
@@ -469,7 +1663,7 @@
   {
    "id": "p-034",
    "name": "那些真正赢麻了的人，到底和你差在哪？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1SawNzXEYv",
    "bvid": "BV1SawNzXEYv",
@@ -483,7 +1677,7 @@
   {
    "id": "p-035",
    "name": "50%抑郁症患者为在校学生 ︳为何年轻人越来越脆弱？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Gu4y1m76S",
    "bvid": "BV1Gu4y1m76S",
@@ -497,7 +1691,7 @@
   {
    "id": "p-036",
    "name": "3个方法帮你解决人生迷茫",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1M94y177na",
    "bvid": "BV1M94y177na",
@@ -511,7 +1705,7 @@
   {
    "id": "p-037",
    "name": "为什么人生不需要焦虑？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1ap4y1N7HD",
    "bvid": "BV1ap4y1N7HD",
@@ -525,7 +1719,7 @@
   {
    "id": "p-038",
    "name": "“烂好人”成因及解决方法",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1cH4y1P7Ep",
    "bvid": "BV1cH4y1P7Ep",
@@ -539,7 +1733,7 @@
   {
    "id": "p-039",
    "name": "天天吹理工？抱歉，未来是文科生的天下！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1UP4y177dk",
    "bvid": "BV1UP4y177dk",
@@ -553,7 +1747,7 @@
   {
    "id": "p-040",
    "name": "为什么拼命努力=放下自己？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Dx4y1x7ym",
    "bvid": "BV1Dx4y1x7ym",
@@ -567,7 +1761,7 @@
   {
    "id": "p-041",
    "name": "努力付出没有回报怎么办？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV12g4y1E7Qm",
    "bvid": "BV12g4y1E7Qm",
@@ -581,7 +1775,7 @@
   {
    "id": "p-042",
    "name": "为什么22岁以下年轻人不能信命？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1BM411X7Md",
    "bvid": "BV1BM411X7Md",
@@ -595,7 +1789,7 @@
   {
    "id": "p-043",
    "name": "我是如何解决“人生没意义”的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1MN4y1v7NM",
    "bvid": "BV1MN4y1v7NM",
@@ -609,7 +1803,7 @@
   {
    "id": "p-044",
    "name": "爆笑分享 ︳不被失败选中的秘籍！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1zLyUzaEMW",
    "bvid": "BV1zLyUzaEMW",
@@ -623,7 +1817,7 @@
   {
    "id": "p-045",
    "name": "如何看淡生死？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1gf421B7an",
    "bvid": "BV1gf421B7an",
@@ -637,7 +1831,7 @@
   {
    "id": "p-046",
    "name": "年轻人找不到人生意义了？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1764y1W77v",
    "bvid": "BV1764y1W77v",
@@ -651,7 +1845,7 @@
   {
    "id": "p-047",
    "name": "她要的不是爱情，是从小就缺失的父爱",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1R34y1j7tT",
    "bvid": "BV1R34y1j7tT",
@@ -665,7 +1859,7 @@
   {
    "id": "p-048",
    "name": "看不见的教育漏洞，正在吞噬孩子们",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Ni421Z7er",
    "bvid": "BV1Ni421Z7er",
@@ -679,7 +1873,7 @@
   {
    "id": "p-049",
    "name": "你30岁之前得知道的人生最大真相",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1kW421A7bt",
    "bvid": "BV1kW421A7bt",
@@ -693,7 +1887,7 @@
   {
    "id": "p-050",
    "name": "哪些人适合学心理学？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1fg411D7w1",
    "bvid": "BV1fg411D7w1",
@@ -707,7 +1901,7 @@
   {
    "id": "p-051",
    "name": "4个小妙招，让毕业生走上正轨",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1w1421k7f4",
    "bvid": "BV1w1421k7f4",
@@ -721,7 +1915,7 @@
   {
    "id": "p-052",
    "name": "如何识别身边的心理变态？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1gu4y1D7yc",
    "bvid": "BV1gu4y1D7yc",
@@ -735,7 +1929,7 @@
   {
    "id": "p-053",
    "name": "【硬核揭秘】人人都能看懂的PUA真相",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1LT411X7TH",
    "bvid": "BV1LT411X7TH",
@@ -749,7 +1943,7 @@
   {
    "id": "p-054",
    "name": "为什么取代父亲，是大佬的必经之路？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Wt4y1p7q4",
    "bvid": "BV1Wt4y1p7q4",
@@ -763,7 +1957,7 @@
   {
    "id": "p-055",
    "name": "我们是如何被【心理防御机制】玩弄的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1YN4y1M7R7",
    "bvid": "BV1YN4y1M7R7",
@@ -777,7 +1971,7 @@
   {
    "id": "p-056",
    "name": "为什么孩子要学会用兽性抵抗文明？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV19i421v7n9",
    "bvid": "BV19i421v7n9",
@@ -791,7 +1985,7 @@
   {
    "id": "p-057",
    "name": "警告：别在孩子成才之前就毁了孩子",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1AK421h7Et",
    "bvid": "BV1AK421h7Et",
@@ -805,7 +1999,7 @@
   {
    "id": "p-058",
    "name": "为什么情商比智商重要N倍？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1yB4y1q75g",
    "bvid": "BV1yB4y1q75g",
@@ -819,7 +2013,7 @@
   {
    "id": "p-059",
    "name": "你会成为什么样的父母？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Z94y197k7",
    "bvid": "BV1Z94y197k7",
@@ -833,7 +2027,7 @@
   {
    "id": "p-060",
    "name": "餐厅服务员加重了我的精神内耗",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1oV4y1p7rH",
    "bvid": "BV1oV4y1p7rH",
@@ -847,7 +2041,7 @@
   {
    "id": "p-061",
    "name": "喜欢什么类型，早被原生家庭决定？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV13Y411w7Y1",
    "bvid": "BV13Y411w7Y1",
@@ -861,7 +2055,7 @@
   {
    "id": "p-062",
    "name": "【全能自恋】是个什么鬼？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1xg411Q7AY",
    "bvid": "BV1xg411Q7AY",
@@ -875,7 +2069,7 @@
   {
    "id": "p-063",
    "name": "人类BT行为大赏",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1ZU4y1m7TD",
    "bvid": "BV1ZU4y1m7TD",
@@ -889,7 +2083,7 @@
   {
    "id": "p-064",
    "name": "从小被母亲虐待，长大成了性变态",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1TT4y167MM",
    "bvid": "BV1TT4y167MM",
@@ -903,7 +2097,7 @@
   {
    "id": "p-065",
    "name": "为什么绿茶们可以臭不要脸？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1b14y1U7Qz",
    "bvid": "BV1b14y1U7Qz",
@@ -917,7 +2111,7 @@
   {
    "id": "p-066",
    "name": "为什么年轻人恋爱难？真相超乎你想象",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1nW421N7KA",
    "bvid": "BV1nW421N7KA",
@@ -931,7 +2125,7 @@
   {
    "id": "p-067",
    "name": "独家揭秘：去萝莉岛的人心里是咋想的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Vi4y1q7si",
    "bvid": "BV1Vi4y1q7si",
@@ -945,7 +2139,7 @@
   {
    "id": "p-068",
    "name": "你想知道如何解梦吗？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S2 自我与关系",
    "videoUrl": "https://www.bilibili.com/video/BV1Ys4y197Pc",
    "bvid": "BV1Ys4y197Pc",
@@ -959,7 +2153,7 @@
   {
    "id": "p-069",
    "name": "社会人秘而不宣的3大处世之道",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Yx4y1c7oT",
    "bvid": "BV1Yx4y1c7oT",
@@ -973,7 +2167,7 @@
   {
    "id": "p-070",
    "name": "为什么人性法则是人类社会永恒的根基？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Mh411u7yM",
    "bvid": "BV1Mh411u7yM",
@@ -987,7 +2181,7 @@
   {
    "id": "p-071",
    "name": "【人性定律】为什么底层追求理想，中上层专注现实？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1xP41127zA",
    "bvid": "BV1xP41127zA",
@@ -1001,7 +2195,7 @@
   {
    "id": "p-072",
    "name": "KTV服务员教你看透人心",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Ra411P7NG",
    "bvid": "BV1Ra411P7NG",
@@ -1015,7 +2209,7 @@
   {
    "id": "p-073",
    "name": "“大学生=好工作”，为什么2015年后失效了",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1zGnE6zEv9",
    "bvid": "BV1zGnE6zEv9",
@@ -1029,7 +2223,7 @@
   {
    "id": "p-074",
    "name": "“那些残暴的欢愉，终将迎来残暴的结局”——莎士比亚",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1D44ZzPEum",
    "bvid": "BV1D44ZzPEum",
@@ -1043,7 +2237,7 @@
   {
    "id": "p-075",
    "name": "【人性定律】为什么人类无法避免互相伤害？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1WV4y1k7v5",
    "bvid": "BV1WV4y1k7v5",
@@ -1057,7 +2251,7 @@
   {
    "id": "p-076",
    "name": "年轻人不是去吃烧烤，是去寻找精神家园",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Bs4y1X7pd",
    "bvid": "BV1Bs4y1X7pd",
@@ -1071,7 +2265,7 @@
   {
    "id": "p-077",
    "name": "为什么年轻人不想当孙子了？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1uw411B7wW",
    "bvid": "BV1uw411B7wW",
@@ -1085,7 +2279,7 @@
   {
    "id": "p-078",
    "name": "为什么生活越好，人类精神世界越扭曲？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1CM41137xH",
    "bvid": "BV1CM41137xH",
@@ -1099,7 +2293,7 @@
   {
    "id": "p-079",
    "name": "为什么2024年感觉不一样了？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1bC411G7UK",
    "bvid": "BV1bC411G7UK",
@@ -1113,7 +2307,7 @@
   {
    "id": "p-080",
    "name": "为何当代人活得如此痛苦？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1BY41187Fn",
    "bvid": "BV1BY41187Fn",
@@ -1127,7 +2321,7 @@
   {
    "id": "p-081",
    "name": "为何b站鬼畜的本质，是对文明的哀悼？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1gfe76xEPM",
    "bvid": "BV1gfe76xEPM",
@@ -1141,7 +2335,7 @@
   {
    "id": "p-082",
    "name": "为什么80/90后，是5000年来最虚荣最浮躁，最容易得精神病的群体？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1qLduBbEb1",
    "bvid": "BV1qLduBbEb1",
@@ -1155,7 +2349,7 @@
   {
    "id": "p-083",
    "name": "为什么皇帝是不会犯错的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Kf421o7sZ",
    "bvid": "BV1Kf421o7sZ",
@@ -1169,7 +2363,7 @@
   {
    "id": "p-084",
    "name": "为什么阶层固化无法持久？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV18b411f7As",
    "bvid": "BV18b411f7As",
@@ -1183,7 +2377,7 @@
   {
    "id": "p-085",
    "name": "为何80/90后，是最后一代尝过人情味的人？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1iQ3e6REfQ",
    "bvid": "BV1iQ3e6REfQ",
@@ -1197,7 +2391,7 @@
   {
    "id": "p-086",
    "name": "为何80/90后是5000年来最混乱，却自以为清醒的群体？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1VE8K6JEgd",
    "bvid": "BV1VE8K6JEgd",
@@ -1211,7 +2405,7 @@
   {
    "id": "p-087",
    "name": "没钱也要负债去装X，年轻人有多抽象？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1qT42197uX",
    "bvid": "BV1qT42197uX",
@@ -1225,7 +2419,7 @@
   {
    "id": "p-088",
    "name": "为什么B站一定要保住长视频？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Lg4y1t7X9",
    "bvid": "BV1Lg4y1t7X9",
@@ -1239,7 +2433,7 @@
   {
    "id": "p-089",
    "name": "往前跑  别回头",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1Sk4y1p7sG",
    "bvid": "BV1Sk4y1p7sG",
@@ -1253,7 +2447,7 @@
   {
    "id": "p-090",
    "name": "35岁社会人教你如何避免35岁危机",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1qX4y1v7jR",
    "bvid": "BV1qX4y1v7jR",
@@ -1267,7 +2461,7 @@
   {
    "id": "p-091",
    "name": "资本家是如何暴打全世界的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1J3411v7gY",
    "bvid": "BV1J3411v7gY",
@@ -1281,7 +2475,7 @@
   {
    "id": "p-092",
    "name": "为什么整顿职场的尽头是告别职场？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1C8411B7po",
    "bvid": "BV1C8411B7po",
@@ -1295,7 +2489,7 @@
   {
    "id": "p-093",
    "name": "80/90后集体做了场大梦，梦醒后负债60万亿",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1K5Ju6WEAH",
    "bvid": "BV1K5Ju6WEAH",
@@ -1309,7 +2503,7 @@
   {
    "id": "p-094",
    "name": "为什么未来会有越来越多董宇辉？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1rc411r7Pz",
    "bvid": "BV1rc411r7Pz",
@@ -1323,7 +2517,7 @@
   {
    "id": "p-095",
    "name": "全网最权威微商揭秘",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1B3411a77u",
    "bvid": "BV1B3411a77u",
@@ -1337,7 +2531,7 @@
   {
    "id": "p-096",
    "name": "深度揭秘：美国其实是个独一无二的“试验场”",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1woF6zqEmF",
    "bvid": "BV1woF6zqEmF",
@@ -1351,7 +2545,7 @@
   {
    "id": "p-097",
    "name": "不生孩子的真相，超乎你的想象！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1HL4y147wj",
    "bvid": "BV1HL4y147wj",
@@ -1365,7 +2559,7 @@
   {
    "id": "p-098",
    "name": "房子如何从国人信仰变成万恶之源？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1ga411h73L",
    "bvid": "BV1ga411h73L",
@@ -1379,7 +2573,7 @@
   {
    "id": "p-099",
    "name": "魔幻打工，打了个寂寞！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1nB4y1a7jh",
    "bvid": "BV1nB4y1a7jh",
@@ -1393,7 +2587,7 @@
   {
    "id": "p-100",
    "name": "华语影视业是如何被互联网冲垮的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S3 社会与时代",
    "videoUrl": "https://www.bilibili.com/video/BV1bM4y1Z7yp",
    "bvid": "BV1bM4y1Z7yp",
@@ -1407,7 +2601,7 @@
   {
    "id": "p-101",
    "name": "【无门可入 处处是门】揭秘中华文化之根",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1tM411r76a",
    "bvid": "BV1tM411r76a",
@@ -1421,7 +2615,7 @@
   {
    "id": "p-102",
    "name": "为什么现代人连传统文化的门都找不到？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1U14y1k78f",
    "bvid": "BV1U14y1k78f",
@@ -1435,7 +2629,7 @@
   {
    "id": "p-103",
    "name": "为什么每个人都必须活在挣扎中？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Zt42137FQ",
    "bvid": "BV1Zt42137FQ",
@@ -1449,7 +2643,7 @@
   {
    "id": "p-104",
    "name": "为什么年轻人一定要回归传统文化？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Ew4m1X7fD",
    "bvid": "BV1Ew4m1X7fD",
@@ -1463,7 +2657,7 @@
   {
    "id": "p-105",
    "name": "如何过好这一生？古人早告诉我们了",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1ji421S7y4",
    "bvid": "BV1ji421S7y4",
@@ -1477,7 +2671,7 @@
   {
    "id": "p-106",
    "name": "我们如何才能实现文化自信？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1dw411s7Mx",
    "bvid": "BV1dw411s7Mx",
@@ -1491,7 +2685,7 @@
   {
    "id": "p-107",
    "name": "如何在生活中运用【道】？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1F24y1o7T5",
    "bvid": "BV1F24y1o7T5",
@@ -1505,7 +2699,7 @@
   {
    "id": "p-108",
    "name": "如何做到“无为而无不为”？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Sm411y7Sy",
    "bvid": "BV1Sm411y7Sy",
@@ -1519,7 +2713,7 @@
   {
    "id": "p-109",
    "name": "从文化自卑到盛世觉醒，我们正在创造历史",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1BkQRYWEAc",
    "bvid": "BV1BkQRYWEAc",
@@ -1533,7 +2727,7 @@
   {
    "id": "p-110",
    "name": "历史转折点：2024年最大文化现象",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV136K5eeEKb",
    "bvid": "BV136K5eeEKb",
@@ -1547,7 +2741,7 @@
   {
    "id": "p-111",
    "name": "佛学奥义：烦恼消消乐",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1rH4y127LE",
    "bvid": "BV1rH4y127LE",
@@ -1561,7 +2755,7 @@
   {
    "id": "p-112",
    "name": "如何将强盗教育成君子？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1iqsczVEWG",
    "bvid": "BV1iqsczVEWG",
@@ -1575,7 +2769,7 @@
   {
    "id": "p-113",
    "name": "为什么我们正经历千年未有之变？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1aK411z7qA",
    "bvid": "BV1aK411z7qA",
@@ -1589,7 +2783,7 @@
   {
    "id": "p-114",
    "name": "曾仕强教会我们哪些中国智慧？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1SY4y1y7bc",
    "bvid": "BV1SY4y1y7bc",
@@ -1603,7 +2797,7 @@
   {
    "id": "p-115",
    "name": "传统“迷信”竟能解释美国社会？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1hX4y1C7eb",
    "bvid": "BV1hX4y1C7eb",
@@ -1617,7 +2811,7 @@
   {
    "id": "p-116",
    "name": "女人如何找到靠谱男人？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1r3411g7PK",
    "bvid": "BV1r3411g7PK",
@@ -1631,7 +2825,7 @@
   {
    "id": "p-117",
    "name": "如何在风云骤变的时代，保持云淡风轻？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV14rVFzaEoN",
    "bvid": "BV14rVFzaEoN",
@@ -1645,7 +2839,7 @@
   {
    "id": "p-118",
    "name": "如何反思当代文明？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1yV4y1w7BY",
    "bvid": "BV1yV4y1w7BY",
@@ -1659,7 +2853,7 @@
   {
    "id": "p-119",
    "name": "揭秘中西文明的根本差异",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1nP4y1Q7fe",
    "bvid": "BV1nP4y1Q7fe",
@@ -1673,7 +2867,7 @@
   {
    "id": "p-120",
    "name": "苦即是爱，爱即是苦，无爱无苦，亦无救赎！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1s5HoejExe",
    "bvid": "BV1s5HoejExe",
@@ -1687,7 +2881,7 @@
   {
    "id": "p-121",
    "name": "为什么必须欺骗人类，才能拯救人类？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV15u411s7iw",
    "bvid": "BV15u411s7iw",
@@ -1701,7 +2895,7 @@
   {
    "id": "p-122",
    "name": "“我叫你一声你敢答应吗”“不要回答！不要回答！！”",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1kqfiY8E2m",
    "bvid": "BV1kqfiY8E2m",
@@ -1715,7 +2909,7 @@
   {
    "id": "p-123",
    "name": "正本清源·暴露天机 ︳中华文明何以自信？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1uV4y1v7it",
    "bvid": "BV1uV4y1v7it",
@@ -1729,7 +2923,7 @@
   {
    "id": "p-124",
    "name": "融汇中西文明，点亮智慧人生",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1h24y1S7om",
    "bvid": "BV1h24y1S7om",
@@ -1743,7 +2937,7 @@
   {
    "id": "p-125",
    "name": "《三体》为什么能够封神？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV14K41117bF",
    "bvid": "BV14K41117bF",
@@ -1757,7 +2951,7 @@
   {
    "id": "p-126",
    "name": "如何运用禅宗智慧解决人生难题？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Lu4y1x76E",
    "bvid": "BV1Lu4y1x76E",
@@ -1771,7 +2965,7 @@
   {
    "id": "p-127",
    "name": "人类是偶然进化的，还是被设计好的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1yV4y1i7T2",
    "bvid": "BV1yV4y1i7T2",
@@ -1785,7 +2979,7 @@
   {
    "id": "p-128",
    "name": "为什么一定要找“开过窍”的伴侣？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1MJ4m1H7Xx",
    "bvid": "BV1MJ4m1H7Xx",
@@ -1799,7 +2993,7 @@
   {
    "id": "p-129",
    "name": "“以人为神”，人类反抗资本的最后堡垒！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV13Y411p7y3",
    "bvid": "BV13Y411p7y3",
@@ -1813,7 +3007,7 @@
   {
    "id": "p-130",
    "name": "5000年中华文明最强精髓，被我找到啦！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1AQ4y1v7qi",
    "bvid": "BV1AQ4y1v7qi",
@@ -1827,7 +3021,7 @@
   {
    "id": "p-131",
    "name": "你会成为叶文洁吗？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1jT411c7LZ",
    "bvid": "BV1jT411c7LZ",
@@ -1841,7 +3035,7 @@
   {
    "id": "p-132",
    "name": "你甚至不愿叫自己一声：千年大佬！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Nm4y197fu",
    "bvid": "BV1Nm4y197fu",
@@ -1855,7 +3049,7 @@
   {
    "id": "p-133",
    "name": "新时代，在等待我们的答案！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1wZ4y197zS",
    "bvid": "BV1wZ4y197zS",
@@ -1869,7 +3063,7 @@
   {
    "id": "p-134",
    "name": "内容有残缺  献给有缘人",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1dG4y187SL",
    "bvid": "BV1dG4y187SL",
@@ -1883,7 +3077,7 @@
   {
    "id": "p-135",
    "name": "为什么逆天，才能做到天人合一？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Dn4y1d7UP",
    "bvid": "BV1Dn4y1d7UP",
@@ -1897,7 +3091,7 @@
   {
    "id": "p-136",
    "name": "为何只有中国人能开创新的人类文明？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1nN411C7HX",
    "bvid": "BV1nN411C7HX",
@@ -1911,7 +3105,7 @@
   {
    "id": "p-137",
    "name": "人类被高维力量操控着？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Am421G76o",
    "bvid": "BV1Am421G76o",
@@ -1925,7 +3119,7 @@
   {
    "id": "p-138",
    "name": "【未来已至】高端玩家请进",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1LW4y1q7S6",
    "bvid": "BV1LW4y1q7S6",
@@ -1939,7 +3133,7 @@
   {
    "id": "p-139",
    "name": "为什么程心比恶魔更可怕？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1CG411375h",
    "bvid": "BV1CG411375h",
@@ -1953,7 +3147,7 @@
   {
    "id": "p-140",
    "name": "见证历史的我们，必将开拓新的历史！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV19HaozjEGz",
    "bvid": "BV19HaozjEGz",
@@ -1967,7 +3161,7 @@
   {
    "id": "p-141",
    "name": "人人报团取暖  人人幸灾乐祸",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1n24y1Y7tW",
    "bvid": "BV1n24y1Y7tW",
@@ -1981,7 +3175,7 @@
   {
    "id": "p-142",
    "name": "《海贼王》凭什么在中国大行其道？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1me411L7fH",
    "bvid": "BV1me411L7fH",
@@ -1995,7 +3189,7 @@
   {
    "id": "p-143",
    "name": "【女性必看】当代女性面临的时代之痛",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1mW4y1r7Kg",
    "bvid": "BV1mW4y1r7Kg",
@@ -2009,7 +3203,7 @@
   {
    "id": "p-144",
    "name": "男人如何找女人？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV12Y411T7Tv",
    "bvid": "BV12Y411T7Tv",
@@ -2023,7 +3217,7 @@
   {
    "id": "p-145",
    "name": "【姐妹必看】喜欢什么类型，早被原生家庭决定（女生篇）？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1UY411T79C",
    "bvid": "BV1UY411T79C",
@@ -2037,7 +3231,7 @@
   {
    "id": "p-146",
    "name": "为什么人人都应该学会看八字？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1q3DkBkEBM",
    "bvid": "BV1q3DkBkEBM",
@@ -2051,7 +3245,7 @@
   {
    "id": "p-147",
    "name": "因无法忍受月入3000，涛哥放大招了",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Km421p7LP",
    "bvid": "BV1Km421p7LP",
@@ -2065,7 +3259,7 @@
   {
    "id": "p-148",
    "name": "【女神必看】美女是如何被“大他者”围剿的？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV11a411R7yS",
    "bvid": "BV11a411R7yS",
@@ -2079,7 +3273,7 @@
   {
    "id": "p-149",
    "name": "你从未听过的佛法",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Tr4y1n7Ki",
    "bvid": "BV1Tr4y1n7Ki",
@@ -2093,7 +3287,7 @@
   {
    "id": "p-150",
    "name": "想拿捏交响曲？你也能做到",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV17D4y137nK",
    "bvid": "BV17D4y137nK",
@@ -2107,7 +3301,7 @@
   {
    "id": "p-151",
    "name": "【真实记录】练习金刚功3个月后的身体变化",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV18T411U7i9",
    "bvid": "BV18T411U7i9",
@@ -2121,7 +3315,7 @@
   {
    "id": "p-152",
    "name": "《海贼王》预言了中国未来30年巨变？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1KY411H7yT",
    "bvid": "BV1KY411H7yT",
@@ -2135,7 +3329,7 @@
   {
    "id": "p-153",
    "name": "全网最权威算命揭秘！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1pS4y1F7ie",
    "bvid": "BV1pS4y1F7ie",
@@ -2149,7 +3343,7 @@
   {
    "id": "p-154",
    "name": "悟空根本不是徒弟，唐僧根本不是师傅！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1ys2gY8EiT",
    "bvid": "BV1ys2gY8EiT",
@@ -2163,7 +3357,7 @@
   {
    "id": "p-155",
    "name": "唐僧到底取到真经没有？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1iwynYMECk",
    "bvid": "BV1iwynYMECk",
@@ -2177,7 +3371,7 @@
   {
    "id": "p-156",
    "name": "上天说：玩好了长治久安，玩砸了重新洗牌！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1i44y1j7f9",
    "bvid": "BV1i44y1j7f9",
@@ -2191,7 +3385,7 @@
   {
    "id": "p-157",
    "name": "为什么大姐姐最迷人？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1h24y1p7ev",
    "bvid": "BV1h24y1p7ev",
@@ -2205,7 +3399,7 @@
   {
    "id": "p-158",
    "name": "为何中美博弈的本质，是文明和野蛮的较量？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1WYvrByEe2",
    "bvid": "BV1WYvrByEe2",
@@ -2219,7 +3413,7 @@
   {
    "id": "p-159",
    "name": "我用算命把ChatGPT变成了人工智障",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV13k4y1J753",
    "bvid": "BV13k4y1J753",
@@ -2233,7 +3427,7 @@
   {
    "id": "p-160",
    "name": "为什么妖怪都是神仙的宠物司机？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1SzzRYGEAJ",
    "bvid": "BV1SzzRYGEAJ",
@@ -2247,7 +3441,7 @@
   {
    "id": "p-161",
    "name": "是谁说“吃一口唐僧肉可以长生不老”？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1wBrSYxES3",
    "bvid": "BV1wBrSYxES3",
@@ -2261,7 +3455,7 @@
   {
    "id": "p-162",
    "name": "老外想做中国人，我们该怎么办？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1dJXVBhEb7",
    "bvid": "BV1dJXVBhEb7",
@@ -2275,7 +3469,7 @@
   {
    "id": "p-163",
    "name": "巴以冲突为什么不站以色列？",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1a84y127WT",
    "bvid": "BV1a84y127WT",
@@ -2289,7 +3483,7 @@
   {
    "id": "p-164",
    "name": "九级外星人告诉人类：你们文明方向错了！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV16C4y1Z7GW",
    "bvid": "BV16C4y1Z7GW",
@@ -2303,7 +3497,7 @@
   {
    "id": "p-165",
    "name": "最上头的大乱斗，隐藏着人生成败的关键",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1P6NyzaEv9",
    "bvid": "BV1P6NyzaEv9",
@@ -2317,7 +3511,7 @@
   {
    "id": "p-166",
    "name": "给音乐以唱功  而不是给唱功以音乐",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Mx4y1K73B",
    "bvid": "BV1Mx4y1K73B",
@@ -2331,7 +3525,7 @@
   {
    "id": "p-167",
    "name": "论中国音乐突破的可能性",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1nY4y1y7VB",
    "bvid": "BV1nY4y1y7VB",
@@ -2345,7 +3539,7 @@
   {
    "id": "p-168",
    "name": "『骑在银龙的背上』抗疫混剪翻唱，致敬所有抗疫英雄！",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1Tp4y1s7a9",
    "bvid": "BV1Tp4y1s7a9",
@@ -2359,7 +3553,7 @@
   {
    "id": "p-169",
    "name": "其实我是个搞艺术的",
-   "subject": "计划",
+   "subject": "涛哥169",
    "category": "S4 文明与拓展",
    "videoUrl": "https://www.bilibili.com/video/BV1w84y1C7xh",
    "bvid": "BV1w84y1C7xh",
@@ -2372,6 +3566,243 @@
   }
  ],
  "prereqs": {
+  "mem-001": [],
+  "mem-002": [
+   "mem-001"
+  ],
+  "mem-003": [
+   "mem-002"
+  ],
+  "mem-004": [
+   "mem-001"
+  ],
+  "mem-005": [
+   "mem-001"
+  ],
+  "mem-006": [
+   "mem-004"
+  ],
+  "mem-007": [
+   "mem-005"
+  ],
+  "mem-008": [
+   "mem-005"
+  ],
+  "mem-009": [
+   "mem-001"
+  ],
+  "mem-010": [
+   "mem-001"
+  ],
+  "mem-011": [
+   "mem-005",
+   "mem-007"
+  ],
+  "mem-012": [
+   "mem-011"
+  ],
+  "mem-013": [
+   "mem-011"
+  ],
+  "mem-014": [
+   "mem-011"
+  ],
+  "mem-015": [
+   "mem-011",
+   "mem-013"
+  ],
+  "mem-016": [
+   "mem-011"
+  ],
+  "mem-017": [
+   "mem-011",
+   "mem-016"
+  ],
+  "mem-018": [
+   "mem-003"
+  ],
+  "mem-019": [
+   "mem-015"
+  ],
+  "mem-020": [
+   "mem-016",
+   "mem-017"
+  ],
+  "mem-021": [
+   "mem-015",
+   "mem-016"
+  ],
+  "mem-022": [
+   "mem-003"
+  ],
+  "mem-023": [
+   "mem-011",
+   "mem-015"
+  ],
+  "mem-024": [
+   "mem-023"
+  ],
+  "mem-025": [
+   "mem-023",
+   "mem-020"
+  ],
+  "mem-026": [
+   "mem-023",
+   "mem-020"
+  ],
+  "mem-027": [
+   "mem-023"
+  ],
+  "mem-028": [
+   "mem-023"
+  ],
+  "mem-029": [
+   "mem-024",
+   "mem-015"
+  ],
+  "mem-030": [
+   "mem-025"
+  ],
+  "mem-031": [
+   "mem-006",
+   "mem-023"
+  ],
+  "mem-032": [
+   "mem-029"
+  ],
+  "mem-033": [
+   "mem-032"
+  ],
+  "mem-034": [
+   "mem-033"
+  ],
+  "mem-035": [
+   "mem-034",
+   "mem-015"
+  ],
+  "mem-036": [
+   "mem-035"
+  ],
+  "mem-037": [
+   "mem-036"
+  ],
+  "mem-038": [
+   "mem-037"
+  ],
+  "mem-039": [
+   "mem-036"
+  ],
+  "mem-040": [
+   "mem-036",
+   "mem-008"
+  ],
+  "mem-041": [
+   "mem-036",
+   "mem-022"
+  ],
+  "mem-042": [
+   "mem-001"
+  ],
+  "mem-043": [
+   "mem-004"
+  ],
+  "mem-044": [
+   "mem-043"
+  ],
+  "mem-045": [
+   "mem-042"
+  ],
+  "mem-046": [
+   "mem-043",
+   "mem-042"
+  ],
+  "mem-047": [
+   "mem-046"
+  ],
+  "mem-048": [
+   "mem-022",
+   "mem-042"
+  ],
+  "mem-049": [
+   "mem-048"
+  ],
+  "mem-050": [
+   "mem-044"
+  ],
+  "mem-051": [
+   "mem-044",
+   "mem-050"
+  ],
+  "mem-052": [
+   "mem-040",
+   "mem-043"
+  ],
+  "mem-053": [
+   "mem-021",
+   "mem-039"
+  ],
+  "mem-054": [
+   "mem-015",
+   "mem-018"
+  ],
+  "mem-055": [
+   "mem-022",
+   "mem-048"
+  ],
+  "mem-056": [
+   "mem-019",
+   "mem-028"
+  ],
+  "mem-057": [
+   "mem-041",
+   "mem-022"
+  ],
+  "mem-058": [
+   "mem-017"
+  ],
+  "mem-059": [
+   "mem-044",
+   "mem-052"
+  ],
+  "mem-060": [
+   "mem-036",
+   "mem-042"
+  ],
+  "mem-061": [
+   "mem-008",
+   "mem-047"
+  ],
+  "mem-062": [
+   "mem-009",
+   "mem-010"
+  ],
+  "mem-063": [
+   "mem-022"
+  ],
+  "mem-064": [
+   "mem-063"
+  ],
+  "mem-065": [
+   "mem-003"
+  ],
+  "mem-066": [
+   "mem-065"
+  ],
+  "mem-067": [
+   "mem-040",
+   "mem-047"
+  ],
+  "mem-068": [
+   "mem-063",
+   "mem-044"
+  ],
+  "mem-069": [
+   "mem-040"
+  ],
+  "mem-070": [
+   "mem-050",
+   "mem-066"
+  ],
   "p-002": [
    "p-001"
   ],

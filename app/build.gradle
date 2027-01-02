@@ -29,6 +29,9 @@ tasks.register('syncPresetMaps') {
         def md = java.security.MessageDigest.getInstance('SHA-256')
         def maps = []
         def seen = [:]
+        // 预置星域退休表：新预置文件顶层写 "retires": ["旧key", ...] 表示它取代了哪些旧星域；
+        // App 升级时会把旧星域的进度并进新星域并移除旧条目（用户接管过的旧星域不动）
+        def retired = [:]
         files.eachWithIndex { f, i ->
             def bytes = f.bytes
             def text = new String(bytes, 'UTF-8')
@@ -57,8 +60,30 @@ tasks.register('syncPresetMaps') {
             new File(outDir, outName).bytes = bytes
             def hash = md.digest(bytes).collect { String.format('%02x', it & 0xff) }.join()
             maps << [key: key, title: title, file: outName, hash: hash]
+            if (json.retires != null) {
+                if (!(json.retires instanceof List)) {
+                    throw new GradleException("预置星图/${f.name} 的 retires 必须是数组（被它取代的旧星域 key 列表）")
+                }
+                json.retires.each { old ->
+                    def oldKey = (old instanceof String) ? old.trim() : ''
+                    if (!oldKey) return
+                    if (oldKey == key) {
+                        throw new GradleException("预置星图/${f.name} 的 retires 不能写自己的 key「${key}」")
+                    }
+                    if (retired.containsKey(oldKey) && retired[oldKey] != key) {
+                        throw new GradleException("预置星图里旧星域「${oldKey}」被 ${retired[oldKey]} 和 ${key} 同时声明取代，只能保留一个")
+                    }
+                    retired[oldKey] = key
+                }
+            }
         }
-        def index = [version: 1, maps: maps]
+        def currentKeys = maps.collect { it.key } as Set
+        retired.keySet().each { oldKey ->
+            if (oldKey in currentKeys) {
+                throw new GradleException("预置星图里「${oldKey}」既在 retires 里又被声明取代，不能同时存在")
+            }
+        }
+        def index = [version: 1, maps: maps, retired: retired]
         new File(outDir, 'index.json').setText(groovy.json.JsonOutput.toJson(index), 'UTF-8')
     }
 }
@@ -77,8 +102,8 @@ android {
         applicationId "com.yiyan.lattice"
         minSdk 26
         targetSdk 36
-        versionCode 21
-        versionName "1.10.0"
+        versionCode 22
+        versionName "1.11.0"
     }
 
     sourceSets {

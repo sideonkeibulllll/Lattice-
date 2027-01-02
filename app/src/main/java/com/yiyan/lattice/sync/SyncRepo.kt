@@ -290,8 +290,8 @@ class SyncRepo(context: Context) {
                 category = SyncCategory.CUSTOM,
                 section = "map",
                 key = m.key,
-                title = "星图《${m.title}》",
-                desc = "自定义星图 · ${m.nodeCount} 个节点",
+                title = "星域《${m.title}》",
+                desc = "我的星域 · ${m.nodeCount} 颗星",
                 stamp = m.stamp,
                 payload = payload,
             )
@@ -302,8 +302,8 @@ class SyncRepo(context: Context) {
                 category = SyncCategory.CUSTOM,
                 section = "map",
                 key = t.key,
-                title = "星图《${t.title.ifBlank { t.key }}》",
-                desc = "已删除的自定义星图",
+                title = "星域《${t.title.ifBlank { t.key }}》",
+                desc = "已删除的星域",
                 stamp = t.stamp,
                 payload = JSONObject().apply {
                     put("title", t.title)
@@ -325,7 +325,7 @@ class SyncRepo(context: Context) {
             )
             out[cell.id] = cell
         }
-        // 自定义星图进度：本机所有星图（手动 + 预置）的独立进度都要同步
+        // 我的星域进度：本机所有星域（手动 + 预置）的独立进度都要同步
         val targets = runCatching { mapStore().progressTargets() }.getOrDefault(emptyList())
         for (t in targets) {
             val names = runCatching { namesFromMapContent(t.content) }.getOrDefault(emptyMap())

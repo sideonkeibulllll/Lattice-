@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yiyan.lattice.sync.LiveStores
 import com.yiyan.lattice.sync.Stamp
 import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONArray
@@ -27,13 +28,31 @@ data class MapImportSummary(
     val version: Long = 1L,
     /** 本机已有条目的版本；0 表示此前不存在（新增） */
     val existingVersion: Long = 0L,
-    /** 这份星图在「我的星图」列表里的标识，导入后确认切换时用 */
+    /** 这个星域在「我的星域」列表里的标识，导入后确认切换时用 */
     val key: String = "",
+    /** 「加入现有星域」预览：目标星域名、会新增/更新的星图、节点增改数 */
+    val joinTargetTitle: String = "",
+    val joinNewStars: List<String> = emptyList(),
+    val joinUpdatedStars: List<String> = emptyList(),
+    val joinAddedNodes: Int = 0,
+    val joinUpdatedNodes: Int = 0,
+    val joinAddedEdges: Int = 0,
 )
 
 data class MapImportResult(
     val summary: MapImportSummary? = null,
     val error: String? = null,
+)
+
+/** 星域里的一张星图（subject）及其节点数，给「我的 → 星域管理」用 */
+data class StarMapInfo(val name: String, val nodeCount: Int)
+
+/** 星域结构操作（改名/删除/合并/移出）的结果；ok=false 时 message 是给主人看的原因 */
+data class DomainOpResult(
+    val ok: Boolean,
+    val message: String,
+    /** 操作产生的新星域 key（如「移出为独立星域」），没有则为空 */
+    val newKey: String = "",
 )
 
 private data class ParsedCustomMap(
@@ -54,7 +73,7 @@ data class CustomMapInfo(
     val key: String,
     val title: String,
     val source: String,
-    /** 星图版本号（JSON 顶层 version，缺省视为 1） */
+    /** 星域版本号（JSON 顶层 version，缺省视为 1） */
     val version: Long,
     val nodeCount: Int,
     val edgeCount: Int,
@@ -112,7 +131,7 @@ private data class MapEntry(
             if (key.isEmpty() || ns.isEmpty() || file.isEmpty()) return null
             return MapEntry(
                 key = key,
-                title = o.optString("title").ifBlank { "我的星图" },
+                title = o.optString("title").ifBlank { "我的星域" },
                 source = o.optString("source").ifBlank { StarMapStore.SOURCE_MANUAL },
                 ns = ns,
                 file = file,
@@ -130,7 +149,7 @@ private data class MapEntry(
     }
 }
 
-/** 手动删除星图留下的墓碑（同步用；预置星图的删除只在本机生效，不参与同步） */
+/** 手动删除星域留下的墓碑（同步用；预置星图的删除只在本机生效，不参与同步） */
 private data class MapTombstone(
     val key: String,
     val title: String,
@@ -203,6 +222,7 @@ private const val LEGACY_KEY = "legacy"
 private const val LEGACY_NAMESPACE = "custom"
 private const val PRESET_DIR = "preset_maps"
 private const val PRESET_INDEX_ASSET = "preset_maps/index.json"
+private const val MIGRATIONS_DIR = "migrations"
 
 private fun parseIndexFile(filesDir: File): MapIndex {
     val idx = MapIndex()
@@ -231,9 +251,9 @@ private fun parseIndexFile(filesDir: File): MapIndex {
 }
 
 /**
- * 星图模式与自定义星图存储。
+ * 星域模式与自定义星域存储（星域 = 包，可含多张星图；星图 = 包内 subject 分区）。
  * - builtin：内置六科星图（assets/nodes.json + prereqs.json）
- * - custom：多份「我的星图」，每份独立文件、独立进度/配图/备份（ns），全部与内置六科隔离，可随时切换
+ * - custom：多份「我的星域」（每份可含多张星图），每份独立文件、独立进度/配图/备份（ns），全部与内置六科隔离，可随时切换
  * - 预置：打包在 assets/preset_maps/ 里的星图（来自 预置星图/），首次启动或内容更新时自动进列表
  * - 节点库：每次导入/更新星图时自动累积本地定义的节点，供以后的新星图引用（引用不代表复制）
  */
@@ -243,7 +263,7 @@ class StarMapStore(context: Context) {
 
     private val initialActiveRef: String = prefs.getString(KEY_ACTIVE, MODE_BUILTIN) ?: MODE_BUILTIN
 
-    /** 当前是否「我的星图」模式（builtin / custom） */
+    /** 当前是否「我的星域」模式（builtin / custom） */
     var activeMode by mutableStateOf(
         if (initialActiveRef == MODE_CUSTOM || initialActiveRef.startsWith("custom:")) MODE_CUSTOM else MODE_BUILTIN
     )
@@ -280,7 +300,7 @@ class StarMapStore(context: Context) {
 
     private fun devId(): String = SyncPrefs.deviceId(appContext)
 
-    /** 我的星图列表（按加入顺序；预置星图在前，手动导入的追加在后） */
+    /** 我的星域列表（按加入顺序；预置星域在前，手动导入的追加在后） */
     fun listCustomMaps(): List<CustomMapInfo> {
         val activeNow = if (activeMode == MODE_CUSTOM) activeKey else null
         return readIndex().maps.map {
@@ -313,8 +333,8 @@ class StarMapStore(context: Context) {
     }
 
     fun customTitle(): String {
-        val entry = activeEntry() ?: return "我的星图"
-        return entry.title.ifBlank { "我的星图" }
+        val entry = activeEntry() ?: return "我的星域"
+        return entry.title.ifBlank { "我的星域" }
     }
 
     fun customSummary(): MapImportSummary? {
@@ -385,6 +405,30 @@ class StarMapStore(context: Context) {
         }
     }
 
+    /** 只解析不落盘：给导入确认弹窗预览（标识、版本、警告），主人确认后才真正导入 */
+    fun previewImport(raw: String, keyHint: String? = null): MapImportResult {
+        return try {
+            val parsed = parseForImport(raw)
+            val key = resolveKey(raw, keyHint, parsed.title)
+            val version = topLevelVersion(raw)
+            val existing = readIndex().maps.firstOrNull { it.key == key }
+            // 版本保护：导入更旧的版本直接拒绝，防止误把新数据降级覆盖；想降级请先删除该星图
+            if (existing != null && version < existing.version) {
+                throw IllegalArgumentException(
+                    "本机已有《${existing.title}》v${existing.version}，导入文件是 v$version，已取消导入" +
+                        "（进度未受影响；如确要降级，请先删除这个星域再重新导入）",
+                )
+            }
+            MapImportResult(
+                summary = summaryOf(parsed, key).copy(version = version, existingVersion = existing?.version ?: 0L),
+            )
+        } catch (e: IllegalArgumentException) {
+            MapImportResult(error = e.message ?: "导入失败")
+        } catch (e: Exception) {
+            MapImportResult(error = "读取失败：${e.message ?: "未知错误"}")
+        }
+    }
+
     fun switchToCustom(key: String) {
         val entry = readIndex().maps.firstOrNull { it.key == key } ?: return
         activeMode = MODE_CUSTOM
@@ -401,7 +445,7 @@ class StarMapStore(context: Context) {
         prefs.edit().putString(KEY_ACTIVE, MODE_BUILTIN).apply()
     }
 
-    /** 星图页顶部快速切换：内置六科 ↔ 上次使用的「我的星图」；没有自定义星图时返回 false */
+    /** 星图页顶部快速切换：内置六科 ↔ 上次使用的「我的星域」；没有自定义星图时返回 false */
     fun toggleMapMode(): Boolean {
         if (activeMode == MODE_CUSTOM) {
             switchToBuiltin()
@@ -415,8 +459,409 @@ class StarMapStore(context: Context) {
         return true
     }
 
+    /* ------------------------------------------------------------------ */
+    /* 星域内多星图：结构管理与进度迁移                                      */
+    /* 名词：星域 = 这份包（MapEntry + ns）；星图 = 包内的 subject 分区        */
+    /* ------------------------------------------------------------------ */
+
+    /** 某个星域里的星图列表（按节点顺序，也就是星图页顶部 chips 的顺序） */
+    fun starMapsOf(key: String): List<StarMapInfo> {
+        val entry = readIndex().maps.firstOrNull { it.key == key } ?: return emptyList()
+        val domain = readDomain(entry) ?: return emptyList()
+        return StarDomainOps.subjectsOf(domain.nodes).map { s ->
+            StarMapInfo(s, domain.nodes.count { it.subject == s })
+        }
+    }
+
+    /** 星域改名：只改显示名，key / ns / 节点 id 都不动，进度原地保留 */
+    fun renameDomain(key: String, title: String): DomainOpResult = domainOp {
+        val name = title.trim()
+        if (name.isEmpty()) throw IllegalArgumentException("星域名不能为空")
+        val idx = readIndex()
+        val entry = entryOf(idx, key)
+        if (entry.title == name) return@domainOp "名字没变"
+        val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        writeDomain(idx, entry, domain.copy(title = name))
+        "星域已改名为「$name」，进度不变"
+    }
+
+    /** 星图改名：节点 id 不变；摸底记录的组键（subject|category）跟着改名 */
+    fun renameStarMap(key: String, oldSubject: String, newSubject: String): DomainOpResult = domainOp {
+        val idx = readIndex()
+        val entry = entryOf(idx, key)
+        val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        val out = StarDomainOps.renameStarMap(domain, oldSubject, newSubject)
+        val at = System.currentTimeMillis()
+        transformProgress(entry.ns) { raw -> StarDomainOps.progressRenameGroups(raw, out.groupRenames, at, devId()) }
+        writeDomain(idx, entry, out.model)
+        "星图「$oldSubject」已改名为「${newSubject.trim()}」，星星进度和摸底记录都跟着走"
+    }
+
+    /** 删除一张星图：连同它的节点、前置连线和进度；星域至少保留一张星图 */
+    fun deleteStarMap(key: String, subject: String): DomainOpResult = domainOp {
+        val idx = readIndex()
+        val entry = entryOf(idx, key)
+        val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        val out = StarDomainOps.deleteStarMap(domain, subject)
+        val at = System.currentTimeMillis()
+        val rawBefore = readProgressRaw(entry.ns)
+        transformProgress(entry.ns) { raw ->
+            StarDomainOps.progressRemove(raw, out.removedNodeIds, out.removedGroupKeys, at, devId())
+        }
+        deleteImages(entry.ns, StarDomainOps.imageFilesOf(rawBefore, out.removedNodeIds))
+        writeDomain(idx, entry, out.model)
+        "已删除星图「$subject」和它 ${out.removedNodeIds.size} 颗星的进度"
+    }
+
+    /** 调整星图顺序（决定顶部 chips 的顺序） */
+    fun reorderStarMaps(key: String, order: List<String>): DomainOpResult = domainOp {
+        val idx = readIndex()
+        val entry = entryOf(idx, key)
+        val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        writeDomain(idx, entry, StarDomainOps.reorderStarMaps(domain, order))
+        "星图顺序已更新"
+    }
+
     /**
-     * 预置星图：APK 里的 assets/preset_maps/（打包时从 预置星图/ 同步）会在启动时自动进「我的星图」列表。
+     * 把一张星图移出成独立星域：节点和它们之间的连线搬过去，
+     * 这些星的点亮记录、雾区、配图、摸底结果一并搬走，原星域里留下清空墓碑。
+     */
+    fun extractStarMap(key: String, subject: String, newTitle: String): DomainOpResult {
+        return try {
+            val idx = readIndex()
+            val entry = entryOf(idx, key)
+            val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+            val (out, part) = StarDomainOps.extractStarMap(domain, subject, newTitle)
+            val at = System.currentTimeMillis()
+            val newKey = uniqueKey(part.title, idx)
+            val newEntry = MapEntry(
+                key = newKey,
+                title = part.title.ifBlank { "我的星域" },
+                source = SOURCE_MANUAL,
+                ns = newNamespace(newKey, idx),
+                file = sha256Hex(newKey).take(16) + ".json",
+                presetHash = null,
+                version = entry.version,
+                nodeCount = part.nodes.size,
+                edgeCount = PrerequisiteGraph.fromMap(part.nodes, part.prereqs).edgeCount,
+                subjectCount = 1,
+                categoryCount = part.nodes.map { it.groupKey }.distinct().size,
+                addedAt = at,
+                updatedAt = at,
+                updatedBy = devId(),
+            )
+            writeAtomic(File(customDir, newEntry.file), serializeDomain(part))
+            val ids = part.nodes.map { it.id }.toSet()
+            val groupKeys = part.nodes.map { it.groupKey }.toSet()
+            copyImages(entry.ns, newEntry.ns)
+            val sourceRaw = readProgressRaw(entry.ns)
+            var moved = 0
+            var first = true
+            transformProgress(newEntry.ns) { t ->
+                val r = StarDomainOps.progressMerge(t, sourceRaw, { it in ids }, { it in groupKeys }, { it })
+                if (first) { moved = r.movedNodes; first = false }
+                r.raw
+            }
+            transformProgress(entry.ns) { s -> StarDomainOps.progressRemove(s, ids, groupKeys, at, devId()) }
+            deleteImages(entry.ns, StarDomainOps.imageFilesOf(sourceRaw, ids))
+            writeDomain(idx, entry, out.model)
+            idx.maps.add(newEntry)
+            writeIndex(idx)
+            DomainOpResult(true, "已把「$subject」移出为独立星域「${newEntry.title}」，$moved 颗星的进度一起搬走", newKey)
+        } catch (e: IllegalArgumentException) {
+            DomainOpResult(false, e.message ?: "操作失败")
+        } catch (e: Exception) {
+            DomainOpResult(false, "操作失败：${e.message ?: "未知错误"}")
+        }
+    }
+
+    /**
+     * 把 sourceKey 整个并入 targetKey：节点取并集（同 id 同星图覆盖、同 id 不同星图报错），
+     * 进度按节点 id 接回（摸底记录按组键映射），原星域连同文件一起移除。
+     */
+    fun mergeDomainInto(sourceKey: String, targetKey: String): DomainOpResult = domainOp {
+        if (sourceKey == targetKey) throw IllegalArgumentException("不能并入自己")
+        val idx = readIndex()
+        val src = entryOf(idx, sourceKey)
+        val dst = entryOf(idx, targetKey)
+        val sDomain = readDomain(src) ?: throw IllegalArgumentException("星域文件读取失败")
+        val dDomain = readDomain(dst) ?: throw IllegalArgumentException("星域文件读取失败")
+        val out = StarDomainOps.append(dDomain, sDomain)
+        val at = System.currentTimeMillis()
+        val groupMap = StarDomainOps.groupKeyMapByNode(sDomain.nodes, out.model.nodes)
+        copyImages(src.ns, dst.ns)
+        val sourceRaw = readProgressRaw(src.ns)
+        var moved = 0
+        var movedGroups = 0
+        var first = true
+        transformProgress(dst.ns) { t ->
+            val r = StarDomainOps.progressMerge(t, sourceRaw, { true }, { true }, { groupMap[it] ?: it })
+            if (first) { moved = r.movedNodes; movedGroups = r.movedGroups; first = false }
+            r.raw
+        }
+        writeDomain(idx, dst, out.model.copy(title = dst.title.ifBlank { dDomain.title }), maxOf(src.version, dst.version))
+        // 原星域退场：进度已经搬走，原文留档一份到 migrations/ 以防万一
+        if (!sourceRaw.isNullOrBlank()) {
+            runCatching {
+                val dir = File(appContext.filesDir, MIGRATIONS_DIR).apply { mkdirs() }
+                File(dir, "${src.ns}-$at.json").writeText(sourceRaw, Charsets.UTF_8)
+            }
+        }
+        idx.maps.removeAll { it.key == src.key }
+        writeIndex(idx)
+        runCatching { File(customDir, src.file).delete() }
+        cleanupNamespace(src.ns)
+        if (activeMode == MODE_CUSTOM && activeKey == src.key) switchToCustom(dst.key)
+        "已把「${src.title}」并入「${dst.title}」：接回 $moved 颗星的进度、$movedGroups 条摸底记录，原星域已移除"
+    }
+
+    /** 预览「加入现有星域」：不落盘，给确认弹窗看会新增/更新哪些星图 */
+    fun previewJoin(domainKey: String, raw: String): MapImportResult = try {
+        val idx = readIndex()
+        val entry = entryOf(idx, domainKey)
+        val target = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        val parsed = parseForImport(raw)
+        val version = topLevelVersion(raw)
+        if (version < entry.version) {
+            throw IllegalArgumentException(
+                "星域「${entry.title}」已是 v${entry.version}，这份文件是 v$version，已取消导入" +
+                    "（进度未受影响；如确要降级，请先删除这个星域再重新导入）",
+            )
+        }
+        val out = StarDomainOps.append(target, StarDomainModel(entry.title, parsed.nodes, parsed.prereqs))
+        val incoming = StarDomainOps.subjectsOf(parsed.nodes)
+        val existing = StarDomainOps.subjectsOf(target.nodes)
+        MapImportResult(
+            MapImportSummary(
+                title = parsed.title,
+                nodeCount = parsed.nodes.size,
+                subjectCount = incoming.size,
+                categoryCount = parsed.nodes.map { it.groupKey }.distinct().size,
+                edgeCount = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs).edgeCount,
+                warnings = parsed.warnings,
+                localCount = parsed.localCount,
+                builtinRefCount = parsed.builtinRefCount,
+                libraryRefCount = parsed.libraryRefCount,
+                unresolvedRefCount = parsed.unresolvedRefCount,
+                version = version,
+                existingVersion = entry.version,
+                key = entry.key,
+                joinTargetTitle = entry.title,
+                joinNewStars = incoming.filter { it !in existing },
+                joinUpdatedStars = incoming.filter { it in existing },
+                joinAddedNodes = out.addedNodeIds.size,
+                joinUpdatedNodes = out.updatedNodeIds.size,
+                joinAddedEdges = out.addedEdgeCount,
+            ),
+        )
+    } catch (e: IllegalArgumentException) {
+        MapImportResult(error = e.message ?: "导入失败")
+    } catch (e: Exception) {
+        MapImportResult(error = "读取失败：${e.message ?: "未知错误"}")
+    }
+
+    /** 「加入现有星域」：新星图追加、同 id 节点更新，进度原地保留；版本取两者较高者 */
+    fun importIntoDomain(domainKey: String, raw: String): MapImportResult {
+        val preview = previewJoin(domainKey, raw)
+        val summary = preview.summary ?: return preview
+        return try {
+            val idx = readIndex()
+            val entry = entryOf(idx, domainKey)
+            val target = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+            val parsed = parseForImport(raw)
+            val out = StarDomainOps.append(target, StarDomainModel(entry.title, parsed.nodes, parsed.prereqs))
+            writeDomain(idx, entry, out.model, maxOf(summary.version, entry.version))
+            mergeLibrary(parsed.seedNodes)
+            preview
+        } catch (e: IllegalArgumentException) {
+            MapImportResult(error = e.message ?: "导入失败")
+        } catch (e: Exception) {
+            MapImportResult(error = "保存失败：${e.message ?: "未知错误"}")
+        }
+    }
+
+    /** 启动迁移（如预置星域合并）给主人看的一次性提示，取走即清 */
+    fun takeMigrationNotice(): String? {
+        val text = prefs.getString(KEY_MIGRATION_NOTICE, null)?.takeIf { it.isNotBlank() } ?: return null
+        prefs.edit().remove(KEY_MIGRATION_NOTICE).apply()
+        return text
+    }
+
+    private fun domainOp(block: () -> String): DomainOpResult = try {
+        DomainOpResult(true, block())
+    } catch (e: IllegalArgumentException) {
+        DomainOpResult(false, e.message ?: "操作失败")
+    } catch (e: Exception) {
+        DomainOpResult(false, "操作失败：${e.message ?: "未知错误"}")
+    }
+
+    private fun entryOf(idx: MapIndex, key: String): MapEntry =
+        idx.maps.firstOrNull { it.key == key } ?: throw IllegalArgumentException("找不到这个星域")
+
+    private fun readDomain(entry: MapEntry): StarDomainModel? {
+        val raw = runCatching { File(customDir, entry.file).readText() }.getOrNull() ?: return null
+        return parseStoredDomain(raw)
+    }
+
+    private fun uniqueKey(base: String, idx: MapIndex): String {
+        val used = idx.maps.map { it.key }.toHashSet()
+        val candidate = base.trim().ifBlank { "domain" }
+        if (candidate !in used) return candidate
+        var i = 2
+        while ("$candidate-$i" in used) i++
+        return "$candidate-$i"
+    }
+
+    /** 写回星域文件并更新索引条目；用户改过的星域一律转成手动来源，之后不再被预置自动覆盖 */
+    private fun writeDomain(
+        idx: MapIndex,
+        old: MapEntry,
+        model: StarDomainModel,
+        version: Long = old.version,
+    ): MapEntry {
+        writeAtomic(File(customDir, old.file), serializeDomain(model))
+        val graph = PrerequisiteGraph.fromMap(model.nodes, model.prereqs)
+        val entry = MapEntry(
+            key = old.key,
+            title = model.title.ifBlank { "我的星域" },
+            source = SOURCE_MANUAL,
+            ns = old.ns,
+            file = old.file,
+            presetHash = null,
+            version = version,
+            nodeCount = model.nodes.size,
+            edgeCount = graph.edgeCount,
+            subjectCount = StarDomainOps.subjectsOf(model.nodes).size,
+            categoryCount = model.nodes.map { it.groupKey }.distinct().size,
+            addedAt = old.addedAt,
+            updatedAt = System.currentTimeMillis(),
+            updatedBy = devId(),
+        )
+        val at = idx.maps.indexOfFirst { it.key == old.key }
+        if (at >= 0) idx.maps[at] = entry
+        writeIndex(idx)
+        return entry
+    }
+
+    private fun progressPrefs(ns: String) = appContext.getSharedPreferences(
+        if (ns == "builtin") "lattice_progress" else "lattice_progress_$ns",
+        Context.MODE_PRIVATE,
+    )
+
+    private fun readProgressRaw(ns: String): String? = progressPrefs(ns).getString("data", null)
+
+    private fun imagesDirOf(ns: String) =
+        File(appContext.filesDir, if (ns == "builtin") "node_images" else "node_images_$ns")
+
+    private fun backupDataFileOf(ns: String) =
+        File(File(appContext.filesDir, if (ns == "builtin") "backup" else "backup_$ns"), "data.json")
+
+    /**
+     * 把一次纯数据变换同时作用到进度主数据和它的备份上，保证两边一致。
+     * 活着的 ProgressStore（当前星域）走它自己的写盘队列，避免被旧快照回写覆盖。
+     */
+    private fun transformProgress(ns: String, transform: (String?) -> String?): Boolean {
+        val live = LiveStores.progress(ns)
+        val touched: Boolean
+        if (live != null) {
+            val next = transform(live.exportJson()) ?: return false
+            touched = live.replaceFromRaw(next)
+        } else {
+            val p = progressPrefs(ns)
+            val next = transform(p.getString("data", null)) ?: return false
+            touched = p.edit().putString("data", next).commit()
+        }
+        if (touched) {
+            val bf = backupDataFileOf(ns)
+            val old = runCatching { if (bf.exists()) bf.readText() else null }.getOrNull()
+            if (!old.isNullOrBlank()) transform(old)?.let { writeAtomic(bf, it) }
+        }
+        return touched
+    }
+
+    private fun copyImages(fromNs: String, toNs: String) {
+        if (fromNs == toNs) return
+        val from = imagesDirOf(fromNs)
+        if (!from.isDirectory) return
+        val to = imagesDirOf(toNs).apply { mkdirs() }
+        from.listFiles()?.forEach { f ->
+            if (!f.isFile) return@forEach
+            val target = File(to, f.name)
+            if (!target.exists()) runCatching { f.copyTo(target) }
+        }
+    }
+
+    private fun deleteImages(ns: String, names: List<String>) {
+        names.filter { ProgressStore.isSafeImageName(it) }.forEach { runCatching { File(imagesDirOf(ns), it).delete() } }
+    }
+
+    /**
+     * 预置星域退休：新预置文件用顶层 retires 声明「我取代了哪些旧星域」。
+     * 旧星域仍是预置来源时，把它的进度按节点 id 并进新星域（摸底记录按组键映射），原星域移除；
+     * 主人接管过（手动来源）的旧星域不动。每个旧 key 只处理一次，结果写进一次性提示。
+     */
+    private fun migrateRetiredPresets(retired: Map<String, String>): Boolean {
+        if (retired.isEmpty()) return false
+        val idx = readIndex()
+        val done = prefs.getStringSet(KEY_RETIRED_DONE, null)?.toHashSet() ?: hashSetOf()
+        val pending = retired.filterKeys { it !in done }
+        if (pending.isEmpty()) return false
+        // 主人之前把这个新星域的所有旧预置都删了：新预置同样不加回来
+        val allDismissed = pending.entries.groupBy { it.value }.filter { (newKey, olds) ->
+            olds.all { it.key in idx.dismissedPresets } && idx.maps.none { e -> olds.any { it.key == e.key } }
+        }
+        allDismissed.forEach { (newKey, _) ->
+            idx.maps.firstOrNull { it.key == newKey }?.let { runCatching { File(customDir, it.file).delete() } }
+            idx.maps.removeAll { it.key == newKey }
+            idx.dismissedPresets.add(newKey)
+        }
+        val notices = ArrayList<String>()
+        pending.forEach { (oldKey, newKey) ->
+            done.add(oldKey)
+            val old = idx.maps.firstOrNull { it.key == oldKey }
+            val target = idx.maps.firstOrNull { it.key == newKey }
+            if (old == null || target == null || old.source != SOURCE_PRESET) return@forEach
+            runCatching { retirePresetDomain(idx, old, target) }.getOrNull()?.let { notices.add(it) }
+        }
+        writeIndex(idx)
+        prefs.edit().putStringSet(KEY_RETIRED_DONE, done).apply()
+        if (notices.isNotEmpty()) {
+            val prev = prefs.getString(KEY_MIGRATION_NOTICE, null).orEmpty()
+            prefs.edit().putString(KEY_MIGRATION_NOTICE, (listOf(prev) + notices).filter { it.isNotBlank() }.joinToString("\n")).apply()
+        }
+        return true
+    }
+
+    private fun retirePresetDomain(idx: MapIndex, old: MapEntry, target: MapEntry): String {
+        val oldDomain = readDomain(old) ?: throw IllegalArgumentException("旧星域文件读取失败")
+        val newDomain = readDomain(target) ?: throw IllegalArgumentException("新星域文件读取失败")
+        val groupMap = StarDomainOps.groupKeyMapByNode(oldDomain.nodes, newDomain.nodes)
+        copyImages(old.ns, target.ns)
+        val sourceRaw = readProgressRaw(old.ns)
+        var moved = 0
+        var movedGroups = 0
+        var first = true
+        transformProgress(target.ns) { t ->
+            val r = StarDomainOps.progressMerge(t, sourceRaw, { true }, { true }, { groupMap[it] ?: it })
+            if (first) { moved = r.movedNodes; movedGroups = r.movedGroups; first = false }
+            r.raw
+        }
+        if (!sourceRaw.isNullOrBlank()) {
+            runCatching {
+                val dir = File(appContext.filesDir, MIGRATIONS_DIR).apply { mkdirs() }
+                File(dir, "${old.ns}-${System.currentTimeMillis()}.json").writeText(sourceRaw, Charsets.UTF_8)
+            }
+        }
+        idx.maps.removeAll { it.key == old.key }
+        idx.dismissedPresets.add(old.key)
+        runCatching { File(customDir, old.file).delete() }
+        cleanupNamespace(old.ns)
+        if (activeMode == MODE_CUSTOM && activeKey == old.key) switchToCustom(target.key)
+        return "预置星域「${old.title}」已并入「${target.title}」：接回 $moved 颗星的进度、$movedGroups 条摸底记录"
+    }
+
+    /**
+     * 预置星图：APK 里的 assets/preset_maps/（打包时从 预置星图/ 同步）会在启动时自动进「我的星域」列表。
      * - 缺的预置星图自动新增；预置来源且内容 hash 变了的自动覆盖更新（进度按 namespace 保留）；
      * - 用户手动导入/接管过的同名星图、手动删掉的预置星图不再自动覆盖/加回；
      * - 全新安装（没有 active 记录）且同步出了预置星图时，自动切到第一份；老用户保持原来的选择。
@@ -446,6 +891,8 @@ class StarMapStore(context: Context) {
                 changed = true
             }
         }
+        // 预置星域退休（如两张旧预置合并成一个多星图星域）：把旧进度并进新星域
+        if (migrateRetiredPresets(readRetiredPresets())) changed = true
         if (activeMode == MODE_CUSTOM && activeEntry() == null) {
             switchToBuiltin()
             changed = true
@@ -453,7 +900,7 @@ class StarMapStore(context: Context) {
         return changed
     }
 
-    /** 删除一份我的星图：连同它独立的进度、配图、备份一起清掉；删除的是预置星图则不再自动加回 */
+    /** 删除一个星域：连同它独立的进度、配图、备份一起清掉；删除的是预置星域则不再自动加回 */
     fun deleteCustom(key: String) {
         val idx = readIndex()
         val entry = idx.maps.firstOrNull { it.key == key } ?: return
@@ -523,7 +970,7 @@ class StarMapStore(context: Context) {
     }
 
     private fun resolveKey(raw: String, keyHint: String?, title: String): String {
-        return topLevelId(raw) ?: keyHint?.trim()?.takeIf { it.isNotEmpty() } ?: title.trim().ifBlank { "我的星图" }
+        return topLevelId(raw) ?: keyHint?.trim()?.takeIf { it.isNotEmpty() } ?: title.trim().ifBlank { "我的星域" }
     }
 
     private fun topLevelId(raw: String): String? {
@@ -567,7 +1014,7 @@ class StarMapStore(context: Context) {
         val now = System.currentTimeMillis()
         val entry = MapEntry(
             key = key,
-            title = parsed.title.ifBlank { "我的星图" },
+            title = parsed.title.ifBlank { "我的星域" },
             source = source,
             ns = ns,
             file = file,
@@ -613,6 +1060,22 @@ class StarMapStore(context: Context) {
             }
             out
         }.getOrDefault(emptyList())
+    }
+
+    /** 预置 index.json 里的 retired 表：旧星域 key → 取代它的新星域 key */
+    private fun readRetiredPresets(): Map<String, String> {
+        val raw = readAssetText(PRESET_INDEX_ASSET) ?: return emptyMap()
+        return runCatching {
+            val obj = JSONObject(raw).optJSONObject("retired") ?: return emptyMap()
+            val out = LinkedHashMap<String, String>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val v = obj.optString(k).trim()
+                if (k.isNotBlank() && v.isNotEmpty()) out[k] = v
+            }
+            out
+        }.getOrDefault(emptyMap())
     }
 
     private fun readAssetText(path: String): String? {
@@ -755,7 +1218,7 @@ class StarMapStore(context: Context) {
             }
             val entry = MapEntry(
                 key = m.key,
-                title = m.title.ifBlank { "我的星图" },
+                title = m.title.ifBlank { "我的星域" },
                 source = SOURCE_MANUAL,
                 ns = m.ns,
                 file = file,
@@ -812,11 +1275,22 @@ class StarMapStore(context: Context) {
         const val PREFS_NAME = "lattice_map_mode"
         const val KEY_ACTIVE = "active"
         private const val KEY_LAST_CUSTOM = "lastCustom"
+        private const val KEY_MIGRATION_NOTICE = "migration_notice"
+        private const val KEY_RETIRED_DONE = "retired_done"
         const val MODE_BUILTIN = "builtin"
         const val MODE_CUSTOM = "custom"
         const val LIBRARY_FILE = "node_library.json"
         const val SOURCE_MANUAL = "manual"
         const val SOURCE_PRESET = "preset"
+
+        /** 读一份已落盘的星域文件（导入时引用已展开，存的都是完整节点） */
+        internal fun parseStoredDomain(raw: String): StarDomainModel? =
+            runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
+                ?.let { StarDomainModel(it.title, it.nodes, it.prereqs) }
+
+        /** 把星域模型写回 lattice-map JSON（顶层 version 由索引条目保存，文件里固定写 1） */
+        internal fun serializeDomain(model: StarDomainModel): String =
+            serializeCustomMap(ParsedCustomMap(model.title, model.nodes, model.prereqs, emptyList()))
 
         /** 读 JSON 顶层的 version 字段：缺省/非法/小于 1 一律按 1；纯解析逻辑无副作用，QA 可直接测 */
         internal fun topLevelVersion(raw: String): Long {
@@ -1042,7 +1516,7 @@ class StarMapStore(context: Context) {
                 throw IllegalArgumentException("不是合法的 JSON 文件")
             }
             val warnings = ArrayList<String>()
-            var title = "我的星图"
+            var title = "我的星域"
             val nodesArr: JSONArray
             var prereqObj: JSONObject? = null
             var prereqArr: JSONArray? = null
@@ -1054,7 +1528,7 @@ class StarMapStore(context: Context) {
             } else {
                 val obj = rootAny as JSONObject
                 title = obj.optString("title").ifBlank {
-                    obj.optString("name").ifBlank { "我的星图" }
+                    obj.optString("name").ifBlank { "我的星域" }
                 }
                 nodesArr = obj.optJSONArray("nodes")
                     ?: obj.optJSONArray("items")

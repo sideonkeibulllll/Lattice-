@@ -31,7 +31,7 @@ enum class SyncCategory(val key: String, val label: String, val note: String, va
     IMAGES("images", "六科配图", "节点配图原图（按文件名补缺，不重复传输）", false),
     TASKS("tasks", "清单画布", "临时任务、锚点、完成状态与位置", false),
     PLAN("plan", "教学阶段", "各科当前教学阶段", false),
-    CUSTOM("custom", "自定义星图", "我的星图定义、节点库及各自的进度与配图", false);
+    CUSTOM("custom", "我的星域", "我的星域定义、节点库及各自的进度与配图", false);
 
     companion object {
         fun fromKey(key: String?): SyncCategory? = entries.firstOrNull { it.key == key }
@@ -43,7 +43,7 @@ enum class SyncCategory(val key: String, val label: String, val note: String, va
  * - PROGRESS：section = "builtin"，key = "diag:<分组>" / "node:<节点id>"
  * - TASKS：section = "node" / "anchor"，key = 任务 id / 锚点 id
  * - PLAN：section = "subject"，key = 学科名
- * - CUSTOM：section = "map"（星图定义）/ "lib"（节点库）/ "<ns>"（自定义星图进度）
+ * - CUSTOM：section = "map"（星图定义）/ "lib"（节点库）/ "<ns>"（我的星域进度）
  */
 data class SyncCell(
     val category: SyncCategory,

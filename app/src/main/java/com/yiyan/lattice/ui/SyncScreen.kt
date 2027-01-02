@@ -790,7 +790,7 @@ private fun ConfirmSyncView(
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    "配图随「六科配图」和「自定义星图」类别一起；取消勾选对应类别就不会传图。",
+                    "配图随「六科配图」和「我的星域」类别一起；取消勾选对应类别就不会传图。",
                     style = QType.monoSmall,
                     color = c.inkFaint,
                 )

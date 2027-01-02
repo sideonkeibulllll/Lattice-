@@ -62,13 +62,14 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.yiyan.lattice.data.CustomMapInfo
+import com.yiyan.lattice.data.DomainOpResult
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.MapImportResult
-import com.yiyan.lattice.data.MapImportSummary
 import com.yiyan.lattice.data.NodeRepository
 import com.yiyan.lattice.data.PrerequisiteGraph
 import com.yiyan.lattice.data.ProgressStore
 import com.yiyan.lattice.data.ReviewNotifySettings
+import com.yiyan.lattice.data.StarMapInfo
 import com.yiyan.lattice.data.StarMapStore
 import com.yiyan.lattice.data.StarState
 import com.yiyan.lattice.data.StartupTrace
@@ -82,6 +83,7 @@ import com.yiyan.lattice.theme.QIcons
 import com.yiyan.lattice.theme.QRadius
 import com.yiyan.lattice.theme.QType
 import com.yiyan.lattice.theme.buildPalette
+import androidx.compose.foundation.layout.widthIn
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -139,34 +141,120 @@ fun MeScreen(
     var minimalMode by remember { mutableStateOf(false) }
     var mapTick by remember { mutableIntStateOf(0) }
     var importBusy by remember { mutableStateOf(false) }
-    var importSummary by remember { mutableStateOf<MapImportSummary?>(null) }
     var importError by remember { mutableStateOf<String?>(null) }
     var showGuide by remember { mutableStateOf(false) }
     var deleteTarget by remember { mutableStateOf<CustomMapInfo?>(null) }
+    // 导入确认：先解析预览，主人确认并选好「新建星域 / 加入已有星域」后才落盘
+    var pendingImportRaw by remember { mutableStateOf<String?>(null) }
+    var pendingImportKey by remember { mutableStateOf<String?>(null) }
+    var importPreview by remember { mutableStateOf<MapImportResult?>(null) }
+    var importMode by remember { mutableIntStateOf(0) } // 0 新建星域 / 1 加入已有星域
+    var joinTarget by remember { mutableStateOf<String?>(null) }
+    var joinPreview by remember { mutableStateOf<MapImportResult?>(null) }
+    // 星域管理
+    var domainMessage by remember { mutableStateOf<String?>(null) }
+    var domainError by remember { mutableStateOf<String?>(null) }
+    var manageTarget by remember { mutableStateOf<CustomMapInfo?>(null) }
+    var manageStars by remember { mutableStateOf<List<StarMapInfo>>(emptyList()) }
+    var renameDomainOpen by remember { mutableStateOf(false) }
+    var renameDomainText by remember { mutableStateOf("") }
+    var renameStarSubject by remember { mutableStateOf<String?>(null) }
+    var renameStarText by remember { mutableStateOf("") }
+    var deleteStarSubject by remember { mutableStateOf<String?>(null) }
+    var mergePickOpen by remember { mutableStateOf(false) }
+    var mergeConfirm by remember { mutableStateOf<CustomMapInfo?>(null) }
+    // 启动时的自动迁移结果（如旧预置星域合并），看一眼就清
+    var migrationNotice by remember { mutableStateOf(mapStore.takeMigrationNotice()) }
     val mapImportScope = rememberCoroutineScope()
     val customMaps = remember(mapTick, isCustomMap, mapTitle) { mapStore.listCustomMaps() }
     val libraryCount = remember(mapTick, isCustomMap) { mapStore.libraryCount() }
+
+    fun runDomainOp(result: DomainOpResult) {
+        domainMessage = null
+        domainError = null
+        if (result.ok) {
+            domainMessage = result.message
+            mapTick++
+            val key = result.newKey.ifBlank { manageTarget?.key.orEmpty() }
+            manageStars = mapStore.starMapsOf(key)
+            renameStarSubject = null
+            renameDomainOpen = false
+            onMapChanged()
+        } else {
+            domainError = result.message
+        }
+    }
+
+    fun openManage(info: CustomMapInfo) {
+        manageTarget = info
+        renameStarSubject = null
+        renameDomainOpen = false
+        mergePickOpen = false
+        mapImportScope.launch {
+            val stars = withContext(Dispatchers.IO) { mapStore.starMapsOf(info.key) }
+            if (manageTarget?.key == info.key) manageStars = stars
+        }
+    }
+
+    /** 主人确认后才真正落盘：新建星域走 importJson，加入已有星域走 importIntoDomain */
+    fun confirmImport() {
+        val raw = pendingImportRaw ?: return
+        val keyHint = pendingImportKey
+        val target = if (importMode == 1) joinTarget else null
+        mapImportScope.launch {
+            importBusy = true
+            val result = withContext(Dispatchers.IO) {
+                if (target != null) mapStore.importIntoDomain(target, raw) else mapStore.importJson(raw, keyHint)
+            }
+            importBusy = false
+            importPreview = null
+            pendingImportRaw = null
+            if (result.error != null) {
+                importError = result.error
+            } else {
+                mapStore.switchToCustom(target ?: result.summary?.key.orEmpty())
+                mapTick++
+                onMapChanged()
+            }
+        }
+    }
+
     val mapPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
         if (uri == null) return@rememberLauncherForActivityResult
         importBusy = true
         importError = null
-        importSummary = null
+        importPreview = null
+        joinPreview = null
+        val keyHint = queryMapFileKey(ctx, uri)
         mapImportScope.launch {
-            val result = withContext(Dispatchers.IO) {
+            val parsed = withContext(Dispatchers.IO) {
                 val raw = runCatching {
                     ctx.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 }.getOrNull()
-                if (raw == null) MapImportResult(error = "读取文件失败，请重试")
-                else mapStore.importJson(raw, keyHint = queryMapFileKey(ctx, uri))
+                if (raw == null) null else raw to mapStore.previewImport(raw, keyHint = keyHint)
             }
             importBusy = false
-            if (result.error != null) {
-                importError = result.error
+            val preview = parsed?.second ?: MapImportResult(error = "读取文件失败，请重试")
+            if (preview.error != null || parsed == null) {
+                importError = preview.error
             } else {
-                mapTick++
-                importSummary = result.summary
+                pendingImportRaw = parsed.first
+                pendingImportKey = keyHint
+                importMode = 0
+                joinTarget = null
+                importPreview = preview
             }
         }
+    }
+    // 切到「加入已有星域」时预览会新增/更新哪些星图
+    LaunchedEffect(importPreview, importMode, joinTarget) {
+        val raw = pendingImportRaw
+        val target = joinTarget
+        if (importPreview == null || raw == null || importMode == 0 || target == null) {
+            joinPreview = null
+            return@LaunchedEffect
+        }
+        joinPreview = withContext(Dispatchers.IO) { mapStore.previewJoin(target, raw) }
     }
     val backupStore = store.backup
     val backupScope = rememberCoroutineScope()
@@ -195,59 +283,63 @@ fun MeScreen(
     ) {
         if (!minimalMode) exportNodes else minimalExportSet(exportNodes, store, now, prereqGraph)
     }
+    /**
+     * 星星状态导出（给 AI 读的版本）：按 星图 → 组 → 状态 三层汇总，只出现名字，
+     * 不带 id、不每行重复 subject/category；同一组里相同状态的星名并成一列。
+     */
     fun buildExportRoot(): JSONObject {
         val scopeText = when (exportScope) {
-            1 -> "$exportSubject · 单科"
+            1 -> "$exportSubject · 单星图"
             2 -> "$exportSubject · $effectiveExportCategory · 模块"
             else -> if (isCustomMap) "全部 · $mapTitle" else "全部六科"
         }
-        if (minimalMode) {
-            val groups = LinkedHashMap<String, JSONObject>()
-            minimalExportNodes.forEach { n ->
-                val g = groups.getOrPut(n.groupKey) {
+        val list = if (minimalMode) minimalExportNodes else exportNodes
+        val litStates = setOf(StarState.Lit, StarState.Dim)
+        val stateOrder = listOf(StarState.Lit, StarState.Dim, StarState.Fog, StarState.Black, StarState.Unknown).map { it.label() }
+        // 星图 → 组 → 状态 → 星名（都按节点数组里首次出现的顺序）
+        val tree = LinkedHashMap<String, LinkedHashMap<String, LinkedHashMap<String, MutableList<String>>>>()
+        list.forEach { n ->
+            val groups = tree.getOrPut(n.subject) { LinkedHashMap() }
+            val states = groups.getOrPut(n.category) { LinkedHashMap() }
+            states.getOrPut(store.stateOf(n, now).label()) { ArrayList() }.add(n.name)
+        }
+        val mapsArr = JSONArray()
+        tree.forEach { (subject, groups) ->
+            val groupsArr = JSONArray()
+            groups.forEach { (category, states) ->
+                val st = JSONObject()
+                stateOrder.forEach { label -> states[label]?.let { st.put(label, JSONArray(it)) } }
+                states.keys.forEach { label -> if (!st.has(label)) st.put(label, JSONArray(states[label].orEmpty())) }
+                groupsArr.put(
                     JSONObject().apply {
-                        put("subject", n.subject)
-                        put("category", n.category)
-                        put("nodes", JSONArray())
-                    }
-                }
-                g.getJSONArray("nodes").put(
-                    JSONObject().apply {
-                        put("name", n.name)
-                        put("state", store.stateOf(n, now).label())
-                    }
+                        put("name", category)
+                        put("count", states.values.sumOf { it.size })
+                        put("states", st)
+                    },
                 )
             }
-            val groupsArr = JSONArray()
-            groups.values.forEach { groupsArr.put(it) }
-            return JSONObject().apply {
-                put("app", "Lattice")
-                put("mode", "minimal")
-                put("exportedAt", OffsetDateTime.now().toString())
-                put("scope", scopeText)
-                put("count", minimalExportNodes.size)
-                put("groups", groupsArr)
-            }
-        }
-        val arr = JSONArray()
-        exportNodes.forEach { n ->
-            arr.put(
+            mapsArr.put(
                 JSONObject().apply {
-                    put("id", n.id)
-                    put("subject", n.subject)
-                    put("category", n.category)
-                    put("name", n.name)
-                    put("state", store.stateOf(n, now).label())
-                }
+                    put("name", subject)
+                    put("count", list.count { it.subject == subject })
+                    put("lit", list.count { it.subject == subject && store.stateOf(it, now) in litStates })
+                    put("groups", groupsArr)
+                },
             )
         }
         return JSONObject().apply {
-            put("schemaVersion", 1)
+            put("schemaVersion", 2)
             put("app", "Lattice")
+            if (minimalMode) put("mode", "minimal")
             put("exportedAt", OffsetDateTime.now().toString())
             put("scope", scopeText)
-            put("count", exportNodes.size)
-            put("states", arr)
+            put("domain", if (isCustomMap) mapTitle else "内置六科")
+            put("count", list.size)
+            put("summary", JSONObject().apply {
+                put("lit", list.count { store.stateOf(it, now) in litStates })
+                put("total", list.size)
+            })
+            put("maps", mapsArr)
         }
     }
     LaunchedEffect(exportScope, exportSubject, exportCategory, minimalMode) {
@@ -306,7 +398,7 @@ fun MeScreen(
         }
 
         item(key = "subject-title") {
-            SubHead(title = if (isCustomMap) "星域" else "六科星域", note = "LIT / TOTAL")
+            SubHead(title = if (isCustomMap) "星图" else "六科星图", note = "LIT / TOTAL")
         }
 
         items(subjects.size, key = { "sub-$it" }) { idx ->
@@ -471,33 +563,31 @@ fun MeScreen(
             }
         }
 
-        item(key = "map-title") {
-            SubHead(title = "星图模式", note = "MAP")
+        item(key = "domain-title") {
+            SubHead(title = "星域", note = "DOMAIN")
         }
 
-        item(key = "map") {
+        item(key = "domain") {
             Panel(padding = 14.dp) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
                             Text(
-                                if (isCustomMap) "我的星图" else "内置六科",
+                                if (isCustomMap) "我的星域" else "内置六科",
                                 style = QType.sub,
                                 color = c.ink,
                             )
                             val activeInfo = customMaps.firstOrNull { it.active }
-                            val mapLine = when {
-                                isCustomMap && activeInfo != null ->
-                                    listOf(
-                                        activeInfo.title,
-                                        "v${activeInfo.version}",
-                                        "${activeInfo.nodeCount} 节点",
-                                        "${activeInfo.edgeCount} 条前置",
-                                    ).joinToString(" · ")
-                                isCustomMap -> mapTitle
-                                else -> "六科 ${nodes.size} 节点"
-                            }
-                            Text(mapLine, style = QType.monoSmall, color = c.inkFaint)
+                            Text(
+                                when {
+                                    isCustomMap && activeInfo != null ->
+                                        "${activeInfo.title} · ${activeInfo.subjectCount} 张星图 · ${activeInfo.nodeCount} 颗星"
+                                    isCustomMap -> mapTitle
+                                    else -> "六科 · ${subjects.size} 张星图 · ${nodes.size} 颗星"
+                                },
+                                style = QType.monoSmall,
+                                color = c.inkFaint,
+                            )
                         }
                         QTag(
                             text = if (isCustomMap) "使用中" else "当前",
@@ -506,10 +596,19 @@ fun MeScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "我的星图可以存多份，各自独立：节点、前置、学习进度、配图、备份互不影响，也和内置六科完全隔离，随时可切换。",
+                        "星域是一份独立的包，自带进度、配图和备份；一个星域可以装多张星图，在星图页顶部切换。内置六科就是一个装了六张星图的星域。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
+                    migrationNotice?.let { notice ->
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            notice,
+                            style = QType.monoSmall,
+                            color = c.warning,
+                            modifier = Modifier.clickable { migrationNotice = null },
+                        )
+                    }
                     if (isCustomMap) {
                         Spacer(Modifier.height(10.dp))
                         QButton(
@@ -527,12 +626,12 @@ fun MeScreen(
                     Spacer(Modifier.height(10.dp))
                     if (customMaps.isEmpty()) {
                         Text(
-                            "还没有自定义星图。点下面「导入星图 JSON」；打包在「预置星图/」里的星图会自动出现在这里。",
+                            "还没有自己的星域。点下面「导入星域 JSON」新建一个；导入时也可以选「加入已有星域」，给已有的星域多加一张星图。",
                             style = QType.monoSmall,
                             color = c.inkFaint,
                         )
                     } else {
-                        Text("我的星图（${customMaps.size}）", style = QType.label, color = c.inkSoft)
+                        Text("我的星域（${customMaps.size}）", style = QType.label, color = c.inkSoft)
                         Spacer(Modifier.height(4.dp))
                         customMaps.forEach { info ->
                             Row(
@@ -540,10 +639,16 @@ fun MeScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Column(Modifier.weight(1f)) {
-                                    Text(info.title, style = QType.sub, color = c.ink)
                                     Text(
-                                        "v${info.version} · ${info.nodeCount} 节点 · ${info.edgeCount} 条前置 · " +
-                                            if (info.source == StarMapStore.SOURCE_PRESET) "预置" else "手动导入",
+                                        info.title,
+                                        style = QType.sub,
+                                        color = c.ink,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis,
+                                    )
+                                    Text(
+                                        "v${info.version} · ${info.subjectCount} 张星图 · ${info.nodeCount} 颗星 · ${info.edgeCount} 条前置 · " +
+                                            if (info.source == StarMapStore.SOURCE_PRESET) "预置" else "手动",
                                         style = QType.monoSmall,
                                         color = c.inkFaint,
                                     )
@@ -564,9 +669,16 @@ fun MeScreen(
                                 }
                                 Spacer(Modifier.width(6.dp))
                                 QButton(
+                                    text = "管理",
+                                    onClick = { openManage(info) },
+                                    variant = BtnVariant.Outlined,
+                                    size = BtnSize.Sm,
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                QButton(
                                     text = "删除",
                                     onClick = { deleteTarget = info },
-                                    variant = BtnVariant.Outlined,
+                                    variant = BtnVariant.Ghost,
                                     size = BtnSize.Sm,
                                 )
                             }
@@ -574,13 +686,21 @@ fun MeScreen(
                     }
                     Spacer(Modifier.height(8.dp))
                     Text(
-                        "节点库 $libraryCount 个节点 · 每次导入本地定义会自动累积，新星图可用 ref 引用内置六科或节点库节点",
+                        "节点库 $libraryCount 个节点 · 导入时本地定义会自动累积，新星图可用 ref 引用内置六科或节点库节点",
                         style = QType.monoSmall,
                         color = c.inkFaint,
                     )
+                    domainMessage?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = QType.monoSmall, color = c.success)
+                    }
+                    domainError?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = QType.monoSmall, color = c.error)
+                    }
                     Spacer(Modifier.height(10.dp))
                     QButton(
-                        text = if (importBusy) "正在读取…" else "导入星图 JSON",
+                        text = if (importBusy) "正在读取…" else "导入星域 JSON",
                         onClick = { mapPicker.launch(arrayOf("*/*")) },
                         variant = BtnVariant.Tonal,
                         size = BtnSize.Sm,
@@ -763,13 +883,13 @@ fun MeScreen(
             Panel(padding = 14.dp) {
                 Column {
                     Text(
-                        "只导出星星状态快照（id、学科、分组、名称、状态），不含笔记、配图和行为记录。先选范围再复制；勾选极简模式只保留有进度的节点和一层后继。",
+                        "按「星图 → 组 → 状态」汇总星星的名字，同一组里状态相同的并成一列；不带 id、不重复写学科和分组，适合直接贴给 AI。先选范围再复制；勾选极简模式只保留有进度的节点和一层后继。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
                     Spacer(Modifier.height(10.dp))
                     Segmented(
-                        options = listOf("全部", "单科", "模块"),
+                        options = listOf("全部", "单星图", "模块"),
                         selected = exportScope,
                         onSelect = { exportScope = it },
                         modifier = Modifier.fillMaxWidth(),
@@ -835,7 +955,7 @@ fun MeScreen(
                         Column(Modifier.weight(1f)) {
                             Text("极简模式", style = QType.label, color = c.ink)
                             Text(
-                                "只导出有进度的节点（有印象/会做/点亮/变暗），并向下多带一层直接后继；只留分组、名称和状态。",
+                                "只导出有进度的节点（有印象/会做/点亮/变暗），并向下多带一层直接后继。",
                                 style = QType.monoSmall,
                                 color = c.inkFaint,
                             )
@@ -928,7 +1048,7 @@ fun MeScreen(
                         Text("跨设备同步", style = QType.sub, color = c.ink)
                         Spacer(Modifier.height(2.dp))
                         Text(
-                            "两台手机选一台当主机、另一台当从机，在同一个 Wi-Fi 下直接合并进度、清单、教学阶段、自定义星图和配图；不经过互联网。",
+                            "两台手机选一台当主机、另一台当从机，在同一个 Wi-Fi 下直接合并进度、清单、教学阶段、我的星域和配图；不经过互联网。",
                             style = QType.small,
                             color = c.inkSoft,
                         )
@@ -1038,6 +1158,9 @@ fun MeScreen(
         }
 
         item(key = "about") {
+            val appVersion = remember {
+                runCatching { ctx.packageManager.getPackageInfo(ctx.packageName, 0).versionName.orEmpty() }.getOrDefault("")
+            }
             val startup = remember { StartupTrace.last(ctx) }
             Column(
                 Modifier
@@ -1045,7 +1168,7 @@ fun MeScreen(
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.9.0", style = QType.mono, color = c.inkFaint)
+                Text("Lattice $appVersion", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",
@@ -1064,26 +1187,37 @@ fun MeScreen(
         }
     }
 
-    importSummary?.let { s ->
+    importPreview?.let { preview ->
+        val s = preview.summary ?: return@let
+        val joining = importMode == 1
+        val joinReady = joining && joinTarget != null && joinPreview?.summary != null
         AlertDialog(
-            onDismissRequest = { importSummary = null },
+            onDismissRequest = {
+                if (!importBusy) {
+                    importPreview = null
+                    pendingImportRaw = null
+                }
+            },
             containerColor = c.surface,
             titleContentColor = c.ink,
             textContentColor = c.inkSoft,
-            title = { Text("导入星图", style = QType.h3, color = c.ink) },
+            title = { Text(if (joining) "加入星域" else "导入星域", style = QType.h3, color = c.ink) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(
-                        "「${s.title}」解析成功：${s.nodeCount} 个节点、${s.subjectCount} 个学科、${s.categoryCount} 个分组、${s.edgeCount} 条前置连线。",
+                        "「${s.title}」解析成功：${s.nodeCount} 颗星、${s.subjectCount} 张星图、${s.categoryCount} 个分组、${s.edgeCount} 条前置连线。",
                         style = QType.small,
                         color = c.ink,
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         when {
-                            s.existingVersion <= 0L -> "v${s.version} · 新增星图"
-                            s.existingVersion < s.version ->
-                                "v${s.existingVersion} → v${s.version} · 升级更新，原有进度保留"
+                            joining -> joinPreview?.summary?.let { j ->
+                                if (j.version > j.existingVersion) "v${j.existingVersion} → v${j.version} · 星域升级，进度保留"
+                                else "v${j.version} · 同版本，进度保留"
+                            } ?: (if (joinTarget == null) "选一个要加入的星域" else "正在预览…")
+                            s.existingVersion <= 0L -> "v${s.version} · 新建星域"
+                            s.existingVersion < s.version -> "v${s.existingVersion} → v${s.version} · 升级更新，原有进度保留"
                             else -> "v${s.version} · 同版本覆盖更新，进度保留"
                         },
                         style = QType.monoSmall,
@@ -1107,8 +1241,59 @@ fun MeScreen(
                         }
                     }
                     Spacer(Modifier.height(8.dp))
+                    if (joining) {
+                        val jp = joinPreview
+                        when {
+                            joinTarget == null -> Text(
+                                "在下面点一个星域，这里会预览新增 / 更新哪些星图。",
+                                style = QType.small,
+                                color = c.inkSoft,
+                            )
+                            jp == null -> Unit
+                            jp.error != null -> Text(jp.error, style = QType.monoSmall, color = c.error)
+                            else -> jp.summary?.let { j ->
+                                Text(
+                                    buildString {
+                                        append("将加入「${j.joinTargetTitle}」")
+                                        if (j.joinNewStars.isNotEmpty()) append("：新增星图 ${j.joinNewStars.joinToString("、")}")
+                                        if (j.joinUpdatedStars.isNotEmpty()) {
+                                            append(if (j.joinNewStars.isNotEmpty()) "；" else "：")
+                                            append("更新星图 ${j.joinUpdatedStars.joinToString("、")}（新增 ${j.joinAddedNodes} 颗、刷新 ${j.joinUpdatedNodes} 颗）")
+                                        }
+                                        if (j.joinNewStars.isEmpty() && j.joinUpdatedStars.isEmpty()) append("：没有新增或变化")
+                                        if (j.joinAddedEdges > 0) append("，新增 ${j.joinAddedEdges} 条前置")
+                                    },
+                                    style = QType.small,
+                                    color = c.ink,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(8.dp))
+                    }
+                    Text("放在哪里", style = QType.label, color = c.inkSoft)
+                    Spacer(Modifier.height(4.dp))
+                    WrapRow(h = 6.dp, v = 6.dp) {
+                        QChip(
+                            text = "新建星域",
+                            selected = !joining,
+                            onClick = { importMode = 0 },
+                        )
+                        customMaps.forEach { m ->
+                            QChip(
+                                text = m.title,
+                                selected = joining && joinTarget == m.key,
+                                onClick = {
+                                    importMode = 1
+                                    joinTarget = m.key
+                                },
+                                modifier = Modifier.widthIn(max = 170.dp),
+                            )
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
                     Text(
-                        "确认后切换到「${s.title}」，它会有独立的进度和配图，与内置六科和其他星图互不影响；同名（同一标识）星图会原地更新并保留进度。",
+                        if (joining) "确认后切换到这个星域，已有的星图和进度保持不变；已有的星图按节点刷新，不会删星。"
+                        else "确认后会新建星域「${s.title}」并切换过去：它有独立的进度和配图，与内置六科和其他星域互不影响；同一标识的星域会原地更新并保留进度。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
@@ -1116,22 +1301,315 @@ fun MeScreen(
             },
             confirmButton = {
                 QButton(
-                    text = "导入并切换",
-                    onClick = {
-                        val targetKey = s.key
-                        importSummary = null
-                        mapStore.switchToCustom(targetKey)
-                        mapTick++
-                        onMapChanged()
-                    },
+                    text = if (importBusy) "正在导入…" else "导入并切换",
+                    onClick = { confirmImport() },
                     variant = BtnVariant.Filled,
+                    size = BtnSize.Sm,
+                    enabled = !importBusy && (!joining || joinReady),
+                    loading = importBusy,
+                )
+            },
+            dismissButton = {
+                QButton(
+                    text = "取消",
+                    onClick = {
+                        importPreview = null
+                        pendingImportRaw = null
+                    },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                    enabled = !importBusy,
+                )
+            },
+        )
+    }
+
+    manageTarget?.let { target ->
+        val starOrder = manageStars.map { it.name }
+        AlertDialog(
+            onDismissRequest = { manageTarget = null },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("管理星域「${target.title}」", style = QType.h3, color = c.ink) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "v${target.version} · ${target.nodeCount} 颗星 · ${manageStars.size} 张星图；这里的顺序就是星图页顶部 chips 的顺序。",
+                        style = QType.monoSmall,
+                        color = c.inkFaint,
+                    )
+                    domainError?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = QType.monoSmall, color = c.error)
+                    }
+                    domainMessage?.let {
+                        Spacer(Modifier.height(6.dp))
+                        Text(it, style = QType.monoSmall, color = c.success)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    Text("星图", style = QType.label, color = c.inkSoft)
+                    manageStars.forEachIndexed { i, star ->
+                        Spacer(Modifier.height(6.dp))
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    star.name,
+                                    style = QType.sub,
+                                    color = c.ink,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                                Text("${star.nodeCount} 颗星", style = QType.monoSmall, color = c.inkFaint)
+                            }
+                            QButton(
+                                text = "上移",
+                                onClick = {
+                                    val order = starOrder.toMutableList()
+                                    order[i] = order[i - 1].also { order[i - 1] = order[i] }
+                                    runDomainOp(mapStore.reorderStarMaps(target.key, order))
+                                },
+                                variant = BtnVariant.Ghost,
+                                size = BtnSize.Sm,
+                                enabled = i > 0,
+                            )
+                            Spacer(Modifier.width(4.dp))
+                            QButton(
+                                text = "下移",
+                                onClick = {
+                                    val order = starOrder.toMutableList()
+                                    order[i] = order[i + 1].also { order[i + 1] = order[i] }
+                                    runDomainOp(mapStore.reorderStarMaps(target.key, order))
+                                },
+                                variant = BtnVariant.Ghost,
+                                size = BtnSize.Sm,
+                                enabled = i < manageStars.lastIndex,
+                            )
+                        }
+                        Row {
+                            QButton(
+                                text = "改名",
+                                onClick = {
+                                    renameStarSubject = star.name
+                                    renameStarText = star.name
+                                },
+                                variant = BtnVariant.Tonal,
+                                size = BtnSize.Sm,
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            QButton(
+                                text = "独立",
+                                onClick = { runDomainOp(mapStore.extractStarMap(target.key, star.name, star.name)) },
+                                variant = BtnVariant.Tonal,
+                                size = BtnSize.Sm,
+                                enabled = manageStars.size > 1,
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            QButton(
+                                text = "删除",
+                                onClick = { deleteStarSubject = star.name },
+                                variant = BtnVariant.Ghost,
+                                size = BtnSize.Sm,
+                                enabled = manageStars.size > 1,
+                            )
+                        }
+                        if (renameStarSubject == star.name) {
+                            Spacer(Modifier.height(6.dp))
+                            QTextField(
+                                value = renameStarText,
+                                onValueChange = { renameStarText = it.take(24) },
+                                placeholder = "新的星图名",
+                                minLines = 1,
+                            )
+                            Spacer(Modifier.height(6.dp))
+                            Row {
+                                QButton(
+                                    text = "确定改名",
+                                    onClick = {
+                                        val result = mapStore.renameStarMap(target.key, star.name, renameStarText)
+                                        if (result.ok) viewStore.renameRememberedSubject(star.name, renameStarText.trim())
+                                        runDomainOp(result)
+                                    },
+                                    variant = BtnVariant.Filled,
+                                    size = BtnSize.Sm,
+                                    enabled = renameStarText.isNotBlank(),
+                                )
+                                Spacer(Modifier.width(6.dp))
+                                QButton(
+                                    text = "取消",
+                                    onClick = { renameStarSubject = null },
+                                    variant = BtnVariant.Ghost,
+                                    size = BtnSize.Sm,
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text("星域", style = QType.label, color = c.inkSoft)
+                    Spacer(Modifier.height(6.dp))
+                    Row {
+                        QButton(
+                            text = "星域改名",
+                            onClick = {
+                                renameDomainOpen = !renameDomainOpen
+                                renameDomainText = target.title
+                            },
+                            variant = BtnVariant.Tonal,
+                            size = BtnSize.Sm,
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        QButton(
+                            text = "并入其他星域",
+                            onClick = { mergePickOpen = true },
+                            variant = BtnVariant.Tonal,
+                            size = BtnSize.Sm,
+                            enabled = customMaps.size > 1,
+                        )
+                    }
+                    if (renameDomainOpen) {
+                        Spacer(Modifier.height(6.dp))
+                        QTextField(
+                            value = renameDomainText,
+                            onValueChange = { renameDomainText = it.take(30) },
+                            placeholder = "新的星域名",
+                            minLines = 1,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        Row {
+                            QButton(
+                                text = "确定改名",
+                                onClick = { runDomainOp(mapStore.renameDomain(target.key, renameDomainText)) },
+                                variant = BtnVariant.Filled,
+                                size = BtnSize.Sm,
+                                enabled = renameDomainText.isNotBlank(),
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            QButton(
+                                text = "取消",
+                                onClick = { renameDomainOpen = false },
+                                variant = BtnVariant.Ghost,
+                                size = BtnSize.Sm,
+                            )
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                QButton(
+                    text = "完成",
+                    onClick = { manageTarget = null },
+                    variant = BtnVariant.Tonal,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
+    }
+
+    deleteStarSubject?.let { subject ->
+        val star = manageStars.firstOrNull { it.name == subject }
+        AlertDialog(
+            onDismissRequest = { deleteStarSubject = null },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("删除星图「$subject」？", style = QType.h3, color = c.ink) },
+            text = {
+                Text(
+                    "会删掉「${manageTarget?.title.orEmpty()}」里这张星图的 ${star?.nodeCount ?: 0} 颗星、它们的前置连线和学习进度、配图；星域里的其他星图不受影响。",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            },
+            confirmButton = {
+                QButton(
+                    text = "删除",
+                    onClick = {
+                        manageTarget?.let { t -> runDomainOp(mapStore.deleteStarMap(t.key, subject)) }
+                        deleteStarSubject = null
+                    },
+                    variant = BtnVariant.Danger,
                     size = BtnSize.Sm,
                 )
             },
             dismissButton = {
                 QButton(
                     text = "取消",
-                    onClick = { importSummary = null },
+                    onClick = { deleteStarSubject = null },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
+    }
+
+    if (mergePickOpen && manageTarget != null) {
+        AlertDialog(
+            onDismissRequest = { mergePickOpen = false },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("把「${manageTarget?.title.orEmpty()}」并入哪个星域？", style = QType.h3, color = c.ink) },
+            text = {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Text(
+                        "两边节点按 id 合并：同 id 同星图用新定义刷新，同 id 却属于不同星图会报错停下；学习进度和摸底记录按节点接回。",
+                        style = QType.small,
+                        color = c.inkSoft,
+                    )
+                    customMaps.filter { it.key != manageTarget?.key }.forEach { m ->
+                        Spacer(Modifier.height(6.dp))
+                        QButton(
+                            text = "并入「${m.title}」",
+                            onClick = { mergeConfirm = m },
+                            variant = BtnVariant.Tonal,
+                            size = BtnSize.Sm,
+                            modifier = Modifier.fillMaxWidth(),
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                QButton(
+                    text = "取消",
+                    onClick = { mergePickOpen = false },
+                    variant = BtnVariant.Ghost,
+                    size = BtnSize.Sm,
+                )
+            },
+        )
+    }
+
+    mergeConfirm?.let { dst ->
+        AlertDialog(
+            onDismissRequest = { mergeConfirm = null },
+            containerColor = c.surface,
+            titleContentColor = c.ink,
+            textContentColor = c.inkSoft,
+            title = { Text("确认并入「${dst.title}」？", style = QType.h3, color = c.ink) },
+            text = {
+                Text(
+                    "「${manageTarget?.title.orEmpty()}」会整个并进「${dst.title}」，学习进度和摸底记录按节点接回，原星域随后删除（进度原文会在本机留一份档以防万一）。这一步不能一键撤销。",
+                    style = QType.small,
+                    color = c.inkSoft,
+                )
+            },
+            confirmButton = {
+                QButton(
+                    text = "并入",
+                    onClick = {
+                        manageTarget?.let { t -> runDomainOp(mapStore.mergeDomainInto(t.key, dst.key)) }
+                        mergeConfirm = null
+                        mergePickOpen = false
+                        manageTarget = null
+                    },
+                    variant = BtnVariant.Danger,
+                    size = BtnSize.Sm,
+                )
+            },
+            dismissButton = {
+                QButton(
+                    text = "取消",
+                    onClick = { mergeConfirm = null },
                     variant = BtnVariant.Ghost,
                     size = BtnSize.Sm,
                 )
@@ -1145,11 +1623,11 @@ fun MeScreen(
             containerColor = c.surface,
             titleContentColor = c.ink,
             textContentColor = c.inkSoft,
-            title = { Text("星图 JSON 格式说明", style = QType.h3, color = c.ink) },
+            title = { Text("星域 JSON 格式说明", style = QType.h3, color = c.ink) },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(
-                        "一个 JSON 文件就能导入，最少只需要 nodes；节点 name 必填，其余字段可省略。",
+                        "一个 JSON 文件就是一个星域，最少只需要 nodes；节点 name 必填，其余字段可省略。节点的 subject 就是它所在的星图：一份文件里写几个不同的 subject，导入后顶部就有几张星图可以切换。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
@@ -1158,9 +1636,9 @@ fun MeScreen(
                         "{\n" +
                             "  \"format\": \"lattice-map\",\n" +
                             "  \"version\": 1,\n" +
-                            "  \"title\": \"我的计划星图\",\n" +
+                            "  \"title\": \"我的计划星域\",\n" +
                             "  \"nodes\": [\n" +
-                            "    { \"id\": \"p-001\", \"subject\": \"计划\",\n" +
+                            "    { \"id\": \"p-001\", \"subject\": \"英语计划\",\n" +
                             "      \"category\": \"12月\", \"name\": \"英语语法精讲\",\n" +
                             "      \"videoUrl\": \"https://b23.tv/2TrXSEO\" }\n" +
                             "  ],\n" +
@@ -1174,7 +1652,7 @@ fun MeScreen(
                         "· prereqs 表示「后继: [前置...]」，也支持 [{\"from\":\"p-001\",\"to\":\"p-002\"}] 写法\n" +
                             "· 未知 id、重复 id、自环会自动清洗，成环会自动断开\n" +
                             "· videoUrl 可选，支持 B 站链接；duration 可写 \"20:10\" 或 durationSec 秒数\n" +
-                            "· 引用其他节点：nodes 里直接写 \"math-035\"，或写 { \"ref\": \"lib:p-001\", \"subject\": \"计划\", \"category\": \"12月\", \"id\": \"别名\" } 覆盖分组/别名\n" +
+                            "· 引用其他节点：nodes 里直接写 \"math-035\"，或写 { \"ref\": \"lib:p-001\", \"subject\": \"英语计划\", \"category\": \"12月\", \"id\": \"别名\" } 覆盖分组/别名\n" +
                             "· 引用来源顺序：本文件本地定义 → 本文件 library → 节点库 → 内置六科；找不到的引用会警告并跳过\n" +
                             "· 引用不继承原前置，也不会把引用节点写回节点库；本地定义和 library 会自动累积进节点库\n" +
                             "· 完整字段说明和给 AI 的提示词模板见项目根目录《星图开发指南.md》",
@@ -1200,10 +1678,10 @@ fun MeScreen(
             containerColor = c.surface,
             titleContentColor = c.ink,
             textContentColor = c.inkSoft,
-            title = { Text("删除星图「${target.title}」？", style = QType.h3, color = c.ink) },
+            title = { Text("删除星域「${target.title}」？", style = QType.h3, color = c.ink) },
             text = {
                 Text(
-                    "会删除这份星图的文件、独立学习进度、配图与备份；内置六科和其他星图不受影响。",
+                    "会删除这个星域（连同里面所有星图）的文件、学习进度、配图与备份；内置六科和其他星域不受影响。",
                     style = QType.small,
                     color = c.inkSoft,
                 )
