@@ -53,10 +53,12 @@ import com.yiyan.lattice.theme.QType
 import com.yiyan.lattice.theme.QinglanTheme
 import com.yiyan.lattice.ui.BottomNav
 import com.yiyan.lattice.ui.DiagnoseScreen
+import com.yiyan.lattice.ui.DomainPickerDialog
 import com.yiyan.lattice.ui.LatticeBackdrop
 import com.yiyan.lattice.ui.MeScreen
 import com.yiyan.lattice.ui.NavItem
 import com.yiyan.lattice.ui.NodeSheet
+import com.yiyan.lattice.ui.PresetRestoreScreen
 import com.yiyan.lattice.ui.ReviewScreen
 import com.yiyan.lattice.ui.SearchSheet
 import com.yiyan.lattice.ui.StarMapScreen
@@ -127,6 +129,10 @@ fun LatticeApp() {
     var showSearch by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     var coldStartRecorded by remember { mutableStateOf(false) }
+    // 启动提醒：有可恢复的预置星域时先弹恢复页；星域选择器开关
+    var showPresetRestore by remember { mutableStateOf(false) }
+    var showDomainPicker by remember { mutableStateOf(false) }
+    var domainTick by remember { mutableIntStateOf(0) }
 
     // 首帧打点：界面骨架画出来后记录
     LaunchedEffect(Unit) {
@@ -142,6 +148,11 @@ fun LatticeApp() {
             mapVersion++
         }
         presetReady = true
+    }
+
+    // 有被删过但 APK 里仍带着的预置星域时，先进恢复提醒页（设置里可关）
+    LaunchedEffect(presetReady, mapVersion) {
+        if (presetReady) showPresetRestore = mapStore.pendingPresetRestores().isNotEmpty()
     }
 
     // 节点、前置图、进度存储、章节配色放到后台线程加载，避免阻塞首帧
@@ -244,7 +255,20 @@ fun LatticeApp() {
         Box(Modifier.fillMaxSize().background(c.bg)) {
             LatticeBackdrop(Modifier.fillMaxSize())
 
-            if (showSync) {
+            if (showPresetRestore) {
+                PresetRestoreScreen(
+                    restoreList = mapStore.pendingPresetRestores(),
+                    onConfirm = { keys ->
+                        keys.forEach { mapStore.restorePreset(it) }
+                        showPresetRestore = false
+                        reloadMap()
+                    },
+                    onSkip = {
+                        mapStore.markRestoreSkipped()
+                        showPresetRestore = false
+                    },
+                )
+            } else if (showSync) {
                 SyncScreen(
                     onBack = { showSync = false },
                     onDataChanged = { reloadMap() },
@@ -313,6 +337,7 @@ fun LatticeApp() {
                                 },
                                 canSwitchMap = canSwitchMap,
                                 onToggleMap = { if (mapStore.toggleMapMode()) reloadMap() },
+                                onOpenDomainPicker = { showDomainPicker = true },
                                 onOpenNode = { sheetNode = it },
                                 onOpenDiagnose = { showDiagnose = true },
                                 onOpenSearch = { showSearch = true },
@@ -403,6 +428,33 @@ fun LatticeApp() {
                             sheetNode = n
                         },
                         onDismiss = { showSearch = false },
+                    )
+                }
+
+                if (showDomainPicker) {
+                    val domains = remember(domainTick, mapVersion) { mapStore.listCustomMaps() }
+                    DomainPickerDialog(
+                        domains = domains,
+                        activeKey = if (isCustomMap) mapStore.activeKey else null,
+                        onSelect = { key ->
+                            showDomainPicker = false
+                            mapStore.switchToCustom(key)
+                            reloadMap()
+                        },
+                        onBuiltin = {
+                            showDomainPicker = false
+                            mapStore.switchToBuiltin()
+                            reloadMap()
+                        },
+                        onTogglePin = { info ->
+                            mapStore.setPinned(info.key, !info.pinned)
+                            domainTick++
+                        },
+                        onToggleArchive = { info ->
+                            mapStore.setArchived(info.key, !info.archived)
+                            domainTick++
+                        },
+                        onDismiss = { showDomainPicker = false },
                     )
                 }
             }

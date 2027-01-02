@@ -96,6 +96,7 @@ fun StarMapScreen(
     onToggleDark: () -> Unit,
     canSwitchMap: Boolean,
     onToggleMap: () -> Unit,
+    onOpenDomainPicker: () -> Unit,
     onOpenNode: (KnowledgeNode) -> Unit,
     onOpenDiagnose: () -> Unit,
     onOpenSearch: () -> Unit,
@@ -151,8 +152,19 @@ fun StarMapScreen(
                     .padding(start = 20.dp, end = 20.dp, top = statusTop + 12.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f)) {
-                        Text("知识星图", style = QType.h2, color = c.ink)
+                    Column(
+                        Modifier
+                            .weight(1f)
+                            .clickable(
+                                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
+                                indication = androidx.compose.material3.ripple(color = c.primary),
+                            ) { onOpenDomainPicker() },
+                    ) {
+                        Text(
+                            if (isCustomMap) "知识星图 · $mapTitle ▾" else "知识星图 ▾",
+                            style = QType.h2,
+                            color = c.ink,
+                        )
                         Spacer(Modifier.height(2.dp))
                         Text(
                             if (isCustomMap) "$mapTitle · $totalAll 颗星 · 已点亮 $litTotal"

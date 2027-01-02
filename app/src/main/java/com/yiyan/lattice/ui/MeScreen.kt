@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.yiyan.lattice.data.CustomMapInfo
+import com.yiyan.lattice.data.StarScript
 import com.yiyan.lattice.data.DomainOpResult
 import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.MapImportResult
@@ -165,6 +166,8 @@ fun MeScreen(
     var mergeConfirm by remember { mutableStateOf<CustomMapInfo?>(null) }
     // 启动时的自动迁移结果（如旧预置星域合并），看一眼就清
     var migrationNotice by remember { mutableStateOf(mapStore.takeMigrationNotice()) }
+    var restorePromptOn by remember { mutableStateOf(mapStore.isPresetRestorePromptEnabled()) }
+    val restoreList = remember(mapTick, restorePromptOn) { mapStore.listRestoreablePresets() }
     val mapImportScope = rememberCoroutineScope()
     val customMaps = remember(mapTick, isCustomMap, mapTitle) { mapStore.listCustomMaps() }
     val libraryCount = remember(mapTick, isCustomMap) { mapStore.libraryCount() }
@@ -231,7 +234,38 @@ fun MeScreen(
                 val raw = runCatching {
                     ctx.contentResolver.openInputStream(uri)?.bufferedReader(Charsets.UTF_8)?.use { it.readText() }
                 }.getOrNull()
-                if (raw == null) null else raw to mapStore.previewImport(raw, keyHint = keyHint)
+                if (raw == null) return@withContext null
+                // 星图源语言（星域/星图/节点 的 DSL）：先编译成标准星域 JSON，再走同一条导入链路
+                if (StarScript.looksLikeScript(raw)) {
+                    val result = StarScript.compile(raw) { name -> mapStore.domainModelFor(name) }
+                    if (result.domain == null) {
+                        val messages = result.diagnostics.filter { it.isError }.take(8)
+                            .joinToString("\n") { "第 ${it.line} 行：${it.message}" }
+                        return@withContext raw to MapImportResult(error = "编译失败：\n$messages")
+                    }
+                    val json = StarScript.toLatticeMapJson(result, raw)
+                    val preview = mapStore.previewImport(json, keyHint = keyHint)
+                    val s = preview.summary
+                    if (s != null) {
+                        val note = buildString {
+                            append("源文件编译成功")
+                            if (result.diagnostics.isNotEmpty()) {
+                                append("，提示：")
+                                append(result.diagnostics.take(5).joinToString("；") { d ->
+                                    (if (d.isError) "第 ${d.line} 行" else "第 ${d.line} 行") + " ${d.message}"
+                                })
+                            }
+                            if (result.refSources.isNotEmpty()) {
+                                append("；快照引用 ${result.refSources.size} 颗星")
+                            }
+                        }
+                        return@withContext raw to preview.copy(
+                            summary = s.copy(warnings = listOf(note) + s.warnings),
+                        )
+                    }
+                    return@withContext raw to preview
+                }
+                raw to mapStore.previewImport(raw, keyHint = keyHint)
             }
             importBusy = false
             val preview = parsed?.second ?: MapImportResult(error = "读取文件失败，请重试")
@@ -607,6 +641,63 @@ fun MeScreen(
                             style = QType.monoSmall,
                             color = c.warning,
                             modifier = Modifier.clickable { migrationNotice = null },
+                        )
+                    }
+                    if (restoreList.isNotEmpty()) {
+                        Spacer(Modifier.height(8.dp))
+                        Text(
+                            "下面这些预置星域之前删过，这个安装包里还带着，可随时恢复（进度全新）：",
+                            style = QType.small,
+                            color = c.inkSoft,
+                        )
+                        Spacer(Modifier.height(6.dp))
+                        restoreList.forEach { info ->
+                            Row(
+                                Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                            ) {
+                                Text(
+                                    info.title,
+                                    style = QType.sub,
+                                    color = c.ink,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f),
+                                )
+                                QButton(
+                                    text = "恢复",
+                                    onClick = { runDomainOp(mapStore.restorePreset(info.key)) },
+                                    variant = BtnVariant.Tonal,
+                                    size = BtnSize.Sm,
+                                )
+                            }
+                        }
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "提示：删除星域会连进度、配图、备份一起清掉，恢复后是全新的进度。",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Column(Modifier.weight(1f)) {
+                            Text("启动时提示恢复预置星域", style = QType.label, color = c.ink)
+                            Text(
+                                "打开后，重装/升级时若有可恢复的预置星域，会先弹一页让你勾选；关闭相当于每次都选「跳过」。",
+                                style = QType.monoSmall,
+                                color = c.inkFaint,
+                            )
+                        }
+                        Spacer(Modifier.width(10.dp))
+                        QButton(
+                            text = if (restorePromptOn) "已开启" else "已关闭",
+                            onClick = {
+                                mapStore.setPresetRestorePromptEnabled(!restorePromptOn)
+                                restorePromptOn = !restorePromptOn
+                            },
+                            variant = if (restorePromptOn) BtnVariant.Tonal else BtnVariant.Outlined,
+                            size = BtnSize.Sm,
                         )
                     }
                     if (isCustomMap) {
@@ -1464,6 +1555,16 @@ fun MeScreen(
                             variant = BtnVariant.Tonal,
                             size = BtnSize.Sm,
                             enabled = customMaps.size > 1,
+                        )
+                        Spacer(Modifier.width(6.dp))
+                        QButton(
+                            text = if (target.archived) "取消归档" else "归档",
+                            onClick = {
+                                runDomainOp(mapStore.setArchived(target.key, !target.archived))
+                                if (target.archived) manageTarget = null
+                            },
+                            variant = BtnVariant.Ghost,
+                            size = BtnSize.Sm,
                         )
                     }
                     if (renameDomainOpen) {

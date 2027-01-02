@@ -80,10 +80,14 @@ data class CustomMapInfo(
     val subjectCount: Int,
     val categoryCount: Int,
     val active: Boolean,
+    val pinned: Boolean = false,
+    val archived: Boolean = false,
+    val lastOpenedAt: Long = 0L,
 )
 
 private data class PresetMapAsset(
     val key: String,
+    val title: String,
     val file: String,
     val hash: String,
 )
@@ -105,6 +109,10 @@ private data class MapEntry(
     val addedAt: Long,
     val updatedAt: Long = 0L,
     val updatedBy: String = "",
+    /** 置顶 / 归档 / 最近打开（仅本地偏好，不参与同步） */
+    val pinnedAt: Long = 0L,
+    val archivedAt: Long = 0L,
+    val lastOpenedAt: Long = 0L,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("key", key)
@@ -121,6 +129,9 @@ private data class MapEntry(
         put("addedAt", addedAt)
         put("updatedAt", updatedAt)
         put("updatedBy", updatedBy)
+        if (pinnedAt != 0L) put("pinnedAt", pinnedAt)
+        if (archivedAt != 0L) put("archivedAt", archivedAt)
+        if (lastOpenedAt != 0L) put("lastOpenedAt", lastOpenedAt)
     }
 
     companion object {
@@ -144,6 +155,9 @@ private data class MapEntry(
                 addedAt = o.optLong("addedAt", 0L),
                 updatedAt = o.optLong("updatedAt", 0L),
                 updatedBy = o.optString("updatedBy", ""),
+                pinnedAt = o.optLong("pinnedAt", 0L),
+                archivedAt = o.optLong("archivedAt", 0L),
+                lastOpenedAt = o.optLong("lastOpenedAt", 0L),
             )
         }
     }
@@ -314,6 +328,9 @@ class StarMapStore(context: Context) {
                 subjectCount = it.subjectCount,
                 categoryCount = it.categoryCount,
                 active = it.key == activeNow,
+                pinned = it.pinnedAt != 0L,
+                archived = it.archivedAt != 0L,
+                lastOpenedAt = it.lastOpenedAt,
             )
         }
     }
@@ -437,6 +454,36 @@ class StarMapStore(context: Context) {
             .putString(KEY_ACTIVE, "custom:${entry.key}")
             .putString(KEY_LAST_CUSTOM, entry.key)
             .apply()
+        // 记录最近打开（星域选择器排序用）
+        runCatching {
+            val idx = readIndex()
+            val at = idx.maps.indexOfFirst { it.key == key }
+            if (at >= 0) {
+                idx.maps[at] = idx.maps[at].copy(lastOpenedAt = System.currentTimeMillis())
+                writeIndex(idx)
+            }
+        }
+    }
+
+    /** 置顶 / 取消置顶（星域选择器排序用，仅本地） */
+    fun setPinned(key: String, pinned: Boolean): DomainOpResult = domainOp {
+        setLocalFlag(key) { it.copy(pinnedAt = if (pinned) System.currentTimeMillis() else 0L) }
+        if (pinned) "已置顶" else "已取消置顶"
+    }
+
+    /** 归档 / 取消归档（归档的星域收进选择器的「已归档」，可随时恢复） */
+    fun setArchived(key: String, archived: Boolean): DomainOpResult = domainOp {
+        setLocalFlag(key) { it.copy(archivedAt = if (archived) System.currentTimeMillis() else 0L) }
+        if (archived) "已归档，可在星域选择器的「已归档」里找到" else "已取消归档"
+    }
+
+    private fun setLocalFlag(key: String, transform: (MapEntry) -> MapEntry) {
+        val idx = readIndex()
+        val at = idx.maps.indexOfFirst { it.key == key }
+        if (at >= 0) {
+            idx.maps[at] = transform(idx.maps[at])
+            writeIndex(idx)
+        }
     }
 
     fun switchToBuiltin() {
@@ -687,6 +734,58 @@ class StarMapStore(context: Context) {
         return text
     }
 
+    /* ---------------- 预置星域恢复与启动提醒 ---------------- */
+
+    data class PresetRestoreInfo(val key: String, val title: String)
+
+    /** 被删除（dismissed）但 APK 里仍然打包着的预置星域，可一键恢复 */
+    fun listRestoreablePresets(): List<PresetRestoreInfo> {
+        val idx = readIndex()
+        val assets = readPresetAssets()
+        return idx.dismissedPresets.mapNotNull { key ->
+            assets.firstOrNull { it.key == key }?.let { PresetRestoreInfo(it.key, it.title) }
+        }
+    }
+
+    /** 恢复一份被删除的预置星域：全新进度 */
+    fun restorePreset(key: String): DomainOpResult = domainOp {
+        val idx = readIndex()
+        if (idx.maps.any { it.key == key }) throw IllegalArgumentException("这个星域已经在列表里了")
+        val asset = readPresetAssets().firstOrNull { it.key == key }
+            ?: throw IllegalArgumentException("APK 里没有这份预置星域")
+        val raw = readAssetText("$PRESET_DIR/${asset.file}")
+            ?: throw IllegalArgumentException("读取预置星域失败")
+        val parsed = parseForImport(raw)
+        val entry = saveIntoIndex(idx, parsed, asset.key, SOURCE_PRESET, asset.hash, null, version = topLevelVersion(raw))
+        idx.dismissedPresets.remove(key)
+        writeIndex(idx)
+        "已恢复预置星域「${entry.title}」（全新进度）"
+    }
+
+    /** 启动提醒开关：关闭后启动时不再弹「可恢复的预置星域」页面 */
+    fun isPresetRestorePromptEnabled(): Boolean = prefs.getBoolean(KEY_RESTORE_PROMPT, true)
+
+    fun setPresetRestorePromptEnabled(enabled: Boolean) {
+        prefs.edit().putBoolean(KEY_RESTORE_PROMPT, enabled).apply()
+    }
+
+    /** 本次启动要弹的恢复清单：开关关闭时不弹；与上次跳过的集合相同也不重复弹 */
+    fun pendingPresetRestores(): List<PresetRestoreInfo> {
+        if (!isPresetRestorePromptEnabled()) return emptyList()
+        val all = listRestoreablePresets()
+        if (all.isEmpty()) return emptyList()
+        val skipped = prefs.getStringSet(KEY_RESTORE_SKIPPED, null) ?: return all
+        val keys = all.map { it.key }
+        if (keys.size == skipped.size && keys.all { it in skipped }) return emptyList()
+        return all
+    }
+
+    /** 用户点了「跳过」：记住这份集合，dismissed 集合变化（如新版本退休出新星域）时才会再弹 */
+    fun markRestoreSkipped() {
+        val keys = listRestoreablePresets().map { it.key }.toSet()
+        prefs.edit().putStringSet(KEY_RESTORE_SKIPPED, keys).apply()
+    }
+
     private fun domainOp(block: () -> String): DomainOpResult = try {
         DomainOpResult(true, block())
     } catch (e: IllegalArgumentException) {
@@ -701,6 +800,13 @@ class StarMapStore(context: Context) {
     private fun readDomain(entry: MapEntry): StarDomainModel? {
         val raw = runCatching { File(customDir, entry.file).readText() }.getOrNull() ?: return null
         return parseStoredDomain(raw)
+    }
+
+    /** 按星域名或标识查一份已存在的星域模型（星图源语言「取自」快照用） */
+    fun domainModelFor(name: String): StarDomainModel? {
+        val wanted = name.trim()
+        val entry = readIndex().maps.firstOrNull { it.key == wanted || it.title == wanted } ?: return null
+        return readDomain(entry)
     }
 
     private fun uniqueKey(base: String, idx: MapIndex): String {
@@ -736,6 +842,9 @@ class StarMapStore(context: Context) {
             addedAt = old.addedAt,
             updatedAt = System.currentTimeMillis(),
             updatedBy = devId(),
+            pinnedAt = old.pinnedAt,
+            archivedAt = old.archivedAt,
+            lastOpenedAt = old.lastOpenedAt,
         )
         val at = idx.maps.indexOfFirst { it.key == old.key }
         if (at >= 0) idx.maps[at] = entry
@@ -820,7 +929,14 @@ class StarMapStore(context: Context) {
             done.add(oldKey)
             val old = idx.maps.firstOrNull { it.key == oldKey }
             val target = idx.maps.firstOrNull { it.key == newKey }
-            if (old == null || target == null || old.source != SOURCE_PRESET) return@forEach
+            if (old == null || target == null) return@forEach
+            if (old.source != SOURCE_PRESET) {
+                notices.add(
+                    "旧星域「${old.title}」是你导入过的版本，没有自动合并成「${target.title}」；" +
+                        "不需要的话可在这里删除它，重装或点「恢复预置星域」即可换上合并版",
+                )
+                return@forEach
+            }
             runCatching { retirePresetDomain(idx, old, target) }.getOrNull()?.let { notices.add(it) }
         }
         writeIndex(idx)
@@ -1027,6 +1143,9 @@ class StarMapStore(context: Context) {
             addedAt = existing?.addedAt ?: now,
             updatedAt = now,
             updatedBy = devId(),
+            pinnedAt = existing?.pinnedAt ?: 0L,
+            archivedAt = existing?.archivedAt ?: 0L,
+            lastOpenedAt = existing?.lastOpenedAt ?: 0L,
         )
         val at = idx.maps.indexOfFirst { it.key == key }
         if (at >= 0) idx.maps[at] = entry else idx.maps.add(entry)
@@ -1056,7 +1175,7 @@ class StarMapStore(context: Context) {
                 val file = o.optString("file").trim()
                 val hash = o.optString("hash").trim()
                 if (key.isEmpty() || file.isEmpty() || hash.isEmpty()) continue
-                out.add(PresetMapAsset(key, file, hash))
+                out.add(PresetMapAsset(key, o.optString("title").trim(), file, hash))
             }
             out
         }.getOrDefault(emptyList())
@@ -1231,6 +1350,9 @@ class StarMapStore(context: Context) {
                 addedAt = m.addedAt,
                 updatedAt = m.stamp.at,
                 updatedBy = m.stamp.by,
+                pinnedAt = existing?.pinnedAt ?: 0L,
+                archivedAt = existing?.archivedAt ?: 0L,
+                lastOpenedAt = existing?.lastOpenedAt ?: 0L,
             )
             newManual.add(entry)
             // 同名预置星图若被手动星图占用 key，以同步来的手动星图为准
@@ -1277,6 +1399,8 @@ class StarMapStore(context: Context) {
         private const val KEY_LAST_CUSTOM = "lastCustom"
         private const val KEY_MIGRATION_NOTICE = "migration_notice"
         private const val KEY_RETIRED_DONE = "retired_done"
+        private const val KEY_RESTORE_PROMPT = "preset_restore_prompt"
+        private const val KEY_RESTORE_SKIPPED = "preset_restore_skipped"
         const val MODE_BUILTIN = "builtin"
         const val MODE_CUSTOM = "custom"
         const val LIBRARY_FILE = "node_library.json"
