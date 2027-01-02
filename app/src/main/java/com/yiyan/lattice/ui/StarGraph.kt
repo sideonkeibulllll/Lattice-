@@ -41,10 +41,12 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.input.pointer.pointerInput
@@ -89,6 +91,22 @@ private const val NODE_H_DP = 44f
 private const val COL_GAP_DP = 74f
 private const val ROW_GAP_DP = 14f
 private const val GRAPH_PAD_DP = 64f
+
+/** 四芒星标：已点亮节点右上角的完成记号（替代旧的小绿勾） */
+private fun fourStarPath(cx: Float, cy: Float, r: Float): Path {
+    val k = r * 0.30f
+    return Path().apply {
+        moveTo(cx, cy - r)
+        lineTo(cx + k, cy - k)
+        lineTo(cx + r, cy)
+        lineTo(cx + k, cy + k)
+        lineTo(cx, cy + r)
+        lineTo(cx - k, cy + k)
+        lineTo(cx - r, cy)
+        lineTo(cx - k, cy - k)
+        close()
+    }
+}
 
 /** 画布上的一个知识节点卡片（坐标单位为像素） */
 data class GraphNode(
@@ -736,19 +754,201 @@ fun StarGraphCanvas(
             val showText = s >= 0.42f
             val showSub = s >= 0.72f
             val d = density
-            val edgeColor = c.inkFaint.copy(alpha = if (c.dark) 0.38f else 0.32f)
+            val edgeColor = c.inkFaint.copy(alpha = if (c.dark) 0.22f else 0.20f)
             val focusColor = c.warning.copy(alpha = 0.72f)
+
+            // 节点卡片：亮 = 主题色星海，雾 = 中性暗卡 + 章节色签
+            val drawCard: DrawScope.(GraphNode) -> Unit = cardDraw@{ gn ->
+                val node = gn.node
+                val st = store.stateOf(node, now)
+                val readiness = prereqGraph.readiness(node.id, store, now)
+                val hue = GraphPalette.categoryColor(categoryIndex, node.subject, node.category, c.dark)
+                val isTarget = focusTarget?.id == node.id
+                val isRec = node.id == recommendId
+                val readyUnlit = readiness.isReady && st != StarState.Lit && st != StarState.Dim
+                val emphasize = isTarget || isRec
+                val corner = CornerRadius(10f * d, 10f * d)
+
+                val fill: Color = when (st) {
+                    StarState.Lit -> GraphPalette.litFill(c.primary)
+                    StarState.Dim -> GraphPalette.dimFill(c.surfaceLow, c.primary)
+                    else -> GraphPalette.fogFill(c.surfaceLow, hue)
+                }
+                val textColor: Color = when (st) {
+                    StarState.Lit, StarState.Dim -> contrastOn(fill)
+                    else -> c.ink.copy(alpha = 0.60f)
+                }
+
+                when (st) {
+                    StarState.Lit -> {
+                        // 静态光感：三层柔光晕（相邻点亮星叠成星云）+ 星体渐变
+                        drawRoundRect(
+                            color = c.primary.copy(alpha = 0.05f),
+                            topLeft = Offset(gn.x - 14f * d, gn.y - 14f * d),
+                            size = Size(gn.w + 28f * d, gn.h + 28f * d),
+                            cornerRadius = CornerRadius(24f * d, 24f * d),
+                        )
+                        drawRoundRect(
+                            color = c.primary.copy(alpha = 0.10f),
+                            topLeft = Offset(gn.x - 7f * d, gn.y - 7f * d),
+                            size = Size(gn.w + 14f * d, gn.h + 14f * d),
+                            cornerRadius = CornerRadius(17f * d, 17f * d),
+                        )
+                        drawRoundRect(
+                            color = c.primary.copy(alpha = 0.20f),
+                            topLeft = Offset(gn.x - 2.5f * d, gn.y - 2.5f * d),
+                            size = Size(gn.w + 5f * d, gn.h + 5f * d),
+                            cornerRadius = CornerRadius(12.5f * d, 12.5f * d),
+                        )
+                        drawRoundRect(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(c.primary, mix(c.primary, c.bg, 0.16f)),
+                                startY = gn.y,
+                                endY = gn.y + gn.h,
+                            ),
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                        )
+                    }
+                    StarState.Dim -> {
+                        drawRoundRect(
+                            color = fill,
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                        )
+                        drawRoundRect(
+                            color = c.warning,
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                            style = Stroke(
+                                width = 1.6f * d,
+                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f * d, 4f * d)),
+                            ),
+                        )
+                    }
+                    else -> {
+                        drawRoundRect(
+                            color = fill,
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                        )
+                        drawRoundRect(
+                            color = hue.copy(alpha = GraphPalette.fogStrokeAlpha(readiness.ratio)),
+                            topLeft = Offset(gn.x, gn.y),
+                            size = Size(gn.w, gn.h),
+                            cornerRadius = corner,
+                            style = Stroke(width = 1.2f * d),
+                        )
+                        drawRoundRect(
+                            color = hue.copy(alpha = 0.85f),
+                            topLeft = Offset(gn.x + 5f * d, gn.y + (gn.h - 16f * d) / 2f),
+                            size = Size(3.5f * d, 16f * d),
+                            cornerRadius = CornerRadius(1.75f * d, 1.75f * d),
+                        )
+                    }
+                }
+
+                if (st == StarState.Lit) {
+                    drawPath(
+                        fourStarPath(gn.x + gn.w - 13.5f * d, gn.y + 13.5f * d, 6.5f * d),
+                        color = contrastOn(fill).copy(alpha = 0.85f),
+                    )
+                }
+
+                if (emphasize) {
+                    drawRoundRect(
+                        color = c.warning.copy(alpha = 0.20f),
+                        topLeft = Offset(gn.x - 4f * d, gn.y - 4f * d),
+                        size = Size(gn.w + 8f * d, gn.h + 8f * d),
+                        cornerRadius = CornerRadius(14f * d, 14f * d),
+                        style = Stroke(width = 3f * d),
+                    )
+                    drawRoundRect(
+                        color = c.warning,
+                        topLeft = Offset(gn.x, gn.y),
+                        size = Size(gn.w, gn.h),
+                        cornerRadius = corner,
+                        style = Stroke(width = if (isRec || isTarget) 2.4f * d else 2.0f * d),
+                    )
+                }
+
+                if (showText) {
+                    val textX = gn.x + (if (st == StarState.Lit) 11f * d else 14f * d)
+                    val maxW = (gn.w - (if (st == StarState.Lit) 30f * d else 22f * d))
+                        .toInt().coerceAtLeast(1)
+                    val titleLayout = textMeasurer.measure(
+                        AnnotatedString(node.name),
+                        style = TextStyle(
+                            fontSize = 12.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            color = textColor,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        constraints = Constraints(maxWidth = maxW),
+                    )
+                    if (showSub) {
+                        val timeText = formatDurationShort(
+                            timeCostCache.getOrPut(node.id) {
+                                prereqGraph.timeCost(node.id, store, now).totalSec
+                            }
+                        )
+                        val subText = when {
+                            st == StarState.Lit -> "已点亮"
+                            st == StarState.Dim -> "待复习"
+                            readiness.total == 0 -> if (timeText.isNotEmpty()) "无前置 · $timeText" else "无前置 · 可学"
+                            readiness.isReady -> if (timeText.isNotEmpty()) "前置齐 · $timeText" else "前置齐 · 可学"
+                            else -> "前置 ${readiness.ready}/${readiness.total}" + if (timeText.isNotEmpty()) " · $timeText" else ""
+                        }
+                        val subAlpha = textColor.alpha * when {
+                            st == StarState.Lit -> 0.88f
+                            readyUnlit -> 0.95f
+                            else -> 0.72f
+                        }
+                        val subLayout = textMeasurer.measure(
+                            AnnotatedString(subText),
+                            style = TextStyle(
+                                fontSize = 10.sp,
+                                fontWeight = if (readyUnlit) FontWeight.SemiBold else FontWeight.Normal,
+                                color = textColor.copy(alpha = subAlpha),
+                            ),
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            constraints = Constraints(maxWidth = maxW),
+                        )
+                        drawText(titleLayout, topLeft = Offset(textX, gn.y + gn.h * 0.14f))
+                        drawText(subLayout, topLeft = Offset(textX, gn.y + gn.h * 0.52f))
+                    } else {
+                        drawText(
+                            titleLayout,
+                            topLeft = Offset(
+                                gn.x + (gn.w - titleLayout.size.width) / 2f,
+                                gn.y + (gn.h - titleLayout.size.height) / 2f,
+                            ),
+                        )
+                    }
+                }
+            }
+
 
             withTransform({
                 translate(ox, oy)
                 scale(s, s, pivot = Offset.Zero)
             }) {
-                // 模块模式的分组框与标题
+                // 模块模式的分组框与标题：章节色在这张视图里是主角
                 for (sec in activeGraph.sections) {
                     if (sec.x + sec.w < vLeft || sec.x > vRight || sec.y + sec.h < vTop || sec.y > vBottom) continue
                     val corner = CornerRadius(20f * d, 20f * d)
+                    val secNode = sec.nodeIds.firstOrNull()?.let { activeGraph.nodeById[it]?.node }
+                    val secHue = if (secNode != null) {
+                        GraphPalette.categoryColor(categoryIndex, secNode.subject, secNode.category, c.dark)
+                    } else c.primary
                     drawRoundRect(
-                        color = c.primary.copy(alpha = if (c.dark) 0.055f else 0.04f),
+                        color = secHue.copy(alpha = if (c.dark) 0.05f else 0.04f),
                         topLeft = Offset(sec.x, sec.y),
                         size = Size(sec.w, sec.h),
                         cornerRadius = corner,
@@ -774,7 +974,7 @@ fun StarGraphCanvas(
                             style = TextStyle(fontSize = 11.sp, fontWeight = FontWeight.Medium, color = c.inkFaint),
                             maxLines = 1,
                         )
-                        val titleMaxW = (sec.w - 32f * d - progLayout.size.width - 12f * d)
+                        val titleMaxW = (sec.w - 44f * d - progLayout.size.width - 12f * d)
                             .toInt().coerceAtLeast(1)
                         val titleLayout = textMeasurer.measure(
                             AnnotatedString("${sec.index + 1}  ${sec.title}"),
@@ -783,7 +983,13 @@ fun StarGraphCanvas(
                             overflow = TextOverflow.Ellipsis,
                             constraints = Constraints(maxWidth = titleMaxW),
                         )
-                        drawText(titleLayout, topLeft = Offset(sec.x + 16f * d, sec.y + 14f * d))
+                        drawRoundRect(
+                            color = secHue,
+                            topLeft = Offset(sec.x + 16f * d, sec.y + 17f * d),
+                            size = Size(4f * d, 15f * d),
+                            cornerRadius = CornerRadius(2f * d, 2f * d),
+                        )
+                        drawText(titleLayout, topLeft = Offset(sec.x + 26f * d, sec.y + 14f * d))
                         drawText(
                             progLayout,
                             topLeft = Offset(sec.x + sec.w - 16f * d - progLayout.size.width, sec.y + 16f * d),
@@ -791,8 +997,10 @@ fun StarGraphCanvas(
                     }
                 }
 
-                // 连线 + 箭头
+                // 连线：点亮之间的边连成星座骨架，黑雾里的边退到几乎看不见
                 val selectedId = selectedNodeId
+                val edgeFaint = c.inkFaint.copy(alpha = if (c.dark) 0.12f else 0.10f)
+                val edgeSoft = c.inkFaint.copy(alpha = if (c.dark) 0.15f else 0.13f)
                 for (e in activeGraph.edges) {
                     val onPath = selectedId != null && !e.structural && (
                         e.to.node.id == selectedId ||
@@ -801,16 +1009,24 @@ fun StarGraphCanvas(
                         )
                     val highlight = !e.structural && !onPath &&
                         ((focusTarget != null && e.to.node.id == focusTarget.id) || e.to.node.id == recommendId)
+                    val fromSt = store.stateOf(e.from.node, now)
+                    val toSt = store.stateOf(e.to.node, now)
+                    val fromLit = fromSt == StarState.Lit || fromSt == StarState.Dim
+                    val toLit = toSt == StarState.Lit || toSt == StarState.Dim
+                    val bothLit = !e.structural && fromLit && toLit
                     val color = when {
-                        onPath -> c.primary.copy(alpha = 0.88f)
+                        onPath -> c.primary.copy(alpha = 0.95f)
                         highlight -> focusColor
-                        selectedId != null && !e.structural -> edgeColor.copy(alpha = edgeColor.alpha * 0.3f)
-                        else -> edgeColor
+                        e.structural -> edgeSoft
+                        bothLit -> c.primary.copy(alpha = if (c.dark) 0.42f else 0.36f)
+                        fromLit || toLit -> edgeColor
+                        else -> edgeFaint
                     }
                     val strokeW = when {
                         onPath -> 2.4f * d
                         highlight -> 2.0f * d
-                        else -> 1.4f * d
+                        bothLit -> 1.6f * d
+                        else -> 1.2f * d
                     }
                     drawPath(e.path, color = color, style = Stroke(width = strokeW, cap = StrokeCap.Round))
                     if (!e.structural) {
@@ -827,165 +1043,55 @@ fun StarGraphCanvas(
                     }
                 }
 
-                // 节点卡片
                 for (gn in activeGraph.nodes) {
                     if (gn.x + gn.w < vLeft || gn.x > vRight || gn.y + gn.h < vTop || gn.y > vBottom) continue
-                    val node = gn.node
-                    val st = store.stateOf(node, now)
-                    val readiness = prereqGraph.readiness(node.id, store, now)
-                    val hue = GraphPalette.categoryColor(categoryIndex, node.subject, node.category, c.dark)
-                    val isTarget = focusTarget?.id == node.id
-                    val isRec = node.id == recommendId
-                    val readyUnlit = readiness.isReady && st != StarState.Lit && st != StarState.Dim
-                    val emphasize = isTarget || readyUnlit
+                    drawCard(gn)
+                }
+            }
 
-                    val fill: Color = when (st) {
-                        StarState.Lit -> hue
-                        StarState.Dim -> mix(c.surfaceLow, hue, 0.35f)
-                        else -> GraphPalette.readinessFill(hue, readiness.ratio, c.dark)
-                    }
-                    val textColor = contrastOn(fill)
-                    val corner = CornerRadius(10f * d, 10f * d)
-
-                    if (emphasize) {
-                        drawRoundRect(
-                            color = c.warning.copy(alpha = 0.22f),
-                            topLeft = Offset(gn.x - 4f * d, gn.y - 4f * d),
-                            size = Size(gn.w + 8f * d, gn.h + 8f * d),
-                            cornerRadius = CornerRadius(14f * d, 14f * d),
-                            style = Stroke(width = 3f * d),
-                        )
-                    }
-
-                    drawRoundRect(
-                        color = fill,
-                        topLeft = Offset(gn.x, gn.y),
-                        size = Size(gn.w, gn.h),
-                        cornerRadius = corner,
-                    )
-
-                    when {
-                        emphasize -> drawRoundRect(
-                            color = c.warning,
-                            topLeft = Offset(gn.x, gn.y),
-                            size = Size(gn.w, gn.h),
-                            cornerRadius = corner,
-                            style = Stroke(width = if (isRec || isTarget) 2.6f * d else 2.0f * d),
-                        )
-                        st == StarState.Lit -> drawRoundRect(
-                            color = c.success,
-                            topLeft = Offset(gn.x, gn.y),
-                            size = Size(gn.w, gn.h),
-                            cornerRadius = corner,
-                            style = Stroke(width = 2.0f * d),
-                        )
-                        st == StarState.Dim -> drawRoundRect(
-                            color = c.warning,
-                            topLeft = Offset(gn.x, gn.y),
-                            size = Size(gn.w, gn.h),
-                            cornerRadius = corner,
-                            style = Stroke(
-                                width = 1.6f * d,
-                                pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f * d, 4f * d)),
-                            ),
-                        )
-                        else -> drawRoundRect(
-                            color = hue.copy(alpha = 0.55f),
-                            topLeft = Offset(gn.x, gn.y),
-                            size = Size(gn.w, gn.h),
-                            cornerRadius = corner,
-                            style = Stroke(width = 1.2f * d),
-                        )
-                    }
-
-                    if (st == StarState.Lit) {
-                        val cx = gn.x + gn.w - 10f * d
-                        val cy = gn.y + 10f * d
-                        drawCircle(color = c.success, radius = 7f * d, center = Offset(cx, cy))
-                        val check = Path().apply {
-                            moveTo(cx - 3.4f * d, cy + 0.2f * d)
-                            lineTo(cx - 1.0f * d, cy + 2.6f * d)
-                            lineTo(cx + 3.4f * d, cy - 2.4f * d)
-                        }
+            // 选中聚焦：全图压暗成幕，只把目标与祖先路径重新打到幕上
+            val spotlightId = selectedNodeId
+            if (spotlightId != null && activeGraph.nodeById[spotlightId] != null) {
+                drawRect(color = c.bg.copy(alpha = if (c.dark) 0.62f else 0.70f))
+                withTransform({
+                    translate(ox, oy)
+                    scale(s, s, pivot = Offset.Zero)
+                }) {
+                    for (e in activeGraph.edges) {
+                        if (e.structural) continue
+                        val onPath = e.to.node.id == spotlightId || (
+                            e.from.node.id in selectedAncestors &&
+                                (e.to.node.id in selectedAncestors || e.to.node.id == spotlightId)
+                            )
+                        if (!onPath) continue
                         drawPath(
-                            check,
-                            color = contrastOn(c.success),
-                            style = Stroke(width = 1.8f * d, cap = StrokeCap.Round),
+                            e.path,
+                            color = c.primary.copy(alpha = 0.95f),
+                            style = Stroke(width = 2.6f * d, cap = StrokeCap.Round),
                         )
                     }
-
-                    if (selectedId != null && node.id in selectedAncestors) {
-                        drawRoundRect(
-                            color = c.primary.copy(alpha = 0.9f),
-                            topLeft = Offset(gn.x - 3f * d, gn.y - 3f * d),
-                            size = Size(gn.w + 6f * d, gn.h + 6f * d),
-                            cornerRadius = CornerRadius(13f * d, 13f * d),
-                            style = Stroke(width = 2.6f * d),
-                        )
-                    }
-                    if (selectedId == node.id) {
-                        drawRoundRect(
-                            color = c.primary,
-                            topLeft = Offset(gn.x - 5f * d, gn.y - 5f * d),
-                            size = Size(gn.w + 10f * d, gn.h + 10f * d),
-                            cornerRadius = CornerRadius(15f * d, 15f * d),
-                            style = Stroke(width = 3.0f * d),
-                        )
-                    }
-
-                    if (showText) {
-                        val maxW = (gn.w - (if (st == StarState.Lit) 28f * d else 18f * d))
-                            .toInt().coerceAtLeast(1)
-                        val titleLayout = textMeasurer.measure(
-                            AnnotatedString(node.name),
-                            style = TextStyle(
-                                fontSize = 12.sp,
-                                fontWeight = FontWeight.SemiBold,
-                                color = textColor,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                            constraints = Constraints(maxWidth = maxW),
-                        )
-                        if (showSub) {
-                            val timeText = formatDurationShort(
-                                timeCostCache.getOrPut(node.id) {
-                                    prereqGraph.timeCost(node.id, store, now).totalSec
-                                }
+                    for (gn in activeGraph.nodes) {
+                        val id = gn.node.id
+                        val isSel = id == spotlightId
+                        val isAnc = id in selectedAncestors
+                        if (!isSel && !isAnc) continue
+                        if (gn.x + gn.w < vLeft || gn.x > vRight || gn.y + gn.h < vTop || gn.y > vBottom) continue
+                        drawCard(gn)
+                        if (isSel) {
+                            drawRoundRect(
+                                color = c.ink,
+                                topLeft = Offset(gn.x - 4f * d, gn.y - 4f * d),
+                                size = Size(gn.w + 8f * d, gn.h + 8f * d),
+                                cornerRadius = CornerRadius(14f * d, 14f * d),
+                                style = Stroke(width = 2.4f * d),
                             )
-                            val subText = when {
-                                st == StarState.Lit -> "已点亮"
-                                st == StarState.Dim -> "待复习"
-                                readiness.total == 0 -> if (timeText.isNotEmpty()) "无前置 · $timeText" else "无前置 · 可学"
-                                readiness.isReady -> if (timeText.isNotEmpty()) "前置齐 · $timeText" else "前置齐 · 可学"
-                                else -> "前置 ${readiness.ready}/${readiness.total}" + if (timeText.isNotEmpty()) " · $timeText" else ""
-                            }
-                            val subLayout = textMeasurer.measure(
-                                AnnotatedString(subText),
-                                style = TextStyle(
-                                    fontSize = 10.sp,
-                                    fontWeight = if (readyUnlit) FontWeight.SemiBold else FontWeight.Normal,
-                                    color = textColor.copy(
-                                        alpha = when {
-                                            st == StarState.Lit -> 0.88f
-                                            readyUnlit -> 0.95f
-                                            else -> 0.72f
-                                        }
-                                    ),
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                constraints = Constraints(maxWidth = maxW),
-                            )
-                            drawText(titleLayout, topLeft = Offset(gn.x + 9f * d, gn.y + gn.h * 0.14f))
-                            drawText(subLayout, topLeft = Offset(gn.x + 9f * d, gn.y + gn.h * 0.52f))
                         } else {
-                            drawText(
-                                titleLayout,
-                                topLeft = Offset(
-                                    gn.x + (gn.w - titleLayout.size.width) / 2f,
-                                    gn.y + (gn.h - titleLayout.size.height) / 2f,
-                                ),
+                            drawRoundRect(
+                                color = c.ink.copy(alpha = 0.55f),
+                                topLeft = Offset(gn.x - 3f * d, gn.y - 3f * d),
+                                size = Size(gn.w + 6f * d, gn.h + 6f * d),
+                                cornerRadius = CornerRadius(13f * d, 13f * d),
+                                style = Stroke(width = 1.6f * d),
                             )
                         }
                     }
@@ -1058,7 +1164,17 @@ fun StarGraphCanvas(
             ) {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("前置就绪度", style = QType.monoSmall, color = c.inkFaint)
+                        Text("状态", style = QType.monoSmall, color = c.inkFaint)
+                        Spacer(Modifier.width(6.dp))
+                        LegendItem(c.primary, "已点亮")
+                        Spacer(Modifier.width(8.dp))
+                        LegendItem(c.warning.copy(alpha = 0.20f), "现在适合学", ring = c.warning)
+                        Spacer(Modifier.width(8.dp))
+                        LegendItem(GraphPalette.dimFill(c.surfaceLow, c.primary), "待复习", ring = c.warning)
+                    }
+                    Spacer(Modifier.height(5.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text("章节描边", style = QType.monoSmall, color = c.inkFaint)
                         Spacer(Modifier.width(6.dp))
                         val sampleHue = GraphPalette.categoryColor(0, c.dark)
                         repeat(4) { i ->
@@ -1066,21 +1182,19 @@ fun StarGraphCanvas(
                                 Modifier
                                     .size(10.dp)
                                     .clip(RoundedCornerShape(3.dp))
-                                    .background(GraphPalette.readinessFill(sampleHue, i / 3f, c.dark)),
+                                    .border(
+                                        1.2.dp,
+                                        sampleHue.copy(alpha = GraphPalette.fogStrokeAlpha(i / 3f)),
+                                        RoundedCornerShape(3.dp),
+                                    ),
                             )
                             if (i < 3) Spacer(Modifier.width(2.dp))
                         }
                         Spacer(Modifier.width(6.dp))
-                        Text("淡 → 浓", style = QType.monoSmall, color = c.inkFaint)
+                        Text("淡 → 浓 · 前置就绪度", style = QType.monoSmall, color = c.inkFaint)
                     }
                     Spacer(Modifier.height(5.dp))
-                    WrapRow(h = 10.dp, v = 4.dp) {
-                        LegendItem(c.success, "已点亮")
-                        LegendItem(c.warning.copy(alpha = 0.22f), "现在适合学", ring = c.warning)
-                        LegendItem(c.surfaceHigh, "待复习", ring = c.warning)
-                    }
-                    Spacer(Modifier.height(5.dp))
-                    Text("点节点选中，再点看详情 · 长按复位切模块", style = QType.monoSmall, color = c.inkFaint)
+                    Text("点节点聚焦路径，再点看详情 · 长按复位切模块", style = QType.monoSmall, color = c.inkFaint)
                 }
             }
         }

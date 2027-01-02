@@ -57,7 +57,7 @@ fun PresetRestoreScreen(
             Text("发现可恢复的预置星域", style = QType.h2, color = c.ink)
             Spacer(Modifier.height(6.dp))
             Text(
-                "下面这些预置星域之前被删除过，但这个安装包里还带着。勾选想要的，点「导入所选」即可恢复（恢复后是全新的学习进度）；都不需要就点「跳过」。",
+                "下面这些预置星域 / 星图之前被删除过，但这个安装包里还带着。勾选想要的，点「导入所选」即可恢复（恢复后是全新的学习进度）；都不需要就点「跳过」。",
                 style = QType.small,
                 color = c.inkSoft,
             )
@@ -100,7 +100,11 @@ fun PresetRestoreScreen(
                     Spacer(Modifier.width(10.dp))
                     Column {
                         Text(info.title, style = QType.sub, color = c.ink)
-                        Text("预置星域 · ${info.key}", style = QType.monoSmall, color = c.inkFaint)
+                        Text(
+                            if (info.subject != null) "预置星图 · ${info.presetKey}" else "预置星域 · ${info.key}",
+                            style = QType.monoSmall,
+                            color = c.inkFaint,
+                        )
                     }
                 }
             }

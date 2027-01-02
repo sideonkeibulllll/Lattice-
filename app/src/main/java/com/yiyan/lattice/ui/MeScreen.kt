@@ -62,6 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.yiyan.lattice.data.CustomMapInfo
+import com.yiyan.lattice.data.StarDomainModel
 import com.yiyan.lattice.data.StarScript
 import com.yiyan.lattice.data.DomainOpResult
 import com.yiyan.lattice.data.KnowledgeNode
@@ -139,6 +140,9 @@ fun MeScreen(
     var exportCopied by remember { mutableStateOf(false) }
     var exportShared by remember { mutableStateOf(false) }
     var exportError by remember { mutableStateOf<String?>(null) }
+    var catalogCopied by remember { mutableStateOf(false) }
+    var catalogShared by remember { mutableStateOf(false) }
+    var catalogError by remember { mutableStateOf<String?>(null) }
     var minimalMode by remember { mutableStateOf(false) }
     var mapTick by remember { mutableIntStateOf(0) }
     var importBusy by remember { mutableStateOf(false) }
@@ -170,6 +174,8 @@ fun MeScreen(
     val restoreList = remember(mapTick, restorePromptOn) { mapStore.listRestoreablePresets() }
     val mapImportScope = rememberCoroutineScope()
     val customMaps = remember(mapTick, isCustomMap, mapTitle) { mapStore.listCustomMaps() }
+    // 快照上游更新提示：引用过的源星域内容变了（编译时记下的内容指纹对不上）
+    val snapshotUps = remember(mapTick, customMaps) { mapStore.snapshotUpdates() }
     val libraryCount = remember(mapTick, isCustomMap) { mapStore.libraryCount() }
 
     fun runDomainOp(result: DomainOpResult) {
@@ -376,10 +382,22 @@ fun MeScreen(
             put("maps", mapsArr)
         }
     }
+    /** 三级纯名字清单（星域 → 星图 → 组: 节点名）；复用导出范围，不受极简模式影响 */
+    fun buildCatalogText(): String {
+        val scopeTitle = when (exportScope) {
+            1 -> "$exportSubject · 单星图"
+            2 -> "$exportSubject · $effectiveExportCategory · 模块"
+            else -> if (isCustomMap) mapTitle else "六科"
+        }
+        return StarScript.catalog(StarDomainModel(scopeTitle, exportNodes, emptyMap())).toText()
+    }
     LaunchedEffect(exportScope, exportSubject, exportCategory, minimalMode) {
         exportCopied = false
         exportShared = false
         exportError = null
+        catalogCopied = false
+        catalogShared = false
+        catalogError = null
     }
     LaunchedEffect(subjects) {
         if (exportSubject !in subjects) {
@@ -646,7 +664,7 @@ fun MeScreen(
                     if (restoreList.isNotEmpty()) {
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "下面这些预置星域之前删过，这个安装包里还带着，可随时恢复（进度全新）：",
+                            "下面这些预置星域 / 星图之前删过，这个安装包里还带着，可随时恢复（进度全新）：",
                             style = QType.small,
                             color = c.inkSoft,
                         )
@@ -666,7 +684,15 @@ fun MeScreen(
                                 )
                                 QButton(
                                     text = "恢复",
-                                    onClick = { runDomainOp(mapStore.restorePreset(info.key)) },
+                                    onClick = {
+                                        val subject = info.subject
+                                        val res = if (subject != null) {
+                                            mapStore.restorePresetStar(info.presetKey, subject)
+                                        } else {
+                                            mapStore.restorePreset(info.key)
+                                        }
+                                        runDomainOp(res)
+                                    },
                                     variant = BtnVariant.Tonal,
                                     size = BtnSize.Sm,
                                 )
@@ -743,6 +769,14 @@ fun MeScreen(
                                         style = QType.monoSmall,
                                         color = c.inkFaint,
                                     )
+                                    val ups = snapshotUps[info.key]
+                                    if (!ups.isNullOrEmpty()) {
+                                        Text(
+                                            "上游已更新：${ups.joinToString("、")}（快照可能过期，重新导入源脚本可刷新）",
+                                            style = QType.monoSmall,
+                                            color = c.warning,
+                                        )
+                                    }
                                 }
                                 if (info.active) {
                                     QTag(text = "使用中", color = c.primary)
@@ -1121,6 +1155,72 @@ fun MeScreen(
                     if (exportError != null) {
                         Spacer(Modifier.height(6.dp))
                         Text(exportError ?: "", style = QType.monoSmall, color = c.error)
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    Text(
+                        "星域清单（三级纯名字：星域 → 星图 → 组: 节点名；不含进度、不受极简模式影响，适合给 AI 当目录）",
+                        style = QType.monoSmall,
+                        color = c.inkFaint,
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    QButton(
+                        text = if (catalogCopied) "已复制到剪贴板" else "复制清单文本",
+                        onClick = {
+                            val clipboard = ctx.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+                            clipboard.setPrimaryClip(
+                                ClipData.newPlainText("Lattice 星域清单", buildCatalogText())
+                            )
+                            catalogCopied = true
+                        },
+                        variant = BtnVariant.Tonal,
+                        size = BtnSize.Sm,
+                        icon = QIcons.copy,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    Spacer(Modifier.height(8.dp))
+                    QButton(
+                        text = "导出清单文件并分享",
+                        onClick = {
+                            try {
+                                val dir = File(ctx.cacheDir, "exports").apply { if (!exists()) mkdirs() }
+                                dir.listFiles()?.forEach { it.delete() }
+                                val file = File(dir, "lattice-catalog-${System.currentTimeMillis()}.txt")
+                                file.writeText(buildCatalogText(), Charsets.UTF_8)
+                                val uri = FileProvider.getUriForFile(
+                                    ctx,
+                                    "${ctx.packageName}.fileprovider",
+                                    file,
+                                )
+                                val send = Intent(Intent.ACTION_SEND).apply {
+                                    type = "text/plain"
+                                    putExtra(Intent.EXTRA_STREAM, uri)
+                                    putExtra(Intent.EXTRA_SUBJECT, "Lattice 星域清单")
+                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                }
+                                ctx.startActivity(Intent.createChooser(send, "分享星域清单"))
+                                catalogShared = true
+                                catalogError = null
+                            } catch (_: Exception) {
+                                catalogShared = false
+                                catalogError = "导出文件失败，请重试"
+                            }
+                        },
+                        variant = BtnVariant.Outlined,
+                        size = BtnSize.Sm,
+                        icon = QIcons.share,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (catalogShared) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(
+                            "已生成 TXT 清单文件，在分享面板里选个应用保存或发送即可。",
+                            style = QType.monoSmall,
+                            color = c.success,
+                        )
+                    }
+                    if (catalogError != null) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(catalogError ?: "", style = QType.monoSmall, color = c.error)
                     }
                 }
             }

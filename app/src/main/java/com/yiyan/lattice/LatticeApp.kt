@@ -23,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -129,8 +130,10 @@ fun LatticeApp() {
     var showSearch by remember { mutableStateOf(false) }
     var now by remember { mutableStateOf(System.currentTimeMillis()) }
     var coldStartRecorded by remember { mutableStateOf(false) }
-    // 启动提醒：有可恢复的预置星域时先弹恢复页；星域选择器开关
+    // 启动提醒：有可恢复的预置星域/星图时先弹恢复页；星域选择器开关
     var showPresetRestore by remember { mutableStateOf(false) }
+    // 恢复提醒只在本次启动判一次：会话中途删星图不要把恢复页当场弹出来
+    var restorePromptChecked by rememberSaveable { mutableStateOf(false) }
     var showDomainPicker by remember { mutableStateOf(false) }
     var domainTick by remember { mutableIntStateOf(0) }
 
@@ -150,9 +153,12 @@ fun LatticeApp() {
         presetReady = true
     }
 
-    // 有被删过但 APK 里仍带着的预置星域时，先进恢复提醒页（设置里可关）
-    LaunchedEffect(presetReady, mapVersion) {
-        if (presetReady) showPresetRestore = mapStore.pendingPresetRestores().isNotEmpty()
+    // 有被删过但 APK 里仍带着的预置星域/星图时，先进恢复提醒页（设置里可关；仅启动时判一次）
+    LaunchedEffect(presetReady) {
+        if (presetReady && !restorePromptChecked) {
+            restorePromptChecked = true
+            showPresetRestore = mapStore.pendingPresetRestores().isNotEmpty()
+        }
     }
 
     // 节点、前置图、进度存储、章节配色放到后台线程加载，避免阻塞首帧
@@ -259,7 +265,16 @@ fun LatticeApp() {
                 PresetRestoreScreen(
                     restoreList = mapStore.pendingPresetRestores(),
                     onConfirm = { keys ->
-                        keys.forEach { mapStore.restorePreset(it) }
+                        val byId = mapStore.pendingPresetRestores().associateBy { it.key }
+                        keys.forEach { id ->
+                            val info = byId[id] ?: return@forEach
+                            val subject = info.subject
+                            if (subject != null) {
+                                mapStore.restorePresetStar(info.presetKey, subject)
+                            } else {
+                                mapStore.restorePreset(info.key)
+                            }
+                        }
                         showPresetRestore = false
                         reloadMap()
                     },

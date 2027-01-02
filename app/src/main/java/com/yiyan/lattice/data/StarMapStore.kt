@@ -66,6 +66,8 @@ private data class ParsedCustomMap(
     val libraryRefCount: Int = 0,
     val unresolvedRefCount: Int = 0,
     val localCount: Int = 0,
+    /** 导入文件里的 compiler 元数据块（源脚本编译产物才有：sourceHash / snapshotSources / snapshotHashes） */
+    val compiler: String? = null,
 )
 
 /** 一份自定义星图的列表信息（来自索引，不用解析整份星图） */
@@ -113,6 +115,8 @@ private data class MapEntry(
     val pinnedAt: Long = 0L,
     val archivedAt: Long = 0L,
     val lastOpenedAt: Long = 0L,
+    /** 源脚本编译元数据（JSON 原文；仅源脚本编译产物有） */
+    val compilerJson: String? = null,
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("key", key)
@@ -132,6 +136,9 @@ private data class MapEntry(
         if (pinnedAt != 0L) put("pinnedAt", pinnedAt)
         if (archivedAt != 0L) put("archivedAt", archivedAt)
         if (lastOpenedAt != 0L) put("lastOpenedAt", lastOpenedAt)
+        if (!compilerJson.isNullOrBlank()) {
+            runCatching { JSONObject(compilerJson) }.getOrNull()?.let { put("compiler", it) }
+        }
     }
 
     companion object {
@@ -158,6 +165,7 @@ private data class MapEntry(
                 pinnedAt = o.optLong("pinnedAt", 0L),
                 archivedAt = o.optLong("archivedAt", 0L),
                 lastOpenedAt = o.optLong("lastOpenedAt", 0L),
+                compilerJson = o.optJSONObject("compiler")?.toString(),
             )
         }
     }
@@ -191,6 +199,8 @@ private data class MapTombstone(
 private class MapIndex {
     val maps = ArrayList<MapEntry>()
     val dismissedPresets = HashSet<String>()
+    /** 被删掉但 APK 仍带着的预置星图：预置域 key → 被删的星图名（subject）集合 */
+    val dismissedPresetStars = LinkedHashMap<String, MutableSet<String>>()
     val tombstones = ArrayList<MapTombstone>()
 }
 
@@ -255,6 +265,19 @@ private fun parseIndexFile(filesDir: File): MapIndex {
                 arr.optString(i).takeIf { it.isNotBlank() }?.let { idx.dismissedPresets.add(it) }
             }
         }
+        root.optJSONObject("dismissedPresetStars")?.let { o ->
+            val names = o.keys()
+            while (names.hasNext()) {
+                val key = names.next().trim()
+                if (key.isEmpty()) continue
+                val arr = o.optJSONArray(key) ?: continue
+                val set = LinkedHashSet<String>()
+                for (i in 0 until arr.length()) {
+                    arr.optString(i).trim().takeIf { it.isNotEmpty() }?.let { set.add(it) }
+                }
+                if (set.isNotEmpty()) idx.dismissedPresetStars[key] = set
+            }
+        }
         root.optJSONArray("tombstones")?.let { arr ->
             for (i in 0 until arr.length()) {
                 arr.optJSONObject(i)?.let { o -> MapTombstone.fromJson(o)?.let { idx.tombstones.add(it) } }
@@ -307,6 +330,11 @@ class StarMapStore(context: Context) {
             put("version", 1)
             put("maps", JSONArray().also { arr -> idx.maps.forEach { arr.put(it.toJson()) } })
             put("dismissedPresets", JSONArray().also { arr -> idx.dismissedPresets.forEach { arr.put(it) } })
+            put("dismissedPresetStars", JSONObject().also { o ->
+                idx.dismissedPresetStars.forEach { (k, v) ->
+                    o.put(k, JSONArray().also { arr -> v.forEach { arr.put(it) } })
+                }
+            })
             put("tombstones", JSONArray().also { arr -> idx.tombstones.forEach { arr.put(it.toJson()) } })
         }
         writeAtomic(indexFile, root.toString())
@@ -557,6 +585,15 @@ class StarMapStore(context: Context) {
         }
         deleteImages(entry.ns, StarDomainOps.imageFilesOf(rawBefore, out.removedNodeIds))
         writeDomain(idx, entry, out.model)
+        // 删掉的若是 APK 预置里的星图，记一笔：重装/升级后还能在恢复页把这颗星图找回来
+        presetAssetOf(key)?.let { asset ->
+            readAssetDomain(asset)?.let { preset ->
+                StarDomainOps.matchDeletedPresetSubject(preset, subject, out.removedNodeIds)?.let { matched ->
+                    idx.dismissedPresetStars.getOrPut(key) { LinkedHashSet() }.add(matched)
+                    writeIndex(idx)
+                }
+            }
+        }
         "已删除星图「$subject」和它 ${out.removedNodeIds.size} 颗星的进度"
     }
 
@@ -736,30 +773,98 @@ class StarMapStore(context: Context) {
 
     /* ---------------- 预置星域恢复与启动提醒 ---------------- */
 
-    data class PresetRestoreInfo(val key: String, val title: String)
+    data class PresetRestoreInfo(
+        /** 恢复页/跳过记录用的稳定标识：整域恢复 = 域 key；单张星图恢复 = "key::subject" */
+        val key: String,
+        val title: String,
+        /** 所属预置域 key（整域恢复时就是 key 本身） */
+        val presetKey: String = key,
+        /** 单张预置星图时为星图名；整域恢复为 null */
+        val subject: String? = null,
+    )
 
-    /** 被删除（dismissed）但 APK 里仍然打包着的预置星域，可一键恢复 */
+    /**
+     * 被删过但 APK 里仍然打包着的预置内容，可一键恢复：
+     * 1) 整份预置星域被删（dismissedPresets）；
+     * 2) 预置星域还在，但其中某张预置星图被删（dismissedPresetStars），且 APK 里还带着、当前星域里确实没有。
+     */
     fun listRestoreablePresets(): List<PresetRestoreInfo> {
         val idx = readIndex()
         val assets = readPresetAssets()
-        return idx.dismissedPresets.mapNotNull { key ->
-            assets.firstOrNull { it.key == key }?.let { PresetRestoreInfo(it.key, it.title) }
+        if (assets.isEmpty()) return emptyList()
+        val assetByKey = assets.associateBy { it.key }
+        val out = ArrayList<PresetRestoreInfo>()
+        for (key in idx.dismissedPresets) {
+            val asset = assetByKey[key] ?: continue
+            out.add(PresetRestoreInfo(key, asset.title, key, null))
         }
+        for ((key, subjects) in idx.dismissedPresetStars) {
+            if (key in idx.dismissedPresets) continue
+            val asset = assetByKey[key] ?: continue
+            val preset = readAssetDomain(asset) ?: continue
+            val presetSubjects = StarDomainOps.subjectsOf(preset.nodes)
+            val entry = idx.maps.firstOrNull { it.key == key }
+            val current = entry?.let { readDomain(it) }
+            val currentSubjects = current?.let { StarDomainOps.subjectsOf(it.nodes) }.orEmpty().toSet()
+            val domainTitle = current?.title ?: entry?.title ?: asset.title
+            for (subject in subjects) {
+                if (subject !in presetSubjects) continue
+                if (subject in currentSubjects) continue
+                out.add(PresetRestoreInfo(starRestoreId(key, subject), "$domainTitle · $subject", key, subject))
+            }
+        }
+        return out
+    }
+
+    private fun starRestoreId(key: String, subject: String): String = "$key::$subject"
+
+    private fun presetAssetOf(key: String): PresetMapAsset? = readPresetAssets().firstOrNull { it.key == key }
+
+    private fun readAssetDomain(asset: PresetMapAsset): StarDomainModel? {
+        val raw = readAssetText("$PRESET_DIR/${asset.file}") ?: return null
+        return runCatching { parseForImport(raw) }.getOrNull()?.let { StarDomainModel(it.title, it.nodes, it.prereqs) }
     }
 
     /** 恢复一份被删除的预置星域：全新进度 */
     fun restorePreset(key: String): DomainOpResult = domainOp {
         val idx = readIndex()
         if (idx.maps.any { it.key == key }) throw IllegalArgumentException("这个星域已经在列表里了")
-        val asset = readPresetAssets().firstOrNull { it.key == key }
-            ?: throw IllegalArgumentException("APK 里没有这份预置星域")
+        val asset = presetAssetOf(key) ?: throw IllegalArgumentException("APK 里没有这份预置星域")
         val raw = readAssetText("$PRESET_DIR/${asset.file}")
             ?: throw IllegalArgumentException("读取预置星域失败")
         val parsed = parseForImport(raw)
         val entry = saveIntoIndex(idx, parsed, asset.key, SOURCE_PRESET, asset.hash, null, version = topLevelVersion(raw))
         idx.dismissedPresets.remove(key)
+        idx.dismissedPresetStars.remove(key)
         writeIndex(idx)
         "已恢复预置星域「${entry.title}」（全新进度）"
+    }
+
+    /** 恢复一张被删的预置星图：并回现有星域（其它星图与进度原样保留，这张星图是全新进度） */
+    fun restorePresetStar(key: String, subject: String): DomainOpResult = domainOp {
+        val idx = readIndex()
+        val asset = presetAssetOf(key) ?: throw IllegalArgumentException("APK 里没有这份预置星图")
+        val preset = readAssetDomain(asset) ?: throw IllegalArgumentException("读取预置星域失败")
+        val nodes = preset.nodes.filter { it.subject == subject }
+        if (nodes.isEmpty()) throw IllegalArgumentException("APK 里没有星图「$subject」")
+        val entry = idx.maps.firstOrNull { it.key == key }
+        if (entry == null) {
+            // 整个星域也不在了：直接整域恢复（星图自然包含在内）
+            val res = restorePreset(key)
+            if (!res.ok) throw IllegalArgumentException(res.message)
+            return@domainOp res.message
+        }
+        val domain = readDomain(entry) ?: throw IllegalArgumentException("星域文件读取失败")
+        if (domain.nodes.any { it.subject == subject }) throw IllegalArgumentException("星图「$subject」已经在星域里了")
+        val incoming = StarDomainModel(subject, nodes, StarDomainOps.prune(nodes, preset.prereqs))
+        val out = StarDomainOps.append(domain, incoming)
+        writeDomain(idx, entry, out.model)
+        idx.dismissedPresetStars[key]?.let { set ->
+            set.remove(subject)
+            if (set.isEmpty()) idx.dismissedPresetStars.remove(key)
+        }
+        writeIndex(idx)
+        "已恢复预置星图「$subject」（全新进度）"
     }
 
     /** 启动提醒开关：关闭后启动时不再弹「可恢复的预置星域」页面 */
@@ -809,6 +914,31 @@ class StarMapStore(context: Context) {
         return readDomain(entry)
     }
 
+    /**
+     * 快照上游更新检查：源脚本编译时记下的「源星域内容指纹」与该星域当前内容指纹不一致 → 上游已更新。
+     * 返回 { 本星域 key → [已更新的源星域名（显示用标题）] }；只提示、不自动改任何数据。
+     */
+    fun snapshotUpdates(): Map<String, List<String>> {
+        val idx = readIndex()
+        val out = LinkedHashMap<String, MutableList<String>>()
+        for (e in idx.maps) {
+            val cj = e.compilerJson ?: continue
+            val hashes = runCatching { JSONObject(cj).optJSONObject("snapshotHashes") }.getOrNull() ?: continue
+            val names = hashes.keys()
+            while (names.hasNext()) {
+                val srcName = names.next()
+                val recorded = hashes.optString(srcName).trim()
+                if (recorded.isEmpty()) continue
+                val srcEntry = idx.maps.firstOrNull { it.key == srcName || it.title == srcName } ?: continue
+                val srcModel = readDomain(srcEntry) ?: continue
+                if (StarScript.contentFingerprint(srcModel) != recorded) {
+                    out.getOrPut(e.key) { ArrayList() }.add(srcEntry.title)
+                }
+            }
+        }
+        return out
+    }
+
     private fun uniqueKey(base: String, idx: MapIndex): String {
         val used = idx.maps.map { it.key }.toHashSet()
         val candidate = base.trim().ifBlank { "domain" }
@@ -845,6 +975,7 @@ class StarMapStore(context: Context) {
             pinnedAt = old.pinnedAt,
             archivedAt = old.archivedAt,
             lastOpenedAt = old.lastOpenedAt,
+            compilerJson = old.compilerJson,
         )
         val at = idx.maps.indexOfFirst { it.key == old.key }
         if (at >= 0) idx.maps[at] = entry
@@ -1021,8 +1152,10 @@ class StarMapStore(context: Context) {
         val idx = readIndex()
         val entry = idx.maps.firstOrNull { it.key == key } ?: return
         idx.maps.removeAll { it.key == key }
-        if (entry.source == SOURCE_PRESET) {
+        if (entry.source == SOURCE_PRESET || presetAssetOf(key) != null) {
+            // 预置域（含被改过而转成手动的预置域）删除后不再自动加回，但记进 dismissed 以便恢复页找回
             idx.dismissedPresets.add(key)
+            idx.dismissedPresetStars.remove(key)
         } else {
             // 手动导入的星图删除后留墓碑，局域网同步时把删除传给另一台手机
             val stamp = System.currentTimeMillis()
@@ -1146,6 +1279,7 @@ class StarMapStore(context: Context) {
             pinnedAt = existing?.pinnedAt ?: 0L,
             archivedAt = existing?.archivedAt ?: 0L,
             lastOpenedAt = existing?.lastOpenedAt ?: 0L,
+            compilerJson = parsed.compiler,
         )
         val at = idx.maps.indexOfFirst { it.key == key }
         if (at >= 0) idx.maps[at] = entry else idx.maps.add(entry)
@@ -1353,6 +1487,7 @@ class StarMapStore(context: Context) {
                 pinnedAt = existing?.pinnedAt ?: 0L,
                 archivedAt = existing?.archivedAt ?: 0L,
                 lastOpenedAt = existing?.lastOpenedAt ?: 0L,
+                compilerJson = existing?.compilerJson,
             )
             newManual.add(entry)
             // 同名预置星图若被手动星图占用 key，以同步来的手动星图为准
@@ -1641,6 +1776,7 @@ class StarMapStore(context: Context) {
             }
             val warnings = ArrayList<String>()
             var title = "我的星域"
+            var compilerJson: String? = null
             val nodesArr: JSONArray
             var prereqObj: JSONObject? = null
             var prereqArr: JSONArray? = null
@@ -1657,6 +1793,7 @@ class StarMapStore(context: Context) {
                 nodesArr = obj.optJSONArray("nodes")
                     ?: obj.optJSONArray("items")
                     ?: throw IllegalArgumentException("缺少 nodes 节点数组")
+                compilerJson = obj.optJSONObject("compiler")?.toString()
                 prereqObj = obj.optJSONObject("prereqs") ?: obj.optJSONObject("prerequisites")
                 prereqArr = obj.optJSONArray("prereqs") ?: obj.optJSONArray("prerequisites")
                 libraryArr = obj.optJSONArray("library")
@@ -1813,6 +1950,7 @@ class StarMapStore(context: Context) {
                 libraryRefCount = libraryRefCount,
                 unresolvedRefCount = unresolvedCount,
                 localCount = localDefs.size + inlineLibrary.size,
+                compiler = compilerJson,
             )
         }
 

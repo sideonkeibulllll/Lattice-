@@ -5,10 +5,11 @@ import com.yiyan.lattice.data.KnowledgeNode
 import com.yiyan.lattice.data.NodeRepository
 
 /**
- * 星图配色：
- * - 色相 = 章节（五颜六色，刻意避开绿色）
- * - 浓淡 = 前置就绪度（0% 接近灰淡，100% 最浓）
- * - 绿色只留给「已点亮」，琥珀色留给「现在适合学」
+ * 星图配色（状态优先）：
+ * - 已点亮 = 主题色（六套强调色各自成一片星海）
+ * - 待复习 = 中性底混 30% 主题色，琥珀虚线提示
+ * - 未探索 = 中性雾卡 + 左侧章节色签 + 章节色描边（浓淡 = 前置就绪度）
+ * - 章节色只做色签与描边；琥珀只留给「现在适合学」和「只看ta」目标
  */
 object GraphPalette {
     private val HUES_LIGHT = listOf(
@@ -55,10 +56,15 @@ object GraphPalette {
         return categoryColor(categoryIndex["$subject|$category"] ?: 0, dark)
     }
 
-    /** 就绪度 0 → 淡（接近中性），1 → 章节色最浓 */
-    fun readinessFill(hue: Color, readiness: Float, dark: Boolean): Color {
-        val neutral = if (dark) Color(0xFF1A2422) else Color(0xFFF0F3F1)
-        val t = 0.16f + 0.84f * readiness.coerceIn(0f, 1f)
-        return mix(neutral, hue, t)
-    }
+    /** 已点亮：主题色星体 */
+    fun litFill(primary: Color): Color = primary
+
+    /** 待复习：中性底混 30% 主题色，交给琥珀虚线描边提醒 */
+    fun dimFill(surfaceLow: Color, primary: Color): Color = mix(surfaceLow, primary, 0.30f)
+
+    /** 未探索：中性雾卡，章节色只渗入一点点色温 */
+    fun fogFill(surfaceLow: Color, hue: Color): Color = mix(surfaceLow, hue, 0.07f)
+
+    /** 未探索描边透明度：0 → 0.16（雾），1 → 0.66（前置齐了） */
+    fun fogStrokeAlpha(readiness: Float): Float = 0.16f + 0.5f * readiness.coerceIn(0f, 1f)
 }

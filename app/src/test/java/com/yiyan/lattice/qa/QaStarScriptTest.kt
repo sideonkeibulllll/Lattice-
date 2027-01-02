@@ -213,4 +213,38 @@ class QaStarScriptTest {
         assertTrue(compile("   ").domain == null)
         assertTrue(compile("   ").diagnostics.any { it.isError })
     }
+
+    @Test
+    fun contentFingerprint_tracksContentNotTitle() {
+        val base = StarScript.contentFingerprint(sourceDomain)
+        // 改名不算内容变化
+        assertEquals(base, StarScript.contentFingerprint(sourceDomain.copy(title = "换个名字")))
+        // 节点名字变了 → 指纹变
+        val renamed = sourceDomain.copy(nodes = sourceDomain.nodes.map { it.copy(name = "组块化（改）") })
+        assertNotEquals(base, StarScript.contentFingerprint(renamed))
+        // 前置关系变了 → 指纹变
+        val edge = sourceDomain.copy(prereqs = mapOf("mem-1" to listOf("x")))
+        assertNotEquals(base, StarScript.contentFingerprint(edge))
+        // 节点顺序无关（按 id 排序）
+        val two = sourceDomain.copy(
+            nodes = sourceDomain.nodes + sourceDomain.nodes.first().copy(id = "mem-2", name = "第二颗"),
+        )
+        assertEquals(
+            StarScript.contentFingerprint(two),
+            StarScript.contentFingerprint(two.copy(nodes = two.nodes.reversed())),
+        )
+    }
+
+    @Test
+    fun snapshotHashes_recordedAtCompile_andInJson() {
+        val r = compile()
+        assertTrue(r.diagnostics.none { it.isError })
+        assertEquals(StarScript.contentFingerprint(sourceDomain), r.snapshotHashes["思维方法"])
+        val compiler = JSONObject(StarScript.toLatticeMapJson(r, source)).getJSONObject("compiler")
+        val hashes = compiler.getJSONObject("snapshotHashes")
+        assertEquals(StarScript.contentFingerprint(sourceDomain), hashes.getString("思维方法"))
+        // 上游星域内容一变，指纹就对不上了
+        val changed = sourceDomain.copy(nodes = sourceDomain.nodes.map { it.copy(description = "改过的描述") })
+        assertNotEquals(r.snapshotHashes["思维方法"], StarScript.contentFingerprint(changed))
+    }
 }

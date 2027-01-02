@@ -248,6 +248,28 @@ class QaStarDomainOpsTest {
     }
 
     @Test
+    fun matchDeletedPresetSubject_exactNameWins() {
+        val preset = domain(n("a1", "思维宫殿"), n("b1", "涛哥169"), n("b2", "涛哥169"))
+        assertEquals("涛哥169", StarDomainOps.matchDeletedPresetSubject(preset, "涛哥169", setOf("b1", "b2")))
+    }
+
+    @Test
+    fun matchDeletedPresetSubject_fallsBackToNodeIdOverlapForRenamedStar() {
+        val preset = domain(n("a1", "思维宫殿"), n("b1", "涛哥169"), n("b2", "涛哥169"))
+        // 删掉的星图改过名：按被删节点 id 的交集找回预置里对应的星图名
+        assertEquals("涛哥169", StarDomainOps.matchDeletedPresetSubject(preset, "我的涛哥", setOf("b1", "b2")))
+        assertEquals("思维宫殿", StarDomainOps.matchDeletedPresetSubject(preset, "改名了", setOf("a1")))
+    }
+
+    @Test
+    fun matchDeletedPresetSubject_returnsNullWhenNotInPreset() {
+        val preset = domain(n("a1", "思维宫殿"), n("b1", "涛哥169"))
+        assertNull(StarDomainOps.matchDeletedPresetSubject(preset, "自建星图", setOf("x9")))
+        assertNull(StarDomainOps.matchDeletedPresetSubject(preset, "自建星图", emptySet()))
+        assertNull(StarDomainOps.matchDeletedPresetSubject(domain(), "任意", setOf("a1")))
+    }
+
+    @Test
     fun imageFilesOf_collectsOnlyRequestedNodes() {
         val raw = JSONObject(progress(records = mapOf("a" to (1L to "A"))).let { s ->
             JSONObject(s).apply {

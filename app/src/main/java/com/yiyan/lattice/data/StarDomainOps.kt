@@ -36,6 +36,29 @@ object StarDomainOps {
     /** 星图列表：按节点数组里首次出现的顺序 */
     fun subjectsOf(nodes: List<KnowledgeNode>): List<String> = nodes.map { it.subject }.distinct()
 
+    /**
+     * 找出「被删的星图」对应 APK 预置里的哪张星图：
+     * 先按同名 subject 精确匹配；找不到（星图被改过名）时按被删节点 id 的交集找命中最多的一张。
+     * 返回 null 表示这份预置里没有对应星图（删的不是预置星图）。
+     */
+    fun matchDeletedPresetSubject(
+        preset: StarDomainModel,
+        deletedSubject: String,
+        removedNodeIds: Set<String>,
+    ): String? {
+        val subjects = subjectsOf(preset.nodes)
+        if (subjects.isEmpty()) return null
+        if (deletedSubject in subjects) return deletedSubject
+        if (removedNodeIds.isEmpty()) return null
+        val overlap = LinkedHashMap<String, Int>()
+        preset.nodes.forEach { n ->
+            if (n.id in removedNodeIds) overlap[n.subject] = (overlap[n.subject] ?: 0) + 1
+        }
+        return overlap.entries
+            .sortedWith(compareByDescending<Map.Entry<String, Int>> { it.value }.thenBy { it.key })
+            .firstOrNull()?.key
+    }
+
     /** 去掉端点已不存在的边、自环与重复边 */
     fun prune(nodes: List<KnowledgeNode>, prereqs: Map<String, List<String>>): Map<String, List<String>> {
         val ids = nodes.map { it.id }.toHashSet()

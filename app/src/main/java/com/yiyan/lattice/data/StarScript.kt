@@ -398,6 +398,8 @@ object StarScript {
         val snapshotSources: List<String>,
         /** 引用清单：源星域/源星图/源节点 */
         val refSources: List<String>,
+        /** 快照时源星域的内容指纹：源域名 → 指纹（用于「上游已更新」提示） */
+        val snapshotHashes: Map<String, String> = emptyMap(),
     )
 
     data class Catalog(
@@ -454,6 +456,29 @@ object StarScript {
     }
 
     /**
+     * 星域内容指纹：按 id 排序的节点字段 + 排序后的前置关系（不含标题——改名不算内容变化）。
+     * 快照引用在编译时记下源星域的指纹，之后对比当前指纹即可知道「上游是否已更新」。
+     */
+    fun contentFingerprint(model: StarDomainModel): String {
+        val sb = StringBuilder()
+        model.nodes.sortedBy { it.id }.forEach { n ->
+            sb.append(
+                listOf(
+                    n.id, n.subject, n.category, n.name, n.level, n.tier, n.book, n.chapter,
+                    n.section.toString(), n.bvid, n.aid.toString(), n.page.toString(), n.part,
+                    n.durationSec.toString(), n.duration, n.customVideoUrl, n.description,
+                ).joinToString("\u0001"),
+            ).append('\n')
+        }
+        model.prereqs.toSortedMap().forEach { (to, list) ->
+            if (list.isNotEmpty()) {
+                sb.append(to).append('\u0002').append(list.sorted().distinct().joinToString("\u0001")).append('\n')
+            }
+        }
+        return sha256(sb.toString())
+    }
+
+    /**
      * 编译一份源文件。
      * resolveDomain：按名字查已存在的星域模型（供「取自」快照）；返回 null 表示该星域不存在。
      */
@@ -499,6 +524,7 @@ object StarScript {
         val snapshotNodes = ArrayList<KnowledgeNode>()
         val snapshotSources = ArrayList<String>()
         val refSources = ArrayList<String>()
+        val snapshotHashes = LinkedHashMap<String, String>()
         val snapshotByName = HashMap<String, KnowledgeNode>() // 规范短名 → 节点
         decl.snapshots.forEach { snap ->
             val srcName = slug(snap.sourceDomain)
@@ -508,6 +534,7 @@ object StarScript {
                 return@forEach
             }
             if (srcName !in snapshotSources) snapshotSources.add(srcName)
+            if (srcName !in snapshotHashes) snapshotHashes[srcName] = contentFingerprint(src)
             val intoStar = slug(snap.intoStar).ifBlank { DEFAULT_SNAPSHOT_STAR }
             val byStar = HashMap<String, List<KnowledgeNode>>()
             subjectsOf(src.nodes).forEach { s -> byStar[s] = src.nodes.filter { it.subject == s } }
@@ -613,7 +640,7 @@ object StarScript {
 
         if (nodes.isEmpty()) {
             diagnostics.add(err(decl.line, "整个星域里没有一颗星（检查「节点」是否写了）"))
-            return CompileResult(null, decl.version, diagnostics, snapshotSources, refSources)
+            return CompileResult(null, decl.version, diagnostics, snapshotSources, refSources, snapshotHashes)
         }
 
         // 前置解析：短名（当前星图）→ 全域唯一短名 → 跨星图限定名 → 快照短名
@@ -683,7 +710,7 @@ object StarScript {
         }
 
         val model = StarDomainModel(decl.name.trim().ifBlank { "我的星域" }, nodes, pruned)
-        return CompileResult(model, decl.version, diagnostics, snapshotSources, refSources)
+        return CompileResult(model, decl.version, diagnostics, snapshotSources, refSources, snapshotHashes)
     }
 
     private fun subjectsOf(nodes: List<KnowledgeNode>): List<String> = nodes.map { it.subject }.distinct()
@@ -758,6 +785,9 @@ object StarScript {
                 put("sourceHash", sha256(sourceText))
                 put("snapshotSources", JSONArray(result.snapshotSources))
                 put("refSources", JSONArray(result.refSources))
+                if (result.snapshotHashes.isNotEmpty()) {
+                    put("snapshotHashes", JSONObject(result.snapshotHashes))
+                }
             },
         )
         return root.toString()
