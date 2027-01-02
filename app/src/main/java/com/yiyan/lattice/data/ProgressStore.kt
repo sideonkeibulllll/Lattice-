@@ -5,6 +5,8 @@ import android.net.Uri
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yiyan.lattice.sync.Stamp
+import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -32,6 +34,18 @@ data class NodeRecord(
     val reviews: Int = 0,
     /** 存在 filesDir/node_images 下的原图文件名列表，空列表表示没配图 */
     val imageFiles: List<String> = emptyList(),
+)
+
+/** 节点同步元信息：state = lit / fogged / none（清空墓碑），stamp 用于后写胜出比较 */
+data class NodeMeta(val state: String, val stamp: Stamp)
+
+/** 某个 namespace 的同步快照（同步层读写用） */
+data class ProgressSyncSnapshot(
+    val groupDiag: Map<String, DiagLevel>,
+    val diagMeta: Map<String, Stamp>,
+    val records: Map<String, NodeRecord>,
+    val fogged: Set<String>,
+    val nodeMeta: Map<String, NodeMeta>,
 )
 
 /** 艾宾浩斯遗忘曲线复习间隔：1 → 2 → 4 → 7 → 15 → 30 → 60 → 120 天 */
@@ -66,10 +80,24 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
     var fogged by mutableStateOf<Set<String>>(emptySet())
         private set
 
+    /** 每个分组的最后修改时间戳（含清除诊断留下的墓碑） */
+    var diagMeta by mutableStateOf<Map<String, Stamp>>(emptyMap())
+        private set
+
+    /** 每颗星的同步元信息（含雾区、清空墓碑） */
+    var nodeMeta by mutableStateOf<Map<String, NodeMeta>>(emptyMap())
+        private set
+
+    private val deviceId: String get() = SyncPrefs.deviceId(appContext)
+
+    private fun stampOf(at: Long = System.currentTimeMillis()): Stamp = Stamp(at, deviceId)
+
     private data class ParsedState(
         val groupDiag: Map<String, DiagLevel>,
         val records: Map<String, NodeRecord>,
         val fogged: Set<String>,
+        val diagMeta: Map<String, Stamp>,
+        val nodeMeta: Map<String, NodeMeta>,
     )
 
     init {
@@ -83,6 +111,8 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         groupDiag = parsed.groupDiag
         records = parsed.records
         fogged = parsed.fogged
+        diagMeta = parsed.diagMeta
+        nodeMeta = parsed.nodeMeta
     }
 
     private fun parseState(raw: String): ParsedState? {
@@ -128,7 +158,32 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
             root.optJSONArray("fogged")?.let { arr ->
                 for (i in 0 until arr.length()) fog.add(arr.optString(i))
             }
-            ParsedState(gd, rec, fog)
+            val dm = HashMap<String, Stamp>()
+            root.optJSONObject("diagMeta")?.let { obj ->
+                val ks = obj.keys()
+                while (ks.hasNext()) {
+                    val k = ks.next()
+                    val o = obj.optJSONObject(k) ?: continue
+                    dm[k] = Stamp(o.optLong("at", 0L), o.optString("by", ""))
+                }
+            }
+            val nm = HashMap<String, NodeMeta>()
+            root.optJSONObject("nodeMeta")?.let { obj ->
+                val ks = obj.keys()
+                while (ks.hasNext()) {
+                    val k = ks.next()
+                    val o = obj.optJSONObject(k) ?: continue
+                    val state = o.optString("state")
+                    if (state.isNotBlank()) {
+                        nm[k] = NodeMeta(state, Stamp(o.optLong("at", 0L), o.optString("by", "")))
+                    }
+                }
+            }
+            // 旧数据兜底：没有元信息的单元格用现有字段补一个时间戳
+            gd.keys.forEach { k -> if (k !in dm) dm[k] = Stamp(0L, "") }
+            rec.forEach { (k, r) -> if (k !in nm) nm[k] = NodeMeta("lit", Stamp(r.litAt, "")) }
+            fog.forEach { k -> if (k !in nm) nm[k] = NodeMeta("fogged", Stamp(0L, "")) }
+            ParsedState(gd, rec, fog, dm, nm)
         } catch (_: Exception) {
             null
         }
@@ -155,6 +210,21 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         }
         root.put("records", recObj)
         root.put("fogged", JSONArray(fogged.toList()))
+        val dmObj = JSONObject()
+        diagMeta.forEach { (k, s) -> dmObj.put(k, s.toJson()) }
+        root.put("diagMeta", dmObj)
+        val nmObj = JSONObject()
+        nodeMeta.forEach { (k, m) ->
+            nmObj.put(
+                k,
+                JSONObject().apply {
+                    put("state", m.state)
+                    put("at", m.stamp.at)
+                    put("by", m.stamp.by)
+                },
+            )
+        }
+        root.put("nodeMeta", nmObj)
         return root
     }
 
@@ -168,9 +238,25 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
     /** 把备份里的 data.json 应用到当前状态（配图由 BackupStore 同步）；返回是否解析成功 */
     fun restoreFromBackupRaw(raw: String): Boolean {
         val parsed = parseState(raw) ?: return false
+        val now = System.currentTimeMillis()
+        val stamp = stampOf(now)
+        // 恢复后所有格子都算作本机新写入；被恢复过程移除的格子留下墓碑，避免同步时被旧数据拉回
+        val newDiagMeta = HashMap<String, Stamp>()
+        (groupDiag.keys + parsed.groupDiag.keys).forEach { k -> newDiagMeta[k] = stamp }
+        val newNodeMeta = HashMap<String, NodeMeta>()
+        (records.keys + fogged + parsed.records.keys + parsed.fogged).forEach { id ->
+            val state = when {
+                id in parsed.records -> "lit"
+                id in parsed.fogged -> "fogged"
+                else -> "none"
+            }
+            newNodeMeta[id] = NodeMeta(state, stamp)
+        }
         groupDiag = parsed.groupDiag
         records = parsed.records
         fogged = parsed.fogged
+        diagMeta = newDiagMeta
+        nodeMeta = newNodeMeta
         persist()
         return true
     }
@@ -194,6 +280,7 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         val next = groupDiag.toMutableMap()
         if (level == null) next.remove(groupKey) else next[groupKey] = level
         groupDiag = next
+        diagMeta = diagMeta + (groupKey to stampOf())
         persist()
         backup.recordSetGroupDiag(groupKey, level)
     }
@@ -213,6 +300,7 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         )
         records = records + (node.id to rec)
         fogged = fogged - node.id
+        nodeMeta = nodeMeta + (node.id to NodeMeta("lit", stampOf(now)))
         persist()
         backup.recordLightUp(node.id, note.trim(), now, newImages)
     }
@@ -228,6 +316,7 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
                 reviews = rec.reviews + 1,
             )
         )
+        nodeMeta = nodeMeta + (nodeId to NodeMeta("lit", stampOf(now)))
         persist()
         backup.recordReviewRemember(nodeId, now)
     }
@@ -237,6 +326,7 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         records[nodeId]?.imageFiles?.forEach { deleteImage(it) }
         records = records - nodeId
         fogged = fogged + nodeId
+        nodeMeta = nodeMeta + (nodeId to NodeMeta("fogged", stampOf()))
         persist()
         backup.recordReviewForget(nodeId)
     }
@@ -290,6 +380,7 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         val rec = records[nodeId] ?: return
         if (rec.imageFiles == files) return
         records = records + (nodeId to rec.copy(imageFiles = files))
+        nodeMeta = nodeMeta + (nodeId to NodeMeta("lit", stampOf()))
         persist()
         backup.recordUpdateImages(nodeId, files)
     }
@@ -305,10 +396,49 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
     fun isDiagnosedAny(): Boolean = groupDiag.isNotEmpty()
 
     fun resetAll() {
+        val stamp = stampOf()
+        val newDiagMeta = diagMeta.toMutableMap()
+        groupDiag.keys.forEach { k -> newDiagMeta[k] = stamp }
+        val newNodeMeta = nodeMeta.toMutableMap()
+        (records.keys + fogged).forEach { id -> newNodeMeta[id] = NodeMeta("none", stamp) }
+        diagMeta = newDiagMeta
+        nodeMeta = newNodeMeta
         groupDiag = emptyMap()
         records = emptyMap()
         fogged = emptySet()
         runCatching { File(appContext.filesDir, imagesDirName).deleteRecursively() }
-        prefs.edit().remove("data").apply()
+        // 保留墓碑与元信息，同步时能把「清空」传给另一台手机；清空后再写入内容也从头开始
+        persist()
+    }
+
+    /** 同步快照：当前 ns 的全部单元格原始数据 */
+    fun syncSnapshot(): ProgressSyncSnapshot = ProgressSyncSnapshot(
+        groupDiag = groupDiag,
+        diagMeta = diagMeta,
+        records = records,
+        fogged = fogged,
+        nodeMeta = nodeMeta,
+    )
+
+    /**
+     * 应用同步合并结果：整份替换这个 ns 的状态（合并结果已包含双方所有单元格与墓碑）。
+     * 不再被任何点亮记录引用的本地配图会被清掉。
+     */
+    fun applySync(
+        groupDiag: Map<String, DiagLevel>,
+        diagMeta: Map<String, Stamp>,
+        records: Map<String, NodeRecord>,
+        fogged: Set<String>,
+        nodeMeta: Map<String, NodeMeta>,
+    ) {
+        val oldImages = this.records.values.flatMap { it.imageFiles }.toSet()
+        val newImages = records.values.flatMap { it.imageFiles }.toSet()
+        (oldImages - newImages).forEach { deleteImage(it) }
+        this.groupDiag = groupDiag
+        this.diagMeta = diagMeta
+        this.records = records
+        this.fogged = fogged
+        this.nodeMeta = nodeMeta
+        persist()
     }
 }

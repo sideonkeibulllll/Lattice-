@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yiyan.lattice.sync.Stamp
+import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONArray
 import org.json.JSONObject
 import java.time.LocalDate
@@ -34,6 +36,9 @@ data class TaskAnchor(
     /** 锚点的补充描述 */
     val note: String = "",
     val done: Boolean = false,
+    /** 同步时间戳（最后修改） */
+    val updatedAt: Long = 0L,
+    val updatedBy: String = "",
 )
 
 /** 任务清单画布里的临时节点，不进入学科星图，也不参与学科进度/前置计算 */
@@ -49,6 +54,9 @@ data class TaskNode(
     /** 画布世界坐标（单位 dp），左上角 */
     val x: Float = 0f,
     val y: Float = 0f,
+    /** 同步时间戳（最后修改） */
+    val updatedAt: Long = 0L,
+    val updatedBy: String = "",
 )
 
 sealed class AddToTaskResult {
@@ -101,16 +109,34 @@ fun parseBilibiliShare(raw: String): ParsedVideo? {
     return ParsedVideo(title = title, url = url, rawText = text)
 }
 
+/** 已删除锚点的墓碑（同步用，记录它属于哪个任务） */
+data class AnchorTomb(val taskId: String, val stamp: Stamp)
+
+/** 清单同步快照（同步层读写用） */
+data class TaskSyncSnapshot(
+    val nodes: List<TaskNode>,
+    val nodeTombstones: Map<String, Stamp>,
+    val anchorTombstones: Map<String, AnchorTomb>,
+)
+
 /** 临时任务节点的本地存储 */
 class TaskStore(context: Context) {
+    private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("lattice_tasks", Context.MODE_PRIVATE)
 
     var nodes by mutableStateOf<List<TaskNode>>(emptyList())
         private set
 
+    private var nodeTombstones: MutableMap<String, Stamp> = HashMap()
+    private var anchorTombstones: MutableMap<String, AnchorTomb> = HashMap()
+
     init {
         load()
+        loadTombstones()
     }
+
+    private fun devId(): String = SyncPrefs.deviceId(appContext)
+    private fun stampNow(at: Long = System.currentTimeMillis()): Stamp = Stamp(at, devId())
 
     private fun load() {
         val raw = prefs.getString("data", null) ?: return
@@ -136,6 +162,8 @@ class TaskStore(context: Context) {
                                 color = ao.optString("color"),
                                 note = ao.optString("note"),
                                 done = ao.optBoolean("done", false),
+                                updatedAt = ao.optLong("updatedAt", 0L),
+                                updatedBy = ao.optString("updatedBy", ""),
                             )
                         )
                     }
@@ -162,6 +190,8 @@ class TaskStore(context: Context) {
                         dateKey = o.optString("dateKey"),
                         x = o.optDouble("x", 0.0).toFloat(),
                         y = o.optDouble("y", 0.0).toFloat(),
+                        updatedAt = o.optLong("updatedAt", 0L),
+                        updatedBy = o.optString("updatedBy", ""),
                     )
                 )
             }
@@ -169,6 +199,56 @@ class TaskStore(context: Context) {
         } catch (_: Exception) {
             // 数据损坏时忽略
         }
+    }
+
+    private fun loadTombstones() {
+        val raw = prefs.getString("tombstones", null) ?: return
+        runCatching {
+            val root = JSONObject(raw)
+            val nt = HashMap<String, Stamp>()
+            root.optJSONObject("nodes")?.let { obj ->
+                val ks = obj.keys()
+                while (ks.hasNext()) {
+                    val k = ks.next()
+                    val o = obj.optJSONObject(k) ?: continue
+                    nt[k] = Stamp(o.optLong("at", 0L), o.optString("by", ""))
+                }
+            }
+            val at = HashMap<String, AnchorTomb>()
+            root.optJSONObject("anchors")?.let { obj ->
+                val ks = obj.keys()
+                while (ks.hasNext()) {
+                    val k = ks.next()
+                    val o = obj.optJSONObject(k) ?: continue
+                    val taskId = o.optString("taskId")
+                    if (taskId.isNotBlank()) {
+                        at[k] = AnchorTomb(taskId, Stamp(o.optLong("at", 0L), o.optString("by", "")))
+                    }
+                }
+            }
+            nodeTombstones = nt
+            anchorTombstones = at
+        }
+    }
+
+    private fun persistTombstones() {
+        val root = JSONObject()
+        val nt = JSONObject()
+        nodeTombstones.forEach { (k, s) -> nt.put(k, s.toJson()) }
+        val at = JSONObject()
+        anchorTombstones.forEach { (k, t) ->
+            at.put(
+                k,
+                JSONObject().apply {
+                    put("taskId", t.taskId)
+                    put("at", t.stamp.at)
+                    put("by", t.stamp.by)
+                },
+            )
+        }
+        root.put("nodes", nt)
+        root.put("anchors", at)
+        prefs.edit().putString("tombstones", root.toString()).apply()
     }
 
     fun save() {
@@ -187,6 +267,8 @@ class TaskStore(context: Context) {
                         put("color", a.color)
                         put("note", a.note)
                         put("done", a.done)
+                        put("updatedAt", a.updatedAt)
+                        put("updatedBy", a.updatedBy)
                     }
                 )
             }
@@ -201,6 +283,8 @@ class TaskStore(context: Context) {
                     put("dateKey", n.dateKey)
                     put("x", n.x.toDouble())
                     put("y", n.y.toDouble())
+                    put("updatedAt", n.updatedAt)
+                    put("updatedBy", n.updatedBy)
                 }
             )
         }
@@ -208,6 +292,9 @@ class TaskStore(context: Context) {
     }
 
     fun nodeById(id: String): TaskNode? = nodes.firstOrNull { it.id == id }
+
+    private fun stampAnchor(a: TaskAnchor, stamp: Stamp): TaskAnchor =
+        a.copy(updatedAt = stamp.at, updatedBy = stamp.by)
 
     fun addNode(
         title: String,
@@ -219,16 +306,19 @@ class TaskStore(context: Context) {
         x: Float,
         y: Float,
     ): TaskNode {
+        val stamp = stampNow()
         val node = TaskNode(
             id = UUID.randomUUID().toString(),
             title = title,
             note = note,
-            anchors = anchors,
+            anchors = anchors.map { stampAnchor(it, stamp) },
             color = color,
             done = done,
             dateKey = dateKey,
             x = x,
             y = y,
+            updatedAt = stamp.at,
+            updatedBy = stamp.by,
         )
         nodes = nodes + node
         save()
@@ -236,20 +326,50 @@ class TaskStore(context: Context) {
     }
 
     fun updateNode(node: TaskNode) {
-        nodes = nodes.map { if (it.id == node.id) node else it }
+        val stamp = stampNow()
+        val existing = nodes.firstOrNull { it.id == node.id }
+        val oldAnchors = existing?.anchors?.associateBy { it.id } ?: emptyMap()
+        var tombChanged = false
+        val newAnchors = node.anchors.map { a ->
+            val old = oldAnchors[a.id]
+            if (old != null && old.copy(updatedAt = 0L, updatedBy = "") == a.copy(updatedAt = 0L, updatedBy = "")) {
+                old
+            } else {
+                stampAnchor(a, stamp)
+            }
+        }
+        oldAnchors.keys.filter { id -> newAnchors.none { it.id == id } }.forEach { id ->
+            anchorTombstones[id] = AnchorTomb(node.id, stamp)
+            tombChanged = true
+        }
+        if (tombChanged) persistTombstones()
+        val stamped = node.copy(
+            anchors = newAnchors,
+            updatedAt = stamp.at,
+            updatedBy = stamp.by,
+        )
+        nodes = nodes.map { if (it.id == node.id) stamped else it }
         save()
     }
 
     fun toggleTaskDone(id: String) {
-        nodes = nodes.map { if (it.id == id) it.copy(done = !it.done) else it }
+        val stamp = stampNow()
+        nodes = nodes.map {
+            if (it.id == id) it.copy(done = !it.done, updatedAt = stamp.at, updatedBy = stamp.by) else it
+        }
         save()
     }
 
     fun toggleAnchorDone(taskId: String, anchorId: String) {
+        val stamp = stampNow()
         nodes = nodes.map { n ->
             if (n.id == taskId) {
                 n.copy(anchors = n.anchors.map {
-                    if (it.id == anchorId) it.copy(done = !it.done) else it
+                    if (it.id == anchorId) {
+                        it.copy(done = !it.done, updatedAt = stamp.at, updatedBy = stamp.by)
+                    } else {
+                        it
+                    }
                 })
             } else {
                 n
@@ -259,9 +379,11 @@ class TaskStore(context: Context) {
     }
 
     fun updateAnchor(taskId: String, anchor: TaskAnchor) {
+        val stamp = stampNow()
+        val stamped = stampAnchor(anchor, stamp)
         nodes = nodes.map { n ->
             if (n.id == taskId) {
-                n.copy(anchors = n.anchors.map { if (it.id == anchor.id) anchor else it })
+                n.copy(anchors = n.anchors.map { if (it.id == anchor.id) stamped else it })
             } else {
                 n
             }
@@ -270,20 +392,33 @@ class TaskStore(context: Context) {
     }
 
     fun deleteAnchor(taskId: String, anchorId: String) {
+        val stamp = stampNow()
+        anchorTombstones[anchorId] = AnchorTomb(taskId, stamp)
+        persistTombstones()
         nodes = nodes.map { n ->
             if (n.id == taskId) n.copy(anchors = n.anchors.filterNot { it.id == anchorId }) else n
         }
         save()
     }
 
-    /** 拖动时高频调用，只改状态不落盘；松手后调 save() */
+    /** 拖动时高频调用；位置变化也算修改，顺带刷新时间戳 */
     fun moveNodeBy(id: String, dx: Float, dy: Float) {
+        val stamp = stampNow()
         nodes = nodes.map {
-            if (it.id == id) it.copy(x = it.x + dx, y = it.y + dy) else it
+            if (it.id == id) {
+                it.copy(x = it.x + dx, y = it.y + dy, updatedAt = stamp.at, updatedBy = stamp.by)
+            } else {
+                it
+            }
         }
     }
 
     fun deleteNode(id: String) {
+        val stamp = stampNow()
+        val target = nodes.firstOrNull { it.id == id } ?: return
+        nodeTombstones[id] = stamp
+        target.anchors.forEach { a -> anchorTombstones[a.id] = AnchorTomb(id, stamp) }
+        persistTombstones()
         nodes = nodes.filterNot { it.id == id }
         save()
     }
@@ -323,13 +458,16 @@ class TaskStore(context: Context) {
             label = node.name,
         )
         val (x, y) = nextFreeCell()
+        val stamp = stampNow()
         val created = TaskNode(
             id = UUID.randomUUID().toString(),
             title = dateLabel,
-            anchors = listOf(anchor),
+            anchors = listOf(stampAnchor(anchor, stamp)),
             dateKey = dateKey,
             x = x,
             y = y,
+            updatedAt = stamp.at,
+            updatedBy = stamp.by,
         )
         nodes = nodes + created
         save()
@@ -360,10 +498,33 @@ class TaskStore(context: Context) {
             y += rowHeight
             i += cols
         }
+        val stamp = stampNow()
         nodes = nodes.map { n ->
-            positions[n.id]?.let { n.copy(x = it.first, y = it.second) } ?: n
+            positions[n.id]?.let {
+                n.copy(x = it.first, y = it.second, updatedAt = stamp.at, updatedBy = stamp.by)
+            } ?: n
         }
         save()
+    }
+
+    /** 同步快照 */
+    fun syncSnapshot(): TaskSyncSnapshot = TaskSyncSnapshot(
+        nodes = nodes,
+        nodeTombstones = HashMap(nodeTombstones),
+        anchorTombstones = HashMap(anchorTombstones),
+    )
+
+    /** 应用同步合并结果（合并结果已包含双方所有任务/锚点/墓碑） */
+    fun applySync(
+        nodes: List<TaskNode>,
+        nodeTombstones: Map<String, Stamp>,
+        anchorTombstones: Map<String, AnchorTomb>,
+    ) {
+        this.nodes = nodes
+        this.nodeTombstones = HashMap(nodeTombstones)
+        this.anchorTombstones = HashMap(anchorTombstones)
+        save()
+        persistTombstones()
     }
 
     private fun itemHeight(node: TaskNode): Float {

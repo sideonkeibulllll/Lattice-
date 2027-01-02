@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yiyan.lattice.sync.Stamp
+import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONObject
 import java.time.LocalDate
 
@@ -94,11 +96,18 @@ object TeachingPlan {
     }
 }
 
+/** 教学阶段的同步快照 */
+data class PlanSyncSnapshot(val phases: Map<String, Int>, val meta: Map<String, Stamp>)
+
 /** 每个学科的预期教学阶段，存在本地 */
 class TeachingPlanStore(context: Context) {
+    private val appContext = context.applicationContext
     private val prefs = context.getSharedPreferences("lattice_plan", Context.MODE_PRIVATE)
 
     var phases by mutableStateOf<Map<String, Int>>(emptyMap())
+        private set
+
+    var phaseMeta by mutableStateOf<Map<String, Stamp>>(emptyMap())
         private set
 
     init {
@@ -116,7 +125,17 @@ class TeachingPlanStore(context: Context) {
                 val k = keys.next()
                 map[k] = obj.optInt(k, TeachingPlan.defaultIndex())
             }
+            val meta = HashMap<String, Stamp>()
+            root.optJSONObject("meta")?.let { m ->
+                val mk = m.keys()
+                while (mk.hasNext()) {
+                    val k = mk.next()
+                    val o = m.optJSONObject(k) ?: continue
+                    meta[k] = Stamp(o.optLong("at", 0L), o.optString("by", ""))
+                }
+            }
             phases = map
+            phaseMeta = meta
         } catch (_: Exception) {
             // 忽略损坏数据
         }
@@ -125,7 +144,9 @@ class TeachingPlanStore(context: Context) {
     private fun persist() {
         val obj = JSONObject()
         phases.forEach { (k, v) -> obj.put(k, v) }
-        prefs.edit().putString("data", JSONObject().put("phases", obj).toString()).apply()
+        val meta = JSONObject()
+        phaseMeta.forEach { (k, v) -> meta.put(k, v.toJson()) }
+        prefs.edit().putString("data", JSONObject().put("phases", obj).put("meta", meta).toString()).apply()
     }
 
     fun phaseOf(subject: String): Int = phases[subject] ?: TeachingPlan.defaultIndex()
@@ -134,10 +155,19 @@ class TeachingPlanStore(context: Context) {
         val clamped = index.coerceIn(0, TeachingPlan.lastIndex)
         if (phaseOf(subject) == clamped && phases.containsKey(subject)) return
         phases = phases + (subject to clamped)
+        phaseMeta = phaseMeta + (subject to Stamp(System.currentTimeMillis(), SyncPrefs.deviceId(appContext)))
         persist()
     }
 
     fun phase(subject: String): TeachingPhase = TeachingPlan.phase(phaseOf(subject))
 
     fun expectedFraction(subject: String): Float = TeachingPlan.expectedFraction(phaseOf(subject))
+
+    fun syncSnapshot(): PlanSyncSnapshot = PlanSyncSnapshot(phases, phaseMeta)
+
+    fun applySync(phases: Map<String, Int>, meta: Map<String, Stamp>) {
+        this.phases = phases
+        this.phaseMeta = meta
+        persist()
+    }
 }

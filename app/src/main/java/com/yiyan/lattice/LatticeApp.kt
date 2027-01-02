@@ -41,6 +41,8 @@ import com.yiyan.lattice.data.StartupTrace
 import com.yiyan.lattice.data.TaskStore
 import com.yiyan.lattice.data.TeachingPlanStore
 import com.yiyan.lattice.data.ViewportStore
+import com.yiyan.lattice.sync.LiveStores
+import com.yiyan.lattice.sync.SyncEngine
 import com.yiyan.lattice.theme.ACCENTS
 import com.yiyan.lattice.theme.DEFAULT_ACCENT
 import com.yiyan.lattice.theme.GraphPalette
@@ -58,8 +60,10 @@ import com.yiyan.lattice.ui.NodeSheet
 import com.yiyan.lattice.ui.ReviewScreen
 import com.yiyan.lattice.ui.SearchSheet
 import com.yiyan.lattice.ui.StarMapScreen
+import com.yiyan.lattice.ui.SyncScreen
 import com.yiyan.lattice.ui.TaskCanvasScreen
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 private data class LoadedMap(
@@ -104,15 +108,18 @@ fun LatticeApp() {
         prefs.edit().putString("accent", accentId).putString("mode", modeKey).apply()
     }
 
-    val mapStore = remember { StarMapStore(ctx) }
+    val mapStore = remember { StarMapStore(ctx).also { LiveStores.mapStore = it } }
     var mapMode by remember { mutableStateOf(mapStore.activeMode) }
     var mapVersion by remember { mutableIntStateOf(0) }
     var presetReady by remember { mutableStateOf(false) }
     var loaded by remember { mutableStateOf<LoadedMap?>(null) }
     val viewStore = remember { ViewportStore(ctx) }
-    val planStore = remember { TeachingPlanStore(ctx) }
-    val taskStore = remember { TaskStore(ctx) }
+    val planStore = remember {
+        TeachingPlanStore(ctx).also { LiveStores.planStore = it }
+    }
+    val taskStore = remember { TaskStore(ctx).also { LiveStores.taskStore = it } }
     var tab by remember { mutableStateOf(0) }
+    var showSync by remember { mutableStateOf(false) }
     var subject by remember { mutableStateOf(viewStore.lastSubject ?: "数学") }
     var focusNodeId by remember { mutableStateOf<String?>(null) }
     var sheetNode by remember { mutableStateOf<KnowledgeNode?>(null) }
@@ -145,7 +152,10 @@ fun LatticeApp() {
             val custom = mapMode == StarMapStore.MODE_CUSTOM
             val n = mapStore.loadNodes()
             val g = mapStore.loadPrerequisiteGraph(n)
-            val s = ProgressStore(ctx, if (custom) mapStore.activeNamespace() else "builtin")
+            val ns = if (custom) mapStore.activeNamespace() else "builtin"
+            val s = ProgressStore(ctx, ns)
+            // 同步落地时优先改这个活着的进度 Store，界面跟着重组
+            LiveStores.registerProgress(ns, s)
             val subs = NodeRepository.subjectsOf(n)
             val ci = GraphPalette.buildCategoryIndex(n)
             val title = if (custom) mapStore.customTitle() else "内置六科"
@@ -193,6 +203,21 @@ fun LatticeApp() {
         ReviewNotifier.reschedule(ctx)
     }
 
+    // 同步落地后让界面重新加载（回调总在主线程）
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        LiveStores.onDataChanged = { reloadMap() }
+        onDispose { if (LiveStores.onDataChanged != null) LiveStores.onDataChanged = null }
+    }
+
+    // 自动同步：首帧与数据就绪后再等 2 秒，丢到后台线程做发现与静默合并，不拖慢启动
+    LaunchedEffect(loaded != null) {
+        if (loaded == null) return@LaunchedEffect
+        delay(2000)
+        withContext(Dispatchers.IO) {
+            runCatching { SyncEngine.maybeAutoSync(ctx) }
+        }
+    }
+
     fun navItems(badge: Int) = listOf(
         NavItem("星图", QIcons.star),
         NavItem("复习", QIcons.clock, badge = badge),
@@ -219,7 +244,12 @@ fun LatticeApp() {
         Box(Modifier.fillMaxSize().background(c.bg)) {
             LatticeBackdrop(Modifier.fillMaxSize())
 
-            if (data == null) {
+            if (showSync) {
+                SyncScreen(
+                    onBack = { showSync = false },
+                    onDataChanged = { reloadMap() },
+                )
+            } else if (data == null) {
                 // 首帧骨架：先出背景、标题和底部导航，数据就绪后再画星图
                 val statusTop = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
                 Column(
@@ -333,6 +363,7 @@ fun LatticeApp() {
                                 isCustomMap = isCustomMap,
                                 mapTitle = mapTitle,
                                 onMapChanged = { reloadMap() },
+                                onOpenSync = { showSync = true },
                             )
                         }
                     }

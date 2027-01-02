@@ -114,6 +114,7 @@ fun MeScreen(
     isCustomMap: Boolean,
     mapTitle: String,
     onMapChanged: () -> Unit,
+    onOpenSync: () -> Unit,
 ) {
     val c = LocalQ.current
     val ctx = LocalContext.current
@@ -917,11 +918,31 @@ fun MeScreen(
             SubHead(title = "数据", note = "DATA")
         }
 
+        item(key = "sync-entry") {
+            PressCard(onClick = onOpenSync, modifier = Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(QIcons.swap, contentDescription = null, tint = c.primary, modifier = Modifier.size(20.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("跨设备同步", style = QType.sub, color = c.ink)
+                        Spacer(Modifier.height(2.dp))
+                        Text(
+                            "两台手机选一台当主机、另一台当从机，在同一个 Wi-Fi 下直接合并进度、清单、教学阶段、自定义星图和配图；不经过互联网。",
+                            style = QType.small,
+                            color = c.inkSoft,
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
+                    Icon(QIcons.chevronRight, contentDescription = null, tint = c.inkFaint, modifier = Modifier.size(18.dp))
+                }
+            }
+        }
+
         item(key = "data") {
             Panel(padding = 14.dp) {
                 Column {
                     Text(
-                        "诊断结果、点亮的星、写下的一句话和配图都只存在这台手机里，不会上传。",
+                        "默认只存在这台手机里，不上传互联网；开启「跨设备同步」后，只会和你自己的另一台手机在局域网内合并。",
                         style = QType.small,
                         color = c.inkSoft,
                     )
@@ -1023,7 +1044,7 @@ fun MeScreen(
                     .padding(top = 16.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
-                Text("Lattice 1.7.2", style = QType.mono, color = c.inkFaint)
+                Text("Lattice 1.9.0", style = QType.mono, color = c.inkFaint)
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "把高中六科的知识，画成一片能被你亲手点亮的星空。",

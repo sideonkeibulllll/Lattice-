@@ -4,6 +4,8 @@ import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import com.yiyan.lattice.sync.Stamp
+import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
@@ -74,6 +76,8 @@ private data class MapEntry(
     val subjectCount: Int,
     val categoryCount: Int,
     val addedAt: Long,
+    val updatedAt: Long = 0L,
+    val updatedBy: String = "",
 ) {
     fun toJson(): JSONObject = JSONObject().apply {
         put("key", key)
@@ -87,6 +91,8 @@ private data class MapEntry(
         put("subjectCount", subjectCount)
         put("categoryCount", categoryCount)
         put("addedAt", addedAt)
+        put("updatedAt", updatedAt)
+        put("updatedBy", updatedBy)
     }
 
     companion object {
@@ -107,7 +113,34 @@ private data class MapEntry(
                 subjectCount = o.optInt("subjectCount", 0),
                 categoryCount = o.optInt("categoryCount", 0),
                 addedAt = o.optLong("addedAt", 0L),
+                updatedAt = o.optLong("updatedAt", 0L),
+                updatedBy = o.optString("updatedBy", ""),
             )
+        }
+    }
+}
+
+/** 手动删除星图留下的墓碑（同步用；预置星图的删除只在本机生效，不参与同步） */
+private data class MapTombstone(
+    val key: String,
+    val title: String,
+    val ns: String,
+    val at: Long,
+    val by: String,
+) {
+    fun toJson(): JSONObject = JSONObject().apply {
+        put("key", key)
+        put("title", title)
+        put("ns", ns)
+        put("at", at)
+        put("by", by)
+    }
+
+    companion object {
+        fun fromJson(o: JSONObject): MapTombstone? {
+            val key = o.optString("key").trim()
+            if (key.isEmpty()) return null
+            return MapTombstone(key, o.optString("title"), o.optString("ns"), o.optLong("at", 0L), o.optString("by", ""))
         }
     }
 }
@@ -115,7 +148,41 @@ private data class MapEntry(
 private class MapIndex {
     val maps = ArrayList<MapEntry>()
     val dismissedPresets = HashSet<String>()
+    val tombstones = ArrayList<MapTombstone>()
 }
+
+/** 自定义星图定义同步项 */
+data class MapSyncItem(
+    val key: String,
+    val title: String,
+    val source: String,
+    val ns: String,
+    val file: String,
+    val presetHash: String?,
+    val nodeCount: Int,
+    val edgeCount: Int,
+    val subjectCount: Int,
+    val categoryCount: Int,
+    val addedAt: Long,
+    val content: String,
+    val stamp: Stamp,
+)
+
+/** 星图删除墓碑同步项 */
+data class MapTombItem(val key: String, val title: String, val ns: String, val stamp: Stamp)
+
+/** 节点库条目同步项 */
+data class LibrarySyncItem(val node: KnowledgeNode, val stamp: Stamp)
+
+/** 自定义星图同步快照 */
+data class MapSyncSnapshot(
+    val maps: List<MapSyncItem>,
+    val tombstones: List<MapTombItem>,
+    val library: List<LibrarySyncItem>,
+)
+
+/** 某份星图（含预置星图）的进度同步定位：ns + 标题 + 星图定义内容（用来查节点名） */
+data class MapProgressTarget(val ns: String, val title: String, val content: String)
 
 private const val CUSTOM_DIR = "custom_maps"
 private const val INDEX_FILE = "index.json"
@@ -140,6 +207,11 @@ private fun parseIndexFile(filesDir: File): MapIndex {
         root.optJSONArray("dismissedPresets")?.let { arr ->
             for (i in 0 until arr.length()) {
                 arr.optString(i).takeIf { it.isNotBlank() }?.let { idx.dismissedPresets.add(it) }
+            }
+        }
+        root.optJSONArray("tombstones")?.let { arr ->
+            for (i in 0 until arr.length()) {
+                arr.optJSONObject(i)?.let { o -> MapTombstone.fromJson(o)?.let { idx.tombstones.add(it) } }
             }
         }
         idx
@@ -189,9 +261,12 @@ class StarMapStore(context: Context) {
             put("version", 1)
             put("maps", JSONArray().also { arr -> idx.maps.forEach { arr.put(it.toJson()) } })
             put("dismissedPresets", JSONArray().also { arr -> idx.dismissedPresets.forEach { arr.put(it) } })
+            put("tombstones", JSONArray().also { arr -> idx.tombstones.forEach { arr.put(it.toJson()) } })
         }
         writeAtomic(indexFile, root.toString())
     }
+
+    private fun devId(): String = SyncPrefs.deviceId(appContext)
 
     /** 我的星图列表（按加入顺序；预置星图在前，手动导入的追加在后） */
     fun listCustomMaps(): List<CustomMapInfo> {
@@ -346,7 +421,15 @@ class StarMapStore(context: Context) {
         val idx = readIndex()
         val entry = idx.maps.firstOrNull { it.key == key } ?: return
         idx.maps.removeAll { it.key == key }
-        if (entry.source == SOURCE_PRESET) idx.dismissedPresets.add(key)
+        if (entry.source == SOURCE_PRESET) {
+            idx.dismissedPresets.add(key)
+        } else {
+            // 手动导入的星图删除后留墓碑，局域网同步时把删除传给另一台手机
+            val stamp = System.currentTimeMillis()
+            val by = devId()
+            idx.tombstones.removeAll { it.key == key }
+            idx.tombstones.add(MapTombstone(key, entry.title, entry.ns, stamp, by))
+        }
         writeIndex(idx)
         runCatching { File(customDir, entry.file).delete() }
         cleanupNamespace(entry.ns)
@@ -444,6 +527,7 @@ class StarMapStore(context: Context) {
         // 本地定义与 library 区块进入持久节点库；引用来的节点不改写节点库
         mergeLibrary(parsed.seedNodes)
         val graph = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs)
+        val now = System.currentTimeMillis()
         val entry = MapEntry(
             key = key,
             title = parsed.title.ifBlank { "我的星图" },
@@ -455,10 +539,13 @@ class StarMapStore(context: Context) {
             edgeCount = graph.edgeCount,
             subjectCount = parsed.nodes.map { it.subject }.distinct().size,
             categoryCount = parsed.nodes.map { it.groupKey }.distinct().size,
-            addedAt = existing?.addedAt ?: System.currentTimeMillis(),
+            addedAt = existing?.addedAt ?: now,
+            updatedAt = now,
+            updatedBy = devId(),
         )
         val at = idx.maps.indexOfFirst { it.key == key }
         if (at >= 0) idx.maps[at] = entry else idx.maps.add(entry)
+        if (source == SOURCE_MANUAL) idx.tombstones.removeAll { it.key == key }
         return entry
     }
 
@@ -508,28 +595,167 @@ class StarMapStore(context: Context) {
         return digest.joinToString("") { "%02x".format(it) }
     }
 
-    private fun readLibraryNodes(): Map<String, KnowledgeNode> {
+    private fun readLibraryEntries(): Map<String, LibrarySyncItem> {
         val f = libraryFile
         if (!f.exists() || f.length() <= 0L) return emptyMap()
         val raw = runCatching { f.readText() }.getOrNull() ?: return emptyMap()
+        val root = runCatching { JSONObject(raw) }.getOrNull() ?: return emptyMap()
         val parsed = runCatching { parseCustomMap(raw, emptyMap(), emptyMap()) }.getOrNull()
             ?: return emptyMap()
-        return parsed.nodes.associateBy { it.id }
+        val meta = root.optJSONObject("meta")
+        return parsed.nodes.associate { n ->
+            val o = meta?.optJSONObject(n.id)
+            n.id to LibrarySyncItem(
+                n,
+                if (o == null) Stamp(0L, "") else Stamp(o.optLong("at", 0L), o.optString("by", "")),
+            )
+        }
     }
+
+    private fun readLibraryNodes(): Map<String, KnowledgeNode> =
+        readLibraryEntries().mapValues { it.value.node }
 
     private fun mergeLibrary(seedNodes: List<KnowledgeNode>) {
         if (seedNodes.isEmpty()) return
-        val merged = readLibraryNodes().toMutableMap()
-        seedNodes.forEach { merged[it.id] = it }
+        val entries = readLibraryEntries().toMutableMap()
+        val now = System.currentTimeMillis()
+        val by = devId()
+        var changed = false
+        seedNodes.forEach { node ->
+            val old = entries[node.id]
+            if (old == null || old.node != node) {
+                entries[node.id] = LibrarySyncItem(node, Stamp(now, by))
+                changed = true
+            }
+        }
+        if (!changed) return
+        writeLibrary(entries.values.toList())
+    }
+
+    private fun writeLibrary(items: List<LibrarySyncItem>) {
         val arr = JSONArray()
-        merged.values.forEach { arr.put(nodeToJson(it)) }
+        val meta = JSONObject()
+        items.forEach { item ->
+            arr.put(nodeToJson(item.node))
+            meta.put(
+                item.node.id,
+                JSONObject().apply {
+                    put("at", item.stamp.at)
+                    put("by", item.stamp.by)
+                },
+            )
+        }
         val root = JSONObject().apply {
             put("format", "lattice-node-library")
             put("version", 1)
             put("title", "节点库")
             put("nodes", arr)
+            put("meta", meta)
         }
         writeAtomic(libraryFile, root.toString())
+    }
+
+    /** 所有星图（手动 + 预置）的进度同步定位；预置星图定义来自 APK，但进度同样需要同步 */
+    fun progressTargets(): List<MapProgressTarget> {
+        return readIndex().maps.map { e ->
+            val content = runCatching { File(customDir, e.file).readText() }.getOrDefault("")
+            MapProgressTarget(e.ns, e.title, content)
+        }
+    }
+
+    /** 本机所有星图占用的 namespace（含预置星图） */
+    fun allMapNamespaces(): Set<String> = readIndex().maps.map { it.ns }.toSet()
+
+    /** 同步快照：手动导入的星图定义、删除墓碑、节点库（预置星图来自 APK，不参与同步） */
+    fun syncSnapshot(): MapSyncSnapshot {
+        val idx = readIndex()
+        val maps = idx.maps.filter { it.source == SOURCE_MANUAL }.mapNotNull { e ->
+            val content = runCatching { File(customDir, e.file).readText() }.getOrNull() ?: return@mapNotNull null
+            MapSyncItem(
+                key = e.key,
+                title = e.title,
+                source = e.source,
+                ns = e.ns,
+                file = e.file,
+                presetHash = e.presetHash,
+                nodeCount = e.nodeCount,
+                edgeCount = e.edgeCount,
+                subjectCount = e.subjectCount,
+                categoryCount = e.categoryCount,
+                addedAt = e.addedAt,
+                content = content,
+                stamp = Stamp(e.updatedAt, e.updatedBy),
+            )
+        }
+        val tombs = idx.tombstones.map { MapTombItem(it.key, it.title, it.ns, Stamp(it.at, it.by)) }
+        val lib = readLibraryEntries().values.toList()
+        return MapSyncSnapshot(maps, tombs, lib)
+    }
+
+    /**
+     * 应用同步合并结果：
+     * - 手动星图与墓碑整份替换，预置星图和 dismissedPresets 保持本地不变；
+     * - 合并结果里存在的星图写出定义文件，墓碑对应的星图从列表移除；
+     * - 节点库整份替换。
+     * 返回当前激活星图是否失效（需要切回内置六科/调用方刷新）。
+     */
+    fun applySync(maps: List<MapSyncItem>, tombstones: List<MapTombItem>, library: List<LibrarySyncItem>): Boolean {
+        val idx = readIndex()
+        val localManual = idx.maps.filter { it.source == SOURCE_MANUAL }.associateBy { it.key }
+        val presetEntries = idx.maps.filter { it.source != SOURCE_MANUAL }
+        val newManual = ArrayList<MapEntry>()
+        val newMaps = ArrayList<MapEntry>()
+        newMaps.addAll(presetEntries)
+        maps.forEach { m ->
+            val existing = localManual[m.key]
+            val file = existing?.file ?: (sha256Hex(m.key).take(16) + ".json")
+            if (m.content.isNotBlank()) {
+                val target = File(customDir, file)
+                val oldText = runCatching { target.readText() }.getOrNull()
+                if (oldText != m.content) writeAtomic(target, m.content)
+            }
+            val entry = MapEntry(
+                key = m.key,
+                title = m.title.ifBlank { "我的星图" },
+                source = SOURCE_MANUAL,
+                ns = m.ns,
+                file = file,
+                presetHash = null,
+                nodeCount = m.nodeCount,
+                edgeCount = m.edgeCount,
+                subjectCount = m.subjectCount,
+                categoryCount = m.categoryCount,
+                addedAt = m.addedAt,
+                updatedAt = m.stamp.at,
+                updatedBy = m.stamp.by,
+            )
+            newManual.add(entry)
+            // 同名预置星图若被手动星图占用 key，以同步来的手动星图为准
+            newMaps.removeAll { it.key == m.key && it.source != SOURCE_MANUAL }
+            newMaps.add(entry)
+        }
+        // 删除本机不再存在的旧手动星图文件（含被同步墓碑删除的）
+        idx.maps.filter { it.source == SOURCE_MANUAL }.forEach { old ->
+            if (newManual.none { it.key == old.key }) {
+                runCatching { File(customDir, old.file).delete() }
+            }
+        }
+        idx.maps.clear()
+        idx.maps.addAll(newMaps)
+        idx.tombstones.clear()
+        tombstones.forEach {
+            idx.tombstones.add(MapTombstone(it.key, it.title, it.ns, it.stamp.at, it.stamp.by))
+        }
+        writeIndex(idx)
+        if (library.isNotEmpty() || readLibraryEntries().isNotEmpty()) {
+            writeLibrary(library)
+        }
+        val active = activeKey
+        if (activeMode == MODE_CUSTOM && (active == null || idx.maps.none { it.key == active })) {
+            switchToBuiltin()
+            return true
+        }
+        return false
     }
 
     private fun writeAtomic(target: File, text: String) {
