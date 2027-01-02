@@ -6,6 +6,38 @@ import org.json.JSONObject
 import java.util.UUID
 
 /**
+ * 配对码穷举限速器：滑动窗口内失败达到上限就拒绝（纯逻辑，JVM 可测）。
+ * 用快速拒绝而非 sleep——单线程/线程池里挂起会拖累正常同步。
+ */
+internal class PairRateLimiter(
+    private val windowMs: Long = 10 * 60_000L,
+    private val maxFailures: Int = 5,
+    private val now: () -> Long = System::currentTimeMillis,
+) {
+    private val failures = ArrayDeque<Long>()
+
+    @Synchronized
+    fun blocked(): Boolean {
+        prune()
+        return failures.size >= maxFailures
+    }
+
+    @Synchronized
+    fun recordFailure() {
+        prune()
+        failures.addLast(now())
+    }
+
+    @Synchronized
+    fun reset() = failures.clear()
+
+    private fun prune() {
+        val cutoff = now() - windowMs
+        while (failures.isNotEmpty() && failures.first() <= cutoff) failures.removeFirst()
+    }
+}
+
+/**
  * 主机端 HTTP 接口实现（运行在 HostService 里）。
  * 主机只是「约好的碰头点」：保存的是主机自己的实时数据，客户端推拉都是双向合并后的结果。
  *
@@ -21,6 +53,9 @@ import java.util.UUID
 class SyncServer(context: Context) {
     private val appCtx = context.applicationContext
     private val repo = SyncRepo(appCtx)
+
+    /** 配对码穷举限速：10 分钟窗口 5 次失败即拒绝 */
+    private val pairLimiter = PairRateLimiter()
 
     val http = MiniHttpServer(SyncPrefs.TCP_PORT) { req -> handle(req) }
 
@@ -76,6 +111,10 @@ class SyncServer(context: Context) {
         HttpResponse.error(401, "还没配对或配对已失效，请在主机上重新生成配对码后再配对")
 
     private fun pair(req: HttpRequest): HttpResponse {
+        // 防穷举：失败次数达到上限后快速拒绝（6 位配对码在 TTL 内可能被暴力枚举）
+        if (pairLimiter.blocked()) {
+            return HttpResponse.error(429, "配对尝试次数过多，请约 10 分钟后再试")
+        }
         val body = parseBody(req) ?: return HttpResponse.error(400, "请求格式错误")
         val code = body.optString("code").trim()
         val deviceId = body.optString("deviceId").trim()
@@ -84,7 +123,11 @@ class SyncServer(context: Context) {
         if (deviceId == SyncPrefs.deviceId(appCtx)) return HttpResponse.error(400, "不能和自己配对")
         val expected = SyncPrefs.validPairCode(appCtx)
             ?: return HttpResponse.error(403, "主机没有开启配对，请先在主机上点「生成配对码」")
-        if (code != expected) return HttpResponse.error(403, "配对码不正确")
+        if (code != expected) {
+            pairLimiter.recordFailure()
+            return HttpResponse.error(403, "配对码不正确")
+        }
+        pairLimiter.reset()
         val token = (UUID.randomUUID().toString() + UUID.randomUUID().toString()).replace("-", "")
         SyncPrefs.addPeer(appCtx, SyncPrefs.Peer(deviceId, name, token, System.currentTimeMillis()))
         SyncPrefs.clearPairCode(appCtx)

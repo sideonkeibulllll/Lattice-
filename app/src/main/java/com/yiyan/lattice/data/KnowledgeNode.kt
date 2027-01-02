@@ -24,6 +24,8 @@ data class KnowledgeNode(
     val duration: String = "",
     /** 自定义星图里直接填的视频链接（如 https://b23.tv/xxx），非空时优先使用 */
     val customVideoUrl: String = "",
+    /** 节点描述：星图 JSON 里预写的介绍文字，显示在详情页标题下方；JSON 里也可写别名 desc */
+    val description: String = "",
 ) {
     /** 分组键：学科 + 分组名 */
     val groupKey: String get() = "$subject|$category"
@@ -71,6 +73,7 @@ fun parseNodes(json: String): List<KnowledgeNode> {
                 part = o.optString("part"),
                 durationSec = o.optInt("durationSec"),
                 duration = o.optString("duration"),
+                description = o.optString("description").trim().ifBlank { o.optString("desc").trim() },
             )
         )
     }

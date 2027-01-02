@@ -39,6 +39,21 @@ class BackupStore(context: Context, namespace: String = "builtin") {
     private val backupImagesDir = File(backupDir, "images")
     private val executor = Executors.newSingleThreadExecutor()
 
+    /** 操作流水的滚动窗口上限：ops 本身只是已应用操作的记录（无恢复用途），裁剪防止无限膨胀 */
+    private val maxOps = 200
+
+    /** 追加一条操作并裁剪窗口：只保留最近 maxOps 条，累计次数记进 totalOps 不丢统计 */
+    private fun appendOp(index: JSONObject, op: JSONObject) {
+        val ops = index.optJSONArray("ops") ?: JSONArray()
+        val total = index.optLong("totalOps", ops.length().toLong()) + 1L
+        ops.put(op)
+        val trimmed = JSONArray()
+        val start = maxOf(0, ops.length() - maxOps)
+        for (i in start until ops.length()) trimmed.put(ops.opt(i))
+        index.put("ops", trimmed)
+        index.put("totalOps", total)
+    }
+
     fun hasBackup(): Boolean = backupDataFile.exists() && backupDataFile.length() > 0L
 
     fun summary(): BackupSummary {
@@ -61,7 +76,7 @@ class BackupStore(context: Context, namespace: String = "builtin") {
             exists = true,
             createdAt = index?.optLong("createdAt", 0L) ?: 0L,
             lastBackupAt = index?.optLong("lastBackupAt", 0L) ?: 0L,
-            indexCount = index?.optJSONArray("ops")?.length() ?: 0,
+            indexCount = index?.optLong("totalOps", (index?.optJSONArray("ops")?.length() ?: 0).toLong())?.toInt() ?: 0,
             recordCount = recordCount,
             imageCount = imageCount,
         )
@@ -170,14 +185,10 @@ class BackupStore(context: Context, namespace: String = "builtin") {
             } else {
                 val now = System.currentTimeMillis()
                 val index = readIndex()
-                val ops = index.optJSONArray("ops") ?: JSONArray()
-                ops.put(
-                    JSONObject().apply {
-                        put("op", "checkpoint")
-                        put("at", now)
-                    }
-                )
-                index.put("ops", ops)
+                appendOp(index, JSONObject().apply {
+                    put("op", "checkpoint")
+                    put("at", now)
+                })
                 index.put("lastBackupAt", now)
                 writeAtomic(backupIndexFile, index.toString())
                 false
@@ -217,14 +228,10 @@ class BackupStore(context: Context, namespace: String = "builtin") {
             runCatching {
                 val now = System.currentTimeMillis()
                 val index = readIndex()
-                val ops = index.optJSONArray("ops") ?: JSONArray()
-                ops.put(
-                    JSONObject().apply {
-                        put("op", "restore")
-                        put("at", now)
-                    }
-                )
-                index.put("ops", ops)
+                appendOp(index, JSONObject().apply {
+                    put("op", "restore")
+                    put("at", now)
+                })
                 index.put("lastBackupAt", now)
                 writeAtomic(backupIndexFile, index.toString())
             }
@@ -254,9 +261,7 @@ class BackupStore(context: Context, namespace: String = "builtin") {
         if (!applyOp(root, op)) return
         writeAtomic(backupDataFile, root.toString())
         val index = readIndex()
-        val ops = index.optJSONArray("ops") ?: JSONArray()
-        ops.put(op)
-        index.put("ops", ops)
+        appendOp(index, op)
         index.put("lastBackupAt", System.currentTimeMillis())
         writeAtomic(backupIndexFile, index.toString())
     }

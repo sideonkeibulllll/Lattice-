@@ -490,6 +490,7 @@ fun MeScreen(
                                 isCustomMap && activeInfo != null ->
                                     listOf(
                                         activeInfo.title,
+                                        "v${activeInfo.version}",
                                         "${activeInfo.nodeCount} 节点",
                                         "${activeInfo.edgeCount} 条前置",
                                     ).joinToString(" · ")
@@ -541,7 +542,7 @@ fun MeScreen(
                                 Column(Modifier.weight(1f)) {
                                     Text(info.title, style = QType.sub, color = c.ink)
                                     Text(
-                                        "${info.nodeCount} 节点 · ${info.edgeCount} 条前置 · " +
+                                        "v${info.version} · ${info.nodeCount} 节点 · ${info.edgeCount} 条前置 · " +
                                             if (info.source == StarMapStore.SOURCE_PRESET) "预置" else "手动导入",
                                         style = QType.monoSmall,
                                         color = c.inkFaint,
@@ -1076,6 +1077,17 @@ fun MeScreen(
                         "「${s.title}」解析成功：${s.nodeCount} 个节点、${s.subjectCount} 个学科、${s.categoryCount} 个分组、${s.edgeCount} 条前置连线。",
                         style = QType.small,
                         color = c.ink,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        when {
+                            s.existingVersion <= 0L -> "v${s.version} · 新增星图"
+                            s.existingVersion < s.version ->
+                                "v${s.existingVersion} → v${s.version} · 升级更新，原有进度保留"
+                            else -> "v${s.version} · 同版本覆盖更新，进度保留"
+                        },
+                        style = QType.monoSmall,
+                        color = c.inkSoft,
                     )
                     if (s.localCount > 0 || s.builtinRefCount > 0 || s.libraryRefCount > 0 || s.unresolvedRefCount > 0) {
                         Spacer(Modifier.height(4.dp))

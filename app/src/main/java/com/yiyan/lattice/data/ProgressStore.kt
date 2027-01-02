@@ -10,6 +10,7 @@ import com.yiyan.lattice.sync.SyncPrefs
 import org.json.JSONArray
 import org.json.JSONObject
 import java.io.File
+import java.util.concurrent.Executors
 
 /** 诊断三档：黑域（没印象）/ 微光（有印象）/ 亮星（会做） */
 enum class DiagLevel(val key: String, val label: String) {
@@ -64,14 +65,15 @@ object Review {
  */
 class ProgressStore(context: Context, namespace: String = "builtin") {
     private val appContext = context.applicationContext
-    private val prefs = context.getSharedPreferences(
-        if (namespace == "builtin") "lattice_progress" else "lattice_progress_$namespace",
-        Context.MODE_PRIVATE,
-    )
+    private val prefsName = if (namespace == "builtin") "lattice_progress" else "lattice_progress_$namespace"
+    private val prefs = context.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
     private val imagesDirName = if (namespace == "builtin") "node_images" else "node_images_$namespace"
 
     /** 索引式备份：只在首次创建时复制完整数据和配图，之后按操作增量同步 */
     val backup = BackupStore(appContext, namespace)
+
+    /** 最近一次隔离保存的损坏数据原文（null 表示没有损坏记录）；供恢复入口读取重建状态 */
+    val recoveredCorruptData: String? get() = prefs.getString("corruptData", null)
 
     var groupDiag by mutableStateOf<Map<String, DiagLevel>>(emptyMap())
         private set
@@ -107,7 +109,16 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
     private fun load() {
         val raw = prefs.getString("data", null)
         if (raw.isNullOrBlank()) return
-        val parsed = parseState(raw) ?: return
+        val parsed = parseState(raw)
+        if (parsed == null) {
+            // 数据损坏时不静默清空：把原文隔离保存（prefs 键 + 磁盘文件各一份），本次以空白状态启动，等待恢复
+            runCatching {
+                prefs.edit().putString("corruptData", raw).commit()
+                val dir = File(appContext.filesDir, "recovery").apply { mkdirs() }
+                File(dir, "${prefsName}-${System.currentTimeMillis()}.json").writeText(raw, Charsets.UTF_8)
+            }
+            return
+        }
         groupDiag = parsed.groupDiag
         records = parsed.records
         fogged = parsed.fogged
@@ -228,8 +239,13 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         return root
     }
 
+    /** 全量快照写入挪到后台串行执行：主线程只提交任务，大星图序列化不再卡 UI（串行保证最后一条写入最新状态） */
+    private val persistExecutor = Executors.newSingleThreadExecutor()
+
     private fun persist() {
-        prefs.edit().putString("data", buildRoot().toString()).apply()
+        persistExecutor.execute {
+            runCatching { prefs.edit().putString("data", buildRoot().toString()).apply() }
+        }
     }
 
     /** 拍一份当前学习数据快照，供首次创建备份使用 */
@@ -336,11 +352,14 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         if (!exists()) mkdirs()
     }
 
-    fun imageFile(name: String): File = File(imagesDir(), name)
+    fun imageFile(name: String): File =
+        // 防御性校验：名字不安全时给一个不存在的占位文件，绝不按原样拼路径
+        if (isSafeImageName(name)) File(imagesDir(), name) else File(imagesDir(), "blocked.invalid")
 
     fun imageFilesOf(nodeId: String): List<String> = records[nodeId]?.imageFiles.orEmpty()
 
     fun deleteImage(name: String) {
+        if (!isSafeImageName(name)) return
         runCatching { File(imagesDir(), name).delete() }
     }
 
@@ -440,5 +459,12 @@ class ProgressStore(context: Context, namespace: String = "builtin") {
         this.fogged = fogged
         this.nodeMeta = nodeMeta
         persist()
+    }
+
+    companion object {
+        /** 配图文件名安全校验（纯函数，JVM 可测）：路径分隔符 / .. / NUL / 超长一律拒绝 */
+        internal fun isSafeImageName(name: String): Boolean =
+            name.isNotEmpty() && name.length <= 180 && !name.contains("..") &&
+                name.none { it == '/' || it == '\\' || it == '\u0000' }
     }
 }

@@ -23,6 +23,10 @@ data class MapImportSummary(
     val builtinRefCount: Int = 0,
     val libraryRefCount: Int = 0,
     val unresolvedRefCount: Int = 0,
+    /** 导入 JSON 顶层的 version（缺省 1） */
+    val version: Long = 1L,
+    /** 本机已有条目的版本；0 表示此前不存在（新增） */
+    val existingVersion: Long = 0L,
     /** 这份星图在「我的星图」列表里的标识，导入后确认切换时用 */
     val key: String = "",
 )
@@ -50,6 +54,8 @@ data class CustomMapInfo(
     val key: String,
     val title: String,
     val source: String,
+    /** 星图版本号（JSON 顶层 version，缺省视为 1） */
+    val version: Long,
     val nodeCount: Int,
     val edgeCount: Int,
     val subjectCount: Int,
@@ -71,6 +77,8 @@ private data class MapEntry(
     val ns: String,
     val file: String,
     val presetHash: String?,
+    /** 星图版本号（导入 JSON 顶层 version；旧索引无此字段按 1 迁移） */
+    val version: Long = 1L,
     val nodeCount: Int,
     val edgeCount: Int,
     val subjectCount: Int,
@@ -86,6 +94,7 @@ private data class MapEntry(
         put("ns", ns)
         put("file", file)
         if (presetHash != null) put("presetHash", presetHash)
+        put("version", version)
         put("nodeCount", nodeCount)
         put("edgeCount", edgeCount)
         put("subjectCount", subjectCount)
@@ -108,6 +117,7 @@ private data class MapEntry(
                 ns = ns,
                 file = file,
                 presetHash = o.optString("presetHash").takeIf { it.isNotBlank() },
+                version = o.optLong("version", 1L).coerceAtLeast(1L),
                 nodeCount = o.optInt("nodeCount", 0),
                 edgeCount = o.optInt("edgeCount", 0),
                 subjectCount = o.optInt("subjectCount", 0),
@@ -159,6 +169,8 @@ data class MapSyncItem(
     val ns: String,
     val file: String,
     val presetHash: String?,
+    /** 星图版本号；对端旧版本没传时按 1 */
+    val version: Long = 1L,
     val nodeCount: Int,
     val edgeCount: Int,
     val subjectCount: Int,
@@ -276,6 +288,7 @@ class StarMapStore(context: Context) {
                 key = it.key,
                 title = it.title,
                 source = it.source,
+                version = it.version,
                 nodeCount = it.nodeCount,
                 edgeCount = it.edgeCount,
                 subjectCount = it.subjectCount,
@@ -336,11 +349,35 @@ class StarMapStore(context: Context) {
         return try {
             val parsed = parseForImport(raw)
             val key = resolveKey(raw, keyHint, parsed.title)
+            val version = topLevelVersion(raw)
             val idx = readIndex()
             val existing = idx.maps.firstOrNull { it.key == key }
-            saveIntoIndex(idx, parsed, key, SOURCE_MANUAL, null, existing)
+            // 版本保护：导入更旧的版本直接拒绝，防止误把新数据降级覆盖；想降级请先删除该星图
+            if (existing != null && version < existing.version) {
+                throw IllegalArgumentException(
+                    "本机已有《${existing.title}》v${existing.version}，导入文件是 v$version，已取消导入" +
+                        "（进度未受影响；如确要降级，请先删除这份星图再重新导入）",
+                )
+            }
+            saveIntoIndex(idx, parsed, key, SOURCE_MANUAL, null, existing, version = version)
             writeIndex(idx)
-            MapImportResult(summary = summaryOf(parsed, key))
+            MapImportResult(
+                summary = MapImportSummary(
+                    title = parsed.title,
+                    nodeCount = parsed.nodes.size,
+                    subjectCount = parsed.nodes.map { it.subject }.distinct().size,
+                    categoryCount = parsed.nodes.map { it.groupKey }.distinct().size,
+                    edgeCount = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs).edgeCount,
+                    warnings = parsed.warnings,
+                    localCount = parsed.localCount,
+                    builtinRefCount = parsed.builtinRefCount,
+                    libraryRefCount = parsed.libraryRefCount,
+                    unresolvedRefCount = parsed.unresolvedRefCount,
+                    version = version,
+                    existingVersion = existing?.version ?: 0L,
+                    key = key,
+                ),
+            )
         } catch (e: IllegalArgumentException) {
             MapImportResult(error = e.message ?: "导入失败")
         } catch (e: Exception) {
@@ -399,7 +436,7 @@ class StarMapStore(context: Context) {
                 if (existing != null && existing.presetHash == p.hash) continue
                 val raw = readAssetText("$PRESET_DIR/${p.file}") ?: continue
                 val parsed = runCatching { parseForImport(raw) }.getOrNull() ?: continue
-                saveIntoIndex(idx, parsed, p.key, SOURCE_PRESET, p.hash, existing)
+                saveIntoIndex(idx, parsed, p.key, SOURCE_PRESET, p.hash, existing, version = topLevelVersion(raw))
                 idxChanged = true
                 changed = true
             }
@@ -494,7 +531,6 @@ class StarMapStore(context: Context) {
         if (!text.startsWith("{")) return null
         return runCatching { JSONObject(text).optString("id").trim().takeIf { it.isNotEmpty() } }.getOrNull()
     }
-
     private fun summaryOf(parsed: ParsedCustomMap, key: String): MapImportSummary {
         val graph = PrerequisiteGraph.fromMap(parsed.nodes, parsed.prereqs)
         return MapImportSummary(
@@ -520,6 +556,7 @@ class StarMapStore(context: Context) {
         presetHash: String?,
         existing: MapEntry?,
         nsOverride: String? = null,
+        version: Long = 1L,
     ): MapEntry {
         val file = existing?.file ?: (sha256Hex(key).take(16) + ".json")
         val ns = existing?.ns?.takeIf { it.isNotBlank() } ?: nsOverride ?: newNamespace(key, idx)
@@ -535,6 +572,7 @@ class StarMapStore(context: Context) {
             ns = ns,
             file = file,
             presetHash = if (source == SOURCE_PRESET) presetHash else null,
+            version = version,
             nodeCount = parsed.nodes.size,
             edgeCount = graph.edgeCount,
             subjectCount = parsed.nodes.map { it.subject }.distinct().size,
@@ -678,6 +716,7 @@ class StarMapStore(context: Context) {
                 ns = e.ns,
                 file = e.file,
                 presetHash = e.presetHash,
+                version = e.version,
                 nodeCount = e.nodeCount,
                 edgeCount = e.edgeCount,
                 subjectCount = e.subjectCount,
@@ -721,6 +760,7 @@ class StarMapStore(context: Context) {
                 ns = m.ns,
                 file = file,
                 presetHash = null,
+                version = m.version,
                 nodeCount = m.nodeCount,
                 edgeCount = m.edgeCount,
                 subjectCount = m.subjectCount,
@@ -777,6 +817,13 @@ class StarMapStore(context: Context) {
         const val LIBRARY_FILE = "node_library.json"
         const val SOURCE_MANUAL = "manual"
         const val SOURCE_PRESET = "preset"
+
+        /** 读 JSON 顶层的 version 字段：缺省/非法/小于 1 一律按 1；纯解析逻辑无副作用，QA 可直接测 */
+        internal fun topLevelVersion(raw: String): Long {
+            val text = raw.trim().removePrefix("\uFEFF")
+            if (!text.startsWith("{")) return 1L
+            return runCatching { JSONObject(text).optLong("version", 1L).coerceAtLeast(1L) }.getOrDefault(1L)
+        }
 
         private fun activeEntryOf(app: Context): MapEntry? {
             val ref = app.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -836,6 +883,7 @@ class StarMapStore(context: Context) {
                 if (n.durationSec > 0) put("durationSec", n.durationSec)
                 if (n.duration.isNotBlank()) put("duration", n.duration)
                 if (n.customVideoUrl.isNotBlank()) put("videoUrl", n.customVideoUrl)
+                if (n.description.isNotBlank()) put("description", n.description)
             }
         }
 
@@ -910,6 +958,7 @@ class StarMapStore(context: Context) {
                 durationSec = durationSec,
                 duration = duration,
                 customVideoUrl = videoUrl,
+                description = o.optString("description").trim().ifBlank { o.optString("desc").trim() },
             )
         }
 
@@ -949,6 +998,9 @@ class StarMapStore(context: Context) {
                 durationSec = durationSec,
                 duration = duration,
                 customVideoUrl = if (videoUrl.isNotBlank()) videoUrl else base.customVideoUrl,
+                description = if (o.has("description") || o.has("desc"))
+                    o.optString("description").trim().ifBlank { o.optString("desc").trim() }
+                else base.description,
             )
         }
 

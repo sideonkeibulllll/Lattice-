@@ -1,0 +1,2880 @@
+{
+ "format": "lattice-map",
+ "version": 1,
+ "id": "taoge-free-169",
+ "title": "涛哥免费169期 · 高二效益比路径",
+ "nodes": [
+  {
+   "id": "p-001",
+   "name": "【高能分享】如何用B站看清世界？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1QM4y1m77D",
+   "bvid": "BV1QM4y1m77D",
+   "duration": "23:42",
+   "durationSec": 1422,
+   "book": "思想篇",
+   "chapter": "信息辨别",
+   "section": 1,
+   "tier": "第1期 · 效益4.80"
+  },
+  {
+   "id": "p-002",
+   "name": "表达能力拉满是种什么体验？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1gG4y1K7pf",
+   "bvid": "BV1gG4y1K7pf",
+   "duration": "20:23",
+   "durationSec": 1223,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 2,
+   "tier": "第2期 · 效益4.80"
+  },
+  {
+   "id": "p-003",
+   "name": "如何炼就人间清醒？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1XG411G7rE",
+   "bvid": "BV1XG411G7rE",
+   "duration": "21:48",
+   "durationSec": 1308,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 3,
+   "tier": "第3期 · 效益4.80"
+  },
+  {
+   "id": "p-004",
+   "name": "为什么阅人无数>行万里路>读万卷书？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1YG411o7sx",
+   "bvid": "BV1YG411o7sx",
+   "duration": "10:58",
+   "durationSec": 658,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 4,
+   "tier": "第4期 · 效益4.80"
+  },
+  {
+   "id": "p-005",
+   "name": "你想摆脱弱者的宿命吗？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1o6421c7rp",
+   "bvid": "BV1o6421c7rp",
+   "duration": "19:49",
+   "durationSec": 1189,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 5,
+   "tier": "第5期 · 效益4.70"
+  },
+  {
+   "id": "p-006",
+   "name": "书读傻了是什么后果？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1QN411u7hH",
+   "bvid": "BV1QN411u7hH",
+   "duration": "17:06",
+   "durationSec": 1026,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 6,
+   "tier": "第6期 · 效益4.70"
+  },
+  {
+   "id": "p-007",
+   "name": "为什么学好语文，才能避免思想肤浅？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1uv4y1r7pT",
+   "bvid": "BV1uv4y1r7pT",
+   "duration": "17:16",
+   "durationSec": 1036,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 7,
+   "tier": "第7期 · 效益4.70"
+  },
+  {
+   "id": "p-008",
+   "name": "为什么一切人生迷茫，本质上都是吃饱了撑的？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1VCoNBmEf9",
+   "bvid": "BV1VCoNBmEf9",
+   "duration": "19:00",
+   "durationSec": 1140,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 8,
+   "tier": "第8期 · 效益4.45"
+  },
+  {
+   "id": "p-009",
+   "name": "网民是如何被媒体愚弄的？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1cW4y1m7vh",
+   "bvid": "BV1cW4y1m7vh",
+   "duration": "16:03",
+   "durationSec": 963,
+   "book": "思想篇",
+   "chapter": "信息辨别",
+   "section": 9,
+   "tier": "第9期 · 效益4.45"
+  },
+  {
+   "id": "p-010",
+   "name": "如何驾驭多重人格？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1US4y1W7kK",
+   "bvid": "BV1US4y1W7kK",
+   "duration": "18:43",
+   "durationSec": 1123,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 10,
+   "tier": "第10期 · 效益4.45"
+  },
+  {
+   "id": "p-011",
+   "name": "聪明人都懂的关于命运的真相",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1uB4y1Z7nL",
+   "bvid": "BV1uB4y1Z7nL",
+   "duration": "16:59",
+   "durationSec": 1019,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 11,
+   "tier": "第11期 · 效益4.45"
+  },
+  {
+   "id": "p-012",
+   "name": "看透世界最快捷径，一次性教会你",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ew411X7zg",
+   "bvid": "BV1Ew411X7zg",
+   "duration": "34:28",
+   "durationSec": 2068,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 12,
+   "tier": "第12期 · 效益4.40"
+  },
+  {
+   "id": "p-013",
+   "name": "别让生命凝固在20岁之前",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1vd4y1c7nr",
+   "bvid": "BV1vd4y1c7nr",
+   "duration": "20:29",
+   "durationSec": 1229,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 13,
+   "tier": "第13期 · 效益4.35"
+  },
+  {
+   "id": "p-014",
+   "name": "如何在信息爆炸时代保持清醒？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1u34y1c7io",
+   "bvid": "BV1u34y1c7io",
+   "duration": "14:10",
+   "durationSec": 850,
+   "book": "社会篇",
+   "chapter": "信息辨别",
+   "section": 14,
+   "tier": "第14期 · 效益4.30"
+  },
+  {
+   "id": "p-015",
+   "name": "【融会贯通】是种什么状态？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1A841177UC",
+   "bvid": "BV1A841177UC",
+   "duration": "29:16",
+   "durationSec": 1756,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 15,
+   "tier": "第15期 · 效益4.25"
+  },
+  {
+   "id": "p-016",
+   "name": "你找到了今生使命吗？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1QM4m1X7z9",
+   "bvid": "BV1QM4m1X7z9",
+   "duration": "25:40",
+   "durationSec": 1540,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 16,
+   "tier": "第16期 · 效益4.25"
+  },
+  {
+   "id": "p-017",
+   "name": "毕业后如何快速长大成人？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1fG411875M",
+   "bvid": "BV1fG411875M",
+   "duration": "27:07",
+   "durationSec": 1627,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 17,
+   "tier": "第17期 · 效益4.25"
+  },
+  {
+   "id": "p-018",
+   "name": "游戏+短视频是如何一步步让我变成“弱智”的？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1kicfzdEuP",
+   "bvid": "BV1kicfzdEuP",
+   "duration": "26:25",
+   "durationSec": 1585,
+   "book": "心理学篇",
+   "chapter": "信息辨别",
+   "section": 18,
+   "tier": "第18期 · 效益4.25"
+  },
+  {
+   "id": "p-019",
+   "name": "洞悉万物的基础——重新认识【人】",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1iM4y1w7eV",
+   "bvid": "BV1iM4y1w7eV",
+   "duration": "10:53",
+   "durationSec": 653,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 19,
+   "tier": "第19期 · 效益4.25"
+  },
+  {
+   "id": "p-020",
+   "name": "挣脱权力，通往自由之路",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1bF41137nu",
+   "bvid": "BV1bF41137nu",
+   "duration": "19:07",
+   "durationSec": 1147,
+   "book": "思想篇",
+   "chapter": "自我与情绪",
+   "section": 20,
+   "tier": "第20期 · 效益4.20"
+  },
+  {
+   "id": "p-021",
+   "name": "人的四重境界，你在哪层？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1FP411g7pr",
+   "bvid": "BV1FP411g7pr",
+   "duration": "15:45",
+   "durationSec": 945,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 21,
+   "tier": "第21期 · 效益4.20"
+  },
+  {
+   "id": "p-022",
+   "name": "【底层世界观】我居然把科学和人文打通了？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1mc41157zd",
+   "bvid": "BV1mc41157zd",
+   "duration": "17:06",
+   "durationSec": 1026,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 22,
+   "tier": "第22期 · 效益4.20"
+  },
+  {
+   "id": "p-023",
+   "name": "为什么人必须有文化？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1Pj411y7wE",
+   "bvid": "BV1Pj411y7wE",
+   "duration": "16:38",
+   "durationSec": 998,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 23,
+   "tier": "第23期 · 效益4.20"
+  },
+  {
+   "id": "p-024",
+   "name": "人人都要警惕的互联网之恶",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1Hr4y1Z7WV",
+   "bvid": "BV1Hr4y1Z7WV",
+   "duration": "29:08",
+   "durationSec": 1748,
+   "book": "未归入合集",
+   "chapter": "信息辨别",
+   "section": 24,
+   "tier": "第24期 · 效益4.00"
+  },
+  {
+   "id": "p-025",
+   "name": "脑子是个好东西，希望人人都有",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV14G4y1v7d2",
+   "bvid": "BV14G4y1v7d2",
+   "duration": "17:10",
+   "durationSec": 1030,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 25,
+   "tier": "第25期 · 效益3.95"
+  },
+  {
+   "id": "p-026",
+   "name": "为什么没人能欺骗涛哥？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ee4y1v7vY",
+   "bvid": "BV1Ee4y1v7vY",
+   "duration": "17:23",
+   "durationSec": 1043,
+   "book": "未归入合集",
+   "chapter": "信息辨别",
+   "section": 26,
+   "tier": "第26期 · 效益3.95"
+  },
+  {
+   "id": "p-027",
+   "name": "为啥初中语文/数学拉胯的人，就是混不起来？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV18nTD6jExF",
+   "bvid": "BV18nTD6jExF",
+   "duration": "37:42",
+   "durationSec": 2262,
+   "book": "思想篇",
+   "chapter": "表达与学习",
+   "section": 27,
+   "tier": "第27期 · 效益3.90"
+  },
+  {
+   "id": "p-028",
+   "name": "为什么我们根本不用害怕AI？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1pu1fBnE9f",
+   "bvid": "BV1pu1fBnE9f",
+   "duration": "24:15",
+   "durationSec": 1455,
+   "book": "思想篇",
+   "chapter": "信息辨别",
+   "section": 28,
+   "tier": "第28期 · 效益3.85"
+  },
+  {
+   "id": "p-029",
+   "name": "如何避免成为电子宠物？",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1KW4y1Q719",
+   "bvid": "BV1KW4y1Q719",
+   "duration": "21:49",
+   "durationSec": 1309,
+   "book": "社会篇",
+   "chapter": "信息辨别",
+   "section": 29,
+   "tier": "第29期 · 效益3.85"
+  },
+  {
+   "id": "p-030",
+   "name": "做了5年up，才发现关注我的都是社会精英！",
+   "subject": "计划",
+   "category": "S1 装工具",
+   "videoUrl": "https://www.bilibili.com/video/BV1KTVF61Esp",
+   "bvid": "BV1KTVF61Esp",
+   "duration": "21:40",
+   "durationSec": 1300,
+   "book": "思想篇",
+   "chapter": "思考工具",
+   "section": 30,
+   "tier": "第30期 · 效益3.85"
+  },
+  {
+   "id": "p-031",
+   "name": "失去面子失去很多，失去里子失去一切",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Tw4m1Y7rH",
+   "bvid": "BV1Tw4m1Y7rH",
+   "duration": "14:31",
+   "durationSec": 871,
+   "book": "社会篇",
+   "chapter": "自我与情绪",
+   "section": 31,
+   "tier": "第31期 · 效益4.80"
+  },
+  {
+   "id": "p-032",
+   "name": "学会反复横跳，人生从此开挂！",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1aS4y1e7pm",
+   "bvid": "BV1aS4y1e7pm",
+   "duration": "15:14",
+   "durationSec": 914,
+   "book": "心理学篇",
+   "chapter": "自我与情绪",
+   "section": 32,
+   "tier": "第32期 · 效益4.70"
+  },
+  {
+   "id": "p-033",
+   "name": "为什么没有目标的人生，才是最好的人生？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1t1421y7rD",
+   "bvid": "BV1t1421y7rD",
+   "duration": "15:03",
+   "durationSec": 903,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 33,
+   "tier": "第33期 · 效益4.45"
+  },
+  {
+   "id": "p-034",
+   "name": "那些真正赢麻了的人，到底和你差在哪？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1SawNzXEYv",
+   "bvid": "BV1SawNzXEYv",
+   "duration": "32:03",
+   "durationSec": 1923,
+   "book": "心理学篇",
+   "chapter": "自我与情绪",
+   "section": 34,
+   "tier": "第34期 · 效益4.40"
+  },
+  {
+   "id": "p-035",
+   "name": "50%抑郁症患者为在校学生 ︳为何年轻人越来越脆弱？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Gu4y1m76S",
+   "bvid": "BV1Gu4y1m76S",
+   "duration": "30:39",
+   "durationSec": 1839,
+   "book": "社会篇",
+   "chapter": "自我与情绪",
+   "section": 35,
+   "tier": "第35期 · 效益4.35"
+  },
+  {
+   "id": "p-036",
+   "name": "3个方法帮你解决人生迷茫",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1M94y177na",
+   "bvid": "BV1M94y177na",
+   "duration": "20:53",
+   "durationSec": 1253,
+   "book": "未归入合集",
+   "chapter": "自我与情绪",
+   "section": 36,
+   "tier": "第36期 · 效益4.35"
+  },
+  {
+   "id": "p-037",
+   "name": "为什么人生不需要焦虑？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1ap4y1N7HD",
+   "bvid": "BV1ap4y1N7HD",
+   "duration": "14:17",
+   "durationSec": 857,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 37,
+   "tier": "第37期 · 效益4.30"
+  },
+  {
+   "id": "p-038",
+   "name": "“烂好人”成因及解决方法",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1cH4y1P7Ep",
+   "bvid": "BV1cH4y1P7Ep",
+   "duration": "13:12",
+   "durationSec": 792,
+   "book": "答网友问系列",
+   "chapter": "自我与情绪",
+   "section": 38,
+   "tier": "第38期 · 效益4.30"
+  },
+  {
+   "id": "p-039",
+   "name": "天天吹理工？抱歉，未来是文科生的天下！",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1UP4y177dk",
+   "bvid": "BV1UP4y177dk",
+   "duration": "13:13",
+   "durationSec": 793,
+   "book": "未归入合集",
+   "chapter": "表达与学习",
+   "section": 39,
+   "tier": "第39期 · 效益4.30"
+  },
+  {
+   "id": "p-040",
+   "name": "为什么拼命努力=放下自己？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Dx4y1x7ym",
+   "bvid": "BV1Dx4y1x7ym",
+   "duration": "18:31",
+   "durationSec": 1111,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 40,
+   "tier": "第40期 · 效益4.20"
+  },
+  {
+   "id": "p-041",
+   "name": "努力付出没有回报怎么办？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV12g4y1E7Qm",
+   "bvid": "BV12g4y1E7Qm",
+   "duration": "17:51",
+   "durationSec": 1071,
+   "book": "未归入合集",
+   "chapter": "自我与情绪",
+   "section": 41,
+   "tier": "第41期 · 效益4.20"
+  },
+  {
+   "id": "p-042",
+   "name": "为什么22岁以下年轻人不能信命？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1BM411X7Md",
+   "bvid": "BV1BM411X7Md",
+   "duration": "16:26",
+   "durationSec": 986,
+   "book": "未归入合集",
+   "chapter": "自我与情绪",
+   "section": 42,
+   "tier": "第42期 · 效益4.20"
+  },
+  {
+   "id": "p-043",
+   "name": "我是如何解决“人生没意义”的？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1MN4y1v7NM",
+   "bvid": "BV1MN4y1v7NM",
+   "duration": "32:10",
+   "durationSec": 1930,
+   "book": "未归入合集",
+   "chapter": "自我与情绪",
+   "section": 43,
+   "tier": "第43期 · 效益4.15"
+  },
+  {
+   "id": "p-044",
+   "name": "爆笑分享 ︳不被失败选中的秘籍！",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1zLyUzaEMW",
+   "bvid": "BV1zLyUzaEMW",
+   "duration": "22:28",
+   "durationSec": 1348,
+   "book": "心理学篇",
+   "chapter": "自我与情绪",
+   "section": 44,
+   "tier": "第44期 · 效益4.10"
+  },
+  {
+   "id": "p-045",
+   "name": "如何看淡生死？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1gf421B7an",
+   "bvid": "BV1gf421B7an",
+   "duration": "14:31",
+   "durationSec": 871,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 45,
+   "tier": "第45期 · 效益4.05"
+  },
+  {
+   "id": "p-046",
+   "name": "年轻人找不到人生意义了？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1764y1W77v",
+   "bvid": "BV1764y1W77v",
+   "duration": "26:30",
+   "durationSec": 1590,
+   "book": "未归入合集",
+   "chapter": "自我与情绪",
+   "section": 46,
+   "tier": "第46期 · 效益4.00"
+  },
+  {
+   "id": "p-047",
+   "name": "她要的不是爱情，是从小就缺失的父爱",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1R34y1j7tT",
+   "bvid": "BV1R34y1j7tT",
+   "duration": "17:48",
+   "durationSec": 1068,
+   "book": "心理学篇",
+   "chapter": "自我与情绪",
+   "section": 47,
+   "tier": "第47期 · 效益3.95"
+  },
+  {
+   "id": "p-048",
+   "name": "看不见的教育漏洞，正在吞噬孩子们",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ni421Z7er",
+   "bvid": "BV1Ni421Z7er",
+   "duration": "17:57",
+   "durationSec": 1077,
+   "book": "答网友问系列",
+   "chapter": "家庭与成长",
+   "section": 48,
+   "tier": "第48期 · 效益3.90"
+  },
+  {
+   "id": "p-049",
+   "name": "你30岁之前得知道的人生最大真相",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1kW421A7bt",
+   "bvid": "BV1kW421A7bt",
+   "duration": "17:15",
+   "durationSec": 1035,
+   "book": "答网友问系列",
+   "chapter": "家庭与成长",
+   "section": 49,
+   "tier": "第49期 · 效益3.90"
+  },
+  {
+   "id": "p-050",
+   "name": "哪些人适合学心理学？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1fg411D7w1",
+   "bvid": "BV1fg411D7w1",
+   "duration": "18:31",
+   "durationSec": 1111,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 50,
+   "tier": "第50期 · 效益3.90"
+  },
+  {
+   "id": "p-051",
+   "name": "4个小妙招，让毕业生走上正轨",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1w1421k7f4",
+   "bvid": "BV1w1421k7f4",
+   "duration": "11:56",
+   "durationSec": 716,
+   "book": "答网友问系列",
+   "chapter": "家庭与成长",
+   "section": 51,
+   "tier": "第51期 · 效益3.75"
+  },
+  {
+   "id": "p-052",
+   "name": "如何识别身边的心理变态？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1gu4y1D7yc",
+   "bvid": "BV1gu4y1D7yc",
+   "duration": "13:14",
+   "durationSec": 794,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 52,
+   "tier": "第52期 · 效益3.75"
+  },
+  {
+   "id": "p-053",
+   "name": "【硬核揭秘】人人都能看懂的PUA真相",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1LT411X7TH",
+   "bvid": "BV1LT411X7TH",
+   "duration": "15:43",
+   "durationSec": 943,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 53,
+   "tier": "第53期 · 效益3.65"
+  },
+  {
+   "id": "p-054",
+   "name": "为什么取代父亲，是大佬的必经之路？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Wt4y1p7q4",
+   "bvid": "BV1Wt4y1p7q4",
+   "duration": "15:50",
+   "durationSec": 950,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 54,
+   "tier": "第54期 · 效益3.65"
+  },
+  {
+   "id": "p-055",
+   "name": "我们是如何被【心理防御机制】玩弄的？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1YN4y1M7R7",
+   "bvid": "BV1YN4y1M7R7",
+   "duration": "18:04",
+   "durationSec": 1084,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 55,
+   "tier": "第55期 · 效益3.65"
+  },
+  {
+   "id": "p-056",
+   "name": "为什么孩子要学会用兽性抵抗文明？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV19i421v7n9",
+   "bvid": "BV19i421v7n9",
+   "duration": "22:05",
+   "durationSec": 1325,
+   "book": "社会篇",
+   "chapter": "家庭与成长",
+   "section": 56,
+   "tier": "第56期 · 效益3.55"
+  },
+  {
+   "id": "p-057",
+   "name": "警告：别在孩子成才之前就毁了孩子",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1AK421h7Et",
+   "bvid": "BV1AK421h7Et",
+   "duration": "22:51",
+   "durationSec": 1371,
+   "book": "答网友问系列",
+   "chapter": "家庭与成长",
+   "section": 57,
+   "tier": "第57期 · 效益3.55"
+  },
+  {
+   "id": "p-058",
+   "name": "为什么情商比智商重要N倍？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1yB4y1q75g",
+   "bvid": "BV1yB4y1q75g",
+   "duration": "20:46",
+   "durationSec": 1246,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 58,
+   "tier": "第58期 · 效益3.55"
+  },
+  {
+   "id": "p-059",
+   "name": "你会成为什么样的父母？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Z94y197k7",
+   "bvid": "BV1Z94y197k7",
+   "duration": "16:50",
+   "durationSec": 1010,
+   "book": "心理学篇",
+   "chapter": "家庭与成长",
+   "section": 59,
+   "tier": "第59期 · 效益3.40"
+  },
+  {
+   "id": "p-060",
+   "name": "餐厅服务员加重了我的精神内耗",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1oV4y1p7rH",
+   "bvid": "BV1oV4y1p7rH",
+   "duration": "35:50",
+   "durationSec": 2150,
+   "book": "社会篇",
+   "chapter": "自我与情绪",
+   "section": 60,
+   "tier": "第60期 · 效益3.40"
+  },
+  {
+   "id": "p-061",
+   "name": "喜欢什么类型，早被原生家庭决定？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV13Y411w7Y1",
+   "bvid": "BV13Y411w7Y1",
+   "duration": "22:29",
+   "durationSec": 1349,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 61,
+   "tier": "第61期 · 效益3.30"
+  },
+  {
+   "id": "p-062",
+   "name": "【全能自恋】是个什么鬼？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1xg411Q7AY",
+   "bvid": "BV1xg411Q7AY",
+   "duration": "16:31",
+   "durationSec": 991,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 62,
+   "tier": "第62期 · 效益3.15"
+  },
+  {
+   "id": "p-063",
+   "name": "人类BT行为大赏",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1ZU4y1m7TD",
+   "bvid": "BV1ZU4y1m7TD",
+   "duration": "17:36",
+   "durationSec": 1056,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 63,
+   "tier": "第63期 · 效益3.10"
+  },
+  {
+   "id": "p-064",
+   "name": "从小被母亲虐待，长大成了性变态",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1TT4y167MM",
+   "bvid": "BV1TT4y167MM",
+   "duration": "12:28",
+   "durationSec": 748,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 64,
+   "tier": "第64期 · 效益2.95"
+  },
+  {
+   "id": "p-065",
+   "name": "为什么绿茶们可以臭不要脸？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1b14y1U7Qz",
+   "bvid": "BV1b14y1U7Qz",
+   "duration": "17:29",
+   "durationSec": 1049,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 65,
+   "tier": "第65期 · 效益2.85"
+  },
+  {
+   "id": "p-066",
+   "name": "为什么年轻人恋爱难？真相超乎你想象",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1nW421N7KA",
+   "bvid": "BV1nW421N7KA",
+   "duration": "19:13",
+   "durationSec": 1153,
+   "book": "答网友问系列",
+   "chapter": "两性视角",
+   "section": 66,
+   "tier": "第66期 · 效益2.80"
+  },
+  {
+   "id": "p-067",
+   "name": "独家揭秘：去萝莉岛的人心里是咋想的？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Vi4y1q7si",
+   "bvid": "BV1Vi4y1q7si",
+   "duration": "14:56",
+   "durationSec": 896,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 67,
+   "tier": "第67期 · 效益2.75"
+  },
+  {
+   "id": "p-068",
+   "name": "你想知道如何解梦吗？",
+   "subject": "计划",
+   "category": "S2 自我与关系",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ys4y197Pc",
+   "bvid": "BV1Ys4y197Pc",
+   "duration": "23:09",
+   "durationSec": 1389,
+   "book": "心理学篇",
+   "chapter": "心理机制",
+   "section": 68,
+   "tier": "第68期 · 效益2.50"
+  },
+  {
+   "id": "p-069",
+   "name": "社会人秘而不宣的3大处世之道",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Yx4y1c7oT",
+   "bvid": "BV1Yx4y1c7oT",
+   "duration": "15:33",
+   "durationSec": 933,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 69,
+   "tier": "第69期 · 效益3.90"
+  },
+  {
+   "id": "p-070",
+   "name": "为什么人性法则是人类社会永恒的根基？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Mh411u7yM",
+   "bvid": "BV1Mh411u7yM",
+   "duration": "22:47",
+   "durationSec": 1367,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 70,
+   "tier": "第70期 · 效益3.80"
+  },
+  {
+   "id": "p-071",
+   "name": "【人性定律】为什么底层追求理想，中上层专注现实？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1xP41127zA",
+   "bvid": "BV1xP41127zA",
+   "duration": "20:43",
+   "durationSec": 1243,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 71,
+   "tier": "第71期 · 效益3.80"
+  },
+  {
+   "id": "p-072",
+   "name": "KTV服务员教你看透人心",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ra411P7NG",
+   "bvid": "BV1Ra411P7NG",
+   "duration": "28:31",
+   "durationSec": 1711,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 72,
+   "tier": "第72期 · 效益3.70"
+  },
+  {
+   "id": "p-073",
+   "name": "“大学生=好工作”，为什么2015年后失效了",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1zGnE6zEv9",
+   "bvid": "BV1zGnE6zEv9",
+   "duration": "24:49",
+   "durationSec": 1489,
+   "book": "社会篇",
+   "chapter": "家庭与成长",
+   "section": 73,
+   "tier": "第73期 · 效益3.55"
+  },
+  {
+   "id": "p-074",
+   "name": "“那些残暴的欢愉，终将迎来残暴的结局”——莎士比亚",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1D44ZzPEum",
+   "bvid": "BV1D44ZzPEum",
+   "duration": "13:11",
+   "durationSec": 791,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 74,
+   "tier": "第74期 · 效益3.50"
+  },
+  {
+   "id": "p-075",
+   "name": "【人性定律】为什么人类无法避免互相伤害？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1WV4y1k7v5",
+   "bvid": "BV1WV4y1k7v5",
+   "duration": "19:00",
+   "durationSec": 1140,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 75,
+   "tier": "第75期 · 效益3.40"
+  },
+  {
+   "id": "p-076",
+   "name": "年轻人不是去吃烧烤，是去寻找精神家园",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Bs4y1X7pd",
+   "bvid": "BV1Bs4y1X7pd",
+   "duration": "15:37",
+   "durationSec": 937,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 76,
+   "tier": "第76期 · 效益3.40"
+  },
+  {
+   "id": "p-077",
+   "name": "为什么年轻人不想当孙子了？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1uw411B7wW",
+   "bvid": "BV1uw411B7wW",
+   "duration": "21:37",
+   "durationSec": 1297,
+   "book": "社会篇",
+   "chapter": "社会与处世",
+   "section": 77,
+   "tier": "第77期 · 效益3.30"
+  },
+  {
+   "id": "p-078",
+   "name": "为什么生活越好，人类精神世界越扭曲？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1CM41137xH",
+   "bvid": "BV1CM41137xH",
+   "duration": "20:55",
+   "durationSec": 1255,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 78,
+   "tier": "第78期 · 效益3.25"
+  },
+  {
+   "id": "p-079",
+   "name": "为什么2024年感觉不一样了？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1bC411G7UK",
+   "bvid": "BV1bC411G7UK",
+   "duration": "24:09",
+   "durationSec": 1449,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 79,
+   "tier": "第79期 · 效益3.00"
+  },
+  {
+   "id": "p-080",
+   "name": "为何当代人活得如此痛苦？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1BY41187Fn",
+   "bvid": "BV1BY41187Fn",
+   "duration": "14:01",
+   "durationSec": 841,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 80,
+   "tier": "第80期 · 效益2.95"
+  },
+  {
+   "id": "p-081",
+   "name": "为何b站鬼畜的本质，是对文明的哀悼？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1gfe76xEPM",
+   "bvid": "BV1gfe76xEPM",
+   "duration": "27:37",
+   "durationSec": 1657,
+   "book": "社会篇",
+   "chapter": "文明与时事",
+   "section": 81,
+   "tier": "第81期 · 效益2.90"
+  },
+  {
+   "id": "p-082",
+   "name": "为什么80/90后，是5000年来最虚荣最浮躁，最容易得精神病的群体？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1qLduBbEb1",
+   "bvid": "BV1qLduBbEb1",
+   "duration": "28:54",
+   "durationSec": 1734,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 82,
+   "tier": "第82期 · 效益2.90"
+  },
+  {
+   "id": "p-083",
+   "name": "为什么皇帝是不会犯错的？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Kf421o7sZ",
+   "bvid": "BV1Kf421o7sZ",
+   "duration": "25:27",
+   "durationSec": 1527,
+   "book": "大明王朝解读",
+   "chapter": "权力样本",
+   "section": 83,
+   "tier": "第83期 · 效益2.90"
+  },
+  {
+   "id": "p-084",
+   "name": "为什么阶层固化无法持久？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV18b411f7As",
+   "bvid": "BV18b411f7As",
+   "duration": "16:23",
+   "durationSec": 983,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 84,
+   "tier": "第84期 · 效益2.85"
+  },
+  {
+   "id": "p-085",
+   "name": "为何80/90后，是最后一代尝过人情味的人？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1iQ3e6REfQ",
+   "bvid": "BV1iQ3e6REfQ",
+   "duration": "33:40",
+   "durationSec": 2020,
+   "book": "社会篇",
+   "chapter": "文明与时事",
+   "section": 85,
+   "tier": "第85期 · 效益2.80"
+  },
+  {
+   "id": "p-086",
+   "name": "为何80/90后是5000年来最混乱，却自以为清醒的群体？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1VE8K6JEgd",
+   "bvid": "BV1VE8K6JEgd",
+   "duration": "32:19",
+   "durationSec": 1939,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 86,
+   "tier": "第86期 · 效益2.80"
+  },
+  {
+   "id": "p-087",
+   "name": "没钱也要负债去装X，年轻人有多抽象？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1qT42197uX",
+   "bvid": "BV1qT42197uX",
+   "duration": "22:36",
+   "durationSec": 1356,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 87,
+   "tier": "第87期 · 效益2.75"
+  },
+  {
+   "id": "p-088",
+   "name": "为什么B站一定要保住长视频？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Lg4y1t7X9",
+   "bvid": "BV1Lg4y1t7X9",
+   "duration": "16:53",
+   "durationSec": 1013,
+   "book": "未归入合集",
+   "chapter": "信息辨别",
+   "section": 88,
+   "tier": "第88期 · 效益2.55"
+  },
+  {
+   "id": "p-089",
+   "name": "往前跑  别回头",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1Sk4y1p7sG",
+   "bvid": "BV1Sk4y1p7sG",
+   "duration": "36:01",
+   "durationSec": 2161,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 89,
+   "tier": "第89期 · 效益2.55"
+  },
+  {
+   "id": "p-090",
+   "name": "35岁社会人教你如何避免35岁危机",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1qX4y1v7jR",
+   "bvid": "BV1qX4y1v7jR",
+   "duration": "14:04",
+   "durationSec": 844,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 90,
+   "tier": "第90期 · 效益2.40"
+  },
+  {
+   "id": "p-091",
+   "name": "资本家是如何暴打全世界的？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1J3411v7gY",
+   "bvid": "BV1J3411v7gY",
+   "duration": "15:06",
+   "durationSec": 906,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 91,
+   "tier": "第91期 · 效益2.30"
+  },
+  {
+   "id": "p-092",
+   "name": "为什么整顿职场的尽头是告别职场？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1C8411B7po",
+   "bvid": "BV1C8411B7po",
+   "duration": "18:14",
+   "durationSec": 1094,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 92,
+   "tier": "第92期 · 效益2.30"
+  },
+  {
+   "id": "p-093",
+   "name": "80/90后集体做了场大梦，梦醒后负债60万亿",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1K5Ju6WEAH",
+   "bvid": "BV1K5Ju6WEAH",
+   "duration": "33:12",
+   "durationSec": 1992,
+   "book": "社会篇",
+   "chapter": "文明与时事",
+   "section": 93,
+   "tier": "第93期 · 效益2.25"
+  },
+  {
+   "id": "p-094",
+   "name": "为什么未来会有越来越多董宇辉？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1rc411r7Pz",
+   "bvid": "BV1rc411r7Pz",
+   "duration": "20:16",
+   "durationSec": 1216,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 94,
+   "tier": "第94期 · 效益2.20"
+  },
+  {
+   "id": "p-095",
+   "name": "全网最权威微商揭秘",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1B3411a77u",
+   "bvid": "BV1B3411a77u",
+   "duration": "12:06",
+   "durationSec": 726,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 95,
+   "tier": "第95期 · 效益2.15"
+  },
+  {
+   "id": "p-096",
+   "name": "深度揭秘：美国其实是个独一无二的“试验场”",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1woF6zqEmF",
+   "bvid": "BV1woF6zqEmF",
+   "duration": "28:44",
+   "durationSec": 1724,
+   "book": "社会篇",
+   "chapter": "文明与时事",
+   "section": 96,
+   "tier": "第96期 · 效益2.10"
+  },
+  {
+   "id": "p-097",
+   "name": "不生孩子的真相，超乎你的想象！",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1HL4y147wj",
+   "bvid": "BV1HL4y147wj",
+   "duration": "16:39",
+   "durationSec": 999,
+   "book": "社会篇",
+   "chapter": "家庭与成长",
+   "section": 97,
+   "tier": "第97期 · 效益2.05"
+  },
+  {
+   "id": "p-098",
+   "name": "房子如何从国人信仰变成万恶之源？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1ga411h73L",
+   "bvid": "BV1ga411h73L",
+   "duration": "17:23",
+   "durationSec": 1043,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 98,
+   "tier": "第98期 · 效益2.05"
+  },
+  {
+   "id": "p-099",
+   "name": "魔幻打工，打了个寂寞！",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1nB4y1a7jh",
+   "bvid": "BV1nB4y1a7jh",
+   "duration": "19:03",
+   "durationSec": 1143,
+   "book": "社会篇",
+   "chapter": "社会观察",
+   "section": 99,
+   "tier": "第99期 · 效益2.05"
+  },
+  {
+   "id": "p-100",
+   "name": "华语影视业是如何被互联网冲垮的？",
+   "subject": "计划",
+   "category": "S3 社会与时代",
+   "videoUrl": "https://www.bilibili.com/video/BV1bM4y1Z7yp",
+   "bvid": "BV1bM4y1Z7yp",
+   "duration": "18:25",
+   "durationSec": 1105,
+   "book": "未归入合集",
+   "chapter": "信息辨别",
+   "section": 100,
+   "tier": "第100期 · 效益2.05"
+  },
+  {
+   "id": "p-101",
+   "name": "【无门可入 处处是门】揭秘中华文化之根",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1tM411r76a",
+   "bvid": "BV1tM411r76a",
+   "duration": "21:01",
+   "durationSec": 1261,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 101,
+   "tier": "第101期 · 效益4.60"
+  },
+  {
+   "id": "p-102",
+   "name": "为什么现代人连传统文化的门都找不到？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1U14y1k78f",
+   "bvid": "BV1U14y1k78f",
+   "duration": "25:12",
+   "durationSec": 1512,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 102,
+   "tier": "第102期 · 效益4.50"
+  },
+  {
+   "id": "p-103",
+   "name": "为什么每个人都必须活在挣扎中？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Zt42137FQ",
+   "bvid": "BV1Zt42137FQ",
+   "duration": "22:37",
+   "durationSec": 1357,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 103,
+   "tier": "第103期 · 效益4.35"
+  },
+  {
+   "id": "p-104",
+   "name": "为什么年轻人一定要回归传统文化？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Ew4m1X7fD",
+   "bvid": "BV1Ew4m1X7fD",
+   "duration": "24:50",
+   "durationSec": 1490,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 104,
+   "tier": "第104期 · 效益4.35"
+  },
+  {
+   "id": "p-105",
+   "name": "如何过好这一生？古人早告诉我们了",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1ji421S7y4",
+   "bvid": "BV1ji421S7y4",
+   "duration": "16:53",
+   "durationSec": 1013,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 105,
+   "tier": "第105期 · 效益4.20"
+  },
+  {
+   "id": "p-106",
+   "name": "我们如何才能实现文化自信？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1dw411s7Mx",
+   "bvid": "BV1dw411s7Mx",
+   "duration": "16:29",
+   "durationSec": 989,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 106,
+   "tier": "第106期 · 效益4.20"
+  },
+  {
+   "id": "p-107",
+   "name": "如何在生活中运用【道】？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1F24y1o7T5",
+   "bvid": "BV1F24y1o7T5",
+   "duration": "20:20",
+   "durationSec": 1220,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 107,
+   "tier": "第107期 · 效益4.10"
+  },
+  {
+   "id": "p-108",
+   "name": "如何做到“无为而无不为”？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Sm411y7Sy",
+   "bvid": "BV1Sm411y7Sy",
+   "duration": "20:59",
+   "durationSec": 1259,
+   "book": "中华文明篇",
+   "chapter": "自我与情绪",
+   "section": 108,
+   "tier": "第108期 · 效益4.10"
+  },
+  {
+   "id": "p-109",
+   "name": "从文化自卑到盛世觉醒，我们正在创造历史",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1BkQRYWEAc",
+   "bvid": "BV1BkQRYWEAc",
+   "duration": "25:53",
+   "durationSec": 1553,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 109,
+   "tier": "第109期 · 效益3.75"
+  },
+  {
+   "id": "p-110",
+   "name": "历史转折点：2024年最大文化现象",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV136K5eeEKb",
+   "bvid": "BV136K5eeEKb",
+   "duration": "31:22",
+   "durationSec": 1882,
+   "book": "中华文明篇",
+   "chapter": "表达与学习",
+   "section": 110,
+   "tier": "第110期 · 效益3.65"
+  },
+  {
+   "id": "p-111",
+   "name": "佛学奥义：烦恼消消乐",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1rH4y127LE",
+   "bvid": "BV1rH4y127LE",
+   "duration": "27:25",
+   "durationSec": 1645,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 111,
+   "tier": "第111期 · 效益3.15"
+  },
+  {
+   "id": "p-112",
+   "name": "如何将强盗教育成君子？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1iqsczVEWG",
+   "bvid": "BV1iqsczVEWG",
+   "duration": "17:12",
+   "durationSec": 1032,
+   "book": "中华文明篇",
+   "chapter": "家庭与成长",
+   "section": 112,
+   "tier": "第112期 · 效益3.15"
+  },
+  {
+   "id": "p-113",
+   "name": "为什么我们正经历千年未有之变？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1aK411z7qA",
+   "bvid": "BV1aK411z7qA",
+   "duration": "17:21",
+   "durationSec": 1041,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 113,
+   "tier": "第113期 · 效益3.10"
+  },
+  {
+   "id": "p-114",
+   "name": "曾仕强教会我们哪些中国智慧？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1SY4y1y7bc",
+   "bvid": "BV1SY4y1y7bc",
+   "duration": "21:34",
+   "durationSec": 1294,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 114,
+   "tier": "第114期 · 效益3.00"
+  },
+  {
+   "id": "p-115",
+   "name": "传统“迷信”竟能解释美国社会？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1hX4y1C7eb",
+   "bvid": "BV1hX4y1C7eb",
+   "duration": "24:14",
+   "durationSec": 1454,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 115,
+   "tier": "第115期 · 效益2.95"
+  },
+  {
+   "id": "p-116",
+   "name": "女人如何找到靠谱男人？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1r3411g7PK",
+   "bvid": "BV1r3411g7PK",
+   "duration": "12:43",
+   "durationSec": 763,
+   "book": "女性专属篇",
+   "chapter": "两性视角",
+   "section": 116,
+   "tier": "第116期 · 效益2.90"
+  },
+  {
+   "id": "p-117",
+   "name": "如何在风云骤变的时代，保持云淡风轻？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV14rVFzaEoN",
+   "bvid": "BV14rVFzaEoN",
+   "duration": "16:35",
+   "durationSec": 995,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 117,
+   "tier": "第117期 · 效益2.85"
+  },
+  {
+   "id": "p-118",
+   "name": "如何反思当代文明？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1yV4y1w7BY",
+   "bvid": "BV1yV4y1w7BY",
+   "duration": "18:49",
+   "durationSec": 1129,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 118,
+   "tier": "第118期 · 效益2.85"
+  },
+  {
+   "id": "p-119",
+   "name": "揭秘中西文明的根本差异",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1nP4y1Q7fe",
+   "bvid": "BV1nP4y1Q7fe",
+   "duration": "16:27",
+   "durationSec": 987,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 119,
+   "tier": "第119期 · 效益2.85"
+  },
+  {
+   "id": "p-120",
+   "name": "苦即是爱，爱即是苦，无爱无苦，亦无救赎！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1s5HoejExe",
+   "bvid": "BV1s5HoejExe",
+   "duration": "18:01",
+   "durationSec": 1081,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 120,
+   "tier": "第120期 · 效益2.85"
+  },
+  {
+   "id": "p-121",
+   "name": "为什么必须欺骗人类，才能拯救人类？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV15u411s7iw",
+   "bvid": "BV15u411s7iw",
+   "duration": "15:46",
+   "durationSec": 946,
+   "book": "三体篇",
+   "chapter": "社会观察",
+   "section": 121,
+   "tier": "第121期 · 效益2.85"
+  },
+  {
+   "id": "p-122",
+   "name": "“我叫你一声你敢答应吗”“不要回答！不要回答！！”",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1kqfiY8E2m",
+   "bvid": "BV1kqfiY8E2m",
+   "duration": "17:51",
+   "durationSec": 1071,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 122,
+   "tier": "第122期 · 效益2.85"
+  },
+  {
+   "id": "p-123",
+   "name": "正本清源·暴露天机 ︳中华文明何以自信？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1uV4y1v7it",
+   "bvid": "BV1uV4y1v7it",
+   "duration": "40:17",
+   "durationSec": 2417,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 123,
+   "tier": "第123期 · 效益2.75"
+  },
+  {
+   "id": "p-124",
+   "name": "融汇中西文明，点亮智慧人生",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1h24y1S7om",
+   "bvid": "BV1h24y1S7om",
+   "duration": "22:05",
+   "durationSec": 1325,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 124,
+   "tier": "第124期 · 效益2.75"
+  },
+  {
+   "id": "p-125",
+   "name": "《三体》为什么能够封神？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV14K41117bF",
+   "bvid": "BV14K41117bF",
+   "duration": "22:18",
+   "durationSec": 1338,
+   "book": "三体篇",
+   "chapter": "科幻引申",
+   "section": 125,
+   "tier": "第125期 · 效益2.75"
+  },
+  {
+   "id": "p-126",
+   "name": "如何运用禅宗智慧解决人生难题？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Lu4y1x76E",
+   "bvid": "BV1Lu4y1x76E",
+   "duration": "21:26",
+   "durationSec": 1286,
+   "book": "思想篇",
+   "chapter": "玄学与信仰",
+   "section": 126,
+   "tier": "第126期 · 效益2.70"
+  },
+  {
+   "id": "p-127",
+   "name": "人类是偶然进化的，还是被设计好的？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1yV4y1i7T2",
+   "bvid": "BV1yV4y1i7T2",
+   "duration": "23:54",
+   "durationSec": 1434,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 127,
+   "tier": "第127期 · 效益2.70"
+  },
+  {
+   "id": "p-128",
+   "name": "为什么一定要找“开过窍”的伴侣？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1MJ4m1H7Xx",
+   "bvid": "BV1MJ4m1H7Xx",
+   "duration": "20:16",
+   "durationSec": 1216,
+   "book": "中华文明篇",
+   "chapter": "两性视角",
+   "section": 128,
+   "tier": "第128期 · 效益2.70"
+  },
+  {
+   "id": "p-129",
+   "name": "“以人为神”，人类反抗资本的最后堡垒！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV13Y411p7y3",
+   "bvid": "BV13Y411p7y3",
+   "duration": "11:45",
+   "durationSec": 705,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 129,
+   "tier": "第129期 · 效益2.70"
+  },
+  {
+   "id": "p-130",
+   "name": "5000年中华文明最强精髓，被我找到啦！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1AQ4y1v7qi",
+   "bvid": "BV1AQ4y1v7qi",
+   "duration": "13:48",
+   "durationSec": 828,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 130,
+   "tier": "第130期 · 效益2.70"
+  },
+  {
+   "id": "p-131",
+   "name": "你会成为叶文洁吗？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1jT411c7LZ",
+   "bvid": "BV1jT411c7LZ",
+   "duration": "14:14",
+   "durationSec": 854,
+   "book": "三体篇",
+   "chapter": "科幻引申",
+   "section": 131,
+   "tier": "第131期 · 效益2.70"
+  },
+  {
+   "id": "p-132",
+   "name": "你甚至不愿叫自己一声：千年大佬！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Nm4y197fu",
+   "bvid": "BV1Nm4y197fu",
+   "duration": "11:02",
+   "durationSec": 662,
+   "book": "中华文明篇",
+   "chapter": "社会观察",
+   "section": 132,
+   "tier": "第132期 · 效益2.70"
+  },
+  {
+   "id": "p-133",
+   "name": "新时代，在等待我们的答案！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1wZ4y197zS",
+   "bvid": "BV1wZ4y197zS",
+   "duration": "06:21",
+   "durationSec": 381,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 133,
+   "tier": "第133期 · 效益2.70"
+  },
+  {
+   "id": "p-134",
+   "name": "内容有残缺  献给有缘人",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1dG4y187SL",
+   "bvid": "BV1dG4y187SL",
+   "duration": "14:46",
+   "durationSec": 886,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 134,
+   "tier": "第134期 · 效益2.65"
+  },
+  {
+   "id": "p-135",
+   "name": "为什么逆天，才能做到天人合一？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Dn4y1d7UP",
+   "bvid": "BV1Dn4y1d7UP",
+   "duration": "13:51",
+   "durationSec": 831,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 135,
+   "tier": "第135期 · 效益2.65"
+  },
+  {
+   "id": "p-136",
+   "name": "为何只有中国人能开创新的人类文明？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1nN411C7HX",
+   "bvid": "BV1nN411C7HX",
+   "duration": "25:21",
+   "durationSec": 1521,
+   "book": "三体篇",
+   "chapter": "文明与时事",
+   "section": 136,
+   "tier": "第136期 · 效益2.65"
+  },
+  {
+   "id": "p-137",
+   "name": "人类被高维力量操控着？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Am421G76o",
+   "bvid": "BV1Am421G76o",
+   "duration": "18:51",
+   "durationSec": 1131,
+   "book": "思想篇",
+   "chapter": "玄学与信仰",
+   "section": 137,
+   "tier": "第137期 · 效益2.60"
+  },
+  {
+   "id": "p-138",
+   "name": "【未来已至】高端玩家请进",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1LW4y1q7S6",
+   "bvid": "BV1LW4y1q7S6",
+   "duration": "26:03",
+   "durationSec": 1563,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 138,
+   "tier": "第138期 · 效益2.60"
+  },
+  {
+   "id": "p-139",
+   "name": "为什么程心比恶魔更可怕？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1CG411375h",
+   "bvid": "BV1CG411375h",
+   "duration": "18:26",
+   "durationSec": 1106,
+   "book": "三体篇",
+   "chapter": "科幻引申",
+   "section": 139,
+   "tier": "第139期 · 效益2.60"
+  },
+  {
+   "id": "p-140",
+   "name": "见证历史的我们，必将开拓新的历史！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV19HaozjEGz",
+   "bvid": "BV19HaozjEGz",
+   "duration": "17:32",
+   "durationSec": 1052,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 140,
+   "tier": "第140期 · 效益2.60"
+  },
+  {
+   "id": "p-141",
+   "name": "人人报团取暖  人人幸灾乐祸",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1n24y1Y7tW",
+   "bvid": "BV1n24y1Y7tW",
+   "duration": "19:21",
+   "durationSec": 1161,
+   "book": "三体篇",
+   "chapter": "社会观察",
+   "section": 141,
+   "tier": "第141期 · 效益2.60"
+  },
+  {
+   "id": "p-142",
+   "name": "《海贼王》凭什么在中国大行其道？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1me411L7fH",
+   "bvid": "BV1me411L7fH",
+   "duration": "19:39",
+   "durationSec": 1179,
+   "book": "中华文明篇",
+   "chapter": "文本戏解",
+   "section": 142,
+   "tier": "第142期 · 效益2.55"
+  },
+  {
+   "id": "p-143",
+   "name": "【女性必看】当代女性面临的时代之痛",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1mW4y1r7Kg",
+   "bvid": "BV1mW4y1r7Kg",
+   "duration": "18:35",
+   "durationSec": 1115,
+   "book": "女性专属篇",
+   "chapter": "两性视角",
+   "section": 143,
+   "tier": "第143期 · 效益2.55"
+  },
+  {
+   "id": "p-144",
+   "name": "男人如何找女人？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV12Y411T7Tv",
+   "bvid": "BV12Y411T7Tv",
+   "duration": "16:17",
+   "durationSec": 977,
+   "book": "未归入合集",
+   "chapter": "两性视角",
+   "section": 144,
+   "tier": "第144期 · 效益2.55"
+  },
+  {
+   "id": "p-145",
+   "name": "【姐妹必看】喜欢什么类型，早被原生家庭决定（女生篇）？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1UY411T79C",
+   "bvid": "BV1UY411T79C",
+   "duration": "17:41",
+   "durationSec": 1061,
+   "book": "女性专属篇",
+   "chapter": "两性视角",
+   "section": 145,
+   "tier": "第145期 · 效益2.55"
+  },
+  {
+   "id": "p-146",
+   "name": "为什么人人都应该学会看八字？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1q3DkBkEBM",
+   "bvid": "BV1q3DkBkEBM",
+   "duration": "23:10",
+   "durationSec": 1390,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 146,
+   "tier": "第146期 · 效益2.50"
+  },
+  {
+   "id": "p-147",
+   "name": "因无法忍受月入3000，涛哥放大招了",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Km421p7LP",
+   "bvid": "BV1Km421p7LP",
+   "duration": "09:59",
+   "durationSec": 599,
+   "book": "未归入合集",
+   "chapter": "社会观察",
+   "section": 147,
+   "tier": "第147期 · 效益2.50"
+  },
+  {
+   "id": "p-148",
+   "name": "【女神必看】美女是如何被“大他者”围剿的？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV11a411R7yS",
+   "bvid": "BV11a411R7yS",
+   "duration": "20:09",
+   "durationSec": 1209,
+   "book": "女性专属篇",
+   "chapter": "两性视角",
+   "section": 148,
+   "tier": "第148期 · 效益2.45"
+  },
+  {
+   "id": "p-149",
+   "name": "你从未听过的佛法",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Tr4y1n7Ki",
+   "bvid": "BV1Tr4y1n7Ki",
+   "duration": "21:23",
+   "durationSec": 1283,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 149,
+   "tier": "第149期 · 效益2.45"
+  },
+  {
+   "id": "p-150",
+   "name": "想拿捏交响曲？你也能做到",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV17D4y137nK",
+   "bvid": "BV17D4y137nK",
+   "duration": "23:52",
+   "durationSec": 1432,
+   "book": "音乐篇",
+   "chapter": "音乐审美",
+   "section": 150,
+   "tier": "第150期 · 效益2.40"
+  },
+  {
+   "id": "p-151",
+   "name": "【真实记录】练习金刚功3个月后的身体变化",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV18T411U7i9",
+   "bvid": "BV18T411U7i9",
+   "duration": "15:42",
+   "durationSec": 942,
+   "book": "中华文明篇",
+   "chapter": "玄学与信仰",
+   "section": 151,
+   "tier": "第151期 · 效益2.35"
+  },
+  {
+   "id": "p-152",
+   "name": "《海贼王》预言了中国未来30年巨变？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1KY411H7yT",
+   "bvid": "BV1KY411H7yT",
+   "duration": "17:38",
+   "durationSec": 1058,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 152,
+   "tier": "第152期 · 效益2.30"
+  },
+  {
+   "id": "p-153",
+   "name": "全网最权威算命揭秘！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1pS4y1F7ie",
+   "bvid": "BV1pS4y1F7ie",
+   "duration": "23:47",
+   "durationSec": 1427,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 153,
+   "tier": "第153期 · 效益2.25"
+  },
+  {
+   "id": "p-154",
+   "name": "悟空根本不是徒弟，唐僧根本不是师傅！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1ys2gY8EiT",
+   "bvid": "BV1ys2gY8EiT",
+   "duration": "21:38",
+   "durationSec": 1298,
+   "book": "中华文明篇",
+   "chapter": "文本戏解",
+   "section": 154,
+   "tier": "第154期 · 效益2.20"
+  },
+  {
+   "id": "p-155",
+   "name": "唐僧到底取到真经没有？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1iwynYMECk",
+   "bvid": "BV1iwynYMECk",
+   "duration": "21:58",
+   "durationSec": 1318,
+   "book": "中华文明篇",
+   "chapter": "文本戏解",
+   "section": 155,
+   "tier": "第155期 · 效益2.20"
+  },
+  {
+   "id": "p-156",
+   "name": "上天说：玩好了长治久安，玩砸了重新洗牌！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1i44y1j7f9",
+   "bvid": "BV1i44y1j7f9",
+   "duration": "14:27",
+   "durationSec": 867,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 156,
+   "tier": "第156期 · 效益2.15"
+  },
+  {
+   "id": "p-157",
+   "name": "为什么大姐姐最迷人？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1h24y1p7ev",
+   "bvid": "BV1h24y1p7ev",
+   "duration": "12:40",
+   "durationSec": 760,
+   "book": "未归入合集",
+   "chapter": "两性视角",
+   "section": 157,
+   "tier": "第157期 · 效益2.15"
+  },
+  {
+   "id": "p-158",
+   "name": "为何中美博弈的本质，是文明和野蛮的较量？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1WYvrByEe2",
+   "bvid": "BV1WYvrByEe2",
+   "duration": "29:03",
+   "durationSec": 1743,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 158,
+   "tier": "第158期 · 效益2.10"
+  },
+  {
+   "id": "p-159",
+   "name": "我用算命把ChatGPT变成了人工智障",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV13k4y1J753",
+   "bvid": "BV13k4y1J753",
+   "duration": "19:09",
+   "durationSec": 1149,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 159,
+   "tier": "第159期 · 效益2.10"
+  },
+  {
+   "id": "p-160",
+   "name": "为什么妖怪都是神仙的宠物司机？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1SzzRYGEAJ",
+   "bvid": "BV1SzzRYGEAJ",
+   "duration": "17:19",
+   "durationSec": 1039,
+   "book": "中华文明篇",
+   "chapter": "文本戏解",
+   "section": 160,
+   "tier": "第160期 · 效益2.05"
+  },
+  {
+   "id": "p-161",
+   "name": "是谁说“吃一口唐僧肉可以长生不老”？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1wBrSYxES3",
+   "bvid": "BV1wBrSYxES3",
+   "duration": "17:53",
+   "durationSec": 1073,
+   "book": "中华文明篇",
+   "chapter": "文本戏解",
+   "section": 161,
+   "tier": "第161期 · 效益2.05"
+  },
+  {
+   "id": "p-162",
+   "name": "老外想做中国人，我们该怎么办？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1dJXVBhEb7",
+   "bvid": "BV1dJXVBhEb7",
+   "duration": "21:26",
+   "durationSec": 1286,
+   "book": "中华文明篇",
+   "chapter": "文明与时事",
+   "section": 162,
+   "tier": "第162期 · 效益1.95"
+  },
+  {
+   "id": "p-163",
+   "name": "巴以冲突为什么不站以色列？",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1a84y127WT",
+   "bvid": "BV1a84y127WT",
+   "duration": "13:55",
+   "durationSec": 835,
+   "book": "未归入合集",
+   "chapter": "文明与时事",
+   "section": 163,
+   "tier": "第163期 · 效益1.95"
+  },
+  {
+   "id": "p-164",
+   "name": "九级外星人告诉人类：你们文明方向错了！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV16C4y1Z7GW",
+   "bvid": "BV16C4y1Z7GW",
+   "duration": "25:07",
+   "durationSec": 1507,
+   "book": "未归入合集",
+   "chapter": "玄学与信仰",
+   "section": 164,
+   "tier": "第164期 · 效益1.90"
+  },
+  {
+   "id": "p-165",
+   "name": "最上头的大乱斗，隐藏着人生成败的关键",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1P6NyzaEv9",
+   "bvid": "BV1P6NyzaEv9",
+   "duration": "18:06",
+   "durationSec": 1086,
+   "book": "思想篇",
+   "chapter": "文本戏解",
+   "section": 165,
+   "tier": "第165期 · 效益1.85"
+  },
+  {
+   "id": "p-166",
+   "name": "给音乐以唱功  而不是给唱功以音乐",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Mx4y1K73B",
+   "bvid": "BV1Mx4y1K73B",
+   "duration": "20:03",
+   "durationSec": 1203,
+   "book": "音乐篇",
+   "chapter": "音乐审美",
+   "section": 166,
+   "tier": "第166期 · 效益1.65"
+  },
+  {
+   "id": "p-167",
+   "name": "论中国音乐突破的可能性",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1nY4y1y7VB",
+   "bvid": "BV1nY4y1y7VB",
+   "duration": "16:41",
+   "durationSec": 1001,
+   "book": "音乐篇",
+   "chapter": "音乐审美",
+   "section": 167,
+   "tier": "第167期 · 效益1.50"
+  },
+  {
+   "id": "p-168",
+   "name": "『骑在银龙的背上』抗疫混剪翻唱，致敬所有抗疫英雄！",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1Tp4y1s7a9",
+   "bvid": "BV1Tp4y1s7a9",
+   "duration": "06:14",
+   "durationSec": 374,
+   "book": "未归入合集",
+   "chapter": "音乐审美",
+   "section": 168,
+   "tier": "第168期 · 效益1.40"
+  },
+  {
+   "id": "p-169",
+   "name": "其实我是个搞艺术的",
+   "subject": "计划",
+   "category": "S4 文明与拓展",
+   "videoUrl": "https://www.bilibili.com/video/BV1w84y1C7xh",
+   "bvid": "BV1w84y1C7xh",
+   "duration": "30:58",
+   "durationSec": 1858,
+   "book": "音乐篇",
+   "chapter": "音乐审美",
+   "section": 169,
+   "tier": "第169期 · 效益1.20"
+  }
+ ],
+ "prereqs": {
+  "p-002": [
+   "p-001"
+  ],
+  "p-003": [
+   "p-002"
+  ],
+  "p-004": [
+   "p-003"
+  ],
+  "p-005": [
+   "p-004"
+  ],
+  "p-006": [
+   "p-005"
+  ],
+  "p-007": [
+   "p-006"
+  ],
+  "p-008": [
+   "p-007"
+  ],
+  "p-009": [
+   "p-008"
+  ],
+  "p-010": [
+   "p-009"
+  ],
+  "p-011": [
+   "p-010"
+  ],
+  "p-012": [
+   "p-011"
+  ],
+  "p-013": [
+   "p-012"
+  ],
+  "p-014": [
+   "p-013"
+  ],
+  "p-015": [
+   "p-014"
+  ],
+  "p-016": [
+   "p-015"
+  ],
+  "p-017": [
+   "p-016"
+  ],
+  "p-018": [
+   "p-017"
+  ],
+  "p-019": [
+   "p-018"
+  ],
+  "p-020": [
+   "p-019"
+  ],
+  "p-021": [
+   "p-020"
+  ],
+  "p-022": [
+   "p-021"
+  ],
+  "p-023": [
+   "p-022"
+  ],
+  "p-024": [
+   "p-023"
+  ],
+  "p-025": [
+   "p-024"
+  ],
+  "p-026": [
+   "p-025"
+  ],
+  "p-027": [
+   "p-026"
+  ],
+  "p-028": [
+   "p-027"
+  ],
+  "p-029": [
+   "p-028"
+  ],
+  "p-030": [
+   "p-029"
+  ],
+  "p-031": [
+   "p-030"
+  ],
+  "p-032": [
+   "p-031"
+  ],
+  "p-033": [
+   "p-032"
+  ],
+  "p-034": [
+   "p-033"
+  ],
+  "p-035": [
+   "p-034"
+  ],
+  "p-036": [
+   "p-035"
+  ],
+  "p-037": [
+   "p-036"
+  ],
+  "p-038": [
+   "p-037"
+  ],
+  "p-039": [
+   "p-038"
+  ],
+  "p-040": [
+   "p-039"
+  ],
+  "p-041": [
+   "p-040"
+  ],
+  "p-042": [
+   "p-041"
+  ],
+  "p-043": [
+   "p-042"
+  ],
+  "p-044": [
+   "p-043"
+  ],
+  "p-045": [
+   "p-044"
+  ],
+  "p-046": [
+   "p-045"
+  ],
+  "p-047": [
+   "p-046"
+  ],
+  "p-048": [
+   "p-047"
+  ],
+  "p-049": [
+   "p-048"
+  ],
+  "p-050": [
+   "p-049"
+  ],
+  "p-051": [
+   "p-050"
+  ],
+  "p-052": [
+   "p-051"
+  ],
+  "p-053": [
+   "p-052"
+  ],
+  "p-054": [
+   "p-053"
+  ],
+  "p-055": [
+   "p-054"
+  ],
+  "p-056": [
+   "p-055"
+  ],
+  "p-057": [
+   "p-056"
+  ],
+  "p-058": [
+   "p-057"
+  ],
+  "p-059": [
+   "p-058"
+  ],
+  "p-060": [
+   "p-059"
+  ],
+  "p-061": [
+   "p-060"
+  ],
+  "p-062": [
+   "p-061"
+  ],
+  "p-063": [
+   "p-062"
+  ],
+  "p-064": [
+   "p-063"
+  ],
+  "p-065": [
+   "p-064"
+  ],
+  "p-066": [
+   "p-065"
+  ],
+  "p-067": [
+   "p-066"
+  ],
+  "p-068": [
+   "p-067"
+  ],
+  "p-069": [
+   "p-068"
+  ],
+  "p-070": [
+   "p-069"
+  ],
+  "p-071": [
+   "p-070"
+  ],
+  "p-072": [
+   "p-071"
+  ],
+  "p-073": [
+   "p-072"
+  ],
+  "p-074": [
+   "p-073"
+  ],
+  "p-075": [
+   "p-074"
+  ],
+  "p-076": [
+   "p-075"
+  ],
+  "p-077": [
+   "p-076"
+  ],
+  "p-078": [
+   "p-077"
+  ],
+  "p-079": [
+   "p-078"
+  ],
+  "p-080": [
+   "p-079"
+  ],
+  "p-081": [
+   "p-080"
+  ],
+  "p-082": [
+   "p-081"
+  ],
+  "p-083": [
+   "p-082"
+  ],
+  "p-084": [
+   "p-083"
+  ],
+  "p-085": [
+   "p-084"
+  ],
+  "p-086": [
+   "p-085"
+  ],
+  "p-087": [
+   "p-086"
+  ],
+  "p-088": [
+   "p-087"
+  ],
+  "p-089": [
+   "p-088"
+  ],
+  "p-090": [
+   "p-089"
+  ],
+  "p-091": [
+   "p-090"
+  ],
+  "p-092": [
+   "p-091"
+  ],
+  "p-093": [
+   "p-092"
+  ],
+  "p-094": [
+   "p-093"
+  ],
+  "p-095": [
+   "p-094"
+  ],
+  "p-096": [
+   "p-095"
+  ],
+  "p-097": [
+   "p-096"
+  ],
+  "p-098": [
+   "p-097"
+  ],
+  "p-099": [
+   "p-098"
+  ],
+  "p-100": [
+   "p-099"
+  ],
+  "p-101": [
+   "p-100"
+  ],
+  "p-102": [
+   "p-101"
+  ],
+  "p-103": [
+   "p-102"
+  ],
+  "p-104": [
+   "p-103"
+  ],
+  "p-105": [
+   "p-104"
+  ],
+  "p-106": [
+   "p-105"
+  ],
+  "p-107": [
+   "p-106"
+  ],
+  "p-108": [
+   "p-107"
+  ],
+  "p-109": [
+   "p-108"
+  ],
+  "p-110": [
+   "p-109"
+  ],
+  "p-111": [
+   "p-110"
+  ],
+  "p-112": [
+   "p-111"
+  ],
+  "p-113": [
+   "p-112"
+  ],
+  "p-114": [
+   "p-113"
+  ],
+  "p-115": [
+   "p-114"
+  ],
+  "p-116": [
+   "p-115"
+  ],
+  "p-117": [
+   "p-116"
+  ],
+  "p-118": [
+   "p-117"
+  ],
+  "p-119": [
+   "p-118"
+  ],
+  "p-120": [
+   "p-119"
+  ],
+  "p-121": [
+   "p-120"
+  ],
+  "p-122": [
+   "p-121"
+  ],
+  "p-123": [
+   "p-122"
+  ],
+  "p-124": [
+   "p-123"
+  ],
+  "p-125": [
+   "p-124"
+  ],
+  "p-126": [
+   "p-125"
+  ],
+  "p-127": [
+   "p-126"
+  ],
+  "p-128": [
+   "p-127"
+  ],
+  "p-129": [
+   "p-128"
+  ],
+  "p-130": [
+   "p-129"
+  ],
+  "p-131": [
+   "p-130"
+  ],
+  "p-132": [
+   "p-131"
+  ],
+  "p-133": [
+   "p-132"
+  ],
+  "p-134": [
+   "p-133"
+  ],
+  "p-135": [
+   "p-134"
+  ],
+  "p-136": [
+   "p-135"
+  ],
+  "p-137": [
+   "p-136"
+  ],
+  "p-138": [
+   "p-137"
+  ],
+  "p-139": [
+   "p-138"
+  ],
+  "p-140": [
+   "p-139"
+  ],
+  "p-141": [
+   "p-140"
+  ],
+  "p-142": [
+   "p-141"
+  ],
+  "p-143": [
+   "p-142"
+  ],
+  "p-144": [
+   "p-143"
+  ],
+  "p-145": [
+   "p-144"
+  ],
+  "p-146": [
+   "p-145"
+  ],
+  "p-147": [
+   "p-146"
+  ],
+  "p-148": [
+   "p-147"
+  ],
+  "p-149": [
+   "p-148"
+  ],
+  "p-150": [
+   "p-149"
+  ],
+  "p-151": [
+   "p-150"
+  ],
+  "p-152": [
+   "p-151"
+  ],
+  "p-153": [
+   "p-152"
+  ],
+  "p-154": [
+   "p-153"
+  ],
+  "p-155": [
+   "p-154"
+  ],
+  "p-156": [
+   "p-155"
+  ],
+  "p-157": [
+   "p-156"
+  ],
+  "p-158": [
+   "p-157"
+  ],
+  "p-159": [
+   "p-158"
+  ],
+  "p-160": [
+   "p-159"
+  ],
+  "p-161": [
+   "p-160"
+  ],
+  "p-162": [
+   "p-161"
+  ],
+  "p-163": [
+   "p-162"
+  ],
+  "p-164": [
+   "p-163"
+  ],
+  "p-165": [
+   "p-164"
+  ],
+  "p-166": [
+   "p-165"
+  ],
+  "p-167": [
+   "p-166"
+  ],
+  "p-168": [
+   "p-167"
+  ],
+  "p-169": [
+   "p-168"
+  ]
+ }
+}

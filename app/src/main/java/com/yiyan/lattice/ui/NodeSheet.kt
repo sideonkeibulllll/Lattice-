@@ -141,6 +141,9 @@ fun NodeSheet(
     var pickedUris by remember(node.id) { mutableStateOf<List<Uri>>(emptyList()) }
     var imageBusy by remember(node.id) { mutableStateOf(false) }
     var imageError by remember(node.id) { mutableStateOf<String?>(null) }
+    // 收纳区默认收起，点长按钮展开；同一节点本次弹层内保持展开，重开弹层恢复收起
+    var showPrereq by remember(node.id) { mutableStateOf(false) }
+    var showRecord by remember(node.id) { mutableStateOf(false) }
     val existingImages = record?.imageFiles.orEmpty()
     val readiness = prereqGraph.readiness(node.id, store, now)
     val timeCost = prereqGraph.timeCost(node.id, store, now)
@@ -239,6 +242,10 @@ fun NodeSheet(
                 if (node.duration.isNotBlank()) QTag("时长 ${node.duration}", color = c.inkSoft)
                 if (node.book.isNotBlank()) QTag(node.book, color = c.inkSoft)
             }
+            if (node.description.isNotBlank()) {
+                Spacer(Modifier.height(10.dp))
+                Text(node.description, style = QType.small, color = c.inkSoft)
+            }
             Spacer(Modifier.height(14.dp))
             if (hasVideo) {
                 Text("来源视频 · 第 ${node.page} P", style = QType.over, color = c.inkFaint)
@@ -292,6 +299,18 @@ fun NodeSheet(
             DividerLine()
             Spacer(Modifier.height(16.dp))
 
+            QButton(
+                text = if (readiness.total > 0) {
+                    if (readiness.isReady) "前置与时间成本（前置 ${readiness.ready}/${readiness.total} · 现在适合学）"
+                    else "前置与时间成本（前置 ${readiness.ready}/${readiness.total}）"
+                } else "前置与时间成本（无前置）",
+                onClick = { showPrereq = true },
+                variant = BtnVariant.Tonal,
+                size = BtnSize.Md,
+                icon = QIcons.chevronDown,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (showPrereq) {
             Text("前置条件", style = QType.over, color = c.inkFaint)
             Spacer(Modifier.height(4.dp))
             if (readiness.total == 0) {
@@ -389,7 +408,22 @@ fun NodeSheet(
                     color = c.inkSoft,
                 )
             }
+            }
 
+            Spacer(Modifier.height(8.dp))
+            QButton(
+                text = if (record != null) {
+                    "配图（${existingImages.size + pickedUris.size} 张）· 点此展开"
+                } else {
+                    "记录 · 配图与一句话"
+                },
+                onClick = { showRecord = true },
+                variant = BtnVariant.Tonal,
+                size = BtnSize.Md,
+                icon = QIcons.chevronDown,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            if (showRecord) {
             Spacer(Modifier.height(14.dp))
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text("配图（可选）", style = QType.over, color = c.inkFaint, modifier = Modifier.weight(1f))
@@ -482,6 +516,7 @@ fun NodeSheet(
             }
             Spacer(Modifier.height(4.dp))
             Text("可多选、不限张数；原图保存，不压缩", style = QType.monoSmall, color = c.inkFaint)
+            }
 
             Spacer(Modifier.height(16.dp))
             DividerLine()
@@ -512,24 +547,25 @@ fun NodeSheet(
                         )
                     }
                 } else {
-                    Text("这是你在摸底时自评「会做」的星。", style = QType.small, color = c.inkSoft)
-                    Spacer(Modifier.height(12.dp))
-                    Text("想让它真正亮起来？看一遍视频，用自己的话写一句。", style = QType.small, color = c.inkSoft)
-                    Spacer(Modifier.height(12.dp))
-                    QTextField(
-                        value = note,
-                        onValueChange = { note = it },
-                        placeholder = "用一句话讲清楚它在讲什么",
-                        minLines = 2,
-                    )
-                    Spacer(Modifier.height(12.dp))
+                    if (showRecord) {
+                        Text("这是你在摸底时自评「会做」的星。", style = QType.small, color = c.inkSoft)
+                        Spacer(Modifier.height(12.dp))
+                        Text("想让它真正亮起来？看一遍视频，用自己的话写一句。", style = QType.small, color = c.inkSoft)
+                        Spacer(Modifier.height(12.dp))
+                        QTextField(
+                            value = note,
+                            onValueChange = { note = it },
+                            placeholder = "用一句话讲清楚它在讲什么",
+                            minLines = 2,
+                        )
+                        Spacer(Modifier.height(12.dp))
+                    }
                     QButton(
                         text = "亲手点亮它",
                         onClick = { lightUpWithImage() },
                         variant = BtnVariant.Filled,
                         size = BtnSize.Md,
                         icon = QIcons.sparkle,
-                        enabled = note.trim().isNotEmpty(),
                         loading = imageBusy,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -563,35 +599,32 @@ fun NodeSheet(
                     )
                 }
             } else {
-                Text("点亮这颗星", style = QType.h3, color = c.ink)
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    "看完视频后，用一句话讲清楚它在讲什么。能讲出来，才算真的会。",
-                    style = QType.small,
-                    color = c.inkSoft,
-                )
-                Spacer(Modifier.height(12.dp))
-                QTextField(
-                    value = note,
-                    onValueChange = { note = it },
-                    placeholder = "例如：参考系 = 描述运动前先选定的标准",
-                    minLines = 2,
-                )
-                Spacer(Modifier.height(12.dp))
+                if (showRecord) {
+                    Text("点亮这颗星", style = QType.h3, color = c.ink)
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "看完视频后，用一句话讲清楚它在讲什么。能讲出来，才算真的会。",
+                        style = QType.small,
+                        color = c.inkSoft,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                    QTextField(
+                        value = note,
+                        onValueChange = { note = it },
+                        placeholder = "例如：参考系 = 描述运动前先选定的标准",
+                        minLines = 2,
+                    )
+                    Spacer(Modifier.height(12.dp))
+                }
                 QButton(
                     text = "点亮这颗星",
                     onClick = { lightUpWithImage() },
                     variant = BtnVariant.Filled,
                     size = BtnSize.Lg,
                     icon = QIcons.sparkle,
-                    enabled = note.trim().isNotEmpty(),
                     loading = imageBusy,
                     modifier = Modifier.fillMaxWidth(),
                 )
-                if (note.trim().isEmpty()) {
-                    Spacer(Modifier.height(6.dp))
-                    Text("先写一句话，按钮就会亮起来", style = QType.small, color = c.inkFaint)
-                }
             }
         }
     }

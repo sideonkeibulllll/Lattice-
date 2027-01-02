@@ -277,6 +277,7 @@ class SyncRepo(context: Context) {
                 put("title", m.title)
                 put("ns", m.ns)
                 put("file", m.file)
+                put("version", m.version)
                 put("nodeCount", m.nodeCount)
                 put("edgeCount", m.edgeCount)
                 put("subjectCount", m.subjectCount)
@@ -402,7 +403,8 @@ class SyncRepo(context: Context) {
                             c.payload.optJSONArray("images")?.let { arr ->
                                 for (i in 0 until arr.length()) {
                                     val s = arr.optString(i)
-                                    if (s.isNotBlank()) images.add(s)
+                                    // 对端设备不可信：文件名必须过安全校验才能进本地记录（deleteImage 直接拼路径）
+                                    if (s.isNotBlank() && isSafeBlobName(s)) images.add(s)
                                 }
                             }
                             records[id] = NodeRecord(
@@ -512,6 +514,7 @@ class SyncRepo(context: Context) {
                 ns = c.payload.optString("ns"),
                 file = c.payload.optString("file"),
                 presetHash = null,
+                version = c.payload.optLong("version", 1L).coerceAtLeast(1L),
                 nodeCount = c.payload.optInt("nodeCount", 0),
                 edgeCount = c.payload.optInt("edgeCount", 0),
                 subjectCount = c.payload.optInt("subjectCount", 0),
